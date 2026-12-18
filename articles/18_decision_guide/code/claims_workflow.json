@@ -1,0 +1,17 @@
+{
+  "system": "Claims intake workflow",
+  "owner_team": "Claims Operations",
+  "reviewed": "2026-11-26",
+  "pattern": "Deterministic workflow with model steps (Article 10)",
+  "answers": {
+    "touch": "Reads incoming claim emails and attachments. Writes a draft claim record to the claims system. Cannot approve or pay a claim.",
+    "checks": "Claims above $5,000 or with model confidence below 0.8 go to an adjuster. The amount limit is enforced in the workflow code, not in the prompt.",
+    "works": "120 real claims in the eval set, 14 marked critical. Latest run: 94% pass, all 14 critical cases pass.",
+    "model_change": "Model version is pinned. Changes go through the eval gate and a 5% canary. Rollback was last tested in October.",
+    "trace": "Yes. Every run has a trace ID on the claim record, with spans for each step and tool call.",
+    "owner": "Priya Shah, Claims Operations lead.",
+    "worst_action": "Creating a draft claim with the wrong amount. An adjuster reviews every claim before payment.",
+    "identity": "Probably the shared integration account the old intake script used.",
+    "cost": "TBD"
+  }
+}

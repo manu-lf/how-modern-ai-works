@@ -1,0 +1,22 @@
+How Modern AI Works
+© 2026 Leapfrog Technology (https://www.lftechnology.com)
+
+Author: Manu Chatterjee, VP of AI, Leapfrog Technology.
+AI contributors: Claude (Anthropic), Gemini (Google), Codex (OpenAI), Grok (xAI) and local AI models.
+See authored.html for how the series was made.
+
+This repository is under two licenses.
+
+Code: Apache License, Version 2.0 (see LICENSE). This covers the lab scripts
+(articles/*/lab.js, lab_data.js), the code samples (articles/*/code/), the build
+and site tools (tools/), and the site scripts and styles (assets/js/, assets/css/).
+
+Content: Creative Commons Attribution 4.0 International (see LICENSE-CONTENT.md).
+This covers the articles and lab text (*.md), the figures, and the generated HTML pages.
+
+Trademarks: the Leapfrog name and logo (assets/img/) are trademarks of Leapfrog
+Technology. They are not covered by either license.
+
+Third-party code keeps its own license:
+  bitwrench.js (assets/js/bitwrench.umd.min.js), BSD-2-Clause, see assets/js/bitwrench.LICENSE.txt
+  quikdown (tools/quikdown.mjs), BSD-2-Clause, header in the file

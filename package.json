@@ -1,0 +1,18 @@
+{
+  "name": "how-modern-ai-works",
+  "version": "0.1.0",
+  "private": true,
+  "description": "How Modern AI Works: an interactive article series by Leapfrog Technology.",
+  "author": "Manu Chatterjee, Leapfrog Technology",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check-links": "node tools/checklinks.mjs",
+    "export": "node tools/export.mjs",
+    "fetch-assets": "bash tools/fetch_brand_assets.sh",
+    "dev": "node tools/dev.mjs",
+    "serve": "bwcli serve . --port 6573 --listen 6574 --bind 127.0.0.1"
+  },
+  "devDependencies": {
+    "bitwrench": "^2.1.16"
+  }
+}

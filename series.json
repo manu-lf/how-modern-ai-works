@@ -1,0 +1,202 @@
+{
+  "seriesTitle": "How Modern AI Works",
+  "seriesSubtitle": "From chatbots to agents, with every message on the wire",
+  "author": "Manu Chatterjee",
+  "authorTitle": "VP of AI, Leapfrog Technology",
+  "publisher": "Leapfrog Technology",
+  "publisherUrl": "https://www.lftechnology.com",
+  "copyright": "© 2026 Leapfrog Technology",
+  "aiContributors": [
+    "Claude (Anthropic)",
+    "Gemini (Google)",
+    "Codex (OpenAI)",
+    "Grok (xAI)",
+    "local AI models"
+  ],
+  "licenses": {
+    "content": "CC BY 4.0",
+    "code": "Apache-2.0"
+  },
+  "siteUrl": "",
+  "parts": [
+    {
+      "n": "I",
+      "title": "Foundations",
+      "articles": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "n": "II",
+      "title": "Doing Things",
+      "articles": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "n": "III",
+      "title": "Systems That Decide",
+      "articles": [
+        10,
+        11
+      ]
+    },
+    {
+      "n": "IV",
+      "title": "AI for Your Own Work",
+      "articles": [
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "n": "V",
+      "title": "Putting AI Into Production",
+      "articles": [
+        15,
+        16,
+        17,
+        18
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "n": 1,
+      "title": "What AI Actually Does",
+      "summary": "From ELIZA to language models, what an LLM really is, and one request on the wire.",
+      "folder": "01_what_ai_actually_does",
+      "status": "draft"
+    },
+    {
+      "n": 2,
+      "title": "Conversations and Context",
+      "summary": "Roles, why chat apps seem to remember, context replay and the token bill.",
+      "status": "draft",
+      "folder": "02_conversations_and_context"
+    },
+    {
+      "n": 3,
+      "title": "Enhanced Recall: RAG",
+      "summary": "Giving the model your company's knowledge with retrieval.",
+      "status": "draft",
+      "folder": "03_rag_enhanced_recall"
+    },
+    {
+      "n": 4,
+      "title": "Seeing and Hearing",
+      "summary": "Images, audio and documents in the same messages array.",
+      "status": "draft",
+      "folder": "04_multimodal"
+    },
+    {
+      "n": 5,
+      "title": "Tool Calling",
+      "summary": "The model asks, the middleware acts. The tool loop on the wire.",
+      "status": "draft",
+      "folder": "05_tool_calling"
+    },
+    {
+      "n": 6,
+      "title": "MCP",
+      "summary": "A small client and server, with every JSON-RPC message shown.",
+      "status": "draft",
+      "folder": "06_mcp"
+    },
+    {
+      "n": 7,
+      "title": "Skills and Plugins",
+      "summary": "Packaging, discovering and loading capabilities, and what that risks.",
+      "status": "draft",
+      "folder": "07_skills_and_plugins"
+    },
+    {
+      "n": 8,
+      "title": "Bots",
+      "summary": "Chat, voice and channel bots wrapping the same loop.",
+      "status": "draft",
+      "folder": "08_bots"
+    },
+    {
+      "n": 9,
+      "title": "A2A",
+      "summary": "When the other end is another agent.",
+      "status": "draft",
+      "folder": "09_a2a"
+    },
+    {
+      "n": 10,
+      "title": "Deterministic Workflows",
+      "summary": "State machines and DAGs with LLM calls as nodes.",
+      "status": "draft",
+      "folder": "10_deterministic_workflows"
+    },
+    {
+      "n": 11,
+      "title": "Agentic Workflows",
+      "summary": "The model drives control flow, inside limits.",
+      "status": "draft",
+      "folder": "11_agentic_workflows"
+    },
+    {
+      "n": 12,
+      "title": "Agentic Coding Tools",
+      "summary": "How Claude Code, OpenClaw and similar tools work: the loop, permissions and context.",
+      "status": "draft",
+      "folder": "12_agentic_coding_tools"
+    },
+    {
+      "n": 13,
+      "title": "AI in QA and Testing",
+      "summary": "Generating tests, reviewing code and finding bugs with AI, and where it falls short.",
+      "status": "draft",
+      "folder": "13_ai_in_qa_and_testing"
+    },
+    {
+      "n": 14,
+      "title": "Did It Do What I Asked?",
+      "summary": "Intent, ambiguity and verification, for your own work and for systems.",
+      "status": "draft",
+      "folder": "14_did_it_do_what_i_asked"
+    },
+    {
+      "n": 15,
+      "title": "Security, Permissions and Policy",
+      "summary": "Scoping tools and agents, and enforcing rules outside the model.",
+      "status": "draft",
+      "folder": "15_security_permissions_policy"
+    },
+    {
+      "n": 16,
+      "title": "Model Upgrades and AI DevOps",
+      "summary": "Changing models safely: evals, regression checks, rollout and cost.",
+      "status": "draft",
+      "folder": "16_model_upgrades_ai_devops"
+    },
+    {
+      "n": 17,
+      "title": "Governance and Observability",
+      "summary": "Audit trails, OpenTelemetry, NIST AI RMF and OWASP.",
+      "status": "draft",
+      "folder": "17_governance_observability"
+    },
+    {
+      "n": 18,
+      "title": "Summary and Decision Guide",
+      "summary": "What to use when, and where the trust boundaries sit.",
+      "status": "draft",
+      "folder": "18_decision_guide"
+    }
+  ],
+  "githubOwner": "manu-lf",
+  "repoNote": "Repo will live under the manu-lf GitHub identity. Leapfrog work only.",
+  "contactUrl": "https://www.lftechnology.com/contact"
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<!--
+  How Modern AI Works
+  © 2026 Leapfrog Technology. https://www.lftechnology.com
+  Author: Manu Chatterjee, VP of AI, Leapfrog Technology.
+  AI contributors: Claude (Anthropic), Gemini (Google), Codex (OpenAI), Grok (xAI), local AI models. See authored.html for how the series was made.
+  Text and figures: CC BY 4.0. Code: Apache-2.0. See LICENSE, LICENSE-CONTENT.md and NOTICE.
+  The Leapfrog name and logo are trademarks of Leapfrog Technology and are not covered by either license.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governance and Observability: Knowing What Your AI Did and Why | How Modern AI Works</title>
+<meta name="description" content="In production you cannot watch the wire by hand. Traces with the OpenTelemetry generative AI conventions record what every model call, tool call and agent hop did. Governance turns those records into owners, approvals, audit trails and incident response, mapped to NIST AI RMF, ISO 42001, OWASP and the EU AI Act.">
+<meta name="keywords" content="AI observability, OpenTelemetry, GenAI semantic conventions, gen_ai attributes, LLM tracing, AI audit trail, AI governance, NIST AI RMF, ISO 42001, EU AI Act, AI incident response, PII redaction">
+<meta name="author" content="Manu Chatterjee">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Governance and Observability: Knowing What Your AI Did and Why | How Modern AI Works">
+<meta property="og:description" content="In production you cannot watch the wire by hand. Traces with the OpenTelemetry generative AI conventions record what every model call, tool call and agent hop did. Governance turns those records into owners, approvals, audit trails and incident response, mapped to NIST AI RMF, ISO 42001, OWASP and the EU AI Act.">
+<meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Governance and Observability: Knowing What Your AI Did and Why | How Modern AI Works">
+<meta name="twitter:description" content="In production you cannot watch the wire by hand. Traces with the OpenTelemetry generative AI conventions record what every model call, tool call and agent hop did. Governance turns those records into owners, approvals, audit trails and incident response, mapped to NIST AI RMF, ISO 42001, OWASP and the EU AI Act.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23038E43'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' fill='white' text-anchor='middle'%3ELF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=8d373d92">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Governance and Observability: Knowing What Your AI Did and Why","description":"In production you cannot watch the wire by hand. Traces with the OpenTelemetry generative AI conventions record what every model call, tool call and agent hop did. Governance turns those records into owners, approvals, audit trails and incident response, mapped to NIST AI RMF, ISO 42001, OWASP and the EU AI Act.","keywords":"AI observability, OpenTelemetry, GenAI semantic conventions, gen_ai attributes, LLM tracing, AI audit trail, AI governance, NIST AI RMF, ISO 42001, EU AI Act, AI incident response, PII redaction","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Person","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@type":"Organization","name":"Leapfrog Technology","url":"https://www.lftechnology.com"}},"publisher":{"@type":"Organization","name":"Leapfrog Technology","url":"https://www.lftechnology.com"},"isPartOf":{"@type":"CreativeWorkSeries","name":"How Modern AI Works"},"position":17}</script>
+</head>
+<body>
+<header class="lf-header">
+  <div class="lf-header-inner">
+    <a class="lf-brand" href="../../index.html" aria-label="How Modern AI Works home">
+      <img class="lf-brand-logo" src="../../assets/img/lf-logo-white.svg" alt="Leapfrog" width="147" height="28">
+      <span class="lf-brand-series">How Modern AI Works</span>
+    </a>
+    <nav class="lf-nav" aria-label="Site">
+      <a href="../../index.html">Series</a>
+      <a href="../../resources.html">Index</a>
+      <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
+    </nav>
+  </div>
+  <div class="lf-progress" aria-hidden="true"></div>
+</header>
+<section class="lf-hero">
+  <div class="lf-hero-tokens" aria-hidden="true"></div>
+  <div class="lf-hero-inner">
+    <span class="lf-kicker">Part V &middot; Putting AI Into Production &middot; Article 17</span>
+    <h1>Governance and Observability: Knowing What Your AI Did and Why</h1>
+    <p class="lf-dek">In production you cannot watch the wire by hand. Traces with the OpenTelemetry generative AI conventions record what every model call, tool call and agent hop did. Governance turns those records into owners, approvals, audit trails and incident response, mapped to NIST AI RMF, ISO 42001, OWASP and the EU AI Act.</p>
+    <p class="lf-byline">By <strong>Manu Chatterjee</strong>, VP of AI, Leapfrog Technology</p>
+    <div class="lf-hero-actions"><a class="lf-btn" href="lab.html">Open the interactive lab</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
+  </div>
+</section>
+<nav class="lf-tabs" aria-label="Article 17 views"><div class="lf-tabs-inner"><a href="index.html" class="is-on" aria-current="page">Article 17 (text)</a><a href="lab.html">Article 17 (lab)</a></div></nav>
+<main class="lf-main"><article class="lf-prose">
+<p><em>Article 17 of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.</em></p><p>Every article so far has shown the messages on the wire. In production, nobody watches the wire by hand. Thousands of requests an hour pass through models, tools, <span tabindex="0" aria-describedby="lf-tip-113" class="lf-term">MCP<span role="tooltip" id="lf-tip-113" class="lf-tip">Model Context Protocol. An open standard for connecting AI applications to tools and data through servers.</span></span> servers and other agents, and the one that went wrong last Tuesday is the one someone will ask about.</p><p>Observability is how you record what happened. Governance is how the organization uses those records: to decide which AI systems may run and on what data, to answer &quot;what happened and why?&quot;, and to fix things when the answer is bad. They belong in one article because each is useless without the other.</p><aside class="lf-leaders" aria-label="The short version"><p class="lf-leaders-title">The short version <span>for leaders</span></p><ul>
+<li><strong><<span tabindex="0" aria-describedby="lf-tip-111" class="lf-term">span<span role="tooltip" id="lf-tip-111" class="lf-tip">One timed step inside a trace, such as a model call or a tool call, with attributes describing it.</span></span> tabindex="0" aria-describedby="lf-tip-110" class="lf-term">Trace<span role="tooltip" id="lf-tip-110" class="lf-tip">The record of one request end to end, made of spans for each step and hop.</span></span> every request</strong> - one trace from the person&#39;s question to the final answer, with a span for each model call, tool call and hop.</li>
+<li><strong>Use the standard</strong> - <span tabindex="0" aria-describedby="lf-tip-112" class="lf-term">OpenTelemetry<span role="tooltip" id="lf-tip-112" class="lf-tip">The open standard for traces, metrics and logs, with conventions for AI model and tool calls.</span></span> and its generative AI conventions, so any tool can read your traces.</li>
+<li><strong>Record content with care</strong> - prompts contain personal data. Content is off by default for good reason.</li>
+<li><strong>Name owners and approvals</strong> - every AI system has an owner, a risk level and a sign-off that matches it.</li>
+<li><strong>Close the loop</strong> - every incident becomes a trace you can find, a fix, and a new <span tabindex="0" aria-describedby="lf-tip-115" class="lf-term">eval<span role="tooltip" id="lf-tip-115" class="lf-tip">A fixed set of example inputs with a way to score outputs, run the same way every time.</span></span> case.</li>
+</ul></aside><p>If you are short on time, this box plus &quot;What a trace tells you&quot; and &quot;Governance in practice&quot; cover the essentials.</p><h2 id="traces-and-spans">Traces and spans</h2>
+<p>Observability for AI uses the same building blocks as for any distributed system.</p><ul>
+<li><strong>Trace</strong> - one request, end to end, identified by a trace ID.</li>
+<li><strong>Span</strong> - one timed step inside it: a model call, a tool call, a retrieval, an MCP request, a hop to another agent. Spans nest, so a tool call sits inside the agent run that made it.</li>
+<li><strong>Attributes</strong> - key-value facts about a span: which model, how many tokens, which tool, whether it failed.</li>
+<li><strong>Context propagation</strong> - the trace ID travels with each request to other services, so their spans join the same trace. MCP carries it in <code>params._meta</code> (Article 6). HTTP carries it in a <code>traceparent</code> header.</li>
+</ul><figure class="lf-fig" data-fig="tracetree" id="fig-tracetree"><div class="lf-fig-body"><svg viewBox="0 0 960 392" role="img" aria-label="A trace drawn as a waterfall: an HTTP request contains an agent run, which contains model calls, tool calls, an MCP server call and a hop to a partner agent over A2A. One tool call failed with a timeout." preserveAspectRatio="xMidYMid meet" class="lf-svg"><title>A trace drawn as a waterfall: an HTTP request contains an agent run, which contains model calls, tool calls, an MCP server call and a hop to a partner agent over A2A. One tool call failed with a timeout.</title><g style="--d:0.1s" class="lf-pop"><text x="40" y="48" text-anchor="start" fill="#111111" class="lf-t-mono-s">POST &#x2F;claims&#x2F;agent</text><rect x="330" y="34" width="580" height="19" rx="3" fill="#F4F4F4"></rect><rect x="330" y="34" width="580" height="19" rx="3" fill="#333333"></rect></g><g style="--d:0.25s" class="lf-pop"><text x="56" y="75" text-anchor="start" fill="#111111" class="lf-t-mono-s">invoke_agent claims-agent</text><rect x="330" y="61" width="580" height="19" rx="3" fill="#F4F4F4"></rect><rect x="332.9" y="61" width="574.2" height="19" rx="3" fill="#111111"></rect></g><g style="--d:0.4s" class="lf-pop"><text x="72" y="102" text-anchor="start" fill="#111111" class="lf-t-mono-s">chat gpt-4o</text><rect x="330" y="88" width="580" height="19" rx="3" fill="#F4F4F4"></rect><rect x="335.8" y="88" width="29" height="19" rx="3" fill="#038E43"></rect></g><g style="--d:0.5499999999999999s" class="lf-pop"><text x="72" y="129" text-anchor="start" fill="#111111" class="lf-t-mono-s">execute_tool lookup_policy</text><rect x="330" y="115" width="580" height="19" rx="3" fill="#F4F4F4"></rect><rect x="396.7" y="115" width="11.6" height="19" rx="3" fill="#102B7B"></rect></g><g style="--d:0.7s" class="lf-pop"><text x="88" y="156" text-anchor="start" fill="#111111" class="lf-t-mono-s">tools&#x2F;call (MCP server)</text><rect x="330" y="142" width="580" height="19" rx="3" fill="#F4F4F4"></rect><rect x="399.6" y="142" width="6.96" height="19" rx="3" fill="#822EA0"></rect></g><g style="--d:0.85s" class="lf-pop"><text x="72" y="183" text-anchor="start" fill="#111111" class="lf-t-mono-s">chat gpt-4o</text><rect x="330" y="169" width="580" height="19" rx="3" fill="#F4F4F4"></rect><rect x="405.4" y="169" width="34.8" height="19" rx="3" fill="#038E43"></rect></g><g style="--d:0.9999999999999999s" class="lf-pop"><text x="72" y="210" text-anchor="start" fill="#111111" class="lf-t-mono-s">execute_tool ask_claimant</text><rect x="330" y="196" width="580" height="19" rx="3" fill="#F4F4F4"></rect><rect x="440.2" y="196" width="232" height="19" rx="3" fill="#EA4C89"></rect></g><g style="--d:1.1500000000000001s" class="lf-pop"><text x="72" y="237" text-anchor="start" fill="#111111" class="lf-t-mono-s">chat gpt-4o</text><rect x="330" y="223" width="580" height="19" rx="3" fill="#F4F4F4"></rect><rect x="675.1" y="223" width="26.1" height="19" rx="3" fill="#038E43"></rect></g><g style="--d:1.3s" class="lf-pop"><text x="88" y="264" text-anchor="start" fill="#111111" class="lf-t-mono-s">a2a SendMessage (partner)</text><rect x="330" y="250" width="580" height="19" rx="3" fill="#F4F4F4"></rect><rect x="805.6" y="250" width="34.8" height="19" rx="3" fill="#822EA0"></rect></g><g style="--d:1.45s" class="lf-pop"><text x="72" y="291" text-anchor="start" fill="#111111" class="lf-t-mono-s">chat gpt-4o</text><rect x="330" y="277" width="580" height="19" rx="3" fill="#F4F4F4"></rect><rect x="886.8" y="277" width="20.88" height="19" rx="3" fill="#038E43"></rect></g><g style="--d:1.8s" class="lf-pop"><text x="556.2" y="210" text-anchor="start" fill="#FFFFFF" class="lf-t-tiny">error.type: timeout</text></g><g style="--d:2s" class="lf-pop"><rect x="330" y="310" width="14" height="14" rx="3" fill="#038E43"></rect><text x="352" y="322" text-anchor="start" fill="#333333" class="lf-t-tiny">model call</text></g><g style="--d:2.1s" class="lf-pop"><rect x="475" y="310" width="14" height="14" rx="3" fill="#102B7B"></rect><text x="497" y="322" text-anchor="start" fill="#333333" class="lf-t-tiny">tool</text></g><g style="--d:2.2s" class="lf-pop"><rect x="620" y="310" width="14" height="14" rx="3" fill="#822EA0"></rect><text x="642" y="322" text-anchor="start" fill="#333333" class="lf-t-tiny">other service</text></g><g style="--d:2.3s" class="lf-pop"><rect x="765" y="310" width="14" height="14" rx="3" fill="#EA4C89"></rect><text x="787" y="322" text-anchor="start" fill="#333333" class="lf-t-tiny">error</text></g><text x="480" y="366" text-anchor="middle" style="--d:2.5s" fill="#038E43" class="lf-t-caption lf-pop">A waterfall shows where the time went, what failed, and who else was involved.</text></svg></div><figcaption><span><b>Figure.</b>One trace, many spans. The trace context travels with every hop, so MCP servers and other agents join the same story.</span></figcaption></figure><h2 id="opentelemetry-for-ai">OpenTelemetry for AI</h2>
+<p>OpenTelemetry is the open standard for traces, metrics and logs, supported by every major observability vendor and cloud. Its generative AI semantic conventions define common names for model and agent operations, so a span from any provider or framework looks the same in any tool.</p><ul>
+<li><strong>Span names</strong> - <code>chat gpt-4o-2024-08-06</code> for a model call, <code>execute_tool lookup_policy</code> for a tool, <code>invoke_agent claims-agent</code> for an agent run, <code>tools/call lookup_policy</code> for an MCP request.</li>
+<li><strong>Model attributes</strong> - <code>gen_ai.operation.name</code>, <code>gen_ai.provider.name</code>, <code>gen_ai.request.model</code>, <code>gen_ai.response.model</code>, <code>gen_ai.usage.input_tokens</code>, <code>gen_ai.usage.output_tokens</code>, <code>gen_ai.response.finish_reasons</code>.</li>
+<li><strong>Agent and tool attributes</strong> - <code>gen_ai.agent.name</code>, <code>gen_ai.agent.id</code>, <code>gen_ai.tool.name</code>, <code>gen_ai.tool.call.id</code>.</li>
+<li><strong>MCP attributes</strong> - <code>mcp.method.name</code> and <code>mcp.protocol.version</code>, from a dedicated set of MCP conventions.</li>
+<li><strong>Errors</strong> - the general <code>error.type</code> attribute and a span status of error.</li>
+</ul><details class="lf-aside"><summary><span class="lf-aside-kicker">Aside</span> Conventions are still moving</summary><div class="lf-aside-body"><p>The generative AI conventions are marked as in development, and names have changed between releases. In 2026 they moved to their own repository, <code>open-telemetry/semantic-conventions-genai</code>, and the older pages on opentelemetry.io now point there. Use your framework&#39;s or provider&#39;s instrumentation where you can, so upgrades follow the standard instead of your own spelling.</p></div></details><h2 id="one-model-call-on-the-wire">One model call on the wire</h2>
+<em>This section shows the payloads. If you are reading for the big picture, skip to &quot;What a trace tells you.&quot;</em></p><p>Here is one span from the Article 11 agent run, exported as JSON. It describes the third model call: which model, how long, how many tokens and why it stopped. It does not contain the prompt.</p><pre data-lang="json"><code class="language-json">{
+  <span class="j-key">&quot;trace_id&quot;</span>: <span class="j-str">&quot;4bf92f3577b34da6a3ce929d0e0e4736&quot;</span>,
+  <span class="j-key">&quot;span_id&quot;</span>: <span class="j-str">&quot;a3ce929d0e0e4736&quot;</span>,
+  <span class="j-key">&quot;parent_span_id&quot;</span>: <span class="j-str">&quot;00f067aa0ba902b7&quot;</span>,
+  <span class="j-key">&quot;name&quot;</span>: <span class="j-str">&quot;chat gpt-4o-2024-08-06&quot;</span>,
+  <span class="j-key">&quot;kind&quot;</span>: <span class="j-str">&quot;CLIENT&quot;</span>,
+  <span class="j-key">&quot;start_time&quot;</span>: <span class="j-str">&quot;2026-11-26T15:04:03.250Z&quot;</span>,
+  <span class="j-key">&quot;end_time&quot;</span>: <span class="j-str">&quot;2026-11-26T15:04:04.650Z&quot;</span>,
+  <span class="j-key">&quot;status&quot;</span>: <span class="j-str">&quot;OK&quot;</span>,
+  <span class="j-key">&quot;attributes&quot;</span>: {
+    <span class="j-key">&quot;gen_ai.operation.name&quot;</span>: <span class="j-str">&quot;chat&quot;</span>,
+    <span class="j-key">&quot;gen_ai.provider.name&quot;</span>: <span class="j-str">&quot;openai&quot;</span>,
+    <span class="j-key">&quot;gen_ai.request.model&quot;</span>: <span class="j-str">&quot;gpt-4o-2024-08-06&quot;</span>,
+    <span class="j-key">&quot;gen_ai.response.model&quot;</span>: <span class="j-str">&quot;gpt-4o-2024-08-06&quot;</span>,
+    <span class="j-key">&quot;gen_ai.usage.input_tokens&quot;</span>: <span class="j-num">2390</span>,
+    <span class="j-key">&quot;gen_ai.usage.output_tokens&quot;</span>: <span class="j-num">88</span>,
+    <span class="j-key">&quot;gen_ai.response.finish_reasons&quot;</span>: [<span class="j-str">&quot;tool_calls&quot;</span>]
+  }
+}</code></pre><p><strong>Content is opt-in.</strong> If you choose to record the prompt and response, the conventions put them on a separate event, <code>gen_ai.client.inference.operation.details</code>, linked to the span, with <code>gen_ai.input.messages</code> and <code>gen_ai.output.messages</code> attributes. Keeping content off the span itself means you can send spans to one place and content, if you keep it at all, to another with tighter access and shorter retention:</p><pre data-lang="json"><code class="language-json">{
+  <span class="j-key">&quot;name&quot;</span>: <span class="j-str">&quot;gen_ai.client.inference.operation.details&quot;</span>,
+  <span class="j-key">&quot;trace_id&quot;</span>: <span class="j-str">&quot;4bf92f3577b34da6a3ce929d0e0e4736&quot;</span>,
+  <span class="j-key">&quot;span_id&quot;</span>: <span class="j-str">&quot;a3ce929d0e0e4736&quot;</span>,
+  <span class="j-key">&quot;attributes&quot;</span>: {
+    <span class="j-key">&quot;gen_ai.input.messages&quot;</span>: [ { <span class="j-key">&quot;role&quot;</span>: <span class="j-str">&quot;user&quot;</span>, <span class="j-key">&quot;parts&quot;</span>: [ { <span class="j-key">&quot;type&quot;</span>: <span class="j-str">&quot;text&quot;</span>, <span class="j-key">&quot;content&quot;</span>: <span class="j-str">&quot;Claimant [REDACTED] ([REDACTED], [REDACTED]) says she slipped...&quot;</span> } ] } ],
+    <span class="j-key">&quot;gen_ai.output.messages&quot;</span>: [ { <span class="j-key">&quot;role&quot;</span>: <span class="j-str">&quot;assistant&quot;</span>, <span class="j-key">&quot;parts&quot;</span>: [ { <span class="j-key">&quot;type&quot;</span>: <span class="j-str">&quot;text&quot;</span>, <span class="j-key">&quot;content&quot;</span>: <span class="j-str">&quot;I will look up the policy...&quot;</span> } ], <span class="j-key">&quot;finish_reason&quot;</span>: <span class="j-str">&quot;tool_calls&quot;</span> } ]
+  }
+}</code></pre><h2 id="what-a-trace-tells-you">What a trace tells you</h2>
+<p>The lab&#39;s trace of the claims agent has seventeen spans over 24.8 seconds. Read as a waterfall, it answers questions that are hard to answer any other way.</p><ul>
+<li><strong>Where the time went</strong> - 8.7 seconds in seven model calls, and 10 seconds in one tool call that timed out waiting for an SMS gateway.</li>
+<li><strong>What failed and what happened next</strong> - the <code>ask_claimant</code> span has <code>error.type: timeout</code>, and the next spans show the agent retrying successfully.</li>
+<li><strong>What it cost</strong> - about 18,000 input tokens, summed from the model spans.</li>
+<li><strong>Who else was involved</strong> - an MCP span from the policy server joined the trace because the trace context traveled with the request. A hop to a partner&#39;s agent over <span tabindex="0" aria-describedby="lf-tip-114" class="lf-term">A2A<span role="tooltip" id="lf-tip-114" class="lf-tip">Agent2Agent. An open protocol for one AI agent to discover another, give it a task and follow its progress.</span></span> appears as one opaque span, because the partner&#39;s internals are theirs.</li>
+<li><strong>Why a decision was made</strong> - the <code>route_claim</code> span carries the policy decision and the rule that allowed it (Article 15).</li>
+</ul><p>From traces come the metrics people put on dashboards: requests per minute, error rate, latency percentiles, tokens and cost per feature, tool failure rates. Alert on the ones that indicate harm, such as a jump in policy denials, which is often the first sign of a <span tabindex="0" aria-describedby="lf-tip-116" class="lf-term">prompt injection<span role="tooltip" id="lf-tip-116" class="lf-tip">Text that tries to override the application&#39;s instructions, typed by a user or hidden in content the model reads.</span></span> attempt.</p><h2 id="audit-trails">Audit trails</h2>
+<p>A trace is for engineers debugging a request. An audit trail is for the organization answering who did what, when, with which system, and what it decided. They overlap, and they are kept differently.</p><ul>
+<li><strong>What to record</strong> - the user, the system and its version (model ID, prompt version, config), tool calls and their arguments or a hash of them, policy decisions, approvals and who gave them.</li>
+<li><strong>Retention</strong> - long enough for disputes, audits and regulators in your sector, and no longer. Traces are often kept for days. Audit records for years.</li>
+<li><strong>Integrity</strong> - append-only storage that the system being audited cannot edit.</li>
+<li><strong>Privacy</strong> - prompt and response text is often the most sensitive data in the whole system. Redact, sample, or keep it separately with tighter access.</li>
+</ul><h2 id="risk-frameworks">Risk frameworks</h2>
+<p>Most organizations map their AI governance to a few public references. None of them is a checklist you can finish. Each is a structure for deciding what matters for your systems.</p><ul>
+<li><strong>NIST AI Risk Management Framework</strong> - four functions: govern, map, measure and manage. Its Generative AI Profile (NIST AI 600-1, 2024) lists risks specific to generative AI and suggested actions. Voluntary, and widely used in the United States.</li>
+<li><strong>ISO/IEC 42001:2023</strong> - a certifiable management system standard for AI, in the style of ISO 27001 for security. Useful when customers ask for evidence that AI is governed.</li>
+<li><strong>OWASP Top 10 for LLM Applications</strong> - the security checklist from Article 15.</li>
+<li><strong>EU AI Act</strong> - law, with obligations set by risk level, phased in from 2025. Some uses are prohibited, high-risk uses such as hiring, credit and critical infrastructure carry testing, documentation and human oversight duties, and general-purpose model providers have their own obligations. Dates for some obligations have been under revision, so check the current timeline with counsel.</li>
+<li><strong>Sector rules</strong> - existing law in health, finance, employment and consumer protection still applies when the decision is made with AI.</li>
+</ul><h2 id="governance-in-practice">Governance in practice</h2>
+<p>The frameworks become real through a few concrete habits.</p><ul>
+<li><strong>An inventory</strong> - a list of every AI system in production: what it does, who owns it, which models and data it uses, and its risk level. Most organizations discover systems they did not know about the first time they build one.</li>
+<li><strong>Risk levels with matching sign-off</strong> - an internal summarizer needs an owner and a review. A system that affects someone&#39;s money, health, job or legal rights needs documented testing, human oversight, a named accountable person and periodic review.</li>
+<li><strong>Approved models per data class</strong> - which models and providers may see public, internal, confidential and regulated data, and under which contract terms, including the provider&#39;s own retention.</li>
+<li><strong>Residency</strong> - where data is processed and stored, for customers and regulators who care.</li>
+<li><strong>A path to yes</strong> - a fast, clear way for teams to get a new use approved. Governance that only blocks pushes people to personal accounts, which is worse for everyone.</li>
+</ul><h2 id="incident-response">Incident response</h2>
+<p>When an AI system does something wrong, the steps are the same as for any production incident, with one addition at the end.</p><ol>
+<li><strong>Contain</strong> - switch the feature off, or to a safe mode such as &quot;draft only, no actions.&quot;</li>
+<li><strong>Find the trace</strong> - from the user, the time or the output, find the request.</li>
+<li><strong>Identify the cause</strong> - the model, the prompt, the data it retrieved, a tool, a policy gap, or an injected instruction.</li>
+<li><strong>Fix</strong> - and ship the fix through the release gate (Article 16).</li>
+<li><strong>Add the case to the eval set</strong> - so the same failure is caught before it ships again.</li>
+<li><strong>Tell the people affected</strong> - and the regulator, where rules require it.</li>
+</ol><h2 id="what-can-go-wrong">What can go wrong</h2>
+<ul>
+<li><strong>Logs full of sensitive prompts</strong> - an observability system that becomes the largest privacy risk in the company. Keep content off by default.</li>
+<li><strong>Traces that stop at the boundary</strong> - no context propagation, so MCP servers and partner agents are invisible.</li>
+<li><strong>Dashboards nobody reads</strong> - metrics without an owner or an alert.</li>
+<li><strong>An inventory that is out of date</strong> - systems launched without registering, models swapped without updating it.</li>
+<li><strong>Governance that blocks everything</strong> - teams route around it with personal accounts and unapproved tools.</li>
+</ul><h2 id="questions-to-think-about">Questions to think about</h2>
+<p>These apply the article to your own organization.</p><ul>
+<li><strong>For your most important AI system,</strong> could you show the full trace of a specific answer from last Tuesday?</li>
+<li><strong>Who is the named owner</strong> of each AI system in production, and do they know it?</li>
+<li><strong>Where do prompts and responses end up today:</strong> provider logs, your logs, a vendor&#39;s dashboard? Who can read them?</li>
+<li><strong>How long does it take</strong> a team to get a new AI use approved, and do they use the path?</li>
+</ul><h2 id="try-it-yourself">Try it yourself</h2>
+<p>The <a href="lab.html">lab</a> explores a recorded trace of the Article 11 agent run as a waterfall. Click spans to see their attributes, filter to model calls, tool calls or errors, find the failed tool call, and switch content recording and redaction on and off to see what lands in your tracing system.</p><p>The <code>code/</code> folder has <code>traced_agent.py</code>, which runs a short agent and emits OpenTelemetry-style spans as JSON, with content recording off by default and a redaction filter when it is on. It prints the trace as a waterfall. The README shows how to send the same spans to a real collector with the OpenTelemetry SDK.</p><h2 id="next">Next</h2>
+<p>Article 18 brings the series together: a decision guide for what to use when, from a single prompt to multi-agent systems, and where the trust boundaries sit.</p><h2 id="further-reading">Further reading</h2>
+<ul>
+<li><a href="https://github.com/open-telemetry/semantic-conventions-genai">OpenTelemetry semantic conventions for generative AI</a></li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a></li>
+<li><strong>NIST (2024)</strong> - <em>Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile.</em> NIST AI 600-1.</li>
+<li><strong>ISO/IEC 42001:2023</strong> - <em>Information technology, Artificial intelligence, Management system.</em></li>
+<li><a href="https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/">OWASP Top 10 for LLM Applications 2025</a></li>
+<li><a href="https://www.w3.org/TR/trace-context/">W3C Trace Context</a></li>
+</ul>
+</p>
+</article>
+<div class="lf-next-card"><div><small>Next in the series</small><div>18. Summary and Decision Guide</div></div><a class="lf-btn" href="../18_decision_guide/index.html">Read next</a></div>
+</main>
+<footer class="lf-footer">
+  <div class="lf-footer-inner">
+    <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
+  </div>
+</footer>
+<script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
+<script src="../../assets/js/lf-figures.js?v=423bd956"></script>
+<script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
+<script src="../../assets/js/lf-site.js?v=da2d3760"></script>
+</body>
+</html>

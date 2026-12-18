@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+__pycache__/
+exports/
+public/
+.claude/
+.env
+.env.*
+.ssh/
+*.key
+*.key.pub

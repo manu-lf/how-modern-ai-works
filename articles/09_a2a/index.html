@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<!--
+  How Modern AI Works
+  © 2026 Leapfrog Technology. https://www.lftechnology.com
+  Author: Manu Chatterjee, VP of AI, Leapfrog Technology.
+  AI contributors: Claude (Anthropic), Gemini (Google), Codex (OpenAI), Grok (xAI), local AI models. See authored.html for how the series was made.
+  Text and figures: CC BY 4.0. Code: Apache-2.0. See LICENSE, LICENSE-CONTENT.md and NOTICE.
+  The Leapfrog name and logo are trademarks of Leapfrog Technology and are not covered by either license.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2A: When Agents Talk to Agents | How Modern AI Works</title>
+<meta name="description" content="A2A is the open protocol for handing a task from one AI agent to another, possibly built by another team or company, and following it until it is done. Agent cards, tasks and their states, the A2A 1.0 messages on the wire, and the trust questions delegation raises.">
+<meta name="keywords" content="A2A, Agent2Agent protocol, A2A 1.0, agent card, multi-agent systems, SendMessage, SendStreamingMessage, task states, server-sent events, MCP vs A2A, Agentic AI Foundation">
+<meta name="author" content="Manu Chatterjee">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A2A: When Agents Talk to Agents | How Modern AI Works">
+<meta property="og:description" content="A2A is the open protocol for handing a task from one AI agent to another, possibly built by another team or company, and following it until it is done. Agent cards, tasks and their states, the A2A 1.0 messages on the wire, and the trust questions delegation raises.">
+<meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A2A: When Agents Talk to Agents | How Modern AI Works">
+<meta name="twitter:description" content="A2A is the open protocol for handing a task from one AI agent to another, possibly built by another team or company, and following it until it is done. Agent cards, tasks and their states, the A2A 1.0 messages on the wire, and the trust questions delegation raises.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23038E43'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' fill='white' text-anchor='middle'%3ELF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=8d373d92">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"A2A: When Agents Talk to Agents","description":"A2A is the open protocol for handing a task from one AI agent to another, possibly built by another team or company, and following it until it is done. Agent cards, tasks and their states, the A2A 1.0 messages on the wire, and the trust questions delegation raises.","keywords":"A2A, Agent2Agent protocol, A2A 1.0, agent card, multi-agent systems, SendMessage, SendStreamingMessage, task states, server-sent events, MCP vs A2A, Agentic AI Foundation","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Person","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@type":"Organization","name":"Leapfrog Technology","url":"https://www.lftechnology.com"}},"publisher":{"@type":"Organization","name":"Leapfrog Technology","url":"https://www.lftechnology.com"},"isPartOf":{"@type":"CreativeWorkSeries","name":"How Modern AI Works"},"position":9}</script>
+</head>
+<body>
+<header class="lf-header">
+  <div class="lf-header-inner">
+    <a class="lf-brand" href="../../index.html" aria-label="How Modern AI Works home">
+      <img class="lf-brand-logo" src="../../assets/img/lf-logo-white.svg" alt="Leapfrog" width="147" height="28">
+      <span class="lf-brand-series">How Modern AI Works</span>
+    </a>
+    <nav class="lf-nav" aria-label="Site">
+      <a href="../../index.html">Series</a>
+      <a href="../../resources.html">Index</a>
+      <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
+    </nav>
+  </div>
+  <div class="lf-progress" aria-hidden="true"></div>
+</header>
+<section class="lf-hero">
+  <div class="lf-hero-tokens" aria-hidden="true"></div>
+  <div class="lf-hero-inner">
+    <span class="lf-kicker">Part II &middot; Doing Things &middot; Article 9</span>
+    <h1>A2A: When Agents Talk to Agents</h1>
+    <p class="lf-dek">A2A is the open protocol for handing a task from one AI agent to another, possibly built by another team or company, and following it until it is done. Agent cards, tasks and their states, the A2A 1.0 messages on the wire, and the trust questions delegation raises.</p>
+    <p class="lf-byline">By <strong>Manu Chatterjee</strong>, VP of AI, Leapfrog Technology</p>
+    <div class="lf-hero-actions"><a class="lf-btn" href="lab.html">Open the interactive lab</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
+  </div>
+</section>
+<nav class="lf-tabs" aria-label="Article 9 views"><div class="lf-tabs-inner"><a href="index.html" class="is-on" aria-current="page">Article 9 (text)</a><a href="lab.html">Article 9 (lab)</a></div></nav>
+<main class="lf-main"><article class="lf-prose">
+<p><em>Article 9 of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.</em></p><p><span tabindex="0" aria-describedby="lf-tip-63" class="lf-term">MCP<span role="tooltip" id="lf-tip-63" class="lf-tip">Model Context Protocol. An open standard for connecting AI applications to tools and data through servers.</span></span> connects an application to tools: call a function, get a result, usually in under a second. Some work does not fit in one call. Finding a meeting time for three busy people takes back-and-forth, a question or two, and sometimes hours. If another team, or another company, already runs an <span tabindex="0" aria-describedby="lf-tip-66" class="lf-term">agent<span role="tooltip" id="lf-tip-66" class="lf-tip">An AI system that runs the tool loop on its own: it decides the next step, acts and repeats until done or stopped.</span></span> that does it well, you want to hand it the task rather than rebuild it.</p><p><span tabindex="0" aria-describedby="lf-tip-61" class="lf-term">A2A<span role="tooltip" id="lf-tip-61" class="lf-tip">Agent2Agent. An open protocol for one AI agent to discover another, give it a task and follow its progress.</span></span>, short for Agent2Agent, is the open protocol for that hand-off. One agent finds another, sends it a task, follows its progress, answers its questions and collects the result, without either side seeing the other&#39;s prompts, models or tools.</p><aside class="lf-leaders" aria-label="The short version"><p class="lf-leaders-title">The short version <span>for leaders</span></p><ul>
+<li><strong>MCP is for tools, A2A is for agents</strong> - a tool returns an answer. An agent takes on a task and may come back with questions.</li>
+<li><strong>Agents publish a card</strong> - a JSON file that says what the agent can do, where to reach it and how to sign in.</li>
+<li><strong>Work is a task with a state</strong> - submitted, working, input required, completed, failed and a few more.</li>
+<li><strong>Both sides stay opaque</strong> - you see messages and results, never the other agent&#39;s internals.</li>
+<li><strong>Trust is the real question</strong> - you are handing work and data to software you did not write and do not run.</li>
+</ul></aside><p>If you are short on time, this box plus &quot;MCP versus A2A&quot; and &quot;What can go wrong&quot; cover the essentials.</p><h2 id="mcp-versus-a2a">MCP versus A2A</h2>
+<p>The two protocols are complements, not rivals, and an agent often uses both. A travel-booking agent might use MCP to reach its own flight-search tool and A2A to ask the company&#39;s calendar agent for a time that suits everyone.</p><ul>
+<li><strong>MCP</strong> - the caller is in charge. It picks a function, sends arguments and gets a result. The server has no judgment of its own.</li>
+<li><strong>A2A</strong> - the remote agent is in charge of its part. It decides how to do the work, can ask questions, can take minutes or hours, and returns files or data.</li>
+<li><strong>Opaque by design</strong> - the caller does not see the other agent&#39;s prompts, tools or reasoning, only messages and results. That protects each side&#39;s intellectual property and lets each change its internals freely.</li>
+</ul><p>A useful test: if you could describe the work as one function with fixed inputs, it is a tool and MCP fits. If you would describe it to a colleague as a job, with &quot;let me know if you have questions,&quot; it is a task and A2A fits.</p><h2 id="where-a2a-came-from">Where A2A came from</h2>
+<p>Google announced A2A in April 2025 with more than fifty partners, and donated it to the Linux Foundation in June 2025. In August 2025, IBM&#39;s Agent Communication Protocol, a similar effort, merged into it. Version 1.0 of the specification was finalized in March 2026, and in August 2026 the project moved to the Agentic AI Foundation, the same home as MCP. One foundation now looks after both the tool protocol and the agent protocol.</p><h2 id="discovery-the-agent-card">Discovery: the agent card</h2>
+<p>An agent describes itself in a JSON document called an <span tabindex="0" aria-describedby="lf-tip-62" class="lf-term">agent card<span role="tooltip" id="lf-tip-62" class="lf-tip">A JSON file an A2A agent publishes describing what it can do, where to reach it and how to authenticate.</span></span>, served from a well-known address: <code>https://&lt;host&gt;/.well-known/agent-card.json</code>. Here is a card for a company calendar agent.</p><pre data-lang="json"><code class="language-json">{
+  <span class="j-key">&quot;name&quot;</span>: <span class="j-str">&quot;Calendar Agent&quot;</span>,
+  <span class="j-key">&quot;description&quot;</span>: <span class="j-str">&quot;Finds meeting times across company calendars and books rooms.&quot;</span>,
+  <span class="j-key">&quot;supportedInterfaces&quot;</span>: [
+    { <span class="j-key">&quot;url&quot;</span>: <span class="j-str">&quot;https://calendar-agent.internal.example.com/a2a&quot;</span>, <span class="j-key">&quot;protocolBinding&quot;</span>: <span class="j-str">&quot;JSONRPC&quot;</span>, <span class="j-key">&quot;protocolVersion&quot;</span>: <span class="j-str">&quot;1.0&quot;</span> }
+  ],
+  <span class="j-key">&quot;provider&quot;</span>: { <span class="j-key">&quot;organization&quot;</span>: <span class="j-str">&quot;Example Corp IT&quot;</span>, <span class="j-key">&quot;url&quot;</span>: <span class="j-str">&quot;https://it.example.com&quot;</span> },
+  <span class="j-key">&quot;version&quot;</span>: <span class="j-str">&quot;1.4.0&quot;</span>,
+  <span class="j-key">&quot;capabilities&quot;</span>: { <span class="j-key">&quot;streaming&quot;</span>: <span class="j-lit">true</span>, <span class="j-key">&quot;pushNotifications&quot;</span>: <span class="j-lit">false</span> },
+  <span class="j-key">&quot;securitySchemes&quot;</span>: {
+    <span class="j-key">&quot;oauth&quot;</span>: { <span class="j-key">&quot;oauth2SecurityScheme&quot;</span>: { <span class="j-key">&quot;flows&quot;</span>: { <span class="j-key">&quot;clientCredentials&quot;</span>: {
+      <span class="j-key">&quot;tokenUrl&quot;</span>: <span class="j-str">&quot;https://login.example.com/oauth2/token&quot;</span>,
+      <span class="j-key">&quot;scopes&quot;</span>: { <span class="j-key">&quot;calendar.read&quot;</span>: <span class="j-str">&quot;Read free/busy&quot;</span>, <span class="j-key">&quot;calendar.book&quot;</span>: <span class="j-str">&quot;Book rooms&quot;</span> } } } } }
+  },
+  <span class="j-key">&quot;securityRequirements&quot;</span>: [ { <span class="j-key">&quot;schemes&quot;</span>: { <span class="j-key">&quot;oauth&quot;</span>: { <span class="j-key">&quot;list&quot;</span>: [<span class="j-str">&quot;calendar.read&quot;</span>, <span class="j-str">&quot;calendar.book&quot;</span>] } } } ],
+  <span class="j-key">&quot;defaultInputModes&quot;</span>: [<span class="j-str">&quot;text/plain&quot;</span>],
+  <span class="j-key">&quot;defaultOutputModes&quot;</span>: [<span class="j-str">&quot;text/plain&quot;</span>, <span class="j-str">&quot;application/json&quot;</span>],
+  <span class="j-key">&quot;skills&quot;</span>: [
+    { <span class="j-key">&quot;id&quot;</span>: <span class="j-str">&quot;find-time&quot;</span>, <span class="j-key">&quot;name&quot;</span>: <span class="j-str">&quot;Find a meeting time&quot;</span>,
+      <span class="j-key">&quot;description&quot;</span>: <span class="j-str">&quot;Find a slot when all attendees are free and book a room.&quot;</span>,
+      <span class="j-key">&quot;tags&quot;</span>: [<span class="j-str">&quot;calendar&quot;</span>, <span class="j-str">&quot;scheduling&quot;</span>], <span class="j-key">&quot;examples&quot;</span>: [<span class="j-str">&quot;Find an hour next week for Dana and Lee&quot;</span>] }
+  ]
+}</code></pre><ul>
+<li><strong>supportedInterfaces</strong> - where to send requests and in which form. A2A 1.0 defines three bindings: <span tabindex="0" aria-describedby="lf-tip-64" class="lf-term">JSON-RPC<span role="tooltip" id="lf-tip-64" class="lf-tip">A simple protocol for remote calls: a JSON message with a method name, parameters and an id, and a JSON reply.</span></span>, gRPC and plain HTTP with JSON.</li>
+<li><strong>skills</strong> - what the agent is good at, in words another agent&#39;s model can read when choosing whom to ask.</li>
+<li><strong>securitySchemes and securityRequirements</strong> - how to sign in. Here, an OAuth token with two scopes.</li>
+<li><strong>signatures</strong> - optional. A card can be signed, so a caller can check that it really came from the stated provider.</li>
+</ul><p>Callers find cards in three ways: they are given the URL, they look the agent up in a company registry of approved agents, or the card is published openly on a public domain. A card is a claim by whoever runs the server. Unless it is signed and you trust the signer, it proves nothing.</p><h2 id="the-life-of-a-task">The life of a task</h2>
+<p>Every piece of work in A2A is a task with an id and a state. Following the state is how the caller knows what is happening.</p><figure class="lf-fig" data-fig="a2astates" id="fig-a2astates"><div class="lf-fig-body"><svg viewBox="0 0 960 400" role="img" aria-label="A2A task states: a task is submitted, then working, then completed with artifacts. While working it can pause in input required or auth required until the caller responds, then continue. It can also end as failed, canceled or rejected." preserveAspectRatio="xMidYMid meet" class="lf-svg"><title>A2A task states: a task is submitted, then working, then completed with artifacts. While working it can pause in input required or auth required until the caller responds, then continue. It can also end as failed, canceled or rejected.</title><defs><marker id="lf-a2a-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333333"></path></marker></defs><g style="--d:0.2s" class="lf-pop"><rect x="60" y="70" width="200" height="58" rx="10" fill="#FEFAF2" stroke="#D9D9D9" stroke-width="2"></rect><text x="160" y="96" text-anchor="middle" fill="#111111" class="lf-t-mono-s">SUBMITTED</text><text x="160" y="115" text-anchor="middle" fill="#111111" class="lf-t-tiny">received</text></g><g style="--d:0.4s" class="lf-pop"><path d="M 262 99 L 368 99" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#lf-a2a-arrow)"></path></g><g style="--d:0.6s" class="lf-pop"><rect x="380" y="70" width="200" height="58" rx="10" fill="#038E43" stroke="none" stroke-width="2"></rect><text x="480" y="96" text-anchor="middle" fill="#FFFFFF" class="lf-t-mono-s">WORKING</text><text x="480" y="115" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">progress messages</text></g><g style="--d:0.8s" class="lf-pop"><path d="M 582 99 L 688 99" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#lf-a2a-arrow)"></path></g><g style="--d:1s" class="lf-pop"><rect x="700" y="70" width="200" height="58" rx="10" fill="#111111" stroke="none" stroke-width="2"></rect><text x="800" y="96" text-anchor="middle" fill="#FFFFFF" class="lf-t-mono-s">COMPLETED</text><text x="800" y="115" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">artifacts attached</text></g><g style="--d:1.3s" class="lf-pop"><rect x="300" y="210" width="160" height="58" rx="10" fill="#FFD700" stroke="none" stroke-width="2"></rect><text x="380" y="236" text-anchor="middle" fill="#111111" class="lf-t-mono-s">INPUT_REQUIRED</text><text x="380" y="255" text-anchor="middle" fill="#111111" class="lf-t-tiny">a question</text></g><g style="--d:1.4s" class="lf-pop"><rect x="500" y="210" width="160" height="58" rx="10" fill="#FFD700" stroke="none" stroke-width="2"></rect><text x="580" y="236" text-anchor="middle" fill="#111111" class="lf-t-mono-s">AUTH_REQUIRED</text><text x="580" y="255" text-anchor="middle" fill="#111111" class="lf-t-tiny">more credentials</text></g><g style="--d:1.5s" class="lf-pop"><path d="M 420 130 L 390 206" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#lf-a2a-arrow)"></path></g><g style="--d:1.6s" class="lf-pop"><path d="M 410 268 C 430 300, 520 300, 480 132" fill="none" stroke="#038E43" stroke-width="2.5" marker-end="url(#lf-a2a-arrow)"></path></g><g style="--d:1.7s" class="lf-pop"><path d="M 540 130 L 570 206" fill="none" stroke="#333333" stroke-width="2.5" marker-end="url(#lf-a2a-arrow)"></path></g><g style="--d:1.9s" class="lf-pop"><rect x="700" y="210" width="200" height="58" rx="10" fill="#EA4C89" stroke="none" stroke-width="2"></rect><text x="800" y="236" text-anchor="middle" fill="#FFFFFF" class="lf-t-mono-s">FAILED &#x2F; CANCELED</text><text x="800" y="255" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">or REJECTED: no result</text></g><g style="--d:2s" class="lf-pop"><path d="M 582 112 L 698 226" fill="none" stroke="#EA4C89" stroke-width="2.5" marker-end="url(#lf-a2a-arrow)"></path></g><text x="470" y="318" text-anchor="middle" style="--d:1.8s" fill="#038E43" class="lf-t-tiny lf-pop">the caller answers on the same task id</text><text x="480" y="372" text-anchor="middle" style="--d:2.2s" fill="#038E43" class="lf-t-caption lf-pop">Paused states wait for the caller. Ended states never change.</text></svg></div><figcaption><span><b>Figure.</b>The life of an A2A task. Paused states wait for the caller. Ended states never change again.</span></figcaption></figure><ul>
+<li><strong>SUBMITTED</strong> - received, not started.</li>
+<li><strong>WORKING</strong> - in progress. The remote agent may send progress messages.</li>
+<li><strong>INPUT_REQUIRED</strong> - paused with a question for the caller, such as &quot;morning or afternoon?&quot;</li>
+<li><strong>AUTH_REQUIRED</strong> - paused until the caller provides further credentials.</li>
+<li><strong>COMPLETED</strong> - done, with results attached as artifacts.</li>
+<li><strong>FAILED, CANCELED, REJECTED</strong> - ended without a result. Rejected means the agent declined the task.</li>
+</ul><p>On the wire each state carries a prefix, such as <code>TASK_STATE_WORKING</code>. The results of a task are artifacts: named outputs made of parts, which can be text, a file or structured data.</p><h2 id="one-task-on-the-wire">One task on the wire</h2>
+<em>This section shows the payloads. If you are reading for the big picture, skip to &quot;Build a pair.&quot;</em></p><p>A travel agent needs a one-hour planning meeting with Dana, Lee and Pat next week. It hands the scheduling to the calendar agent above, using the JSON-RPC binding and streaming.</p><p><strong>Step 1. Fetch the card.</strong> A plain <code>GET /.well-known/agent-card.json</code>. The travel agent checks it (the lab has a checker) and gets an OAuth token with the listed scopes.</p><p><strong>Step 2. Send the task.</strong> The method is <code>SendStreamingMessage</code>. Every request carries an <code>A2A-Version</code> header.</p><pre data-lang="http"><code class="language-http"><span class="h-verb">POST</span> /a2a
+<span class="h-head">Host</span>: calendar-agent.internal.example.com
+<span class="h-head">A2A-Version</span>: 1.0
+<span class="h-head">Authorization</span>: Bearer eyJhbGciOi...
+<span class="h-head">Content-Type</span>: application/json
+
+{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 1,
+  &quot;method&quot;: &quot;SendStreamingMessage&quot;,
+  &quot;params&quot;: {
+    &quot;message&quot;: {
+      &quot;messageId&quot;: &quot;m-1&quot;,
+      &quot;role&quot;: &quot;ROLE_USER&quot;,
+      &quot;parts&quot;: [ { &quot;text&quot;: &quot;Find a 60 minute slot next week for dana@example.com, lee@example.com and pat@example.com.&quot; } ]
+    }
+  }
+}</code></pre><p><strong>Step 3. Progress streams back.</strong> The response is a stream of <span tabindex="0" aria-describedby="lf-tip-65" class="lf-term">server-sent events<span role="tooltip" id="lf-tip-65" class="lf-tip">A way for a server to push a stream of updates to a client over one HTTP connection.</span></span>, each holding exactly one of <code>task</code>, <code>message</code>, <code>statusUpdate</code> or <code>artifactUpdate</code>.</p><pre data-lang="text"><code class="language-text">data: {&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;result&quot;:{&quot;task&quot;:{&quot;id&quot;:&quot;task-7c1e&quot;,&quot;contextId&quot;:&quot;ctx-41a0&quot;,&quot;status&quot;:{&quot;state&quot;:&quot;TASK_STATE_SUBMITTED&quot;}}}}
+
+data: {&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;result&quot;:{&quot;statusUpdate&quot;:{&quot;taskId&quot;:&quot;task-7c1e&quot;,&quot;contextId&quot;:&quot;ctx-41a0&quot;,&quot;status&quot;:{&quot;state&quot;:&quot;TASK_STATE_WORKING&quot;,&quot;message&quot;:{&quot;role&quot;:&quot;ROLE_AGENT&quot;,&quot;messageId&quot;:&quot;m-2&quot;,&quot;parts&quot;:[{&quot;text&quot;:&quot;Checking 3 calendars.&quot;}]}}}}}
+
+data: {&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;result&quot;:{&quot;statusUpdate&quot;:{&quot;taskId&quot;:&quot;task-7c1e&quot;,&quot;contextId&quot;:&quot;ctx-41a0&quot;,&quot;status&quot;:{&quot;state&quot;:&quot;TASK_STATE_INPUT_REQUIRED&quot;,&quot;message&quot;:{&quot;role&quot;:&quot;ROLE_AGENT&quot;,&quot;messageId&quot;:&quot;m-3&quot;,&quot;parts&quot;:[{&quot;text&quot;:&quot;Two options: Tuesday 9:00 or Thursday 15:00. Morning or afternoon?&quot;}]}}}}}</code></pre><p>The stream ends when the task pauses for input. The task id and context id tie everything together.</p><p><strong>Step 4. Answer on the same task.</strong> The travel agent asks its own user, or decides itself, and sends a new message with the same <code>taskId</code>.</p><pre data-lang="json"><code class="language-json">{
+  <span class="j-key">&quot;jsonrpc&quot;</span>: <span class="j-str">&quot;2.0&quot;</span>, <span class="j-key">&quot;id&quot;</span>: <span class="j-num">2</span>, <span class="j-key">&quot;method&quot;</span>: <span class="j-str">&quot;SendStreamingMessage&quot;</span>,
+  <span class="j-key">&quot;params&quot;</span>: { <span class="j-key">&quot;message&quot;</span>: { <span class="j-key">&quot;messageId&quot;</span>: <span class="j-str">&quot;m-4&quot;</span>, <span class="j-key">&quot;role&quot;</span>: <span class="j-str">&quot;ROLE_USER&quot;</span>, <span class="j-key">&quot;taskId&quot;</span>: <span class="j-str">&quot;task-7c1e&quot;</span>, <span class="j-key">&quot;contextId&quot;</span>: <span class="j-str">&quot;ctx-41a0&quot;</span>,
+                           <span class="j-key">&quot;parts&quot;</span>: [ { <span class="j-key">&quot;text&quot;</span>: <span class="j-str">&quot;Morning, please.&quot;</span> } ] } }
+}</code></pre><p><strong>Step 5. The result arrives as an artifact, then the final state.</strong></p><pre data-lang="text"><code class="language-text">data: {&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:2,&quot;result&quot;:{&quot;artifactUpdate&quot;:{&quot;taskId&quot;:&quot;task-7c1e&quot;,&quot;contextId&quot;:&quot;ctx-41a0&quot;,&quot;artifact&quot;:{&quot;artifactId&quot;:&quot;a-1&quot;,&quot;name&quot;:&quot;booking&quot;,&quot;parts&quot;:[{&quot;data&quot;:{&quot;slot&quot;:&quot;Tuesday 9:00 to 10:00&quot;,&quot;room&quot;:&quot;Everest 3&quot;,&quot;invite_sent&quot;:true},&quot;mediaType&quot;:&quot;application/json&quot;}]}}}}
+
+data: {&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:2,&quot;result&quot;:{&quot;statusUpdate&quot;:{&quot;taskId&quot;:&quot;task-7c1e&quot;,&quot;contextId&quot;:&quot;ctx-41a0&quot;,&quot;status&quot;:{&quot;state&quot;:&quot;TASK_STATE_COMPLETED&quot;}}}}</code></pre><p>Other methods cover the rest of a task&#39;s life: <code>SendMessage</code> for a single non-streaming reply, <code>GetTask</code> to check on a task later, <code>ListTasks</code>, <code>CancelTask</code>, <code>SubscribeToTask</code> to reattach to a running task&#39;s stream, and a set of methods for push notifications, where the remote agent calls a webhook when a long task changes state.</p><details class="lf-aside"><summary><span class="lf-aside-kicker">Aside</span> Field names changed at 1.0</summary><div class="lf-aside-body"><p>Versions before 1.0 used slash-style method names such as <code>message/send</code>, a <code>kind</code> field on every part, lowercase states such as <code>input-required</code>, and a single <code>url</code> on the card. Version 1.0 renamed methods to <code>SendMessage</code> style, dropped <code>kind</code>, prefixed the states, and moved endpoints into <code>supportedInterfaces</code>. Many tutorials still show the old shapes. Check which version an agent speaks before you connect.</p></div></details><h2 id="build-a-pair">Build a pair</h2>
+<p>The <code>code/</code> folder has <code>calendar_agent.py</code> and <code>travel_agent.py</code>, written with the standard library so every byte is visible. The calendar agent serves its card and handles <code>SendMessage</code> and <code>GetTask</code>. It asks one question back, &quot;mornings or afternoons?&quot;, so the input-required path runs. The travel agent fetches the card, checks it, sends the task, answers the question and prints the artifact.</p><p>For production, use an official A2A SDK. They exist for Python, JavaScript, Java, Go and .NET, and they handle the bindings, streaming and authentication.</p><h2 id="what-can-go-wrong">What can go wrong</h2>
+<p>Delegation multiplies the trust questions from Articles 5 and 6. With a tool, you hand over arguments. With an agent, you hand over a job, the data it needs and some authority to act.</p><ul>
+<li><strong>Impersonation</strong> - a server claims to be the company&#39;s calendar agent, with a card that copies the real one. Use a registry of approved agents, check the domain, and prefer signed cards.</li>
+<li><strong>Over-delegation</strong> - passing more data than the task needs. The calendar agent needs three email addresses, not the meeting&#39;s confidential agenda.</li>
+<li><strong>Borrowed authority</strong> - the remote agent acts with the token you gave it. Narrow scopes and short-lived tokens limit what a misbehaving agent can do.</li>
+<li><strong>Loops and cost</strong> - two agents delegating back and forth, or a task that never finishes. Limit delegation depth, total time and spend.</li>
+<li><strong>Injection through results</strong> - an artifact can contain instructions aimed at your agent&#39;s model, the same risk as a tool result in Article 5.</li>
+<li><strong>Data crossing company lines</strong> - the other agent&#39;s logs, retention rules and jurisdiction are now part of your risk, and your contracts should say so.</li>
+</ul><h2 id="questions-to-think-about">Questions to think about</h2>
+<p>These apply the article to your own business.</p><ul>
+<li><strong>Which tasks already cross a team or company boundary</strong> by email or ticket, and could an agent handle the other side?</li>
+<li><strong>What would you need to know about an outside agent</strong> before sending it customer data?</li>
+<li><strong>Who in your company would approve an agent</strong> for a registry, and what would they check?</li>
+<li><strong>If a delegated task went wrong,</strong> could you reconstruct what each agent did?</li>
+</ul><h2 id="try-it-yourself">Try it yourself</h2>
+<p>The <a href="lab.html">lab</a> runs a travel agent and a calendar agent side by side. Step through the card, the task, the streamed progress and the question, answer it or cancel, and watch the task state change. The second part is an agent card checker: compare the company card with an unknown look-alike.</p><h2 id="next">Next</h2>
+<p>Part II gave AI ways to reach tools, people and other agents. Part III asks how much freedom to give it. Article 10 starts at the controlled end: deterministic workflows, where your code decides the steps and the model fills in specific ones.</p><h2 id="further-reading">Further reading</h2>
+<ul>
+<li><a href="https://a2a-protocol.org/latest/specification/">A2A protocol specification</a></li>
+<li><a href="https://github.com/a2aproject/A2A">A2A on GitHub</a></li>
+<li><a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">Server-sent events (WHATWG HTML standard)</a></li>
+</ul>
+</p>
+</article>
+<div class="lf-next-card"><div><small>Next in the series</small><div>10. Deterministic Workflows</div></div><a class="lf-btn" href="../10_deterministic_workflows/index.html">Read next</a></div>
+</main>
+<footer class="lf-footer">
+  <div class="lf-footer-inner">
+    <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
+  </div>
+</footer>
+<script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
+<script src="../../assets/js/lf-figures.js?v=423bd956"></script>
+<script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
+<script src="../../assets/js/lf-site.js?v=da2d3760"></script>
+</body>
+</html>

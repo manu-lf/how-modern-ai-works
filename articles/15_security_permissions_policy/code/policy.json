@@ -1,0 +1,54 @@
+{
+  "default": "ask",
+  "rules": [
+    {
+      "tool": "read_file",
+      "allow_paths": [
+        "/data/finance/ana/"
+      ],
+      "effect": "allow"
+    },
+    {
+      "tool": "read_file",
+      "effect": "deny"
+    },
+    {
+      "tool": "read_customer",
+      "only_own_records": true,
+      "effect": "allow"
+    },
+    {
+      "tool": "read_customer",
+      "effect": "deny"
+    },
+    {
+      "tool": "issue_payment",
+      "max_amount": 500,
+      "effect": "allow"
+    },
+    {
+      "tool": "issue_payment",
+      "max_amount": 5000,
+      "effect": "ask"
+    },
+    {
+      "tool": "issue_payment",
+      "effect": "deny"
+    },
+    {
+      "tool": "send_email",
+      "allow_domains": [
+        "example.com"
+      ],
+      "effect": "allow"
+    },
+    {
+      "tool": "send_email",
+      "effect": "deny"
+    },
+    {
+      "tool": "fetch_url",
+      "effect": "allow"
+    }
+  ]
+}

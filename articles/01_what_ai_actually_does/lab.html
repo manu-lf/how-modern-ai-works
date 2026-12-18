@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!--
+  How Modern AI Works
+  © 2026 Leapfrog Technology. https://www.lftechnology.com
+  Author: Manu Chatterjee, VP of AI, Leapfrog Technology.
+  AI contributors: Claude (Anthropic), Gemini (Google), Codex (OpenAI), Grok (xAI), local AI models. See authored.html for how the series was made.
+  Text and figures: CC BY 4.0. Code: Apache-2.0. See LICENSE, LICENSE-CONTENT.md and NOTICE.
+  The Leapfrog name and logo are trademarks of Leapfrog Technology and are not covered by either license.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Rules, Prediction and the Wire | How Modern AI Works</title>
+<meta name="description" content="Interactive lab for Article 1 of How Modern AI Works. Talk to a small ELIZA, watch a tiny prediction model pick the next word, and step through one LLM request and response on the wire.">
+<meta name="keywords" content="ELIZA demo, next token prediction demo, temperature demo, LLM API request example, chat completions JSON, interactive AI lab">
+<meta name="author" content="Manu Chatterjee">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab: Rules, Prediction and the Wire | How Modern AI Works">
+<meta property="og:description" content="Interactive lab for Article 1 of How Modern AI Works. Talk to a small ELIZA, watch a tiny prediction model pick the next word, and step through one LLM request and response on the wire.">
+<meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lab: Rules, Prediction and the Wire | How Modern AI Works">
+<meta name="twitter:description" content="Interactive lab for Article 1 of How Modern AI Works. Talk to a small ELIZA, watch a tiny prediction model pick the next word, and step through one LLM request and response on the wire.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23038E43'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' fill='white' text-anchor='middle'%3ELF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=8d373d92">
+</head>
+<body>
+<header class="lf-header">
+  <div class="lf-header-inner">
+    <a class="lf-brand" href="../../index.html" aria-label="How Modern AI Works home">
+      <img class="lf-brand-logo" src="../../assets/img/lf-logo-white.svg" alt="Leapfrog" width="147" height="28">
+      <span class="lf-brand-series">How Modern AI Works</span>
+    </a>
+    <nav class="lf-nav" aria-label="Site">
+      <a href="../../index.html">Series</a>
+      <a href="../../resources.html">Index</a>
+      <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
+    </nav>
+  </div>
+  <div class="lf-progress" aria-hidden="true"></div>
+</header>
+<section class="lf-hero">
+  <div class="lf-hero-tokens" aria-hidden="true"></div>
+  <div class="lf-hero-inner">
+    <span class="lf-kicker">Interactive lab &middot; Article 1</span>
+    <h1>Lab: Rules, Prediction and the Wire</h1>
+    <p class="lf-dek">Interactive lab for Article 1 of How Modern AI Works. Talk to a small ELIZA, watch a tiny prediction model pick the next word, and step through one LLM request and response on the wire.</p>
+    
+    <div class="lf-hero-actions"><a class="lf-btn" href="index.html">Read the article</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
+  </div>
+</section>
+<nav class="lf-tabs" aria-label="Article 1 views"><div class="lf-tabs-inner"><a href="index.html">Article 1 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 1 (lab)</a></div></nav>
+<main class="lf-main"><article class="lf-prose lf-lab-page">
+<p>This lab goes with <a href="index.html">Article 1: What AI Actually Does</a>. It shows three things in turn: how chatbots worked before modern AI, what &quot;predicting the next word&quot; really means, and what a request to a model looks like as it travels. Everything runs in your browser. Nothing is sent anywhere and there is nothing to sign in to.</p><p><strong>What you will do:</strong></p><ul>
+<li><strong>Talk to a rule-based chatbot from 1966</strong> - and see exactly which rule produced each reply.</li>
+<li><strong>Watch a tiny model guess the next word</strong> - and change how adventurous its guesses are.</li>
+<li><strong>Follow one request to a model and back</strong> - step by step.</li>
+<li><strong>Build your own request</strong> - and see the JSON an application would send.</li>
+</ul><h2 id="1-rules-versus-prediction">1. Rules versus prediction</h2>
+<p>ELIZA (1966) answered by matching patterns in what you typed. This version has ten rules. Type something, or pick one of the suggestions, and the rules table lights up to show which rule produced the reply and what it captured from your text.</p><div class="lf-lab" id="lab-eliza" data-lab="eliza"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>I note how quickly it starts to feel like a conversation, even when you can see exactly how each reply was made. That is the ELIZA effect at work.</p><h2 id="2-the-guessing-machine">2. The guessing machine</h2>
+<p>This is a very small prediction model. It learned from a few paragraphs of ordinary business writing by counting which word tends to follow which. Pick a starting phrase, look at the probabilities for the next word, and adjust the temperature to see how it changes the picks.</p><div class="lf-lab" id="lab-predict" data-lab="predict"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
+<li><strong>Generate 15 words twice from the same start</strong> - the text differs, because the model samples from the probabilities instead of always taking the top word.</li>
+<li><strong>Set temperature to 0</strong> - it always takes the most likely word, and the text gets repetitive fast.</li>
+<li><strong>Push temperature toward 2</strong> - unlikely words get picked, and the text drifts into nonsense.</li>
+</ul><p>A real language model works on sub-word tokens instead of whole words, learns from trillions of tokens instead of a few hundred words, and looks at the whole context instead of the last two words. The loop is the same: score the candidates, pick one, append it, repeat.</p><h2 id="3-on-the-wire">3. On the wire</h2>
+<p>This is the request and response from the article, one step at a time. Use Next to move through it and watch where the data is at each step.</p><div class="lf-lab" id="lab-wire" data-lab="wire"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><h2 id="4-build-your-own-request">4. Build your own request</h2>
+<p>Change the system prompt, the question or the settings, and the request body updates as you type. The token estimate uses the rule of thumb of about four characters per token. Real counts depend on the model&#39;s tokenizer.</p><div class="lf-lab" id="lab-builder" data-lab="builder"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Article 2 builds on this. When a conversation continues, the application sends the whole history again, and the messages array (and the bill) grows with every turn.
+</p>
+</article></main>
+<footer class="lf-footer">
+  <div class="lf-footer-inner">
+    <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
+  </div>
+</footer>
+<script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
+<script src="../../assets/js/lf-figures.js?v=423bd956"></script>
+<script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
+<script src="../../assets/js/lf-site.js?v=da2d3760"></script>
+<script src="lab.js"></script>
+</body>
+</html>

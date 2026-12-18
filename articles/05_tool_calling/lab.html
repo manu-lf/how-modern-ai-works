@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!--
+  How Modern AI Works
+  © 2026 Leapfrog Technology. https://www.lftechnology.com
+  Author: Manu Chatterjee, VP of AI, Leapfrog Technology.
+  AI contributors: Claude (Anthropic), Gemini (Google), Codex (OpenAI), Grok (xAI), local AI models. See authored.html for how the series was made.
+  Text and figures: CC BY 4.0. Code: Apache-2.0. See LICENSE, LICENSE-CONTENT.md and NOTICE.
+  The Leapfrog name and logo are trademarks of Leapfrog Technology and are not covered by either license.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: The Tool Loop | How Modern AI Works</title>
+<meta name="description" content="Interactive lab for Article 5 of How Modern AI Works. Step through a tool call message by message, validate arguments against a JSON Schema, require approval, and inject a failure to watch the model recover.">
+<meta name="keywords" content="tool calling demo, function calling example, tool_calls JSON, JSON Schema validation, human approval AI">
+<meta name="author" content="Manu Chatterjee">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab: The Tool Loop | How Modern AI Works">
+<meta property="og:description" content="Interactive lab for Article 5 of How Modern AI Works. Step through a tool call message by message, validate arguments against a JSON Schema, require approval, and inject a failure to watch the model recover.">
+<meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lab: The Tool Loop | How Modern AI Works">
+<meta name="twitter:description" content="Interactive lab for Article 5 of How Modern AI Works. Step through a tool call message by message, validate arguments against a JSON Schema, require approval, and inject a failure to watch the model recover.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23038E43'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' fill='white' text-anchor='middle'%3ELF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=8d373d92">
+</head>
+<body>
+<header class="lf-header">
+  <div class="lf-header-inner">
+    <a class="lf-brand" href="../../index.html" aria-label="How Modern AI Works home">
+      <img class="lf-brand-logo" src="../../assets/img/lf-logo-white.svg" alt="Leapfrog" width="147" height="28">
+      <span class="lf-brand-series">How Modern AI Works</span>
+    </a>
+    <nav class="lf-nav" aria-label="Site">
+      <a href="../../index.html">Series</a>
+      <a href="../../resources.html">Index</a>
+      <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
+    </nav>
+  </div>
+  <div class="lf-progress" aria-hidden="true"></div>
+</header>
+<section class="lf-hero">
+  <div class="lf-hero-tokens" aria-hidden="true"></div>
+  <div class="lf-hero-inner">
+    <span class="lf-kicker">Interactive lab &middot; Article 5</span>
+    <h1>Lab: The Tool Loop</h1>
+    <p class="lf-dek">Interactive lab for Article 5 of How Modern AI Works. Step through a tool call message by message, validate arguments against a JSON Schema, require approval, and inject a failure to watch the model recover.</p>
+    
+    <div class="lf-hero-actions"><a class="lf-btn" href="index.html">Read the article</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
+  </div>
+</section>
+<nav class="lf-tabs" aria-label="Article 5 views"><div class="lf-tabs-inner"><a href="index.html">Article 5 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 5 (lab)</a></div></nav>
+<main class="lf-main"><article class="lf-prose lf-lab-page">
+<p>This lab goes with <a href="index.html">Article 5: Tool Calling</a>. It shows the one idea the whole article rests on: the model never runs anything itself. It asks for a tool by name, and the application decides whether to run it, runs it, and sends the result back.</p><p><strong>What you will do:</strong></p><ul>
+<li><strong>Follow one question message by message</strong> - who sends what to whom, and where the application gets to say no.</li>
+<li><strong>Try to break the arguments</strong> - send the tool bad input and watch the schema check stop it.</li>
+</ul><p>The model replies are written for this lab, in the same shape a real API returns. The validator, the approval gate and the order lookup are real code running on this page. Nothing is sent anywhere.</p><h2 id="1-one-question-every-message">1. One question, every message</h2>
+<p>There are four columns: the person, the application, the model and the order system. Each arrow is one message. Notice that the model and the order system never talk to each other directly.</p><p>To use it:</p><ol>
+<li><strong>Pick a question</strong> - start with &quot;Where is order 4417?&quot;.</li>
+<li><strong>Press Next message</strong> - one arrow at a time. Click &quot;Show...&quot; on any arrow to see the exact JSON.</li>
+<li><strong>Press Start over</strong> - and try another question or switch on a setting.</li>
+</ol><div class="lf-lab" id="lab-loop" data-lab="loop"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
+<li><strong>&quot;Where are orders 4417 and 5120?&quot;</strong> - the model asks for two tool calls in one response, and the application runs both.</li>
+<li><strong>&quot;What is your return policy?&quot;</strong> - no tool is needed, so the model just answers. Having tools does not mean using them.</li>
+<li><strong>&quot;Refund order 4417&quot; with approval on</strong> - the run stops and waits for a person. Press Deny and see how the model explains it. Then switch approval off and notice that money moves with nobody checking.</li>
+<li><strong>&quot;Order system fails the first time&quot;</strong> - the error goes back to the model as an ordinary result, and it tries again. The application, not the model, caps the retries.</li>
+</ul><p>Count the requests to the model in the stats. One question with one tool is already two model calls.</p><h2 id="2-check-the-arguments">2. Check the arguments</h2>
+<p>When the model asks for a tool, it writes the arguments as text. That text can be wrong, incomplete or, if someone has slipped instructions into the conversation, hostile. So the application checks it against the tool&#39;s schema before anything runs.</p><p>To use it, pick a tool, edit the JSON on the left, and watch the three checks on the right update as you type.</p><div class="lf-lab" id="lab-validate" data-lab="validate"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
+<li><strong>A hostile value</strong> - set <code>&quot;order_id&quot;: &quot;4417; DROP TABLE orders&quot;</code>. The format check fails, so the tool never runs.</li>
+<li><strong>A missing field</strong> - delete <code>order_id</code> entirely.</li>
+<li><strong>A refund that is too large</strong> - pick <code>issue_refund</code> and raise the amount above 500, the most the schema allows.</li>
+</ul><p>A passing schema check means the arguments have the right shape. It does not mean the person is allowed to do this. That is a separate check, covered in Article 15.
+</p>
+</article></main>
+<footer class="lf-footer">
+  <div class="lf-footer-inner">
+    <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
+  </div>
+</footer>
+<script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
+<script src="../../assets/js/lf-figures.js?v=423bd956"></script>
+<script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
+<script src="../../assets/js/lf-site.js?v=da2d3760"></script>
+<script src="lab.js"></script>
+</body>
+</html>

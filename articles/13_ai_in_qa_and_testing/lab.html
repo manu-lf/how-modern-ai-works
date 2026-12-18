@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!--
+  How Modern AI Works
+  © 2026 Leapfrog Technology. https://www.lftechnology.com
+  Author: Manu Chatterjee, VP of AI, Leapfrog Technology.
+  AI contributors: Claude (Anthropic), Gemini (Google), Codex (OpenAI), Grok (xAI), local AI models. See authored.html for how the series was made.
+  Text and figures: CC BY 4.0. Code: Apache-2.0. See LICENSE, LICENSE-CONTENT.md and NOTICE.
+  The Leapfrog name and logo are trademarks of Leapfrog Technology and are not covered by either license.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Do the Tests Catch Anything? | How Modern AI Works</title>
+<meta name="description" content="Interactive lab for Article 13 of How Modern AI Works. Run real mutation testing in the browser on a pricing function and a set of AI-generated tests, find the test that checks nothing, and add a test that kills the surviving mutants.">
+<meta name="keywords" content="mutation testing demo, AI generated tests, tautological test, mutation score, test quality">
+<meta name="author" content="Manu Chatterjee">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab: Do the Tests Catch Anything? | How Modern AI Works">
+<meta property="og:description" content="Interactive lab for Article 13 of How Modern AI Works. Run real mutation testing in the browser on a pricing function and a set of AI-generated tests, find the test that checks nothing, and add a test that kills the surviving mutants.">
+<meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lab: Do the Tests Catch Anything? | How Modern AI Works">
+<meta name="twitter:description" content="Interactive lab for Article 13 of How Modern AI Works. Run real mutation testing in the browser on a pricing function and a set of AI-generated tests, find the test that checks nothing, and add a test that kills the surviving mutants.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23038E43'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' fill='white' text-anchor='middle'%3ELF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=8d373d92">
+</head>
+<body>
+<header class="lf-header">
+  <div class="lf-header-inner">
+    <a class="lf-brand" href="../../index.html" aria-label="How Modern AI Works home">
+      <img class="lf-brand-logo" src="../../assets/img/lf-logo-white.svg" alt="Leapfrog" width="147" height="28">
+      <span class="lf-brand-series">How Modern AI Works</span>
+    </a>
+    <nav class="lf-nav" aria-label="Site">
+      <a href="../../index.html">Series</a>
+      <a href="../../resources.html">Index</a>
+      <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
+    </nav>
+  </div>
+  <div class="lf-progress" aria-hidden="true"></div>
+</header>
+<section class="lf-hero">
+  <div class="lf-hero-tokens" aria-hidden="true"></div>
+  <div class="lf-hero-inner">
+    <span class="lf-kicker">Interactive lab &middot; Article 13</span>
+    <h1>Lab: Do the Tests Catch Anything?</h1>
+    <p class="lf-dek">Interactive lab for Article 13 of How Modern AI Works. Run real mutation testing in the browser on a pricing function and a set of AI-generated tests, find the test that checks nothing, and add a test that kills the surviving mutants.</p>
+    
+    <div class="lf-hero-actions"><a class="lf-btn" href="index.html">Read the article</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
+  </div>
+</section>
+<nav class="lf-tabs" aria-label="Article 13 views"><div class="lf-tabs-inner"><a href="index.html">Article 13 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 13 (lab)</a></div></nav>
+<main class="lf-main"><article class="lf-prose lf-lab-page">
+<p>This lab goes with <a href="index.html">Article 13: AI in QA and Testing</a>. Models write unit tests quickly, and the tests usually pass. Passing is not the question. The question is whether the tests would fail if the code were wrong. Mutation testing answers it: make small deliberate bugs, called mutants, and see whether any test notices.</p><p><strong>What you will do:</strong></p><ul>
+<li><strong>Run real mutation testing on a small function</strong> - and see which bugs the generated tests miss.</li>
+<li><strong>Add stronger tests</strong> - and watch the score climb.</li>
+</ul><p>The tests and mutants run for real in your browser. The tests are the kind a model writes when asked to &quot;write unit tests for this function.&quot; Nothing is sent anywhere.</p><h2 id="1-the-function-and-its-tests">1. The function and its tests</h2>
+<p>The function works out a shipping fee from the order total, the country and whether express shipping was chosen. Six generated tests sit beside it, and all six pass on the real code.</p><p>To use it:</p><ol>
+<li><strong>Press Run the mutants</strong> - each of seven mutants is one small change to the function, such as <code>&gt;=</code> becoming <code>&gt;</code>.</li>
+<li><strong>Read the table</strong> - a row per test, a column per mutant. A caught mutant means some test failed on the buggy code, which is what you want. A surviving mutant is a bug nothing would catch.</li>
+<li><strong>Click a mutant&#39;s name</strong> - in the table header, to see exactly what changed in the code.</li>
+<li><strong>Press Add</strong> - to add a suggested test, then run the mutants again.</li>
+</ol><div class="lf-lab" id="lab-mutate" data-lab="mutate"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>What to notice:</p><ul>
+<li><strong>Two tests catch nothing</strong> - &quot;returns a number&quot; and &quot;result is consistent&quot; pass whatever the function does. They raise the test count, not the protection.</li>
+<li><strong>The survivors are at the edges</strong> - an order of exactly 50, and express shipping on a free order. Edge cases are where real bugs live.</li>
+<li><strong>The suggested tests are specific</strong> - each checks one exact value at one boundary.</li>
+</ul><p>The point is not a perfect score. It is knowing which behaviors nothing protects.
+</p>
+</article></main>
+<footer class="lf-footer">
+  <div class="lf-footer-inner">
+    <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
+  </div>
+</footer>
+<script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
+<script src="../../assets/js/lf-figures.js?v=423bd956"></script>
+<script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
+<script src="../../assets/js/lf-site.js?v=da2d3760"></script>
+<script src="lab.js"></script>
+</body>
+</html>

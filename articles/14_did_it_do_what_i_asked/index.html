@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<!--
+  How Modern AI Works
+  © 2026 Leapfrog Technology. https://www.lftechnology.com
+  Author: Manu Chatterjee, VP of AI, Leapfrog Technology.
+  AI contributors: Claude (Anthropic), Gemini (Google), Codex (OpenAI), Grok (xAI), local AI models. See authored.html for how the series was made.
+  Text and figures: CC BY 4.0. Code: Apache-2.0. See LICENSE, LICENSE-CONTENT.md and NOTICE.
+  The Leapfrog name and logo are trademarks of Leapfrog Technology and are not covered by either license.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did It Do What I Asked? Ambiguity, Verification and Evals | How Modern AI Works</title>
+<meta name="description" content="Most AI failures in practice are not hallucinated facts. They are a reasonable answer to a different question. How to make requests clear, when a system should ask or state its assumptions, and how to check results with schemas, rubrics, judges, people and evals before acting on them.">
+<meta name="keywords" content="AI ambiguity, clarifying questions, stating assumptions, verifying AI output, LLM as judge, judge bias, evals, rubric scoring, closed loop AI, AI quality">
+<meta name="author" content="Manu Chatterjee">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Did It Do What I Asked? Ambiguity, Verification and Evals | How Modern AI Works">
+<meta property="og:description" content="Most AI failures in practice are not hallucinated facts. They are a reasonable answer to a different question. How to make requests clear, when a system should ask or state its assumptions, and how to check results with schemas, rubrics, judges, people and evals before acting on them.">
+<meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Did It Do What I Asked? Ambiguity, Verification and Evals | How Modern AI Works">
+<meta name="twitter:description" content="Most AI failures in practice are not hallucinated facts. They are a reasonable answer to a different question. How to make requests clear, when a system should ask or state its assumptions, and how to check results with schemas, rubrics, judges, people and evals before acting on them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23038E43'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' fill='white' text-anchor='middle'%3ELF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=8d373d92">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Did It Do What I Asked? Ambiguity, Verification and Evals","description":"Most AI failures in practice are not hallucinated facts. They are a reasonable answer to a different question. How to make requests clear, when a system should ask or state its assumptions, and how to check results with schemas, rubrics, judges, people and evals before acting on them.","keywords":"AI ambiguity, clarifying questions, stating assumptions, verifying AI output, LLM as judge, judge bias, evals, rubric scoring, closed loop AI, AI quality","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Person","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@type":"Organization","name":"Leapfrog Technology","url":"https://www.lftechnology.com"}},"publisher":{"@type":"Organization","name":"Leapfrog Technology","url":"https://www.lftechnology.com"},"isPartOf":{"@type":"CreativeWorkSeries","name":"How Modern AI Works"},"position":14}</script>
+</head>
+<body>
+<header class="lf-header">
+  <div class="lf-header-inner">
+    <a class="lf-brand" href="../../index.html" aria-label="How Modern AI Works home">
+      <img class="lf-brand-logo" src="../../assets/img/lf-logo-white.svg" alt="Leapfrog" width="147" height="28">
+      <span class="lf-brand-series">How Modern AI Works</span>
+    </a>
+    <nav class="lf-nav" aria-label="Site">
+      <a href="../../index.html">Series</a>
+      <a href="../../resources.html">Index</a>
+      <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
+    </nav>
+  </div>
+  <div class="lf-progress" aria-hidden="true"></div>
+</header>
+<section class="lf-hero">
+  <div class="lf-hero-tokens" aria-hidden="true"></div>
+  <div class="lf-hero-inner">
+    <span class="lf-kicker">Part IV &middot; AI for Your Own Work &middot; Article 14</span>
+    <h1>Did It Do What I Asked? Ambiguity, Verification and Evals</h1>
+    <p class="lf-dek">Most AI failures in practice are not hallucinated facts. They are a reasonable answer to a different question. How to make requests clear, when a system should ask or state its assumptions, and how to check results with schemas, rubrics, judges, people and evals before acting on them.</p>
+    <p class="lf-byline">By <strong>Manu Chatterjee</strong>, VP of AI, Leapfrog Technology</p>
+    <div class="lf-hero-actions"><a class="lf-btn" href="lab.html">Open the interactive lab</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
+  </div>
+</section>
+<nav class="lf-tabs" aria-label="Article 14 views"><div class="lf-tabs-inner"><a href="index.html" class="is-on" aria-current="page">Article 14 (text)</a><a href="lab.html">Article 14 (lab)</a></div></nav>
+<main class="lf-main"><article class="lf-prose">
+<p><em>Article 14 of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.</em></p><p>People worry about <span tabindex="0" aria-describedby="lf-tip-91" class="lf-term">hallucination<span role="tooltip" id="lf-tip-91" class="lf-tip">A fluent, confident answer that is wrong. A side effect of generating text by prediction.</span></span>, and they should. In day-to-day use, though, the more common failure is quieter: the model answered a question you did not quite ask. &quot;Summarize the report&quot; came back as a page when you wanted three bullets for the board. Nothing in it was false. It just was not what you meant.</p><p>This article is about closing that gap, from both sides. For people using AI: how to ask so the answer fits. For people building AI systems: when to ask the user, when to assume out loud, and how to check the result before anything acts on it.</p><aside class="lf-leaders" aria-label="The short version"><p class="lf-leaders-title">The short version <span>for leaders</span></p><ul>
+<li><strong>Ambiguity is the common failure</strong> - a fair answer to a different question.</li>
+<li><strong>Ask or assume, out loud</strong> - ask when a wrong guess is costly, state assumptions when it is cheap to fix.</li>
+<li><strong>Check before acting</strong> - schemas, tests, citations, rubrics, a second model, and a person when the stakes are high.</li>
+<li><strong>Judges have biases</strong> - a model grading answers prefers long ones and the first one it sees. Calibrate it before trusting it.</li>
+<li><strong>Measure with <span tabindex="0" aria-describedby="lf-tip-93" class="lf-term">evals<span role="tooltip" id="lf-tip-93" class="lf-tip">A fixed set of example inputs with a way to score outputs, run the same way every time.</span></span></strong> - a small set of real cases, scored the same way every time, run on every change.</li>
+</ul></aside><p>If you are short on time, this box plus &quot;Verifying output&quot; and &quot;Evals&quot; cover the essentials.</p><h2 id="kinds-of-ambiguity">Kinds of ambiguity</h2>
+<p>A request that seems clear to the person writing it usually leaves out one of four things. The model fills each gap with the most typical choice, which is often not yours.</p><ul>
+<li><strong>Scope</strong> - which report, which files, which customers, which quarter?</li>
+<li><strong>Format</strong> - three bullets or three pages? A table or prose? An email or a memo?</li>
+<li><strong>Audience</strong> - the board, the engineering team or a customer? Each needs different words and different detail.</li>
+<li><strong>Constraints</strong> - &quot;clean up the old files&quot; without saying which folder, how old, or whether deleting is allowed.</li>
+</ul><p>A useful habit for anyone writing requests, to a person or a model: say who it is for, what form you want, how long, and what not to do. Four short phrases remove most of the guesswork.</p><h2 id="three-ways-to-respond-to-a-vague-request">Three ways to respond to a vague request</h2>
+<p>A system that receives a vague request has three choices. The lab shows all three for five real-world examples.</p><figure class="lf-fig" data-fig="askassume" id="fig-askassume"><div class="lf-fig-body"><svg viewBox="0 0 960 365" role="img" aria-label="One vague request, &quot;Summarize the report&quot;, answered three ways: literally with a two-page summary, with a stated assumption of three bullets for the Q3 board, or with one short clarifying question. The rule: ask when a wrong guess is costly or cannot be undone, otherwise assume out loud." preserveAspectRatio="xMidYMid meet" class="lf-svg"><title>One vague request, &quot;Summarize the report&quot;, answered three ways: literally with a two-page summary, with a stated assumption of three bullets for the Q3 board, or with one short clarifying question. The rule: ask when a wrong guess is costly or cannot be undone, otherwise assume out loud.</title><g style="--d:0.1s" class="lf-pop"><rect x="330" y="24" width="300" height="46" rx="10" fill="#FEFAF2" stroke="#D9D9D9" stroke-width="2"></rect><text x="480" y="54" text-anchor="middle" fill="#111111" class="lf-t-label">&quot;Summarize the report.&quot;</text></g><g style="--d:0.5s" class="lf-pop"><path d="M 480 72 L 180 108" stroke="#333333" stroke-width="2" fill="none"></path><rect x="50" y="110" width="260" height="64" rx="10" fill="#D9D9D9"></rect><text x="180" y="138" text-anchor="middle" fill="#111111" class="lf-t-label">Answer literally</text><text x="180" y="160" text-anchor="middle" fill="#111111" class="lf-t-tiny">picks the typical reading</text><text x="180" y="204" text-anchor="middle" fill="#111111" font-style="italic" class="lf-t-small">&quot;Here is a 2-page summary.&quot;</text><text x="180" y="234" text-anchor="middle" fill="#333333" class="lf-t-tiny">fast; silent when wrong</text></g><g style="--d:0.9s" class="lf-pop"><path d="M 480 72 L 480 108" stroke="#333333" stroke-width="2" fill="none"></path><rect x="350" y="110" width="260" height="64" rx="10" fill="#038E43"></rect><text x="480" y="138" text-anchor="middle" fill="#FFFFFF" class="lf-t-label">State assumptions</text><text x="480" y="160" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">picks a reading, says which</text><text x="480" y="204" text-anchor="middle" fill="#111111" font-style="italic" class="lf-t-small">&quot;Assumed: 3 bullets for the board.&quot;</text><text x="480" y="234" text-anchor="middle" fill="#333333" class="lf-t-tiny">a miss costs one line to fix</text></g><g style="--d:1.3s" class="lf-pop"><path d="M 480 72 L 780 108" stroke="#333333" stroke-width="2" fill="none"></path><rect x="650" y="110" width="260" height="64" rx="10" fill="#102B7B"></rect><text x="780" y="138" text-anchor="middle" fill="#FFFFFF" class="lf-t-label">Ask first</text><text x="780" y="160" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">one short question</text><text x="780" y="204" text-anchor="middle" fill="#111111" font-style="italic" class="lf-t-small">&quot;Which report, and for whom?&quot;</text><text x="780" y="234" text-anchor="middle" fill="#333333" class="lf-t-tiny">safest; costs attention</text></g><g style="--d:1.9s" class="lf-pop"><rect x="150" y="262" width="660" height="40" rx="8" fill="#FFD700"></rect><text x="480" y="288" text-anchor="middle" fill="#111111" font-weight="700" class="lf-t-small">Ask when a wrong guess is costly or cannot be undone. Otherwise assume, out loud.</text></g><text x="480" y="340" text-anchor="middle" style="--d:2.2s" fill="#038E43" class="lf-t-caption lf-pop">Most failures are a fair answer to a different question.</text></svg></div><figcaption><span><b>Figure.</b>Three ways to answer a vague request. The cost of a wrong guess decides which one fits.</span></figcaption></figure><ul>
+<li><strong>Answer literally</strong> - pick the most typical reading and go. Fast, and right more often than you might expect, but when it is wrong nobody can tell why.</li>
+<li><strong>State assumptions</strong> - pick a reading, do the work, and say which reading was picked: &quot;I assumed you meant the Q3 board report and wrote three bullets on risks. Say if you wanted the full summary.&quot; The person can correct it in one line.</li>
+<li><strong>Ask first</strong> - one short question before doing anything: &quot;Which report, and for whom?&quot; Safest, slowest, and annoying when overused.</li>
+</ul><h2 id="when-to-ask-and-when-to-assume">When to ask and when to assume</h2>
+<p>Asking is the safest move and the most expensive one, because it costs the person&#39;s attention. A good rule fits on one line: <strong>ask when a wrong guess is expensive or hard to undo, and one short question would settle it. Otherwise, assume and say so.</strong></p><table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Wrong guess costs</th>
+<th>Best response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;Summarize this report&quot;</td>
+<td>A minute to ask again</td>
+<td>Assume, state the assumption</td>
+</tr>
+<tr>
+<td>&quot;Email the client about the delay&quot;</td>
+<td>An email you cannot unsend</td>
+<td>Ask, or draft for approval</td>
+</tr>
+<tr>
+<td>&quot;Clean up the old files&quot;</td>
+<td>Deleted work</td>
+<td>Ask which folder and how old</td>
+</tr>
+<tr>
+<td>&quot;Make the chart nicer&quot;</td>
+<td>A minute to redo</td>
+<td>Assume, show the result</td>
+</tr>
+<tr>
+<td>&quot;Book a room for the offsite&quot;</td>
+<td>A deposit, a wrong date</td>
+<td>Ask for the date and size</td>
+</tr>
+</tbody>
+</table><p>This is the same line Article 5 drew for tool calls and Article 15 draws for permissions. Reversible and cheap: go ahead. Irreversible or expensive: confirm first. Systems that ask about everything get abandoned. Systems that ask about nothing eventually send the wrong email.</p><h2 id="verifying-output">Verifying output</h2>
+<p>Once there is an answer, check it before anything acts on it. Pick the check that fits what is at stake, and prefer the ones that are cheap and objective.</p><ul>
+<li><strong>Schema checks</strong> - <span tabindex="0" aria-describedby="lf-tip-92" class="lf-term">structured output<span role="tooltip" id="lf-tip-92" class="lf-tip">A mode where the provider forces the answer to match a schema you supply, so software can read it reliably.</span></span> with the right shape and types (Article 2). Free, instant, and catches a whole class of errors.</li>
+<li><strong>Tests</strong> - the code runs and does what the tests say (Article 13).</li>
+<li><strong>Citations</strong> - each claim points to a source the application provided, and the source actually says it (Article 3).</li>
+<li><strong>A rubric checked by code</strong> - explicit criteria such as &quot;at most three bullets,&quot; &quot;mentions customer impact,&quot; &quot;under 60 words.&quot; Anything a regular expression or a count can check, check that way.</li>
+<li><strong><span tabindex="0" aria-describedby="lf-tip-94" class="lf-term">A second model as judge<span role="tooltip" id="lf-tip-94" class="lf-tip">Using a language model to score another model&#39;s output against criteria.</span></span></strong> - for criteria code cannot check, such as tone or completeness. Useful at scale, with known biases (below).</li>
+<li><strong>A person</strong> - for anything high-stakes, irreversible or new. Not as a rubber stamp, but with the checks above already done, so they look at what matters.</li>
+</ul><h2 id="a-closed-loop">A closed loop</h2>
+<p>An open loop generates and ships. A closed loop generates, checks the result against the request, revises if needed, and only then acts.</p><pre data-lang="python"><code class="language-python">draft = model(request)
+for attempt in range(2):
+    problems = rubric(draft, request) + schema_errors(draft)     # cheap, objective checks first
+    if not problems:
+        break
+    draft = model(request + &quot;\nYour previous draft had these problems: &quot; + &quot;; &quot;.join(problems))
+if problems or high_stakes(request):
+    send_to_person(draft, problems)
+else:
+    act(draft)</code></pre><p>The extra step costs a model call or two. It saves rework, and sometimes an incident. <span tabindex="0" aria-describedby="lf-tip-95" class="lf-term">Agents<span role="tooltip" id="lf-tip-95" class="lf-tip">An AI system that runs the tool loop on its own: it decides the next step, acts and repeats until done or stopped.</span></span> (Article 11) benefit most, because a mistake caught before the final answer does not become the next step&#39;s input.</p><h2 id="judges-and-their-biases">Judges and their biases</h2>
+<em>This section shows how judge bias looks in numbers. If you are reading for the big picture, skip to &quot;Evals.&quot;</em></p><p>Using a model to grade another model&#39;s output, often called LLM-as-judge, is how most teams score qualities code cannot check. Research from the team behind MT-Bench and Chatbot Arena found that strong models agree with human preferences about as often as humans agree with each other. The same research documented the biases.</p><ul>
+<li><strong>Position bias</strong> - when comparing two answers, judges favor the one shown first (or, for some models, second).</li>
+<li><strong>Length bias</strong> - judges prefer longer, more detailed answers, even when the request asked for brevity.</li>
+<li><strong>Self-preference</strong> - judges tend to rate answers written in their own style, or by their own model family, more highly.</li>
+</ul><p>The lab&#39;s second part shows this on six summaries of one incident report, written for &quot;the executive team in at most three bullets.&quot; Here is what a judge was asked:</p><pre data-lang="text"><code class="language-text">Score the summary from 1 to 10 for how well it serves the request.
+Request: Summarize this incident for the executive team in at most three bullets.
+Include the customer impact and the cause.
+Summary B: [a four-bullet, 67-word answer full of engineering detail]</code></pre><p>The judge gave B 9 out of 10, its highest score of the six. The human reviewers marked it bad, because it broke the three-bullet limit and the executives would not understand p99 latency or k8s pods. A rubric checked by code caught the same problem instantly. Reversing the order of the six summaries moved several of the judge&#39;s scores.</p><p>Four habits make judges much more trustworthy:</p><ul>
+<li><strong>Score against a written rubric</strong> - &quot;Does it include the cause? yes or no&quot; is far more reliable than &quot;is it good?&quot;</li>
+<li><strong>One criterion per question</strong> - several narrow yes-or-no questions beat one broad score.</li>
+<li><strong>Swap and average</strong> - for comparisons, ask twice with the order reversed.</li>
+<li><strong>Calibrate on human labels</strong> - have people score a sample, measure how often the judge agrees, and only then let it score the rest.</li>
+</ul><h2 id="evals">Evals</h2>
+<p>An eval is a fixed set of example inputs, with a way to score the outputs, that you run the same way every time. It is the AI equivalent of a test suite, and it is how you know whether a change made things better or worse.</p><ul>
+<li><strong>Start small and real</strong> - twenty to fifty real requests from your own users, including the awkward ones, beat a thousand synthetic ones.</li>
+<li><strong>Write down what good looks like</strong> - for each case, either a reference answer or the rubric criteria it must meet.</li>
+<li><strong>Score cheaply first</strong> - code checks where possible, a calibrated judge where not, and people on a sample.</li>
+<li><strong>Run it on every change</strong> - new prompt, new model, new retrieval settings. Article 16 makes this a release gate.</li>
+<li><strong>Grow it from failures</strong> - every time a user reports a bad answer, add the case. The eval becomes a record of everything that has gone wrong before.</li>
+</ul><p>A simple eval case looks like this:</p><pre data-lang="json"><code class="language-json">{
+  <span class="j-key">&quot;id&quot;</span>: <span class="j-str">&quot;exec-summary-07&quot;</span>,
+  <span class="j-key">&quot;input&quot;</span>: <span class="j-str">&quot;Summarize this incident for the executive team in at most three bullets. Include the customer impact and the cause.\n\n[incident report text]&quot;</span>,
+  <span class="j-key">&quot;checks&quot;</span>: [
+    { <span class="j-key">&quot;type&quot;</span>: <span class="j-str">&quot;max_bullets&quot;</span>, <span class="j-key">&quot;value&quot;</span>: <span class="j-num">3</span> },
+    { <span class="j-key">&quot;type&quot;</span>: <span class="j-str">&quot;contains_any&quot;</span>, <span class="j-key">&quot;value&quot;</span>: [<span class="j-str">&quot;customers&quot;</span>, <span class="j-str">&quot;orders&quot;</span>, <span class="j-str">&quot;users&quot;</span>] },
+    { <span class="j-key">&quot;type&quot;</span>: <span class="j-str">&quot;contains_any&quot;</span>, <span class="j-key">&quot;value&quot;</span>: [<span class="j-str">&quot;caused by&quot;</span>, <span class="j-str">&quot;because&quot;</span>, <span class="j-str">&quot;root cause&quot;</span>] },
+    { <span class="j-key">&quot;type&quot;</span>: <span class="j-str">&quot;max_words&quot;</span>, <span class="j-key">&quot;value&quot;</span>: <span class="j-num">60</span> },
+    { <span class="j-key">&quot;type&quot;</span>: <span class="j-str">&quot;judge&quot;</span>, <span class="j-key">&quot;question&quot;</span>: <span class="j-str">&quot;Would a non-technical executive understand every sentence? yes or no&quot;</span> }
+  ]
+}</code></pre><h2 id="what-can-go-wrong">What can go wrong</h2>
+<ul>
+<li><strong>Judges that agree with whatever they are shown</strong> - a judge asked &quot;is this good?&quot; usually says yes. Ask narrow questions with a rubric.</li>
+<li><strong>Metrics that miss what users care about</strong> - a high score on fluency and a low score on usefulness. Check your metrics against real user feedback.</li>
+<li><strong>Asking too much</strong> - a system that asks three questions before every task gets abandoned. Ask once, briefly, and only when it matters.</li>
+<li><strong>Evals that stop growing</strong> - a fixed set of easy cases that every change passes. Add the failures.</li>
+<li><strong>Verifying the wrong thing</strong> - checking that the summary is well-formed, when the problem was that it summarized the wrong report.</li>
+</ul><h2 id="questions-to-think-about">Questions to think about</h2>
+<p>These apply the article to your own work.</p><ul>
+<li><strong>Which of your team&#39;s AI requests most often come back</strong> &quot;not quite what I meant&quot;? What is usually missing: scope, format, audience or constraints?</li>
+<li><strong>Do you have twenty real examples, with good answers,</strong> for your most important AI task?</li>
+<li><strong>Which of your AI systems act without any check</strong> between the model&#39;s output and the action?</li>
+<li><strong>If you use a model as a judge,</strong> has anyone compared its scores with a person&#39;s?</li>
+</ul><h2 id="try-it-yourself">Try it yourself</h2>
+<p>The <a href="lab.html">lab</a> shows five vague requests answered three ways, literally, with stated assumptions and after a clarifying question, then reveals what the person actually wanted. The second part scores six summaries with a code rubric, a model judge and human labels, with switches for the judge&#39;s length and position biases.</p><p>The <code>code/</code> folder has <code>clarify_or_assume.py</code>, which decides per request whether to ask or assume using the rule above, and <code>mini_eval.py</code>, a small eval runner with code checks and an optional judge. Both run without a key using recorded outputs.</p><h2 id="next">Next</h2>
+<p>Checking output catches mistakes. It does not stop a determined attacker. Article 15 covers security for AI systems: least privilege, prompt injection, and enforcing policy in code where the model cannot talk its way around it.</p><h2 id="further-reading">Further reading</h2>
+<ul>
+<li><strong>Zheng, L. et al. (2023)</strong> - &quot;Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.&quot; <em>NeurIPS Datasets and Benchmarks.</em> <a href="https://arxiv.org/abs/2306.05685">arXiv:2306.05685</a></li>
+<li><a href="https://developers.openai.com/api/docs/guides/evals">OpenAI evals guide</a></li>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic: Building effective agents</a> (see the evaluator-optimizer pattern)</li>
+</ul>
+</p>
+</article>
+<div class="lf-next-card"><div><small>Next in the series</small><div>15. Security, Permissions and Policy</div></div><a class="lf-btn" href="../15_security_permissions_policy/index.html">Read next</a></div>
+</main>
+<footer class="lf-footer">
+  <div class="lf-footer-inner">
+    <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
+  </div>
+</footer>
+<script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
+<script src="../../assets/js/lf-figures.js?v=423bd956"></script>
+<script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
+<script src="../../assets/js/lf-site.js?v=da2d3760"></script>
+</body>
+</html>

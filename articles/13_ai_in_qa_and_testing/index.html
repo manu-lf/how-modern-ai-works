@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!--
+  How Modern AI Works
+  © 2026 Leapfrog Technology. https://www.lftechnology.com
+  Author: Manu Chatterjee, VP of AI, Leapfrog Technology.
+  AI contributors: Claude (Anthropic), Gemini (Google), Codex (OpenAI), Grok (xAI), local AI models. See authored.html for how the series was made.
+  Text and figures: CC BY 4.0. Code: Apache-2.0. See LICENSE, LICENSE-CONTENT.md and NOTICE.
+  The Leapfrog name and logo are trademarks of Leapfrog Technology and are not covered by either license.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in QA and Testing: Tests That Check Something | How Modern AI Works</title>
+<meta name="description" content="AI can write tests, review code and explore applications, and it can also produce tests that pass because they check nothing. How to use it well, how mutation testing tells the difference, and where people must stay in charge.">
+<meta name="keywords" content="AI test generation, AI code review, mutation testing, mutation score, tautological tests, browser agents, end-to-end testing, test traceability, regulated testing, TestGen-LLM">
+<meta name="author" content="Manu Chatterjee">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI in QA and Testing: Tests That Check Something | How Modern AI Works">
+<meta property="og:description" content="AI can write tests, review code and explore applications, and it can also produce tests that pass because they check nothing. How to use it well, how mutation testing tells the difference, and where people must stay in charge.">
+<meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI in QA and Testing: Tests That Check Something | How Modern AI Works">
+<meta name="twitter:description" content="AI can write tests, review code and explore applications, and it can also produce tests that pass because they check nothing. How to use it well, how mutation testing tells the difference, and where people must stay in charge.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23038E43'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' fill='white' text-anchor='middle'%3ELF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=8d373d92">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"AI in QA and Testing: Tests That Check Something","description":"AI can write tests, review code and explore applications, and it can also produce tests that pass because they check nothing. How to use it well, how mutation testing tells the difference, and where people must stay in charge.","keywords":"AI test generation, AI code review, mutation testing, mutation score, tautological tests, browser agents, end-to-end testing, test traceability, regulated testing, TestGen-LLM","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Person","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@type":"Organization","name":"Leapfrog Technology","url":"https://www.lftechnology.com"}},"publisher":{"@type":"Organization","name":"Leapfrog Technology","url":"https://www.lftechnology.com"},"isPartOf":{"@type":"CreativeWorkSeries","name":"How Modern AI Works"},"position":13}</script>
+</head>
+<body>
+<header class="lf-header">
+  <div class="lf-header-inner">
+    <a class="lf-brand" href="../../index.html" aria-label="How Modern AI Works home">
+      <img class="lf-brand-logo" src="../../assets/img/lf-logo-white.svg" alt="Leapfrog" width="147" height="28">
+      <span class="lf-brand-series">How Modern AI Works</span>
+    </a>
+    <nav class="lf-nav" aria-label="Site">
+      <a href="../../index.html">Series</a>
+      <a href="../../resources.html">Index</a>
+      <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
+    </nav>
+  </div>
+  <div class="lf-progress" aria-hidden="true"></div>
+</header>
+<section class="lf-hero">
+  <div class="lf-hero-tokens" aria-hidden="true"></div>
+  <div class="lf-hero-inner">
+    <span class="lf-kicker">Part IV &middot; AI for Your Own Work &middot; Article 13</span>
+    <h1>AI in QA and Testing: Tests That Check Something</h1>
+    <p class="lf-dek">AI can write tests, review code and explore applications, and it can also produce tests that pass because they check nothing. How to use it well, how mutation testing tells the difference, and where people must stay in charge.</p>
+    <p class="lf-byline">By <strong>Manu Chatterjee</strong>, VP of AI, Leapfrog Technology</p>
+    <div class="lf-hero-actions"><a class="lf-btn" href="lab.html">Open the interactive lab</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
+  </div>
+</section>
+<nav class="lf-tabs" aria-label="Article 13 views"><div class="lf-tabs-inner"><a href="index.html" class="is-on" aria-current="page">Article 13 (text)</a><a href="lab.html">Article 13 (lab)</a></div></nav>
+<main class="lf-main"><article class="lf-prose">
+<p><em>Article 13 of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.</em></p><p>Testing is one of the best uses of AI for engineering teams, and one of the easiest to fool yourself with. Ask a model to &quot;write unit tests for this function&quot; and it will produce a tidy file of tests that all pass, in seconds. The coverage report goes up. The question nobody asked is whether those tests would fail if the code were wrong.</p><p>This article covers where AI helps in quality work: writing tests, reviewing code and exploring applications like a user. It also covers the one technique that tells you whether AI-written tests are worth having, which is older than most of the people using it.</p><aside class="lf-leaders" aria-label="The short version"><p class="lf-leaders-title">The short version <span>for leaders</span></p><ul>
+<li><strong>Generating tests is fast</strong> - from code, from requirements or from bug reports. Each starting point has its own trap.</li>
+<li><strong>Passing is not the goal</strong> - a test that cannot fail is noise with a green check mark.</li>
+<li><strong><span tabindex="0" aria-describedby="lf-tip-88" class="lf-term">Mutation testing<span role="tooltip" id="lf-tip-88" class="lf-tip">Making small deliberate bugs in code to check whether the tests notice.</span></span> measures it</strong> - break the code on purpose, and see which tests notice.</li>
+<li><strong>AI review is a first reader</strong> - good at the obvious, weak on intent. Keep a person as the last reader.</li>
+<li><strong><span tabindex="0" aria-describedby="lf-tip-89" class="lf-term">Agents<span role="tooltip" id="lf-tip-89" class="lf-tip">An AI system that runs the tool loop on its own: it decides the next step, acts and repeats until done or stopped.</span></span> complement scripts</strong> - exploratory agents find surprises, scripted tests guard what must never break.</li>
+</ul></aside><p>If you are short on time, this box plus &quot;Mutation testing&quot; and &quot;What can go wrong&quot; cover the essentials.</p><h2 id="generating-tests">Generating tests</h2>
+<p>There are three common starting points, and the choice decides what the tests can catch.</p><ul>
+<li><strong>From the code</strong> - the model reads the function and writes tests for what it does. Fast and easy to automate. The trap: the tests describe the code&#39;s current behavior, including its bugs. If the function is wrong, the generated test usually agrees with it.</li>
+<li><strong>From requirements</strong> - the model reads a specification, a user story or the docstring, and writes tests for what should happen. These can catch real bugs. They need requirements that are written down and correct, which is less common than it should be.</li>
+<li><strong>From bug reports</strong> - the model writes a failing test that reproduces the reported bug, before anyone fixes it. When the fix lands, the test proves it and guards against the bug coming back. This is one of the highest-value uses of AI in testing.</li>
+</ul><p>The most careful public study so far comes from Meta. Its TestGen-LLM tool generated extra tests for existing Android code and kept only those that compiled, passed reliably and added coverage. Of its candidates, 75 percent built correctly, 57 percent passed reliably, and 25 percent increased coverage. Engineers accepted 73 percent of the tests it finally proposed. The filters did most of the work: the model produced candidates, and ordinary tooling decided which were worth keeping.</p><h2 id="a-model-writes-some-tests">A model writes some tests</h2>
+<em>This section shows a small example. If you are reading for the big picture, skip to &quot;Mutation testing.&quot;</em></p><p>Here is a shipping fee function, and the tests a model wrote when asked to &quot;write unit tests for this function.&quot;</p><pre data-lang="javascript"><code class="language-javascript">function shippingFee(subtotal, country, express) {
+  if (subtotal &gt;= 50 &amp;&amp; country === &quot;US&quot;) return express ? 15 : 0;
+  var base = country === &quot;US&quot; ? 7 : 20;
+  return express ? base * 2 : base;
+}</code></pre><pre data-lang="javascript"><code class="language-javascript">test(&quot;returns a number&quot;,                 () =&gt; expect(typeof shippingFee(30, &quot;US&quot;, false)).toBe(&quot;number&quot;));
+test(&quot;free shipping for large US orders&quot;, () =&gt; expect(shippingFee(80, &quot;US&quot;, false)).toBe(0));
+test(&quot;international standard rate&quot;,       () =&gt; expect(shippingFee(30, &quot;DE&quot;, false)).toBe(20));
+test(&quot;express doubles the rate&quot;,          () =&gt; expect(shippingFee(30, &quot;US&quot;, true)).toBe(14));
+test(&quot;result is consistent&quot;,              () =&gt; { const r = shippingFee(10, &quot;US&quot;, false); expect(r).toBe(r); });
+test(&quot;US standard under 50&quot;,              () =&gt; expect(shippingFee(30, &quot;US&quot;, false)).toBe(7));</code></pre><p>All six pass. Line coverage is 100 percent. Two of the six check nothing: any function that returns a number passes the first, and any function at all passes the fifth. And nothing tests the boundary that matters most to the business, an order of exactly $50.</p><h2 id="mutation-testing">Mutation testing</h2>
+<p>Mutation testing asks the question coverage cannot: if the code were wrong, would a test fail? The idea dates from the 1970s, from work by Richard Lipton and colleagues, and it has become practical because computers got fast enough to run a test suite hundreds of times.</p><figure class="lf-fig" data-fig="mutation" id="fig-mutation"><div class="lf-fig-body"><svg viewBox="0 0 960 360" role="img" aria-label="Mutation testing: seven small changes are made to the shipping fee function. The six AI-written tests catch five of them; the change at the $50 boundary and the express-on-free-order change survive, for a mutation score of 5 out of 7." preserveAspectRatio="xMidYMid meet" class="lf-svg"><title>Mutation testing: seven small changes are made to the shipping fee function. The six AI-written tests catch five of them; the change at the $50 boundary and the express-on-free-order change survive, for a mutation score of 5 out of 7.</title><g style="--d:0.1s" class="lf-pop"><rect x="40" y="40" width="230" height="250" rx="12" fill="#FEFAF2" stroke="#D9D9D9" stroke-width="2"></rect><text x="155" y="78" text-anchor="middle" fill="#111111" class="lf-t-mono">shippingFee()</text><text x="155" y="110" text-anchor="middle" fill="#333333" class="lf-t-small">original code</text><text x="155" y="170" text-anchor="middle" fill="#111111" class="lf-t-label">6 AI-written tests</text><text x="155" y="196" text-anchor="middle" fill="#038E43" class="lf-t-small">all pass</text><text x="155" y="222" text-anchor="middle" fill="#333333" class="lf-t-small">100% line coverage</text></g><g style="--d:0.4s" class="lf-pop"><text x="320" y="170" text-anchor="middle" fill="#333333" class="lf-t-label">→</text><text x="320" y="196" text-anchor="middle" fill="#333333" class="lf-t-tiny">mutate</text></g><g style="--d:0.6s" class="lf-pop"><rect x="360" y="40" width="220" height="30" rx="6" fill="#FDE2EC"></rect><text x="372" y="60" text-anchor="start" fill="#111111" class="lf-t-mono-s">M1  &gt;= 50 → &gt; 50</text><text x="600" y="60" text-anchor="middle" fill="#333333" class="lf-t-small">→</text><rect x="620" y="40" width="130" height="30" rx="6" fill="#EA4C89"></rect><text x="685" y="60" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">survived</text></g><g style="--d:0.8s" class="lf-pop"><rect x="360" y="76" width="220" height="30" rx="6" fill="#B4FFD6"></rect><text x="372" y="96" text-anchor="start" fill="#111111" class="lf-t-mono-s">M2  &amp;&amp; → ||</text><text x="600" y="96" text-anchor="middle" fill="#333333" class="lf-t-small">→</text><rect x="620" y="76" width="130" height="30" rx="6" fill="#038E43"></rect><text x="685" y="96" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">killed</text></g><g style="--d:1s" class="lf-pop"><rect x="360" y="112" width="220" height="30" rx="6" fill="#B4FFD6"></rect><text x="372" y="132" text-anchor="start" fill="#111111" class="lf-t-mono-s">M3  7 → 8</text><text x="600" y="132" text-anchor="middle" fill="#333333" class="lf-t-small">→</text><rect x="620" y="112" width="130" height="30" rx="6" fill="#038E43"></rect><text x="685" y="132" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">killed</text></g><g style="--d:1.2000000000000002s" class="lf-pop"><rect x="360" y="148" width="220" height="30" rx="6" fill="#B4FFD6"></rect><text x="372" y="168" text-anchor="start" fill="#111111" class="lf-t-mono-s">M4  * 2 → + 2</text><text x="600" y="168" text-anchor="middle" fill="#333333" class="lf-t-small">→</text><rect x="620" y="148" width="130" height="30" rx="6" fill="#038E43"></rect><text x="685" y="168" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">killed</text></g><g style="--d:1.4s" class="lf-pop"><rect x="360" y="184" width="220" height="30" rx="6" fill="#B4FFD6"></rect><text x="372" y="204" text-anchor="start" fill="#111111" class="lf-t-mono-s">M5  0 → 5</text><text x="600" y="204" text-anchor="middle" fill="#333333" class="lf-t-small">→</text><rect x="620" y="184" width="130" height="30" rx="6" fill="#038E43"></rect><text x="685" y="204" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">killed</text></g><g style="--d:1.6s" class="lf-pop"><rect x="360" y="220" width="220" height="30" rx="6" fill="#B4FFD6"></rect><text x="372" y="240" text-anchor="start" fill="#111111" class="lf-t-mono-s">M6  === → !==</text><text x="600" y="240" text-anchor="middle" fill="#333333" class="lf-t-small">→</text><rect x="620" y="220" width="130" height="30" rx="6" fill="#038E43"></rect><text x="685" y="240" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">killed</text></g><g style="--d:1.8000000000000003s" class="lf-pop"><rect x="360" y="256" width="220" height="30" rx="6" fill="#FDE2EC"></rect><text x="372" y="276" text-anchor="start" fill="#111111" class="lf-t-mono-s">M7  15 → 10</text><text x="600" y="276" text-anchor="middle" fill="#333333" class="lf-t-small">→</text><rect x="620" y="256" width="130" height="30" rx="6" fill="#EA4C89"></rect><text x="685" y="276" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">survived</text></g><g style="--d:2.2s" class="lf-pop"><rect x="780" y="100" width="150" height="130" rx="12" fill="#111111"></rect><text x="855" y="154" text-anchor="middle" fill="#FFFFFF" style="font-size:34px" class="lf-t-label">5 &#x2F; 7</text><text x="855" y="180" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">mutation score</text><text x="855" y="204" text-anchor="middle" fill="#8DE6B5" class="lf-t-tiny">two gaps found</text></g><text x="480" y="335" text-anchor="middle" style="--d:2.5s" fill="#038E43" class="lf-t-caption lf-pop">Coverage says the code ran. Mutation testing says whether anything was checked.</text></svg></div><figcaption><span><b>Figure.</b>Mutation testing. Break the code on purpose. A good suite notices.</span></figcaption></figure><ol>
+<li><strong>Make a mutant</strong> - a tool changes the code in one small way, such as <code>&gt;=</code> into <code>&gt;</code>, <code>&amp;&amp;</code> into <code>||</code>, or <code>7</code> into <code>8</code>.</li>
+<li><strong>Run the tests</strong> against the mutant.</li>
+<li><strong>Killed</strong> - at least one test failed. The suite noticed the change.</li>
+<li><strong>Survived</strong> - every test still passed. Either a test is missing, or the change does not matter to anyone.</li>
+<li><strong>Score</strong> - the share of mutants killed is the mutation score.</li>
+</ol><p>For the function above, a mutation tool makes seven mutants. The six generated tests kill five. The two survivors are exactly the gaps a reviewer would worry about:</p><table>
+<thead>
+<tr>
+<th>Mutant</th>
+<th>Change</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td><code>subtotal &gt;= 50</code> becomes <code>subtotal &gt; 50</code></td>
+<td><strong>survived</strong> - nothing tests exactly $50</td>
+</tr>
+<tr>
+<td>M2</td>
+<td><code>&amp;&amp;</code> becomes <code>\|\|</code></td>
+<td>killed</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>US base rate 7 becomes 8</td>
+<td>killed</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>express <code>base * 2</code> becomes <code>base + 2</code></td>
+<td>killed</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>free shipping 0 becomes 5</td>
+<td>killed</td>
+</tr>
+<tr>
+<td>M6</td>
+<td><code>=== &quot;US&quot;</code> becomes <code>!== &quot;US&quot;</code> for the base rate</td>
+<td>killed</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>express on a free order 15 becomes 10</td>
+<td><strong>survived</strong> - nothing tests express on a large order</td>
+</tr>
+</tbody>
+</table><p>Adding two targeted tests, &quot;exactly $50 ships free&quot; and &quot;express on an $80 US order costs $15&quot;, kills all seven. The lab lets you add them one at a time.</p><p>This is also the best way to use AI in testing: let the model write tests, then let mutation testing tell you which ones matter, and ask the model to write tests that kill the survivors. The loop is mechanical, cheap and honest.</p><p>Mature mutation tools exist for most languages: Stryker for JavaScript, TypeScript and .NET, PIT for Java, mutmut and Cosmic Ray for Python. Running them on every change is slow, so most teams run them nightly or on the files a change touched.</p><details class="lf-aside"><summary><span class="lf-aside-kicker">Aside</span> Not every survivor is a problem</summary><div class="lf-aside-body"><p>Some mutants change nothing anyone cares about, such as a log message or a default that is always overridden. These are called equivalent or unimportant mutants. The goal is not 100 percent. It is knowing which behaviors nothing protects, and deciding on purpose.</p></div></details><h2 id="ai-code-review">AI code review</h2>
+<p>Model reviewers on pull requests are now common. They read the diff, sometimes the surrounding code, and leave comments.</p><ul>
+<li><strong>Good at</strong> - unclear names, missing error handling, off-by-one errors, unhandled empty cases, inconsistent patterns, obvious security mistakes such as SQL built from strings.</li>
+<li><strong>Weak at</strong> - design questions, business rules they were never told, and code that is correct in general but wrong for this system.</li>
+<li><strong>Noisy by default</strong> - a reviewer that leaves twenty comments per change gets ignored. Tune it to report fewer, higher-confidence findings.</li>
+</ul><p>Wire it in as a first reader that catches the easy things before a person looks, not as the last reader who approves the merge. When the reviewer and the author are the same model family, they can share the same blind spots.</p><h2 id="agents-in-end-to-end-testing">Agents in end-to-end testing</h2>
+<p>A browser agent can be told &quot;sign up, add three items to the cart, and check out with an expired card,&quot; and work out the clicks itself, using computer-use tools or a browser automation server such as Playwright&#39;s MCP server.</p><ul>
+<li><strong>Strengths</strong> - exploring flows nobody scripted, noticing broken pages, adapting when a button moves, and drafting new scripted tests from what it found.</li>
+<li><strong>Weaknesses</strong> - slower and more expensive than scripted tests, and not perfectly repeatable. The same instruction can take a different path tomorrow.</li>
+<li><strong>The mix</strong> - scripted tests (Playwright, Cypress, Selenium) for the paths that must never break, run on every change. Agents for exploration, for new features before scripts exist, and to turn their findings into scripts.</li>
+<li><strong>Judge agents by an <span tabindex="0" aria-describedby="lf-tip-90" class="lf-term">eval<span role="tooltip" id="lf-tip-90" class="lf-tip">A fixed set of example inputs with a way to score outputs, run the same way every time.</span></span></strong> - run the same exploration many times and measure what it finds and how often it fails, as in Article 11. One good demo is not evidence.</li>
+</ul><h2 id="regulated-testing">Regulated testing</h2>
+<p>In medical devices, finance, aviation and other regulated work, testing has extra rules. Standards such as IEC 62304 for medical device software expect every requirement to trace to a test, every test to a recorded result, and named people to stand behind both.</p><ul>
+<li><strong>Where AI helps</strong> - drafting test cases from requirements, building and checking the traceability matrix, spotting requirements with no test, and summarizing results for review.</li>
+<li><strong>Where it does not replace people</strong> - deciding that a test is adequate, accepting a result, and signing the record. Those stay with qualified people, who need to be able to explain every test they sign.</li>
+<li><strong>Record what the AI did</strong> - which tool drafted which artifact, with which model version. Auditors will ask.</li>
+</ul><h2 id="what-can-go-wrong">What can go wrong</h2>
+<ul>
+<li><strong>Tautological tests</strong> - asserting that a result exists, has a type, or equals itself. They pass forever and protect nothing.</li>
+<li><strong>Tests that encode bugs</strong> - generated from current behavior, they lock the bug in and make the eventual fix look like a regression.</li>
+<li><strong>Weakened tests</strong> - an agent asked to make the build green edits the test instead of the code. Review test changes as carefully as code changes.</li>
+<li><strong>Flaky agent tests</strong> - a test that passes four times in five trains people to ignore failures, which is worse than no test.</li>
+<li><strong>Coverage theater</strong> - high line coverage with weak assertions. Coverage says the code ran. It does not say anything was checked.</li>
+</ul><h2 id="questions-to-think-about">Questions to think about</h2>
+<p>These apply the article to your own codebase.</p><ul>
+<li><strong>What is your test suite&#39;s mutation score?</strong> Has anyone ever measured it?</li>
+<li><strong>Which of your tests would still pass</strong> if the function under test returned a constant?</li>
+<li><strong>When an AI agent changes a test file,</strong> does your review process notice?</li>
+<li><strong>Which bug reports from the last quarter</strong> would have made good regression tests?</li>
+</ul><h2 id="try-it-yourself">Try it yourself</h2>
+<p>The <a href="lab.html">lab</a> runs real mutation testing in your browser on the shipping fee function and the six generated tests. Run the mutants, see which survive, add the suggested tests one at a time and watch the score move.</p><p>The <code>code/</code> folder has <code>generate_tests.py</code>, which asks a model for tests (or uses the recorded ones), and <code>mutate.py</code>, a small mutation tester for the same function in Python. Together they show the generate, measure, improve loop. No key is needed without <code>--live</code>.</p><h2 id="next">Next</h2>
+<p>A test answers &quot;does the code do what the test says?&quot; Article 14 asks the harder question behind it: did the AI do what I actually meant? Ambiguous requests, silent assumptions, and how to check work you did not do yourself.</p><h2 id="further-reading">Further reading</h2>
+<ul>
+<li><strong>Alshahwan, N. et al. (2024)</strong> - &quot;Automated Unit Test Improvement using Large Language Models at Meta.&quot; <em>FSE Companion.</em> <a href="https://arxiv.org/abs/2402.09171">arXiv:2402.09171</a></li>
+<li><strong>DeMillo, R. A., Lipton, R. J. and Sayward, F. G. (1978)</strong> - &quot;Hints on Test Data Selection: Help for the Practicing Programmer.&quot; <em>IEEE Computer</em>, 11(4).</li>
+<li><strong>Jia, Y. and Harman, M. (2011)</strong> - &quot;An Analysis and Survey of the Development of Mutation Testing.&quot; <em>IEEE Transactions on Software Engineering</em>, 37(5).</li>
+<li><a href="https://stryker-mutator.io/">Stryker Mutator</a></li>
+<li><a href="https://pitest.org/">PIT mutation testing for Java</a></li>
+<li><a href="https://github.com/boxed/mutmut">mutmut for Python</a></li>
+</ul>
+</p>
+</article>
+<div class="lf-next-card"><div><small>Next in the series</small><div>14. Did It Do What I Asked?</div></div><a class="lf-btn" href="../14_did_it_do_what_i_asked/index.html">Read next</a></div>
+</main>
+<footer class="lf-footer">
+  <div class="lf-footer-inner">
+    <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
+  </div>
+</footer>
+<script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
+<script src="../../assets/js/lf-figures.js?v=423bd956"></script>
+<script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
+<script src="../../assets/js/lf-site.js?v=da2d3760"></script>
+</body>
+</html>

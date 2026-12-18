@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!--
+  How Modern AI Works
+  © 2026 Leapfrog Technology. https://www.lftechnology.com
+  Author: Manu Chatterjee, VP of AI, Leapfrog Technology.
+  AI contributors: Claude (Anthropic), Gemini (Google), Codex (OpenAI), Grok (xAI), local AI models. See authored.html for how the series was made.
+  Text and figures: CC BY 4.0. Code: Apache-2.0. See LICENSE, LICENSE-CONTENT.md and NOTICE.
+  The Leapfrog name and logo are trademarks of Leapfrog Technology and are not covered by either license.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Reading a Trace | How Modern AI Works</title>
+<meta name="description" content="Interactive lab for Article 17 of How Modern AI Works. Explore a recorded OpenTelemetry trace of an agent run: a waterfall of model calls, tool calls and an MCP hop, span attributes in the generative AI conventions, a failed call to find, and what prompt recording adds.">
+<meta name="keywords" content="OpenTelemetry GenAI demo, LLM trace waterfall, gen_ai span attributes, AI observability example, prompt logging privacy">
+<meta name="author" content="Manu Chatterjee">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab: Reading a Trace | How Modern AI Works">
+<meta property="og:description" content="Interactive lab for Article 17 of How Modern AI Works. Explore a recorded OpenTelemetry trace of an agent run: a waterfall of model calls, tool calls and an MCP hop, span attributes in the generative AI conventions, a failed call to find, and what prompt recording adds.">
+<meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lab: Reading a Trace | How Modern AI Works">
+<meta name="twitter:description" content="Interactive lab for Article 17 of How Modern AI Works. Explore a recorded OpenTelemetry trace of an agent run: a waterfall of model calls, tool calls and an MCP hop, span attributes in the generative AI conventions, a failed call to find, and what prompt recording adds.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23038E43'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' fill='white' text-anchor='middle'%3ELF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=8d373d92">
+</head>
+<body>
+<header class="lf-header">
+  <div class="lf-header-inner">
+    <a class="lf-brand" href="../../index.html" aria-label="How Modern AI Works home">
+      <img class="lf-brand-logo" src="../../assets/img/lf-logo-white.svg" alt="Leapfrog" width="147" height="28">
+      <span class="lf-brand-series">How Modern AI Works</span>
+    </a>
+    <nav class="lf-nav" aria-label="Site">
+      <a href="../../index.html">Series</a>
+      <a href="../../resources.html">Index</a>
+      <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
+    </nav>
+  </div>
+  <div class="lf-progress" aria-hidden="true"></div>
+</header>
+<section class="lf-hero">
+  <div class="lf-hero-tokens" aria-hidden="true"></div>
+  <div class="lf-hero-inner">
+    <span class="lf-kicker">Interactive lab &middot; Article 17</span>
+    <h1>Lab: Reading a Trace</h1>
+    <p class="lf-dek">Interactive lab for Article 17 of How Modern AI Works. Explore a recorded OpenTelemetry trace of an agent run: a waterfall of model calls, tool calls and an MCP hop, span attributes in the generative AI conventions, a failed call to find, and what prompt recording adds.</p>
+    
+    <div class="lf-hero-actions"><a class="lf-btn" href="index.html">Read the article</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
+  </div>
+</section>
+<nav class="lf-tabs" aria-label="Article 17 views"><div class="lf-tabs-inner"><a href="index.html">Article 17 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 17 (lab)</a></div></nav>
+<main class="lf-main"><article class="lf-prose lf-lab-page">
+<p>This lab goes with <a href="index.html">Article 17: Governance and Observability</a>. When an AI system misbehaves in production, the first question is what actually happened: which model calls, which tools, in what order, how long each took and what failed. A trace answers that. It records one request end to end as a tree of timed steps called spans.</p><p><strong>What you will do:</strong></p><ul>
+<li><strong>Read one agent run as a waterfall</strong> - and find the step that failed.</li>
+<li><strong>Switch on content recording</strong> - and see why personal data has to be redacted before it is stored.</li>
+</ul><p>The trace is recorded from a run like Article 11&#39;s agent. The waterfall, the filters and the redaction are real code on this page. Nothing is sent anywhere.</p><h2 id="1-the-waterfall">1. The waterfall</h2>
+<p>Each bar is a span. Its position shows when it started, and its length shows how long it took. Indented bars ran inside the bar above them: the whole request at the top, then model calls and tool calls, then calls to other servers and agents inside those tools.</p><p>To use it:</p><ol>
+<li><strong>Click any bar</strong> - the panel shows its attributes: the model, token counts, the tool, the policy decision, the server it called.</li>
+<li><strong>Use the filter</strong> - show only model calls, only tool calls and hops to other systems, or only errors.</li>
+<li><strong>Switch on &quot;Record prompt and response content&quot;</strong> - then click a chat span to see what recording adds.</li>
+</ol><div class="lf-lab" id="lab-trace" data-lab="trace"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
+<li><strong>Filter to Errors</strong> - one tool call timed out after 10 seconds. Look just below it for the retry that succeeded.</li>
+<li><strong>Click the model spans in order</strong> - the input token count grows with each one, because each call resends the whole conversation. That is the cost of an agent, measured.</li>
+<li><strong>Find the hops</strong> - one tool goes through an MCP server, another hands work to a partner&#39;s agent over A2A. Both appear in the same trace.</li>
+<li><strong>Record content, then switch off redaction</strong> - the claimant&#39;s name, phone number and email appear in the stored trace. With redaction on, they are replaced before export.</li>
+</ul><p>Content recording is off by default in the OpenTelemetry conventions, and for good reason. Traces are kept, copied and searched by many people. Attribute names follow the OpenTelemetry generative AI semantic conventions (development status, November 2026). Prompt and response content, when switched on, is recorded as an event linked to the model span, not on the span itself.
+</p>
+</article></main>
+<footer class="lf-footer">
+  <div class="lf-footer-inner">
+    <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
+  </div>
+</footer>
+<script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
+<script src="../../assets/js/lf-figures.js?v=423bd956"></script>
+<script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
+<script src="../../assets/js/lf-site.js?v=da2d3760"></script>
+<script src="lab.js"></script>
+</body>
+</html>

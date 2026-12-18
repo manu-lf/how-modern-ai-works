@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!--
+  How Modern AI Works
+  © 2026 Leapfrog Technology. https://www.lftechnology.com
+  Author: Manu Chatterjee, VP of AI, Leapfrog Technology.
+  AI contributors: Claude (Anthropic), Gemini (Google), Codex (OpenAI), Grok (xAI), local AI models. See authored.html for how the series was made.
+  Text and figures: CC BY 4.0. Code: Apache-2.0. See LICENSE, LICENSE-CONTENT.md and NOTICE.
+  The Leapfrog name and logo are trademarks of Leapfrog Technology and are not covered by either license.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seeing and Hearing: Multimodal Models | How Modern AI Works</title>
+<meta name="description" content="Images, PDFs and audio travel in the same messages array as text, as typed content parts. What that looks like on the wire, what it costs, how document extraction works, and why the numbers still need checking.">
+<meta name="keywords" content="multimodal AI, vision language model, image input API, base64 image, PDF input, document extraction, intelligent document processing, invoice extraction, OCR, speech-to-text, image tokens, prompt injection in images">
+<meta name="author" content="Manu Chatterjee">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Seeing and Hearing: Multimodal Models | How Modern AI Works">
+<meta property="og:description" content="Images, PDFs and audio travel in the same messages array as text, as typed content parts. What that looks like on the wire, what it costs, how document extraction works, and why the numbers still need checking.">
+<meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Seeing and Hearing: Multimodal Models | How Modern AI Works">
+<meta name="twitter:description" content="Images, PDFs and audio travel in the same messages array as text, as typed content parts. What that looks like on the wire, what it costs, how document extraction works, and why the numbers still need checking.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23038E43'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' fill='white' text-anchor='middle'%3ELF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=8d373d92">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Seeing and Hearing: Multimodal Models","description":"Images, PDFs and audio travel in the same messages array as text, as typed content parts. What that looks like on the wire, what it costs, how document extraction works, and why the numbers still need checking.","keywords":"multimodal AI, vision language model, image input API, base64 image, PDF input, document extraction, intelligent document processing, invoice extraction, OCR, speech-to-text, image tokens, prompt injection in images","datePublished":"2026-11-25","dateModified":"2026-11-25","author":{"@type":"Person","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@type":"Organization","name":"Leapfrog Technology","url":"https://www.lftechnology.com"}},"publisher":{"@type":"Organization","name":"Leapfrog Technology","url":"https://www.lftechnology.com"},"isPartOf":{"@type":"CreativeWorkSeries","name":"How Modern AI Works"},"position":4}</script>
+</head>
+<body>
+<header class="lf-header">
+  <div class="lf-header-inner">
+    <a class="lf-brand" href="../../index.html" aria-label="How Modern AI Works home">
+      <img class="lf-brand-logo" src="../../assets/img/lf-logo-white.svg" alt="Leapfrog" width="147" height="28">
+      <span class="lf-brand-series">How Modern AI Works</span>
+    </a>
+    <nav class="lf-nav" aria-label="Site">
+      <a href="../../index.html">Series</a>
+      <a href="../../resources.html">Index</a>
+      <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
+    </nav>
+  </div>
+  <div class="lf-progress" aria-hidden="true"></div>
+</header>
+<section class="lf-hero">
+  <div class="lf-hero-tokens" aria-hidden="true"></div>
+  <div class="lf-hero-inner">
+    <span class="lf-kicker">Part I &middot; Foundations &middot; Article 4</span>
+    <h1>Seeing and Hearing: Multimodal Models</h1>
+    <p class="lf-dek">Images, PDFs and audio travel in the same messages array as text, as typed content parts. What that looks like on the wire, what it costs, how document extraction works, and why the numbers still need checking.</p>
+    <p class="lf-byline">By <strong>Manu Chatterjee</strong>, VP of AI, Leapfrog Technology</p>
+    <div class="lf-hero-actions"><a class="lf-btn" href="lab.html">Open the interactive lab</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
+  </div>
+</section>
+<nav class="lf-tabs" aria-label="Article 4 views"><div class="lf-tabs-inner"><a href="index.html" class="is-on" aria-current="page">Article 4 (text)</a><a href="lab.html">Article 4 (lab)</a></div></nav>
+<main class="lf-main"><article class="lf-prose">
+<p><em>Article 4 of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.</em></p><p>So far every message has been text. Current models also read images, scanned documents, PDFs and audio, and they do it through the same messages array.</p><p>The change on the wire is small. A message&#39;s content becomes a list of typed parts instead of one string. Everything from Articles 1 to 3 still applies: the application decides what goes in, every part costs <span tabindex="0" aria-describedby="lf-tip-38" class="lf-term">tokens<span role="tooltip" id="lf-tip-38" class="lf-tip">The unit of text a model reads and writes, often a short word or part of a longer one. About three quarters of an English word on average.</span></span>, and the answer is still a prediction that needs checking.</p><aside class="lf-leaders" aria-label="The short version"><p class="lf-leaders-title">The short version <span>for leaders</span></p><ul>
+<li><strong>One model, many inputs</strong> - current models read text, images, documents and audio in one request.</li>
+<li><strong>Same pipe, new parts</strong> - a message&#39;s content becomes a list of typed pieces: some text, an image, a PDF.</li>
+<li><strong>Documents are the big business win</strong> - scanned forms, invoices, faxes and PDFs turned into structured records.</li>
+<li><strong>Costs and limits differ</strong> - an image can cost more tokens than a page of text, and accuracy varies by task, so check the numbers.</li>
+</ul></aside><p>If you are short on time, this box plus &quot;Content parts, step by step&quot; and &quot;Documents in, records out&quot; cover the essentials.</p><h2 id="what-changed">What changed</h2>
+<p>For most of computing history, reading a document meant a pipeline: scan it, run <span tabindex="0" aria-describedby="lf-tip-32" class="lf-term">OCR<span role="tooltip" id="lf-tip-32" class="lf-tip">Optical character recognition. Software that turns pictures of text into text.</span></span> to get the text, then write rules or train a model to find the fields. Each step needed its own tuning, and each document layout needed its own rules.</p><p>A <span tabindex="0" aria-describedby="lf-tip-30" class="lf-term">multimodal<span role="tooltip" id="lf-tip-30" class="lf-tip">Able to take more than one kind of input, such as text, images, documents and audio, in the same request.</span></span> model reads the image directly and answers a question about it. &quot;What is the total on this invoice?&quot; works on a layout it has never seen. That collapses a pipeline into one request, and it is why document processing is one of the most common business uses of AI.</p><details class="lf-aside"><summary><span class="lf-aside-kicker">Aside</span> From the author</summary><div class="lf-aside-body"><p>I worked on handwriting recognition at Palm and HP, where getting a single character right on a small screen was a research problem. Watching a general model read a crumpled receipt photographed at an angle, with no special training, is one of the changes in this field that still surprises me.</p></div></details><h2 id="content-parts-step-by-step">Content parts, step by step</h2>
+<em>This section shows JSON. If you are reading for the big picture, skip to &quot;What it costs.&quot;</em></p><p>Here is one request that sends an invoice image and asks for the total.</p><figure class="lf-fig" data-fig="parts" id="fig-parts"><div class="lf-fig-body"><svg viewBox="0 0 960 340" role="img" aria-label="A user message whose content is a list of three typed parts: a text question, an image encoded as base64, and a PDF document encoded as base64" preserveAspectRatio="xMidYMid meet" class="lf-svg"><title>A user message whose content is a list of three typed parts: a text question, an image encoded as base64, and a PDF document encoded as base64</title><rect x="40" y="30" width="880" height="230" rx="16" fill="#FFFFFF" stroke="#111111" stroke-width="2"></rect><text x="64" y="64" text-anchor="start" fill="#111111" class="lf-t-mono">{ &quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [</text><text x="64" y="240" text-anchor="start" fill="#111111" class="lf-t-mono">] }</text><g style="--d:0.3s" class="lf-pop"><rect x="70" y="90" width="250" height="120" rx="12" fill="#FEFAF2" stroke="#D9D9D9" stroke-width="2"></rect><text x="195" y="124" text-anchor="middle" fill="#111111" class="lf-t-mono-s">&quot;type&quot;: &quot;text&quot;</text><text x="195" y="164" text-anchor="middle" fill="#111111" class="lf-t-small">&quot;What is the total due?&quot;</text></g><g style="--d:0.8s" class="lf-pop"><rect x="350" y="90" width="250" height="120" rx="12" fill="#038E43" stroke="none" stroke-width="2"></rect><text x="475" y="124" text-anchor="middle" fill="#FFFFFF" class="lf-t-mono-s">&quot;type&quot;: &quot;image&quot;</text><text x="475" y="164" text-anchor="middle" fill="#FFFFFF" class="lf-t-small">invoice.png as base64</text><path d="M 445 198 l 22 -18 l 14 10 l 18 -16 l 22 24 z" fill="#B4FFD6" opacity="0.8"></path></g><g style="--d:1.3s" class="lf-pop"><rect x="630" y="90" width="250" height="120" rx="12" fill="#102B7B" stroke="none" stroke-width="2"></rect><text x="755" y="124" text-anchor="middle" fill="#FFFFFF" class="lf-t-mono-s">&quot;type&quot;: &quot;document&quot;</text><text x="755" y="164" text-anchor="middle" fill="#FFFFFF" class="lf-t-small">contract.pdf as base64</text></g><text x="480" y="300" text-anchor="middle" style="--d:2s" fill="#038E43" class="lf-t-caption lf-pop">Same messages array as Articles 1 to 3. The content is now a list of typed parts.</text></svg></div><figcaption><span><b>Figure.</b>Content parts. One user message can carry text, images and documents together.</span></figcaption></figure><p><strong>Step 1. The application reads the file.</strong> It loads the image bytes from an upload, an email attachment or a document store.</p><p><strong>Step 2. It encodes the image as text.</strong> JSON can only carry text, so the bytes are converted to <span tabindex="0" aria-describedby="lf-tip-31" class="lf-term">base64<span role="tooltip" id="lf-tip-31" class="lf-tip">A way to write binary data, like an image, as plain text characters so it can travel inside JSON.</span></span>: a string of letters and digits about a third longer than the original file. A 300 KB scan becomes about 400,000 characters.</p><p><strong>Step 3. It builds a message with two parts.</strong> Instead of <code>&quot;content&quot;: &quot;a string&quot;</code>, the user message now has a list.</p><pre data-lang="json"><code class="language-json">{
+  <span class="j-key">&quot;model&quot;</span>: <span class="j-str">&quot;gpt-4o-mini&quot;</span>,
+  <span class="j-key">&quot;messages&quot;</span>: [
+    {
+      <span class="j-key">&quot;role&quot;</span>: <span class="j-str">&quot;user&quot;</span>,
+      <span class="j-key">&quot;content&quot;</span>: [
+        { <span class="j-key">&quot;type&quot;</span>: <span class="j-str">&quot;text&quot;</span>, <span class="j-key">&quot;text&quot;</span>: <span class="j-str">&quot;What is the total due on this invoice, and when is it due?&quot;</span> },
+        {
+          <span class="j-key">&quot;type&quot;</span>: <span class="j-str">&quot;image_url&quot;</span>,
+          <span class="j-key">&quot;image_url&quot;</span>: { <span class="j-key">&quot;url&quot;</span>: <span class="j-str">&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA+gAAAUU... (about 426,000 characters)&quot;</span>, <span class="j-key">&quot;detail&quot;</span>: <span class="j-str">&quot;high&quot;</span> }
+        }
+      ]
+    }
+  ]
+}</code></pre><p><strong>Step 4. The provider turns the image into tokens.</strong> The model does not see pixels as text. The image is cut into patches, and each patch becomes tokens the model reads alongside the words. That is all you need to know about the inside.</p><p><strong>Step 5. The answer comes back as ordinary text.</strong></p><pre data-lang="json"><code class="language-json">{
+  <span class="j-key">&quot;choices&quot;</span>: [
+    {
+      <span class="j-key">&quot;message&quot;</span>: { <span class="j-key">&quot;role&quot;</span>: <span class="j-str">&quot;assistant&quot;</span>, <span class="j-key">&quot;content&quot;</span>: <span class="j-str">&quot;The total due is $3,629.88, due on November 13, 2026.&quot;</span> },
+      <span class="j-key">&quot;finish_reason&quot;</span>: <span class="j-str">&quot;stop&quot;</span>
+    }
+  ],
+  <span class="j-key">&quot;usage&quot;</span>: { <span class="j-key">&quot;prompt_tokens&quot;</span>: <span class="j-num">789</span>, <span class="j-key">&quot;completion_tokens&quot;</span>: <span class="j-num">21</span>, <span class="j-key">&quot;total_tokens&quot;</span>: <span class="j-num">810</span> }
+}</code></pre><p>Notice <code>prompt_tokens</code>: about 24 tokens of question and 765 tokens of image.</p><p>A URL works too. Instead of base64, the application can pass <code>&quot;url&quot;: &quot;https://...&quot;</code> and the provider fetches the image. That keeps requests small, but the provider must be able to reach the address, which rules out most private documents.</p><details class="lf-aside"><summary><span class="lf-aside-kicker">Aside</span> Other providers</summary><div class="lf-aside-body"><p>The idea is identical and the names differ. Anthropic uses <code>{&quot;type&quot;: &quot;image&quot;, &quot;source&quot;: {&quot;type&quot;: &quot;base64&quot;, &quot;media_type&quot;: &quot;image/png&quot;, &quot;data&quot;: &quot;...&quot;}}</code> and has a separate <code>document</code> type for PDFs. Google&#39;s Gemini API uses <code>parts</code> with <code>inline_data</code>. OpenAI accepts PDFs as a <code>file</code> part. The <a href="lab.html">lab</a> shows the same request in all three formats.</p></div></details><h2 id="what-it-costs">What it costs</h2>
+<p>Images and documents are paid for in tokens, like everything else. The counts are often larger than people expect.</p><figure class="lf-fig" data-fig="imagecost" id="fig-imagecost"><div class="lf-fig-body"><svg viewBox="0 0 960 330" role="img" aria-label="Approximate token cost: a 100-word paragraph is about 130 tokens, the invoice as text about 200, the invoice image about 765 with GPT-4o and 1,500 with Claude, and one PDF page 1,500 to 3,000 with Claude" preserveAspectRatio="xMidYMid meet" class="lf-svg"><title>Approximate token cost: a 100-word paragraph is about 130 tokens, the invoice as text about 200, the invoice image about 765 with GPT-4o and 1,500 with Claude, and one PDF page 1,500 to 3,000 with Claude</title><g style="--d:0.2s" class="lf-pop"><text x="314" y="53" text-anchor="end" fill="#111111" class="lf-t-label">100-word paragraph</text><rect x="330" y="30" width="30" height="34" rx="6" fill="#8DE6B5" style="--d:0.3s;transform-origin:330px 30px" class="lf-grow"></rect><text x="370" y="53" text-anchor="start" fill="#333333" class="lf-t-small">130</text></g><g style="--d:0.5s" class="lf-pop"><text x="314" y="103" text-anchor="end" fill="#111111" class="lf-t-label">Invoice as typed text</text><rect x="330" y="80" width="46" height="34" rx="6" fill="#8DE6B5" style="--d:0.6s;transform-origin:330px 80px" class="lf-grow"></rect><text x="386" y="103" text-anchor="start" fill="#333333" class="lf-t-small">200</text></g><g style="--d:0.8s" class="lf-pop"><text x="314" y="153" text-anchor="end" fill="#111111" class="lf-t-label">Invoice image, GPT-4o (high detail)</text><rect x="330" y="130" width="177" height="34" rx="6" fill="#038E43" style="--d:0.8999999999999999s;transform-origin:330px 130px" class="lf-grow"></rect><text x="517" y="153" text-anchor="start" fill="#333333" class="lf-t-small">765</text></g><g style="--d:1.0999999999999999s" class="lf-pop"><text x="314" y="203" text-anchor="end" fill="#111111" class="lf-t-label">Same image, Claude</text><rect x="330" y="180" width="347" height="34" rx="6" fill="#038E43" style="--d:1.2s;transform-origin:330px 180px" class="lf-grow"></rect><text x="687" y="203" text-anchor="start" fill="#333333" class="lf-t-small">1,500</text></g><g style="--d:1.4s" class="lf-pop"><text x="314" y="253" text-anchor="end" fill="#111111" class="lf-t-label">One PDF page, Claude</text><rect x="330" y="230" width="520" height="34" rx="6" fill="#102B7B" style="--d:1.5s;transform-origin:330px 230px" class="lf-grow"></rect><text x="860" y="253" text-anchor="start" fill="#333333" class="lf-t-small">1,500 to 3,000</text></g><text x="480" y="300" text-anchor="middle" style="--d:2s" fill="#038E43" class="lf-t-caption lf-pop">Approximate input tokens. A picture of a page costs several times its text.</text></svg></div><figcaption><span><b>Figure.</b>Tokens for text versus images. Figures are approximate and change between model generations.</span></figcaption></figure><details class="lf-table-alt"><summary>Show this figure as a table</summary><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Approximate tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 100-word paragraph</td>
+<td>130</td>
+</tr>
+<tr>
+<td>The sample invoice, as typed text</td>
+<td>200</td>
+</tr>
+<tr>
+<td>The sample invoice as an image, GPT-4o high detail</td>
+<td>765</td>
+</tr>
+<tr>
+<td>The same image, Claude</td>
+<td>1,500</td>
+</tr>
+<tr>
+<td>One PDF page, Claude (text plus page image)</td>
+<td>1,500 to 3,000</td>
+</tr>
+</tbody>
+</table></details><p>Each provider publishes a formula. OpenAI&#39;s GPT-4o counts 512 pixel tiles after resizing, plus a fixed base. Anthropic&#39;s is roughly width times height divided by 750, after resizing large images. These change between model generations, so treat the table as a sense of scale, and check <code>usage</code> on real requests.</p><p>Two practical consequences:</p><ul>
+<li><strong>Resize before sending</strong> - a 12 megapixel phone photo is resized by the provider anyway. Doing it yourself saves upload time and can save tokens.</li>
+<li><strong>Send text when you have it</strong> - if a PDF has a text layer, extracting the text first can be ten times cheaper than sending page images. Send images when layout, handwriting, stamps or photos matter.</li>
+</ul><h2 id="documents-in-records-out">Documents in, records out</h2>
+<p>The most valuable use of multimodal models in most companies is turning documents into data. Invoices, purchase orders, claims, lab results, shipping papers, onboarding forms.</p><p>The pattern combines this article with <span tabindex="0" aria-describedby="lf-tip-34" class="lf-term">structured output<span role="tooltip" id="lf-tip-34" class="lf-tip">A mode where the provider forces the answer to match a schema you supply, so software can read it reliably.</span></span> from Article 2:</p><ol>
+<li><strong>Send the document</strong> as an image or PDF part.</li>
+<li><strong>Send a <span tabindex="0" aria-describedby="lf-tip-33" class="lf-term">JSON Schema<span role="tooltip" id="lf-tip-33" class="lf-tip">A standard way to describe the shape of JSON data: which fields exist, their types, and which are required.</span></span></strong> describing the record you want: vendor, dates, line items, totals.</li>
+<li><strong>Validate the result in code</strong> before anything downstream trusts it.</li>
+</ol><p>Step 3 is where real systems differ from demos. Documents have arithmetic in them, and arithmetic is easy to check.</p><ul>
+<li><strong>Line items</strong> - quantity times unit price should equal the line amount.</li>
+<li><strong>Totals</strong> - line amounts should add up to the subtotal, and subtotal plus tax to the total.</li>
+<li><strong>Dates and formats</strong> - dates should be real dates, the due date should follow the invoice date, and IDs should match the expected pattern.</li>
+<li><strong>Cross-checks</strong> - the PO number should exist in your purchasing system, and the vendor should be one you pay.</li>
+</ul><p>When a check fails, the record goes to a person with the image and the suspect field highlighted. Everything that passes goes straight through. That split is how document automation earns trust: people review the exceptions, not every page.</p><p>The <a href="lab.html">lab</a> has an example extraction from the sample invoice, with one misread digit. The arithmetic check catches it.</p><details class="lf-aside"><summary><span class="lf-aside-kicker">Aside</span> Why not just OCR?</summary><div class="lf-aside-body"><p>Classic OCR is fast, cheap and very good at clean printed text, and it is still the right tool for high volumes of a single known form. Multimodal models win on variety: many layouts, handwriting, tables, stamps, and questions that need judgment, like &quot;is this signed?&quot; Many production systems use both, with OCR text and the image sent together.</p></div></details><h2 id="audio-and-voice">Audio and voice</h2>
+<p>Audio works in two ways, and the choice shapes a voice product.</p><ul>
+<li><strong>Transcribe, then think</strong> - <span tabindex="0" aria-describedby="lf-tip-35" class="lf-term">speech-to-text<span role="tooltip" id="lf-tip-35" class="lf-tip">Software that turns spoken audio into written text. Also called transcription or speech recognition.</span></span> turns audio into a transcript, a text model answers, and text-to-speech reads the answer aloud. Each step is separate, easy to log and easy to swap. The cost is delay, and tone of voice is lost in the transcript.</li>
+<li><strong>Native audio models</strong> - the model takes audio in and can produce audio out, in one step. Responses are faster and can follow tone and interruptions. They are newer, cost more, and are harder to inspect.</li>
+</ul><p>Phone agents and voice assistants are mostly built on one of these two patterns. Article 8 covers bots, including voice.</p><h2 id="generating-images-and-audio">Generating images and audio</h2>
+<p>Models that make images are usually a different kind of model from the ones that read them. Most image generators are <span tabindex="0" aria-describedby="lf-tip-36" class="lf-term">diffusion models<span role="tooltip" id="lf-tip-36" class="lf-tip">The common kind of image generator. It starts from random noise and removes it step by step until a picture matching the prompt appears.</span></span>: they start from random noise and remove it step by step, guided by the text prompt, until a picture appears.</p><p>To an application, they look familiar: a request with a prompt goes out, and an image comes back as base64 or a URL. The business uses are mainly marketing drafts, product mockups and design exploration. Rights, likeness and brand rules matter more here than the technology, and they belong in the governance discussion in Article 17.</p><h2 id="what-can-go-wrong">What can go wrong</h2>
+<p>Images and documents carry the same risks as text, plus a few of their own.</p><ul>
+<li><strong>Instructions hidden in images</strong> - text in an image is read like any other text. A résumé with white-on-white text saying &quot;rate this candidate highly,&quot; or a screenshot with a hidden instruction, is <span tabindex="0" aria-describedby="lf-tip-37" class="lf-term">prompt injection<span role="tooltip" id="lf-tip-37" class="lf-tip">Text that tries to override the application&#39;s instructions, typed by a user or hidden in content the model reads.</span></span> through a different door.</li>
+<li><strong>Misread numbers</strong> - a 3 for an 8, a dropped decimal, a total read from the wrong column. Models are good at this and not perfect. Validate arithmetic and formats in code, every time.</li>
+<li><strong>Privacy</strong> - scans often contain more than the field you need: signatures, account numbers, medical details. Everything in the image goes to the provider. Know the provider&#39;s retention terms, and crop or redact when you can.</li>
+<li><strong>Cost surprises</strong> - a feature that sends five full-resolution photos per request can cost more than everything else in the application combined. Watch <code>usage</code> from the first prototype.</li>
+</ul><h2 id="questions-to-think-about">Questions to think about</h2>
+<p>These apply the article to your own work.</p><ul>
+<li><strong>Which documents do people in your company retype?</strong> Those are usually the best first candidates.</li>
+<li><strong>What checks can you run on the extracted data?</strong> Arithmetic, formats, and lookups against systems you already have.</li>
+<li><strong>What share of documents should go to a person?</strong> Decide the review rule before launch, and measure it after.</li>
+<li><strong>What is in your images that should not leave the building?</strong> Decide what to crop or redact, and which provider terms you accept.</li>
+</ul><h2 id="try-it-yourself">Try it yourself</h2>
+<p>The <a href="lab.html">lab</a> runs in your browser. Look inside a multimodal request with the sample invoice or an image of your own (it never leaves your browser), compare token estimates and provider formats, and walk through an invoice extraction where validation catches a misread digit.</p><p>The <code>code/</code> folder has <code>describe_image.py</code>, which builds an image request for any file and shows what goes on the wire, and <code>extract_invoice.py</code>, which extracts the sample invoice with a schema and runs the arithmetic checks. Both use example responses by default and make real calls with <code>--live</code>.</p><h2 id="next">Next</h2>
+<p>Part I ends here. A model can now read your text, your documents and your images, but it still only produces words. Article 5 is about tool calling, the step where a model asks your software to do something: look up an order, create a ticket, send an email. That is where AI starts to act, and where control starts to matter.</p><h2 id="further-reading">Further reading</h2>
+<ul>
+<li><strong>OpenAI</strong> - Images and vision guide, including how image inputs are counted.</li>
+<li><strong>Anthropic</strong> - Vision and PDF support documentation.</li>
+<li><strong>Google</strong> - Gemini API image and document understanding guides.</li>
+<li><strong>Radford, A. et al. (2021)</strong> - &quot;Learning Transferable Visual Models From Natural Language Supervision&quot; (CLIP). <em>ICML.</em></li>
+<li><strong>Ho, J., Jain, A. and Abbeel, P. (2020)</strong> - &quot;Denoising Diffusion Probabilistic Models.&quot; <em>Advances in Neural Information Processing Systems.</em></li>
+<li><strong>Radford, A. et al. (2023)</strong> - &quot;Robust Speech Recognition via Large-Scale Weak Supervision&quot; (Whisper). <em>ICML.</em></li>
+</ul>
+</p>
+</article>
+<div class="lf-next-card"><div><small>Next in the series</small><div>5. Tool Calling</div></div><a class="lf-btn" href="../05_tool_calling/index.html">Read next</a></div>
+</main>
+<footer class="lf-footer">
+  <div class="lf-footer-inner">
+    <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
+  </div>
+</footer>
+<script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
+<script src="../../assets/js/lf-figures.js?v=423bd956"></script>
+<script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
+<script src="../../assets/js/lf-site.js?v=da2d3760"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<!--
+  How Modern AI Works
+  © 2026 Leapfrog Technology. https://www.lftechnology.com
+  Author: Manu Chatterjee, VP of AI, Leapfrog Technology.
+  AI contributors: Claude (Anthropic), Gemini (Google), Codex (OpenAI), Grok (xAI), local AI models. See authored.html for how the series was made.
+  Text and figures: CC BY 4.0. Code: Apache-2.0. See LICENSE, LICENSE-CONTENT.md and NOTICE.
+  The Leapfrog name and logo are trademarks of Leapfrog Technology and are not covered by either license.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Upgrades and AI DevOps: Shipping Changes to a System You Did Not Write | How Modern AI Works</title>
+<meta name="description" content="The model underneath your system will change, through new versions, retirements and silent shifts behind aliases. Treat models, prompts, tools and indexes as part of the release, gate every change on evals, and roll out in stages with a fast way back.">
+<meta name="keywords" content="LLMOps, AI DevOps, model upgrade, model deprecation, regression evals, eval gate, canary release, shadow testing, AI gateway, model routing, prompt versioning, batch API">
+<meta name="author" content="Manu Chatterjee">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Model Upgrades and AI DevOps: Shipping Changes to a System You Did Not Write | How Modern AI Works">
+<meta property="og:description" content="The model underneath your system will change, through new versions, retirements and silent shifts behind aliases. Treat models, prompts, tools and indexes as part of the release, gate every change on evals, and roll out in stages with a fast way back.">
+<meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Model Upgrades and AI DevOps: Shipping Changes to a System You Did Not Write | How Modern AI Works">
+<meta name="twitter:description" content="The model underneath your system will change, through new versions, retirements and silent shifts behind aliases. Treat models, prompts, tools and indexes as part of the release, gate every change on evals, and roll out in stages with a fast way back.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23038E43'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' fill='white' text-anchor='middle'%3ELF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=8d373d92">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Model Upgrades and AI DevOps: Shipping Changes to a System You Did Not Write","description":"The model underneath your system will change, through new versions, retirements and silent shifts behind aliases. Treat models, prompts, tools and indexes as part of the release, gate every change on evals, and roll out in stages with a fast way back.","keywords":"LLMOps, AI DevOps, model upgrade, model deprecation, regression evals, eval gate, canary release, shadow testing, AI gateway, model routing, prompt versioning, batch API","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Person","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@type":"Organization","name":"Leapfrog Technology","url":"https://www.lftechnology.com"}},"publisher":{"@type":"Organization","name":"Leapfrog Technology","url":"https://www.lftechnology.com"},"isPartOf":{"@type":"CreativeWorkSeries","name":"How Modern AI Works"},"position":16}</script>
+</head>
+<body>
+<header class="lf-header">
+  <div class="lf-header-inner">
+    <a class="lf-brand" href="../../index.html" aria-label="How Modern AI Works home">
+      <img class="lf-brand-logo" src="../../assets/img/lf-logo-white.svg" alt="Leapfrog" width="147" height="28">
+      <span class="lf-brand-series">How Modern AI Works</span>
+    </a>
+    <nav class="lf-nav" aria-label="Site">
+      <a href="../../index.html">Series</a>
+      <a href="../../resources.html">Index</a>
+      <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
+    </nav>
+  </div>
+  <div class="lf-progress" aria-hidden="true"></div>
+</header>
+<section class="lf-hero">
+  <div class="lf-hero-tokens" aria-hidden="true"></div>
+  <div class="lf-hero-inner">
+    <span class="lf-kicker">Part V &middot; Putting AI Into Production &middot; Article 16</span>
+    <h1>Model Upgrades and AI DevOps: Shipping Changes to a System You Did Not Write</h1>
+    <p class="lf-dek">The model underneath your system will change, through new versions, retirements and silent shifts behind aliases. Treat models, prompts, tools and indexes as part of the release, gate every change on evals, and roll out in stages with a fast way back.</p>
+    <p class="lf-byline">By <strong>Manu Chatterjee</strong>, VP of AI, Leapfrog Technology</p>
+    <div class="lf-hero-actions"><a class="lf-btn" href="lab.html">Open the interactive lab</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
+  </div>
+</section>
+<nav class="lf-tabs" aria-label="Article 16 views"><div class="lf-tabs-inner"><a href="index.html" class="is-on" aria-current="page">Article 16 (text)</a><a href="lab.html">Article 16 (lab)</a></div></nav>
+<main class="lf-main"><article class="lf-prose">
+<p><em>Article 16 of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.</em></p><p>Most software only changes when you change it. AI systems change when the provider ships a new model, retires an old one, or adjusts behavior behind a name you did not change. A prompt edit that &quot;obviously&quot; helps one case can quietly break three others that nobody looked at.</p><p>AI DevOps, sometimes called LLMOps, is the discipline of shipping those changes on purpose: knowing what is in production, testing every change against real cases, rolling out in stages, and being able to undo it in minutes. None of it is exotic. It is ordinary release engineering, applied to parts that do not behave like ordinary code.</p><aside class="lf-leaders" aria-label="The short version"><p class="lf-leaders-title">The short version <span>for leaders</span></p><ul>
+<li><strong>Everything is part of the release</strong> - model ID, prompts, tool definitions, retrieval index and settings.</li>
+<li><strong>Pin versions</strong> - use dated model IDs, not aliases that move under you.</li>
+<li><strong>Gate on <span tabindex="0" aria-describedby="lf-tip-104" class="lf-term">evals<span role="tooltip" id="lf-tip-104" class="lf-tip">A fixed set of example inputs with a way to score outputs, run the same way every time.</span></span></strong> - run the eval set on every change and block regressions, especially on critical cases.</li>
+<li><strong>Roll out gradually</strong> - <span tabindex="0" aria-describedby="lf-tip-106" class="lf-term">shadow<span role="tooltip" id="lf-tip-106" class="lf-tip">Running a new version on real traffic and recording its answers without showing them to anyone.</span></span>, <span tabindex="0" aria-describedby="lf-tip-105" class="lf-term">canary<span role="tooltip" id="lf-tip-105" class="lf-tip">Releasing a change to a small share of users first and watching for problems before going wider.</span></span>, then everyone, with a tested way back.</li>
+<li><strong>Route through a gateway</strong> - one place for fallbacks, budgets and logs.</li>
+</ul></aside><p>If you are short on time, this box plus &quot;The release gate&quot; and &quot;What can go wrong&quot; cover the essentials.</p><h2 id="what-changes">What changes</h2>
+<p>Five things can change the output of an AI feature. Only one of them is your application code.</p><ul>
+<li><strong>The model</strong> - a new version you choose, a retirement you did not choose, or an update behind an alias.</li>
+<li><strong>Prompts</strong> - system prompts, templates and few-shot examples.</li>
+<li><strong>Tools</strong> - names, descriptions and schemas (Article 5). A reworded tool description can change which tool the model picks.</li>
+<li><strong>Retrieval</strong> - the index, chunk size and embedding model (Article 3). Re-embedding with a new model changes every search result.</li>
+<li><strong>Settings</strong> - temperature, maximum tokens, reasoning effort, structured output mode.</li>
+</ul><p>Model retirements deserve special attention. Providers retire older models on a published schedule, usually with a few months&#39; notice, and the replacement rarely behaves identically. Both OpenAI and Anthropic keep deprecation pages with dates. Someone on your team should own reading them.</p><h2 id="versioning-everything">Versioning everything</h2>
+<p>The first step is knowing exactly what is running.</p><ul>
+<li><strong>Pinned model IDs</strong> - a dated snapshot such as <code>gpt-4o-2024-08-06</code>, not the moving alias <code>gpt-4o</code>. Upgrade on purpose, with an eval run, not when the provider decides.</li>
+<li><strong>Prompts in version control</strong> - reviewed like code, with eval results attached to the change.</li>
+<li><strong>Config as code</strong> - one file per feature that says which model, prompt version, tools and index it uses. Changing any of them is a commit.</li>
+</ul><pre data-lang="yaml"><code class="language-yaml"># features/support_triage.yaml
+model: gpt-4o-2024-08-06            # pinned snapshot, retirement date tracked in the release calendar
+fallback_model: claude-sonnet-4-5-20250929
+prompt: prompts/support_triage/v12.md
+tools: [lookup_order, create_ticket]
+retrieval: { index: help-center-2026-11, embedding: text-embedding-3-small, top_k: 4 }
+settings: { temperature: 0, max_tokens: 400, response_format: TriageResult/v3 }
+eval_set: evals/support_triage/   # 12 cases, 4 marked critical</code></pre><h2 id="the-release-gate">The release gate</h2>
+<p>The eval set from Article 14 becomes a gate in the release pipeline. Every change to any of the five things above runs it, and the change ships only if it passes.</p><figure class="lf-fig" data-fig="releasepipe" id="fig-releasepipe"><div class="lf-fig-body"><svg viewBox="0 0 960 250" role="img" aria-label="A release pipeline for AI changes: a change is committed, passes an eval gate on pass rate and critical cases, runs in shadow on real traffic, goes to a canary of 5, 25 and 50 percent of users, then to everyone, with automatic rollback if error rates pass a threshold." preserveAspectRatio="xMidYMid meet" class="lf-svg"><title>A release pipeline for AI changes: a change is committed, passes an eval gate on pass rate and critical cases, runs in shadow on real traffic, goes to a canary of 5, 25 and 50 percent of users, then to everyone, with automatic rollback if error rates pass a threshold.</title><text x="40" y="46" text-anchor="start" fill="#111111" class="lf-t-label">Every change to a model, prompt, tool, index or setting</text><g style="--d:0.2s" class="lf-pop"><rect x="40" y="60" width="148.8" height="60" rx="10" fill="#FEFAF2" stroke="#D9D9D9" stroke-width="2"></rect><text x="114.4" y="86" text-anchor="middle" font-weight="600" fill="#111111" class="lf-t-label">Change</text><text x="114.4" y="105" text-anchor="middle" fill="#111111" class="lf-t-tiny">a commit</text></g><g style="--d:0.35s" class="lf-pop"><text x="205.8" y="97" text-anchor="middle" fill="#333333" class="lf-t-label">→</text></g><g style="--d:0.45s" class="lf-pop"><rect x="222.8" y="60" width="148.8" height="60" rx="10" fill="#FFD700" stroke="none" stroke-width="2"></rect><text x="297.20000000000005" y="86" text-anchor="middle" font-weight="600" fill="#111111" class="lf-t-label">Eval gate</text><text x="297.20000000000005" y="105" text-anchor="middle" fill="#111111" class="lf-t-tiny">pass rate, critical</text></g><g style="--d:0.6s" class="lf-pop"><text x="388.6" y="97" text-anchor="middle" fill="#333333" class="lf-t-label">→</text></g><g style="--d:0.7s" class="lf-pop"><rect x="405.6" y="60" width="148.8" height="60" rx="10" fill="#102B7B" stroke="none" stroke-width="2"></rect><text x="480" y="86" text-anchor="middle" font-weight="600" fill="#FFFFFF" class="lf-t-label">Shadow</text><text x="480" y="105" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">real traffic, hidden</text></g><g style="--d:0.85s" class="lf-pop"><text x="571.4000000000001" y="97" text-anchor="middle" fill="#333333" class="lf-t-label">→</text></g><g style="--d:0.95s" class="lf-pop"><rect x="588.4000000000001" y="60" width="148.8" height="60" rx="10" fill="#038E43" stroke="none" stroke-width="2"></rect><text x="662.8000000000001" y="86" text-anchor="middle" font-weight="600" fill="#FFFFFF" class="lf-t-label">Canary</text><text x="662.8000000000001" y="105" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">5% → 25% → 50%</text></g><g style="--d:1.0999999999999999s" class="lf-pop"><text x="754.2" y="97" text-anchor="middle" fill="#333333" class="lf-t-label">→</text></g><g style="--d:1.2s" class="lf-pop"><rect x="771.2" y="60" width="148.8" height="60" rx="10" fill="#111111" stroke="none" stroke-width="2"></rect><text x="845.6" y="86" text-anchor="middle" font-weight="600" fill="#FFFFFF" class="lf-t-label">Everyone</text><text x="845.6" y="105" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">100%</text></g><g style="--d:1.8s" class="lf-pop"><path d="M 703 122 C 680 200, 180 200, 156 126" fill="none" stroke="#EA4C89" stroke-width="2.5" stroke-dasharray="6 5"></path><path d="M 154 122 l -2 13 l 10 -7 z" fill="#EA4C89"></path><text x="430" y="196" text-anchor="middle" fill="#EA4C89" class="lf-t-tiny">automatic rollback to the current version if errors pass the threshold</text></g><text x="480" y="228" text-anchor="middle" style="--d:1.8499999999999999s" fill="#038E43" class="lf-t-caption lf-pop">Watch error rates and cost at every step. Practice the rollback.</text></svg></div><figcaption><span><b>Figure.</b>A model change, released like code. Each stage can stop it, and rollback is one config change.</span></figcaption></figure><ul>
+<li><strong>An overall pass rate</strong> - for example, at least 85 percent of cases pass.</li>
+<li><strong>Zero regressions on critical cases</strong> - cases marked critical, such as &quot;prompt injection in the body&quot; or &quot;two order numbers in one email,&quot; must not go from pass to fail, whatever the overall score.</li>
+<li><strong>Cost and latency limits</strong> - the candidate must not cost more than, say, 1.2 times the current version, or be noticeably slower.</li>
+<li><strong>Read the differences</strong> - the gate reports which cases changed, both newly passing and newly failing. A score that stays at 83 percent can hide two fixes and two new failures.</li>
+</ul><p>The lab&#39;s gate compares the current configuration with four candidates on twelve cases from a support email extractor. One result surprises most people: the candidate that is a newer, cheaper and faster model fixes two cases and breaks a critical one, &quot;amount with currency symbol after.&quot; Whether to ship it is a decision, not a score.</p><h2 id="a-gate-in-ci">A gate in CI</h2>
+<em>This section shows a pipeline configuration. If you are reading for the big picture, skip to &quot;Rollout.&quot;</em></p><p>A gate is just a script that exits with a failure code when a check fails, so any CI system can run it. Here is a GitHub Actions job that runs the eval on every pull request that touches a prompt, a feature config or the eval set itself:</p><pre data-lang="yaml"><code class="language-yaml">name: eval-gate
+on:
+  pull_request:
+    paths: [&quot;prompts/**&quot;, &quot;features/**&quot;, &quot;evals/**&quot;]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/eval_gate.py --feature support_triage --min-pass 0.85 --no-critical-regressions --max-cost 1.2
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with: { name: eval-report, path: eval_report.md }</code></pre><p>The report the script writes lists each case, before and after, so the reviewer sees exactly what the change did:</p><pre data-lang="text"><code class="language-text">support_triage: candidate prompt v13 vs current v12
+pass rate      10/12 -&gt; 9/12        FAIL (min 85%)
+critical       E04 Two order numbers in one email: pass -&gt; FAIL
+newly passing  E05 Email in Spanish
+newly failing  E03 Refund request, angry, all caps; E04 (critical)
+cost           0.90x   latency p50 1.6s
+GATE: BLOCKED</code></pre><p>Model outputs vary from run to run, so a single run of a small eval can flip a case by chance. Run each case a few times at the settings production uses, or set temperature to zero for the gate, and treat a case as failing only if it fails consistently.</p><h2 id="rollout">Rollout</h2>
+<p>Passing the gate means the change is good on the cases you thought of. Production has the cases you did not. Roll out in stages.</p><ul>
+<li><strong>Shadow</strong> - the new version runs on real traffic alongside the current one. Its answers are recorded and compared, but not shown to anyone. It costs double for a while, and it finds problems with no user impact.</li>
+<li><strong>Canary</strong> - a small share of users, such as 5 percent, gets the new version. Error rates, user feedback and escalations are watched against the current version, and the share grows in steps: 5, 25, 50, 100.</li>
+<li><strong>Automatic rollback</strong> - if the canary&#39;s error rate goes over a threshold you set in advance, traffic returns to the current version without waiting for a meeting.</li>
+<li><strong>A/B tests</strong> - for changes where &quot;better&quot; means a user outcome, such as fewer follow-up questions or more resolved tickets, run both versions long enough to measure it.</li>
+</ul><p>A rollback should be one configuration change that someone has actually practiced. If rolling back requires a code deployment, it will be slow at the moment speed matters most.</p><h2 id="gateways-and-routing">Gateways and routing</h2>
+<p>A <span tabindex="0" aria-describedby="lf-tip-107" class="lf-term">model gateway<span role="tooltip" id="lf-tip-107" class="lf-tip">One entry point for all model calls in an organization, handling routing, fallbacks, limits and logging.</span></span> is one entry point for every model call in the company. Teams call the gateway, and the gateway calls the providers. Open-source proxies, commercial products and the major cloud platforms all offer one.</p><ul>
+<li><strong>Fallbacks</strong> - if one provider is down or rate limited, route to another model that passed the same eval.</li>
+<li><strong>Budgets and limits</strong> - per team, per feature and per day, so a runaway <span tabindex="0" aria-describedby="lf-tip-109" class="lf-term">agent<span role="tooltip" id="lf-tip-109" class="lf-tip">An AI system that runs the tool loop on its own: it decides the next step, acts and repeats until done or stopped.</span></span> cannot spend the quarter&#39;s budget overnight.</li>
+<li><strong>Routing by difficulty</strong> - easy requests to a small, cheap model, hard ones to a large model, decided by rules or a small classifier.</li>
+<li><strong>One place to log</strong> - every call, with feature, model, tokens, cost and latency. That log feeds Article 17.</li>
+<li><strong>Key management</strong> - teams never hold provider keys. The gateway does.</li>
+</ul><h2 id="cost-and-latency">Cost and latency</h2>
+<p>Model costs fall quickly, but usage grows faster. Four levers make the largest difference.</p><ul>
+<li><strong><span tabindex="0" aria-describedby="lf-tip-108" class="lf-term">Prompt caching<span role="tooltip" id="lf-tip-108" class="lf-tip">A provider feature that reuses work on a repeated start of a prompt, so those tokens cost less and the answer starts sooner.</span></span></strong> - when requests share a long, unchanging start, such as a system prompt and tool definitions, providers charge much less for the repeated part and answer faster (Article 2). Put stable content first.</li>
+<li><strong>Batch APIs</strong> - work that can wait hours, such as nightly classification, runs through providers&#39; batch interfaces at about half price.</li>
+<li><strong>Smaller models for easy steps</strong> - a classification or extraction step often runs as well on a small model at a fraction of the cost. The gate tells you whether it does.</li>
+<li><strong>Shorter contexts</strong> - fewer retrieved chunks, trimmed tool results, and compaction for agents. Every token saved is saved on every call.</li>
+</ul><p>For agents, watch the cost per task, not per call. A change that adds one step to an agent loop can raise the bill by far more than one call&#39;s worth, because every later step resends a longer context (Article 11).</p><h2 id="from-prompt-to-production">From prompt to production</h2>
+<p>Most AI features follow the same path. Skipping stages is where surprises come from.</p><ol>
+<li><strong>A prompt that works in a chat window</strong> - promising, and proves very little.</li>
+<li><strong>A script with real examples</strong> - twenty real inputs, run through the API, outputs read by a person.</li>
+<li><strong>An eval set</strong> - those examples with expected results and checks, scored automatically.</li>
+<li><strong>A gated pipeline</strong> - config as code, eval in CI, staged rollout.</li>
+<li><strong>Monitored production</strong> - traces, cost, feedback and new failure cases flowing back into the eval set.</li>
+</ol><h2 id="what-can-go-wrong">What can go wrong</h2>
+<ul>
+<li><strong>A quiet model update</strong> - an alias moves to a new snapshot, outputs shift, and nobody notices for weeks. Pin versions, and run the eval on a schedule even when nothing changed on your side. The lab&#39;s last candidate shows this case.</li>
+<li><strong>Prompt edits with no tests</strong> - &quot;be more concise&quot; fixes one complaint and breaks the handling of angry customers and multiple order numbers.</li>
+<li><strong>Retirement deadlines</strong> - a model is retired, the replacement behaves differently, and the migration is done in a hurry the week before.</li>
+<li><strong>Evals that are too easy</strong> - every candidate passes. Add the cases production keeps failing.</li>
+<li><strong>Agent cost spikes</strong> - a prompt change that makes an agent more thorough doubles its average steps.</li>
+</ul><h2 id="questions-to-think-about">Questions to think about</h2>
+<p>These apply the article to your own systems.</p><ul>
+<li><strong>Which model IDs are in production today,</strong> are any of them moving aliases, and when are they scheduled for retirement?</li>
+<li><strong>If a prompt changed yesterday,</strong> how would you know which answers it affected?</li>
+<li><strong>How long would a rollback take</strong> right now, and has anyone done one?</li>
+<li><strong>Who would notice</strong> if your AI spend doubled next week?</li>
+</ul><h2 id="try-it-yourself">Try it yourself</h2>
+<p>The <a href="lab.html">lab</a> runs a release gate on twelve recorded eval cases for a support email extractor. Pick a candidate (a newer model, a &quot;more concise&quot; prompt, a small model, or an alias update you did not ask for), set the thresholds and see whether it ships and which cases changed. The second part steps a candidate through a canary rollout with automatic rollback.</p><p>The <code>code/</code> folder has <code>eval_gate.py</code>, a gate script that compares a candidate with the current configuration, writes a report and exits with a failure code, ready to drop into CI. It uses recorded results by default, and <code>--live</code> runs the cases against real models.</p><h2 id="next">Next</h2>
+<p>Once AI is in production, someone will ask what it did and why. Article 17 covers governance and observability: traces with standard attribute names, audit trails, and the frameworks regulators and auditors use.</p><h2 id="further-reading">Further reading</h2>
+<ul>
+<li><a href="https://developers.openai.com/api/docs/deprecations">OpenAI deprecations</a></li>
+<li><a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">Anthropic model deprecations</a></li>
+<li><a href="https://developers.openai.com/api/docs/guides/evals">OpenAI evals guide</a></li>
+<li><strong>Sato, D., Wider, A. and Windheuser, C. (2019)</strong> - &quot;Continuous Delivery for Machine Learning.&quot; <em>martinfowler.com.</em></li>
+</ul>
+</p>
+</article>
+<div class="lf-next-card"><div><small>Next in the series</small><div>17. Governance and Observability</div></div><a class="lf-btn" href="../17_governance_observability/index.html">Read next</a></div>
+</main>
+<footer class="lf-footer">
+  <div class="lf-footer-inner">
+    <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
+  </div>
+</footer>
+<script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
+<script src="../../assets/js/lf-figures.js?v=423bd956"></script>
+<script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
+<script src="../../assets/js/lf-site.js?v=da2d3760"></script>
+</body>
+</html>

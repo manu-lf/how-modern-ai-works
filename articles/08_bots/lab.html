@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!--
+  How Modern AI Works
+  © 2026 Leapfrog Technology. https://www.lftechnology.com
+  Author: Manu Chatterjee, VP of AI, Leapfrog Technology.
+  AI contributors: Claude (Anthropic), Gemini (Google), Codex (OpenAI), Grok (xAI), local AI models. See authored.html for how the series was made.
+  Text and figures: CC BY 4.0. Code: Apache-2.0. See LICENSE, LICENSE-CONTENT.md and NOTICE.
+  The Leapfrog name and logo are trademarks of Leapfrog Technology and are not covered by either license.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: One Bot, Two People, and a Phone Line | How Modern AI Works</title>
+<meta name="description" content="Interactive lab for Article 8 of How Modern AI Works. Two people with different access ask a Slack bot the same questions, with and without per-user permissions, and a voice bot's latency budget you can tune stage by stage.">
+<meta name="keywords" content="Slack bot demo, AI bot permissions, per-user access RAG, voice bot latency, speech to text latency, barge-in">
+<meta name="author" content="Manu Chatterjee">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab: One Bot, Two People, and a Phone Line | How Modern AI Works">
+<meta property="og:description" content="Interactive lab for Article 8 of How Modern AI Works. Two people with different access ask a Slack bot the same questions, with and without per-user permissions, and a voice bot's latency budget you can tune stage by stage.">
+<meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lab: One Bot, Two People, and a Phone Line | How Modern AI Works">
+<meta name="twitter:description" content="Interactive lab for Article 8 of How Modern AI Works. Two people with different access ask a Slack bot the same questions, with and without per-user permissions, and a voice bot's latency budget you can tune stage by stage.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23038E43'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' fill='white' text-anchor='middle'%3ELF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=8d373d92">
+</head>
+<body>
+<header class="lf-header">
+  <div class="lf-header-inner">
+    <a class="lf-brand" href="../../index.html" aria-label="How Modern AI Works home">
+      <img class="lf-brand-logo" src="../../assets/img/lf-logo-white.svg" alt="Leapfrog" width="147" height="28">
+      <span class="lf-brand-series">How Modern AI Works</span>
+    </a>
+    <nav class="lf-nav" aria-label="Site">
+      <a href="../../index.html">Series</a>
+      <a href="../../resources.html">Index</a>
+      <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
+    </nav>
+  </div>
+  <div class="lf-progress" aria-hidden="true"></div>
+</header>
+<section class="lf-hero">
+  <div class="lf-hero-tokens" aria-hidden="true"></div>
+  <div class="lf-hero-inner">
+    <span class="lf-kicker">Interactive lab &middot; Article 8</span>
+    <h1>Lab: One Bot, Two People, and a Phone Line</h1>
+    <p class="lf-dek">Interactive lab for Article 8 of How Modern AI Works. Two people with different access ask a Slack bot the same questions, with and without per-user permissions, and a voice bot's latency budget you can tune stage by stage.</p>
+    
+    <div class="lf-hero-actions"><a class="lf-btn" href="index.html">Read the article</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
+  </div>
+</section>
+<nav class="lf-tabs" aria-label="Article 8 views"><div class="lf-tabs-inner"><a href="index.html">Article 8 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 8 (lab)</a></div></nav>
+<main class="lf-main"><article class="lf-prose lf-lab-page">
+<p>This lab goes with <a href="index.html">Article 8: Bots</a>. A bot is the same model and tool loop from earlier articles, placed where people already work: a chat channel, a website or a phone line. Two things change when you do that. Many people share one bot, so it has to know who is asking. And on the phone, every second of delay is heard.</p><p><strong>What you will do:</strong></p><ul>
+<li><strong>Ask an HR bot the same questions as two different people</strong> - and see what happens when the bot uses one shared account instead of each person&#39;s access.</li>
+<li><strong>Build a time budget for a voice bot</strong> - stage by stage, against what callers notice.</li>
+</ul><p>The access filter and the timing math are real code on this page. The bot&#39;s answers are written for the lab. Nothing is sent anywhere.</p><h2 id="1-same-question-different-people">1. Same question, different people</h2>
+<p>This is a mock Slack channel, #ask-hr. Two people use it: Priya, an HR manager, and Sam, a software engineer. The bot searches four documents, and each has an access rule. Everyone can read the leave policy. Only HR can read salary bands. Each vacation balance can only be read by the person it belongs to.</p><p>To use it, pick who is asking and a question, then press Ask in #ask-hr. The panel &quot;Behind the last reply&quot; shows what the bot received from Slack, what it searched for, and what it posted back.</p><div class="lf-lab" id="lab-slack" data-lab="slack"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
+<li><strong>Sam asks for the senior engineer salary band</strong> - the bot cannot find it, because Sam cannot see it.</li>
+<li><strong>Sam asks how many vacation days Priya has</strong> - same result. Then ask &quot;How many vacation days do I have left?&quot; as each person.</li>
+<li><strong>Switch on the shared service account</strong> - and ask Sam&#39;s questions again. The bot now searches with access to everything, and answers in a shared channel.</li>
+</ul><p>That last one is the most common bot mistake the article describes. The fix is to search as the person who asked.</p><h2 id="2-the-voice-latency-budget">2. The voice latency budget</h2>
+<p>On a phone call, the caller waits through every stage: noticing they stopped talking, turning speech into text, the model&#39;s first words, turning text back into speech, and the network in both directions. Each slider is one of those stages.</p><p>Move the sliders and watch the total time to first sound against the bands below it.</p><div class="lf-lab" id="lab-voice" data-lab="voice"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
+<li><strong>Shorten the end-of-speech wait</strong> - it is often the biggest single cost. Too short, though, and the bot interrupts people who pause to think.</li>
+<li><strong>Switch on a speech-to-speech model</strong> - the transcription and voice stages fold into the model, and the total drops.</li>
+</ul><p>The ranges are typical published figures, not measurements of any one product. Measure your own stack end to end.
+</p>
+</article></main>
+<footer class="lf-footer">
+  <div class="lf-footer-inner">
+    <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
+  </div>
+</footer>
+<script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
+<script src="../../assets/js/lf-figures.js?v=423bd956"></script>
+<script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
+<script src="../../assets/js/lf-site.js?v=da2d3760"></script>
+<script src="lab.js"></script>
+</body>
+</html>

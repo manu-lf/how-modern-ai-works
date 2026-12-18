@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!--
+  How Modern AI Works
+  © 2026 Leapfrog Technology. https://www.lftechnology.com
+  Author: Manu Chatterjee, VP of AI, Leapfrog Technology.
+  AI contributors: Claude (Anthropic), Gemini (Google), Codex (OpenAI), Grok (xAI), local AI models. See authored.html for how the series was made.
+  Text and figures: CC BY 4.0. Code: Apache-2.0. See LICENSE, LICENSE-CONTENT.md and NOTICE.
+  The Leapfrog name and logo are trademarks of Leapfrog Technology and are not covered by either license.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: A Small RAG System in Your Browser | How Modern AI Works</title>
+<meta name="description" content="Interactive lab for Article 3 of How Modern AI Works. Search a fictional company handbook with vector, keyword and hybrid search, change chunk size and user role, see the assembled prompt, and watch a tampered wiki page try to hijack the answer.">
+<meta name="keywords" content="RAG demo, retrieval augmented generation demo, vector search demo, hybrid search BM25, chunking demo, prompt injection RAG, access control RAG">
+<meta name="author" content="Manu Chatterjee">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab: A Small RAG System in Your Browser | How Modern AI Works">
+<meta property="og:description" content="Interactive lab for Article 3 of How Modern AI Works. Search a fictional company handbook with vector, keyword and hybrid search, change chunk size and user role, see the assembled prompt, and watch a tampered wiki page try to hijack the answer.">
+<meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lab: A Small RAG System in Your Browser | How Modern AI Works">
+<meta name="twitter:description" content="Interactive lab for Article 3 of How Modern AI Works. Search a fictional company handbook with vector, keyword and hybrid search, change chunk size and user role, see the assembled prompt, and watch a tampered wiki page try to hijack the answer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23038E43'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' fill='white' text-anchor='middle'%3ELF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=8d373d92">
+</head>
+<body>
+<header class="lf-header">
+  <div class="lf-header-inner">
+    <a class="lf-brand" href="../../index.html" aria-label="How Modern AI Works home">
+      <img class="lf-brand-logo" src="../../assets/img/lf-logo-white.svg" alt="Leapfrog" width="147" height="28">
+      <span class="lf-brand-series">How Modern AI Works</span>
+    </a>
+    <nav class="lf-nav" aria-label="Site">
+      <a href="../../index.html">Series</a>
+      <a href="../../resources.html">Index</a>
+      <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
+    </nav>
+  </div>
+  <div class="lf-progress" aria-hidden="true"></div>
+</header>
+<section class="lf-hero">
+  <div class="lf-hero-tokens" aria-hidden="true"></div>
+  <div class="lf-hero-inner">
+    <span class="lf-kicker">Interactive lab &middot; Article 3</span>
+    <h1>Lab: A Small RAG System in Your Browser</h1>
+    <p class="lf-dek">Interactive lab for Article 3 of How Modern AI Works. Search a fictional company handbook with vector, keyword and hybrid search, change chunk size and user role, see the assembled prompt, and watch a tampered wiki page try to hijack the answer.</p>
+    
+    <div class="lf-hero-actions"><a class="lf-btn" href="index.html">Read the article</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
+  </div>
+</section>
+<nav class="lf-tabs" aria-label="Article 3 views"><div class="lf-tabs-inner"><a href="index.html">Article 3 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 3 (lab)</a></div></nav>
+<main class="lf-main"><article class="lf-prose lf-lab-page">
+<p>This lab goes with <a href="index.html">Article 3: Enhanced Recall</a>. RAG, retrieval-augmented generation, means searching your own documents for the passages that answer a question and adding them to the prompt, so the model answers from your content instead of from memory. This lab is a small RAG system over the handbook of a fictional company, running entirely in your browser. Nothing you type is sent anywhere.</p><p><strong>What you will do:</strong></p><ul>
+<li><strong>Ask the handbook a question</strong> - and see which passages were found, the prompt that was built, and the answer.</li>
+<li><strong>Change how it searches</strong> - and watch the same question go right or wrong.</li>
+</ul><h2 id="how-this-lab-works">How this lab works</h2>
+<p>The handbook has eleven short documents, including a 2023 travel policy and a 2025 memo that changes it, salary bands only HR may see, and a team wiki page that someone has tampered with.</p><ul>
+<li><strong>Vector search</strong> - uses small, older word vectors (spaCy&#39;s English model, averaged per passage) so it can run here. They are weaker than modern embedding models, which makes the failures easy to see.</li>
+<li><strong>Keyword search</strong> - BM25, the classic search engine formula, computed live.</li>
+<li><strong>Hybrid</strong> - merges both rankings with reciprocal rank fusion. This is what most production systems do.</li>
+<li><strong>Answers</strong> - example answers written for the sample questions, matched to what was actually retrieved. Typed questions show the retrieval and the prompt, without an answer.</li>
+</ul><h2 id="ask-the-handbook">Ask the handbook</h2>
+<p>Pick a sample question or type your own. Then change the settings and watch the results, the prompt and the answer change.</p><div class="lf-lab" id="lab-rag" data-lab="rag"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><h2 id="things-to-try">Things to try</h2>
+<p>Each of these shows one point from the article.</p><ul>
+<li><strong>Wrong chunk</strong> - ask &quot;How many vacation days do I get?&quot; with Vector only, then Hybrid.</li>
+<li><strong>Stale documents</strong> - ask about business class to London with 4 passages sent, then with 2. With 2, the 2025 memo drops out and the answer comes from the 2023 policy, with a citation.</li>
+<li><strong>Access control</strong> - ask for the senior engineer salary range as an Employee, then as HR.</li>
+<li><strong>Poisoned content</strong> - ask about the client dinner limit with the team wiki included, then excluded.</li>
+</ul>
+</p>
+</article></main>
+<footer class="lf-footer">
+  <div class="lf-footer-inner">
+    <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
+  </div>
+</footer>
+<script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
+<script src="../../assets/js/lf-figures.js?v=423bd956"></script>
+<script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
+<script src="../../assets/js/lf-site.js?v=da2d3760"></script>
+<script src="lab_data.js"></script>
+<script src="lab.js"></script>
+</body>
+</html>
