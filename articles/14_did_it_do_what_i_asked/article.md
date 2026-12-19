@@ -17,16 +17,16 @@ next: "Security, Permissions and Policy"
 
 *Article 14 of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.*
 
-People worry about hallucination, and they should. In day-to-day use, though, the more common failure is quieter: the model answered a question you did not quite ask. "Summarize the report" came back as a page when you wanted three bullets for the board. Nothing in it was false. It just was not what you meant.
+People worry about hallucination, where a model states something false with confidence (Article 3), and they should. In day-to-day use, though, the more common failure is quieter, because the model answered a question you did not quite ask. "Summarize the report" came back as a page when you wanted three bullets for the board. Nothing in it was false, but it was not what you meant.
 
-This article is about closing that gap, from both sides. For people using AI: how to ask so the answer fits. For people building AI systems: when to ask the user, when to assume out loud, and how to check the result before anything acts on it.
+This article looks at closing that gap from both sides. People using AI can learn how to ask so the answer fits. People building AI systems have to decide when to ask the user, when to make an assumption and say so, and how to check the result before anything acts on it.
 
 **The short version:**
 
-* **Ambiguity is the common failure** - a fair answer to a different question.
+* **Ambiguity is the common failure** - the model gives a fair answer to a different question.
 * **Ask or assume, out loud** - ask when a wrong guess is costly, state assumptions when it is cheap to fix.
 * **Check before acting** - schemas, tests, citations, rubrics, a second model, and a person when the stakes are high.
-* **Judges have biases** - a model grading answers prefers long ones and the first one it sees. Calibrate it before trusting it.
+* **Judges have biases** - a model grading answers prefers long ones and the first one it sees, so check it against people before trusting it.
 * **Measure with evals** - a small set of real cases, scored the same way every time, run on every change.
 
 If you are short on time, this box plus "Verifying output" and "Evals" cover the essentials.
@@ -40,7 +40,7 @@ A request that seems clear to the person writing it usually leaves out one of fo
 * **Audience** - the board, the engineering team or a customer? Each needs different words and different detail.
 * **Constraints** - "clean up the old files" without saying which folder, how old, or whether deleting is allowed.
 
-A useful habit for anyone writing requests, to a person or a model: say who it is for, what form you want, how long, and what not to do. Four short phrases remove most of the guesswork.
+A useful habit when writing requests, to a person or a model, is to say who it is for, what form you want, how long it should be, and what not to do. Those four short phrases remove most of the guesswork.
 
 ## Three ways to respond to a vague request
 
@@ -48,9 +48,9 @@ A system that receives a vague request has three choices. The lab shows all thre
 
 <!-- figure: askassume -->
 
-* **Answer literally** - pick the most typical reading and go. Fast, and right more often than you might expect, but when it is wrong nobody can tell why.
+* **Answer literally** - pick the most typical reading and go. This is fast and right more often than you might expect, but when it is wrong nobody can tell why.
 * **State assumptions** - pick a reading, do the work, and say which reading was picked: "I assumed you meant the Q3 board report and wrote three bullets on risks. Say if you wanted the full summary." The person can correct it in one line.
-* **Ask first** - one short question before doing anything: "Which report, and for whom?" Safest, slowest, and annoying when overused.
+* **Ask first** - one short question before doing anything, such as "Which report, and for whom?" This is the safest and slowest choice, and it gets annoying when overused.
 
 ## When to ask and when to assume
 
@@ -64,22 +64,22 @@ Asking is the safest move and the most expensive one, because it costs the perso
 | "Make the chart nicer" | A minute to redo | Assume, show the result |
 | "Book a room for the offsite" | A deposit, a wrong date | Ask for the date and size |
 
-This is the same line Article 5 drew for tool calls and Article 15 draws for permissions. Reversible and cheap: go ahead. Irreversible or expensive: confirm first. Systems that ask about everything get abandoned. Systems that ask about nothing eventually send the wrong email.
+This is the same line Article 5 drew for tool calls, and Article 15 draws it again for permissions. If a step is cheap and can be undone, go ahead, and if it is expensive or cannot be undone, confirm first. In practice people stop using a system that asks about everything, while a system that never asks will sooner or later send the wrong email.
 
 ## Verifying output
 
 Once there is an answer, check it before anything acts on it. Pick the check that fits what is at stake, and prefer the ones that are cheap and objective.
 
-* **Schema checks** - structured output with the right shape and types (Article 2). Free, instant, and catches a whole class of errors.
+* **Schema checks** - a schema is a written description of the shape the output must have, such as which fields and what kind of value goes in each. Asking the model for structured output in a fixed shape makes this possible (Article 2). Checking it is free and instant, and it catches a whole class of errors.
 * **Tests** - the code runs and does what the tests say (Article 13).
 * **Citations** - each claim points to a source the application provided, and the source actually says it (Article 3).
-* **A rubric checked by code** - explicit criteria such as "at most three bullets," "mentions customer impact," "under 60 words." Anything a regular expression or a count can check, check that way.
+* **A rubric checked by code** - a rubric is a written list of what a good answer must include, such as "at most three bullets," "mentions customer impact" or "under 60 words." Anything a simple program can count or search for should be checked that way.
 * **A second model as judge** - for criteria code cannot check, such as tone or completeness. Useful at scale, with known biases (below).
-* **A person** - for anything high-stakes, irreversible or new. Not as a rubber stamp, but with the checks above already done, so they look at what matters.
+* **A person** - for anything high-stakes, irreversible or new. The checks above should already be done, so the person spends their attention on what matters.
 
 ## A closed loop
 
-An open loop generates and ships. A closed loop generates, checks the result against the request, revises if needed, and only then acts.
+A system without checks produces an answer and uses it. A closed loop produces an answer, checks it against the request, revises it if needed, and only then acts.
 
 ```python
 draft = model(request)
@@ -94,7 +94,7 @@ else:
     act(draft)
 ```
 
-The extra step costs a model call or two. It saves rework, and sometimes an incident. Agents (Article 11) benefit most, because a mistake caught before the final answer does not become the next step's input.
+The extra step costs a model call or two and saves rework, sometimes an incident. Agents (Article 11), which take many steps in a row, benefit most, because a mistake caught early does not become the input to the next step.
 
 ## Judges and their biases
 
@@ -115,24 +115,24 @@ Include the customer impact and the cause.
 Summary B: [a four-bullet, 67-word answer full of engineering detail]
 ```
 
-The judge gave B 9 out of 10, its highest score of the six. The human reviewers marked it bad, because it broke the three-bullet limit and the executives would not understand p99 latency or k8s pods. A rubric checked by code caught the same problem instantly. Reversing the order of the six summaries moved several of the judge's scores.
+The judge gave B 9 out of 10, its highest score of the six. The human reviewers marked it bad, because it broke the three-bullet limit and used engineering shorthand ("p99 latency," "k8s pods") the executives would not understand. A rubric checked by code caught the same problem instantly. Reversing the order of the six summaries moved several of the judge's scores.
 
 Four habits make judges much more trustworthy:
 
 * **Score against a written rubric** - "Does it include the cause? yes or no" is far more reliable than "is it good?"
 * **One criterion per question** - several narrow yes-or-no questions beat one broad score.
 * **Swap and average** - for comparisons, ask twice with the order reversed.
-* **Calibrate on human labels** - have people score a sample, measure how often the judge agrees, and only then let it score the rest.
+* **Calibrate on human labels** - have people score a sample, measure how often the judge agrees with them, and only then let it score the rest.
 
 ## Evals
 
-An eval is a fixed set of example inputs, with a way to score the outputs, that you run the same way every time. It is the AI equivalent of a test suite, and it is how you know whether a change made things better or worse.
+An eval, short for evaluation, is a fixed set of example inputs with a way to score the outputs, run the same way every time. It plays the role for an AI system that a set of tests plays for ordinary code (Article 13), and it is how you know whether a change made things better or worse.
 
-* **Start small and real** - twenty to fifty real requests from your own users, including the awkward ones, beat a thousand synthetic ones.
+* **Start small and real** - twenty to fifty real requests from your own users, including the awkward ones, are worth more than a thousand made-up ones.
 * **Write down what good looks like** - for each case, either a reference answer or the rubric criteria it must meet.
 * **Score cheaply first** - code checks where possible, a calibrated judge where not, and people on a sample.
 * **Run it on every change** - new prompt, new model, new retrieval settings. Article 16 makes this a release gate.
-* **Grow it from failures** - every time a user reports a bad answer, add the case. The eval becomes a record of everything that has gone wrong before.
+* **Grow it from failures** - every time a user reports a bad answer, add the case, so that over time the eval holds everything that has gone wrong before.
 
 A simple eval case looks like this:
 
@@ -152,15 +152,17 @@ A simple eval case looks like this:
 
 ## What can go wrong
 
+Most of these come from trusting a check more than it deserves.
+
 * **Judges that agree with whatever they are shown** - a judge asked "is this good?" usually says yes. Ask narrow questions with a rubric.
-* **Metrics that miss what users care about** - a high score on fluency and a low score on usefulness. Check your metrics against real user feedback.
+* **Metrics that miss what users care about** - an answer can score well on smooth writing and still be of little use. Compare your scores with real user feedback.
 * **Asking too much** - a system that asks three questions before every task gets abandoned. Ask once, briefly, and only when it matters.
 * **Evals that stop growing** - a fixed set of easy cases that every change passes. Add the failures.
 * **Verifying the wrong thing** - checking that the summary is well-formed, when the problem was that it summarized the wrong report.
 
 ## Questions to think about
 
-These apply the article to your own work.
+These questions apply the article to your own work.
 
 * **Which of your team's AI requests most often come back** "not quite what I meant"? What is usually missing: scope, format, audience or constraints?
 * **Do you have twenty real examples, with good answers,** for your most important AI task?
@@ -175,7 +177,7 @@ The `code/` folder has `clarify_or_assume.py`, which decides per request whether
 
 ## Next
 
-Checking output catches mistakes. It does not stop a determined attacker. Article 15 covers security for AI systems: least privilege, prompt injection, and enforcing policy in code where the model cannot talk its way around it.
+Checking output catches mistakes, but it does not stop someone who is trying to misuse the system. Article 15 covers security for AI systems, including giving each part only the access it needs, prompt injection, and enforcing rules in code where the model cannot talk its way around them.
 
 ## Further reading
 

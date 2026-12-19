@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../../assets/css/lf-series.css?v=8d373d92">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=3937868c">
 </head>
 <body>
 <header class="lf-header">
@@ -39,6 +39,7 @@
     </a>
     <nav class="lf-nav" aria-label="Site">
       <a href="../../index.html">Series</a>
+      <a href="../../terms.html">Terms</a>
       <a href="../../resources.html">Index</a>
       <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
     </nav>
@@ -57,9 +58,9 @@
 </section>
 <nav class="lf-tabs" aria-label="Article 14 views"><div class="lf-tabs-inner"><a href="index.html">Article 14 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 14 (lab)</a></div></nav>
 <main class="lf-main"><article class="lf-prose lf-lab-page">
-<p>This lab goes with <a href="index.html">Article 14: Did It Do What I Asked?</a>. Many AI failures are not wrong answers. They are fair answers to a different question, because the request left something out. And once you have outputs, you need a way to tell good from bad that is better than reading a few and feeling fine about them.</p><p><strong>What you will do:</strong></p><ul>
+<p>This lab goes with <a href="index.html">Article 14: Did It Do What I Asked?</a>. Many AI failures are fair answers to a different question, because the request left something out. Once you have outputs, you also need a way to tell good from bad that is better than reading a few and feeling fine about them.</p><p><strong>What you will do:</strong></p><ul>
 <li><strong>Answer five vague requests three ways</strong> - literally, with stated assumptions, and after asking a question first.</li>
-<li><strong>Score six summaries</strong> - with a code rubric and an AI judge, and see how each compares with what people thought.</li>
+<li><strong>Score six summaries</strong> - with a code <span tabindex="0" aria-describedby="lf-tip-338" class="lf-term">rubric<span role="tooltip" id="lf-tip-338" class="lf-tip">A written list of what a good answer must include, used to score answers the same way every time.</span></span> and an AI judge, and see how each compares with what people thought.</li>
 </ul><p>The answers and judge scores were written for the lab. The rubric checks and the agreement math are real code on this page. Nothing is sent anywhere.</p><h2 id="1-five-vague-requests">1. Five vague requests</h2>
 <p>Each request is the kind people type every day, such as &quot;Make this email shorter&quot; or &quot;Find a time for the team to meet.&quot; Each is missing something: the audience, a constraint, the scope.</p><p>To use it:</p><ol>
 <li><strong>Pick a request.</strong></li>
@@ -69,7 +70,7 @@
 <li><strong>Same request, all three strategies</strong> - literal is fast and silently wrong when something was left out. Stating assumptions costs nothing and makes a miss easy to fix. Asking costs one extra turn.</li>
 <li><strong>&quot;Write a script to clean up old files&quot;</strong> - this is the one where a wrong guess cannot be undone. That is when asking first is worth it.</li>
 </ul><h2 id="2-score-a-batch">2. Score a batch</h2>
-<p>Six summaries of the same incident report, all answering this request: &quot;Summarize this incident for the executive team in at most three bullets. Include the customer impact and the cause.&quot; A person has labelled each one good or bad.</p><p>Two automated graders score them. The code rubric runs five plain checks, such as counting bullets and looking for jargon. The LLM judge is another model asked for a score out of 10. Click an output&#39;s letter to read it and see its rubric checks.</p><div class="lf-lab" id="lab-judge" data-lab="judge"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
+<p>Six summaries of the same incident report, all answering this request: &quot;Summarize this incident for the executive team in at most three bullets. Include the customer impact and the cause.&quot; A person has labelled each one good or bad.</p><p>Two automated graders score them. The code rubric runs five plain checks, such as counting bullets and looking for jargon. The LLM judge is another <span tabindex="0" aria-describedby="lf-tip-339" class="lf-term">model<span role="tooltip" id="lf-tip-339" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> asked for a score out of 10. Click an output&#39;s letter to read it and see its rubric checks.</p><div class="lf-lab" id="lab-judge" data-lab="judge"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
 <li><strong>Look at B</strong> - the longest answer, full of jargon, and the judge&#39;s favorite. That is length bias.</li>
 <li><strong>Move &quot;Judge score counted as good&quot;</strong> - no cut-off makes the judge agree with people on all six.</li>
 <li><strong>Show the judge the outputs in reverse order</strong> - several scores move, though the outputs did not change. That is position bias.</li>
@@ -79,12 +80,12 @@
 <footer class="lf-footer">
   <div class="lf-footer-inner">
     <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
-    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../terms.html">Concepts and terms</a> &middot; <a href="../../authored.html">How this series was authored</a>.</div>
     <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
   </div>
 </footer>
 <script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
-<script src="../../assets/js/lf-figures.js?v=423bd956"></script>
+<script src="../../assets/js/lf-figures.js?v=56f07939"></script>
 <script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
 <script src="../../assets/js/lf-site.js?v=da2d3760"></script>
 <script src="lab.js"></script>

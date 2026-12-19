@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../../assets/css/lf-series.css?v=8d373d92">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=3937868c">
 </head>
 <body>
 <header class="lf-header">
@@ -39,6 +39,7 @@
     </a>
     <nav class="lf-nav" aria-label="Site">
       <a href="../../index.html">Series</a>
+      <a href="../../terms.html">Terms</a>
       <a href="../../resources.html">Index</a>
       <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
     </nav>
@@ -57,23 +58,23 @@
 </section>
 <nav class="lf-tabs" aria-label="Article 4 views"><div class="lf-tabs-inner"><a href="index.html">Article 4 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 4 (lab)</a></div></nav>
 <main class="lf-main"><article class="lf-prose lf-lab-page">
-<p>This lab goes with <a href="index.html">Article 4: Seeing and Hearing</a>. Current models read images, scans and PDFs directly. To the application, an image is just another part of the message, sent as text-encoded data and billed in tokens like everything else. Everything runs in your browser. If you choose an image of your own, it is read locally and never uploaded. The invoice and its vendor are fictional.</p><p><strong>What you will do:</strong></p><ul>
+<p>This lab goes with <a href="index.html">Article 4: Seeing and Hearing</a>. Current <span tabindex="0" aria-describedby="lf-tip-102" class="lf-term">models<span role="tooltip" id="lf-tip-102" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> read images, scans and PDFs directly. To the application, an image is just another part of the message, sent as text-encoded data and billed in <span tabindex="0" aria-describedby="lf-tip-101" class="lf-term">tokens<span role="tooltip" id="lf-tip-101" class="lf-tip">The unit of text a model reads and writes, often a short word or part of a longer one. About three quarters of an English word on average.</span></span> like everything else. Everything runs in your browser. If you choose an image of your own, it is read locally and never uploaded. The invoice and its vendor are fictional.</p><p><strong>What you will do:</strong></p><ul>
 <li><strong>Look inside a request that contains an image</strong> - its size, its token cost and its format for three providers.</li>
 <li><strong>Check an invoice the model read</strong> - and catch the digit it got wrong.</li>
 </ul><h2 id="1-look-inside-a-multimodal-request">1. Look inside a multimodal request</h2>
-<p>Use the sample invoice or pick an image from your computer. The lab shows what the application would send: the size, the base64 text, an estimate of the tokens, and the request in each provider&#39;s format.</p><div class="lf-lab" id="lab-inspect" data-lab="inspect"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>The token estimates use each provider&#39;s published formula for image inputs at the time of writing: GPT-4o&#39;s 512 pixel tiles, and Claude&#39;s width times height divided by 750. Newer models may count differently, so check <code>usage</code> on real requests.</p><h2 id="2-invoice-to-structured-data">2. Invoice to structured data</h2>
-<p>This is an example extraction of the sample invoice, in the shape a schema-enforced request returns. One digit was misread. Run the checks, find it on the image, and send it to review.</p><div class="lf-lab" id="lab-extract" data-lab="extract"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Every check here is a few lines of ordinary code. That is the point: the model does the reading, and plain code decides whether to trust it.
+<p>Use the sample invoice or pick an image from your computer. The lab shows what the application would send: the size, the <span tabindex="0" aria-describedby="lf-tip-103" class="lf-term">base64<span role="tooltip" id="lf-tip-103" class="lf-tip">A way to write binary data, like an image, as plain text characters so it can travel inside JSON.</span></span> text, an estimate of the tokens, and the request in each provider&#39;s format.</p><div class="lf-lab" id="lab-inspect" data-lab="inspect"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>The token estimates use each provider&#39;s published formula for images at the time of writing. GPT-4o cuts the image into 512 pixel tiles, and Claude divides width times height by 750. Newer models may count differently, so check the token counts reported back on real requests.</p><h2 id="2-invoice-to-structured-data">2. Invoice to structured data</h2>
+<p>This is an example of the fields a model read from the sample invoice, in the fixed shape a <span tabindex="0" aria-describedby="lf-tip-100" class="lf-term">structured output<span role="tooltip" id="lf-tip-100" class="lf-tip">A mode where the provider forces the answer to match a schema you supply, so software can read it reliably.</span></span> request returns (Article 2). One digit was misread. Run the checks, find it on the image, and send it to review.</p><div class="lf-lab" id="lab-extract" data-lab="extract"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Every check here is a few lines of ordinary code. The model does the reading, and plain code decides whether to trust what it read.
 </p>
 </article></main>
 <footer class="lf-footer">
   <div class="lf-footer-inner">
     <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
-    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../terms.html">Concepts and terms</a> &middot; <a href="../../authored.html">How this series was authored</a>.</div>
     <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
   </div>
 </footer>
 <script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
-<script src="../../assets/js/lf-figures.js?v=423bd956"></script>
+<script src="../../assets/js/lf-figures.js?v=56f07939"></script>
 <script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
 <script src="../../assets/js/lf-site.js?v=da2d3760"></script>
 <script src="lab_data.js"></script>

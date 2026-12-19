@@ -2,6 +2,7 @@
  * lab.js  (Article 1 lab)
  * Four small interactive examples, each mounted into a placeholder that the
  * static page already contains:
+ *   #lab-shannon  Shannon's letter and word chains, learned from the article
  *   #lab-eliza    ELIZA-style rules, with the rule that fired highlighted
  *   #lab-predict  a tiny word-level prediction model with temperature
  *   #lab-wire     one request and response, step by step
@@ -25,6 +26,110 @@
   }
   // Mount a component TACO into a host and return the component element (with el.bw.*).
   function place(host, taco) { return bw.mount(host, taco); }
+
+  // ====================================================================
+  // 0. Shannon's chains: letters and words chosen by what came before.
+  // The counting is done here, in the page, from the article's own text
+  // (window.LF_ARTICLE_TEXT, added by the build) or from pasted text.
+  // ====================================================================
+  var RUNGS = [
+    { unit: 'letter', k: -1, label: 'Random letters', note: 'Every letter and the space are equally likely. Nothing was counted.' },
+    { unit: 'letter', k: 0, label: 'Letters by frequency', note: 'Each letter is picked by how often it appears in the text, ignoring what came before.' },
+    { unit: 'letter', k: 1, label: 'Letter before', note: 'Each letter is picked by looking at the one letter before it.' },
+    { unit: 'letter', k: 2, label: 'Two letters before', note: 'Each letter is picked by looking at the two letters before it.' },
+    { unit: 'letter', k: 3, label: 'Three letters before', note: 'Each letter is picked by looking at the three letters before it. Shannon stopped one rung short of this.' },
+    { unit: 'word', k: 0, label: 'Words by frequency', note: 'Each word is picked by how often it appears, ignoring what came before.' },
+    { unit: 'word', k: 1, label: 'Word before', note: 'Each word is picked by looking at the one word before it.' },
+    { unit: 'word', k: 2, label: 'Two words before', note: 'Each word is picked by looking at the two words before it. With a small text, it starts copying whole phrases.' }
+  ];
+  var ABC = 'abcdefghijklmnopqrstuvwxyz ';
+  function lettersOf(t) { return (' ' + t.toLowerCase().replace(/[^a-z]+/g, ' ') + ' ').replace(/ +/g, ' '); }
+  function wordsOf(t) { return t.toLowerCase().replace(/[^a-z' ]+/g, ' ').split(/\s+/).filter(function (w) { return /[a-z]/.test(w); }); }
+  // Count what follows each context of k units. Returns { ctx: { next: count } }.
+  function chainTable(units, k) {
+    var tbl = {};
+    for (var i = k; i < units.length; i++) {
+      var ctx = k ? units.slice(i - k, i).join('\u0001') : '';
+      var row = tbl[ctx] || (tbl[ctx] = {});
+      row[units[i]] = (row[units[i]] || 0) + 1;
+    }
+    return tbl;
+  }
+  function pickFrom(row) {
+    var keys = Object.keys(row), total = 0, i;
+    for (i = 0; i < keys.length; i++) total += row[keys[i]];
+    var r = Math.random() * total;
+    for (i = 0; i < keys.length; i++) { r -= row[keys[i]]; if (r < 0) return keys[i]; }
+    return keys[keys.length - 1];
+  }
+  function chainGenerate(text, rung, n) {
+    if (rung.k < 0) {
+      var out = '';
+      for (var j = 0; j < n; j++) out += ABC.charAt(Math.floor(Math.random() * ABC.length));
+      return { text: out, contexts: 0, size: 0 };
+    }
+    var units = rung.unit === 'letter' ? lettersOf(text).split('') : wordsOf(text);
+    var tbl = chainTable(units, rung.k), res = [];
+    // Start from a random place in the text, so the first context exists.
+    var start = Math.floor(Math.random() * Math.max(1, units.length - rung.k));
+    for (var s = 0; s < rung.k; s++) res.push(units[start + s]);
+    while (res.length < n + rung.k) {
+      var row = tbl[rung.k ? res.slice(res.length - rung.k).join('\u0001') : ''];
+      if (!row) { start = Math.floor(Math.random() * (units.length - rung.k)); row = tbl[rung.k ? units.slice(start, start + rung.k).join('\u0001') : '']; }
+      res.push(pickFrom(row));
+    }
+    res = res.slice(rung.k);
+    return { text: rung.unit === 'letter' ? res.join('') : res.join(' '), contexts: Object.keys(tbl).length, size: units.length };
+  }
+
+  onLab('shannon', function (el) {
+    var article = window.LF_ARTICLE_TEXT || '';
+    var st = { rung: 3, source: article ? 'article' : 'paste', pasted: '' };
+    var root;
+    function corpus() { return st.source === 'article' ? article : st.pasted; }
+    function fmt(n) { return n.toLocaleString('en-US'); }
+    function run() {
+      var rung = RUNGS[st.rung], text = corpus();
+      if (rung.k >= 0 && wordsOf(text).length < 30) {
+        root.bw.setOut('Paste at least a paragraph or two of text first. The more text, the better the chains.');
+        root.bw.setInfo('');
+        return;
+      }
+      var r = chainGenerate(text, rung, rung.unit === 'letter' ? 240 : 40);
+      root.bw.setOut(r.text);
+      root.bw.setInfo(rung.note + (r.size ? ' Learned from ' + fmt(r.size) + ' ' + rung.unit + 's of text, with ' + fmt(r.contexts) + ' different contexts counted.' : ''));
+    }
+    var sources = article ? ['Article 1 (this series)', 'Paste your own text'] : ['Paste your own text'];
+    root = place(el, {
+      t: 'div', a: { class: 'lf-panel lf-shannon' }, c: [
+        { t: 'div', a: { class: 'lf-row' }, c: [
+          { t: 'span', a: { class: 'lf-label' }, c: 'Learn from' },
+          LF.chips(sources, function (it, i) {
+            st.source = article && i === 0 ? 'article' : 'paste';
+            el.querySelector('.lf-paste').hidden = st.source !== 'paste';
+            run();
+          }, { active: 0, toggle: true })
+        ] },
+        { t: 'label', a: st.source === 'paste' ? { class: 'lf-field lf-paste' } : { class: 'lf-field lf-paste', hidden: 'hidden' }, c: [
+          { t: 'span', c: 'Your text (it stays in this page)' },
+          { t: 'textarea', a: { rows: 5, placeholder: 'Paste a few paragraphs of anything: an email thread, a report, a chapter of a book.',
+            oninput: function (e) { st.pasted = e.target.value; } } }
+        ] },
+        { t: 'div', a: { class: 'lf-row' }, c: [
+          { t: 'span', a: { class: 'lf-label' }, c: 'Choose by' },
+          LF.chips(RUNGS.map(function (r) { return r.label; }), function (it, i) { st.rung = i; run(); }, { active: st.rung, toggle: true })
+        ] },
+        { t: 'div', a: { class: 'lf-panel-title' }, c: 'Generated text' },
+        { t: 'p', a: { class: 'lf-chain-out' }, c: '' },
+        { t: 'div', a: { class: 'lf-row lf-controls' }, c: [
+          { t: 'button', a: { class: 'lf-btn', type: 'button', onclick: run }, c: 'Generate again' }
+        ] },
+        { t: 'p', a: { class: 'lf-note lf-chain-info' }, c: '' }
+      ],
+      o: { type: 'lf-shannon', slots: { out: '.lf-chain-out', info: '.lf-chain-info' } }
+    });
+    run();
+  });
 
   // ====================================================================
   // 1. ELIZA

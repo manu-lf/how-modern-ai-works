@@ -3,9 +3,9 @@ title: "Enhanced Recall: How RAG Gives a Model Your Company's Knowledge"
 short_title: "Enhanced Recall: RAG"
 part: 1
 slug: 03_rag_enhanced_recall
-description: "Retrieval gives a model your company's knowledge without retraining it. The application searches your documents, puts the best passages in the prompt, and the answer can cite them. How it works step by step, what is on the wire, and where it breaks."
+description: "Retrieval gives a model your company's knowledge without retraining it. The application searches your documents, puts the best passages in the prompt, and the answer can point back to them. How it works step by step, what the requests look like, and where it breaks."
 keywords: [RAG, retrieval-augmented generation, embeddings, vector search, vector database, chunking, hybrid search, BM25, reranking, citations, grounding, prompt injection, access control]
-terms: [retrieval-augmented generation, chunk, embedding, vector database, cosine similarity, BM25, reranker, prompt injection]
+terms: [retrieval-augmented generation, fine-tuning, chunk, metadata, embedding, vector database, cosine similarity, BM25, reranker, prompt injection]
 author: Manu Chatterjee
 author_title: VP of AI, Leapfrog Technology
 date: 2026-11-25
@@ -17,68 +17,68 @@ next: "Seeing and Hearing: Multimodal Models"
 
 *Article 3 of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.*
 
-Article 2 ended with pasting. That works for one document. It does not work for ten thousand, and nobody wants to find the right page by hand before every question.
+Article 2 ended with pasting a document into the conversation. That works well for one document, but not for ten thousand, and nobody wants to hunt for the right page by hand before every question.
 
-Retrieval-augmented generation, usually shortened to RAG, is the fix. The application searches your documents, picks the few passages that matter, and puts them in the messages array with the question. The model is unchanged. It just has the right page in front of it.
+Retrieval-augmented generation, usually shortened to RAG, handles this. Retrieval just means looking something up. The application searches your documents, picks the few passages that best match the question, and puts them in the messages alongside it. The model itself does not change, and it answers from the pages it has been handed in the same way it answered from a pasted document in Article 2.
 
 **The short version:**
 
-* **RAG is search plus a prompt** - find the right passages, paste them in, ask the question.
-* **Quality depends on retrieval** - most bad RAG answers come from bad search results, not bad models.
-* **Citations come almost for free** - the application knows which passages it sent, so the answer can point back to them.
-* **It is not memory or training** - the model learns nothing, and stale documents give stale answers.
+* **RAG is search plus a prompt** - the application finds the right passages, adds them to the prompt and asks the question.
+* **Quality depends on the search** - most bad RAG answers come from poor search results rather than a poor model.
+* **Sources come almost for free** - the application knows which passages it sent, so the answer can point back to them.
+* **It is not memory or training** - the model learns nothing from it, and out-of-date documents give out-of-date answers.
 
 If you are short on time, this box plus "RAG in two phases" and "Where RAG breaks" cover the essentials.
 
 ## The problem
 
-A model knows what was in its training data, up to a cutoff date. It has never seen your policies, your contracts, your product specs or last week's meeting notes.
+A model knows what was in the text it was trained on, up to a cutoff date. It has never seen your policies, your contracts, your product specs or last week's meeting notes.
 
-There are three ways to close that gap:
+There are three ways to close that gap.
 
 * **Paste it in** - fine for one document, and it was Article 2.
-* **Retrain the model on it** - slow, expensive, hard to update, and the model still cannot tell you where an answer came from. Fine-tuning is good for teaching style and format. It is a poor way to store facts.
+* **Train the model further on it** - this is called fine-tuning. It is slow, expensive and hard to keep up to date, and the model still cannot tell you where an answer came from. Fine-tuning is useful for teaching a style or a format, and a poor way to store facts.
 * **Look it up at question time** - search the documents when the question arrives and send only what is relevant. This is RAG, and it is how most company assistants work.
 
 ## RAG in two phases
 
-RAG has two halves. One runs ahead of time, whenever documents change. The other runs on every question.
+RAG has two halves. One runs ahead of time, whenever the documents change, and the other runs on every question.
 
 <!-- figure: ragpipeline -->
 
 **Ahead of time (ingestion):**
 
 1. **Collect** the documents: handbooks, wikis, tickets, contracts, PDFs.
-2. **Parse** them into plain text, keeping titles, dates and who is allowed to see them.
-3. **Chunk** them into passages a few sentences to a few paragraphs long.
-4. **Embed** each chunk, turning it into a list of numbers that represents its meaning.
-5. **Store** the chunks, their numbers and their metadata in a search index.
+2. **Convert** them into plain text, keeping their metadata, the facts about each document such as its title, its date and who is allowed to see it.
+3. **Chunk** them, cutting each document into passages from a few sentences to a few paragraphs long.
+4. **Embed** each chunk, turning it into a list of numbers that represents what it means. The next section explains how.
+5. **Store** the chunks, their numbers and their metadata in a search index, a database built for fast lookups.
 
 **On every question (query time):**
 
-1. **Embed the question** with the same model.
+1. **Embed the question** in the same way, so it becomes a list of numbers too.
 2. **Search** for the chunks whose numbers are closest to the question's.
 3. **Filter** out anything this user is not allowed to see.
 4. **Assemble** a prompt: instructions, the top passages with their sources, then the question.
 5. **Ask** the model, and show the answer with its citations.
 
-Only step 5 involves a language model. Everything else is search engineering, which is why it decides the quality.
+Only the last step involves a language model. Everything before it is search, and that is why the search decides how good the answers are.
 
 ## Embeddings in plain terms
 
-An embedding is a list of numbers that stands for the meaning of a piece of text. An embedding model is trained so that texts with similar meanings get similar numbers, even when they share no words.
+An embedding is a list of numbers that stands for the meaning of a piece of text. One way to picture it is as a location on a map, where passages about similar things sit near each other. An embedding model is a separate, smaller model trained to place texts with similar meanings close together, even when they share no words.
 
 <!-- figure: embedspace -->
 
-"How much vacation do I get?" and "Full-time employees get 20 days of paid time off each calendar year" share no important words, but their embeddings land close together. Search by embedding finds meaning. Search by keyword finds words.
+"How much vacation do I get?" and "Full-time employees get 20 days of paid time off each calendar year" share no important words, but their embeddings land close together. Searching by embedding finds passages with a similar meaning, while ordinary keyword search only finds passages that use the same words.
 
 > **Aside: What the numbers look like**
 >
-> A typical embedding has between 384 and 3,072 numbers, for example `[-0.021, 0.044, 0.003, ...]`. No single number means anything you can name. Only the distances between embeddings matter. The usual measure is cosine similarity: 1.0 means pointing the same way, and scores near 0 mean unrelated.
+> A typical embedding has between 384 and 3,072 numbers, for example `[-0.021, 0.044, 0.003, ...]`. No single number means anything you can name, and only the distances between embeddings matter. The usual measure is cosine similarity, where 1.0 means the two point the same way and scores near 0 mean they are unrelated.
 
 ## One question, step by step
 
-*This section shows the payloads. If you are reading for the big picture, skip to "Chunking choices."*
+*This section shows the actual requests. If you are reading for the big picture, skip to "Chunking choices."*
 
 Here is one question to an internal assistant at a fictional company. The handbook has already been chunked, embedded and stored.
 
@@ -105,7 +105,7 @@ The response is one long list of numbers, trimmed here:
 }
 ```
 
-**Step 2. The index is searched.** The application asks its vector database for the closest chunks this person may see. With PostgreSQL and the pgvector extension, that is ordinary SQL:
+**Step 2. The index is searched.** The application asks its vector database, a database that can find the closest embeddings quickly, for the chunks nearest the question that this person is allowed to see. With PostgreSQL and its pgvector add-on, that is an ordinary database query in SQL:
 
 ```sql
 SELECT id, title, updated, text,
@@ -125,9 +125,9 @@ LIMIT  4;
 | 0.58 | Device and account security, part 3 | Use the company password manager and multi-factor authentication... |
 | 0.52 | Remote and hybrid work, part 2 | A fully remote arrangement needs approval from your department's vice president... |
 
-The third result is noise. That is normal, and it is why the prompt tells the model to use only what is relevant.
+The third result is not relevant. That is normal, and it is why the prompt tells the model to use only what applies.
 
-**Step 4. The prompt is assembled.** Each passage goes in with a source number, title and date, inside tags that mark it as material rather than instructions.
+**Step 4. The prompt is assembled.** Each passage goes in with a source number, title and date, inside tags that mark it as reference material rather than instructions, as with the template in Article 2.
 
 ```json
 {
@@ -154,11 +154,11 @@ you agree the in-office days with your team [1]. If your team has a shared
 office day it is usually Tuesday or Wednesday, so Friday is often a remote day [1].
 ```
 
-The application turns `[1]` into a link to the handbook page. A reader can check the source in one click, which is the most useful thing RAG adds.
+The application turns `[1]` into a link to the handbook page, so a reader can check the source in one click. Of everything RAG adds, that is probably the most useful.
 
 ## Chunking choices
 
-How documents are cut up matters more than which database holds them. Three choices come up on every project.
+How the documents are cut up matters more than which database holds them. Three choices come up on every project.
 
 * **Size** - small chunks (a paragraph) match questions precisely but can lose the surrounding context. Large chunks (a page or a whole document) keep context but dilute the match and cost more tokens per answer.
 * **Overlap** - letting neighboring chunks share a sentence or two stops an answer being cut in half at a boundary.
@@ -168,11 +168,11 @@ The [lab](lab.html) lets you switch between paragraph and whole-document chunks 
 
 ## Hybrid search and reranking
 
-Embeddings are good at meaning and weak at exact terms: product codes, names, error numbers, and rare words. Keyword search is the opposite.
+Embeddings are good at meaning and weak at exact terms such as product codes, names, error numbers and rare words. Keyword search is good at those and knows nothing about meaning.
 
-Most production systems run both and merge the results. Keyword search usually means BM25, the classic ranking formula behind search engines. A common way to merge is reciprocal rank fusion, which rewards a chunk for ranking well on either list.
+Most systems in real use run both kinds of search and merge the results, which is called hybrid search. Keyword search usually means BM25, the long-standing ranking formula behind many search engines. A common way to merge the two lists is reciprocal rank fusion, which favors a chunk that ranks well on either one.
 
-Many systems then add a reranker: a slower, more careful model that reads the question and each of the top 20 to 50 candidates together and re-scores them. It costs more per query and usually improves the top few results noticeably.
+Many systems then add a reranker, a slower, more careful model that reads the question together with each of the top 20 to 50 candidates and scores them again. It costs more per question and usually improves the top few results noticeably.
 
 > **Aside: Seeing it fail**
 >
@@ -180,9 +180,9 @@ Many systems then add a reranker: a slower, more careful model that reads the qu
 
 ## Citations and grounding
 
-An answer is grounded when every claim in it can be traced to a source that was sent. RAG makes that possible. It does not make it automatic.
+An answer is called grounded when every claim in it can be traced to a source that was sent. RAG makes that possible, though not automatic.
 
-Three habits help:
+Three habits help.
 
 * **Number the sources** and ask for citations in a fixed format, so the application can link them.
 * **Tell the model to say when the sources do not contain the answer.** Without that, it will often fill the gap from training data or invent something plausible.
@@ -190,7 +190,7 @@ Three habits help:
 
 ## Where RAG breaks
 
-When a RAG system gives a bad answer, the cause is usually one of these, and only the last is the model's fault.
+When a RAG system gives a bad answer, the cause is usually one of these. Only the last one is the model's fault.
 
 * **The wrong chunk** - search returned something similar but not relevant. Hybrid search and reranking help.
 * **The missing chunk** - the answer exists, but the chunk that holds it ranked fifth when only four were sent.
@@ -200,20 +200,20 @@ When a RAG system gives a bad answer, the cause is usually one of these, and onl
 
 > **Aside: Where this goes next**
 >
-> Two extensions come up often. GraphRAG builds a map of entities and relationships from the documents, which helps with questions that connect many facts. Agentic RAG lets the model decide when to search and what to search for, sometimes several times per question. That second one needs tool calling, which is Article 5.
+> Two extensions come up often. GraphRAG builds a map of the people, things and relationships mentioned in the documents, which helps with questions that connect many facts. Agentic RAG lets the model decide when to search and what to search for, sometimes several times per question. That second one needs tool calling, the subject of Article 5.
 
 ## What can go wrong
 
-RAG moves content the user never looked at into the prompt. That changes the risks.
+RAG puts content into the prompt that the person never looked at, and that changes the risks.
 
-* **Poisoned documents** - a wiki page, a shared drive file or an email that anyone can edit can contain instructions aimed at the model. When retrieval picks it up, the model reads it with the same weight as everything else. This is indirect prompt injection, and the lab has a live example.
-* **Leaking across users** - if access rules are not applied at search time, the assistant will happily quote the salary bands to anyone who asks. Filter before the prompt is built. Telling the model "do not reveal" is not a control.
+* **Tampered documents** - a wiki page, a shared drive file or an email that anyone can edit can contain instructions aimed at the model. When the search picks it up, the model reads it with the same weight as everything else. This is the prompt injection from Article 2 arriving by a side door, sometimes called indirect prompt injection, and the lab has a working example.
+* **Leaking across users** - if access rules are not applied during the search, the assistant will quote the salary bands to anyone who asks. Filter before the prompt is built. Telling the model "do not reveal this" does not count as a control.
 * **Stale indexes** - when a document changes and the index is not rebuilt, the assistant keeps giving the old answer, with a citation that makes it look authoritative.
-* **Cost creep** - every retrieved passage is input tokens on every question. Sending eight long chunks when four short ones would do doubles the bill.
+* **Creeping costs** - every passage sent is more tokens on every question. Sending eight long chunks when four short ones would do roughly doubles the bill.
 
 ## Questions to think about
 
-These apply the article to your own work.
+These questions apply the article to your own work.
 
 * **Which questions do your people ask every week** that are answered somewhere in documents they cannot easily find?
 * **Who is allowed to see what?** Do your document permissions exist in a form an index can enforce?
@@ -228,7 +228,7 @@ The `code/` folder has `ingest.py`, which chunks the handbook and can embed it w
 
 ## Next
 
-So far everything has been text. Article 4 adds images, scanned documents and audio. They travel in the same messages array as typed parts, and the business case is mostly about documents: turning invoices, forms and PDFs into structured records.
+So far everything has been text. Article 4 adds images, scanned documents and audio, which travel in the same messages as text. Most of the business value there is in documents, turning invoices, forms and PDFs into structured records.
 
 ## Further reading
 

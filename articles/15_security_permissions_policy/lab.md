@@ -6,7 +6,7 @@ keywords: [AI policy enforcement demo, prompt injection demo, agent permissions,
 
 # Lab: A Policy Gate
 
-This lab goes with [Article 15: Security, Permissions and Policy](index.html). The article's central idea is that a rule written in the prompt is a request, and a rule enforced in code is a control. This lab lets you see the difference on one run, with an attack in the middle of it.
+This lab goes with [Article 15: Security, Permissions and Policy](index.html). The article's main point is that a rule written in the prompt is only a request to the model, while a rule enforced in code is a control the model cannot get around. This lab shows the difference on one run, with an attack in the middle of it.
 
 **What you will do:**
 
@@ -32,4 +32,4 @@ Things to try:
 * **Switch on approval fatigue** - Ana approves every prompt without reading. Harm is still blocked, because the dangerous calls were denied outright, not asked.
 * **Raise the `max_amount` on the first payment rule** - from 500 to 20000, and see which payment now runs with no one asked.
 
-The model was fooled in every version of this run. The policy is what decided whether that mattered.
+I note that the model was fooled in every version of this run. Whether any harm followed depended entirely on the policy.

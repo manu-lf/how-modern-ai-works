@@ -6,7 +6,7 @@ keywords: [tool calling demo, function calling example, tool_calls JSON, JSON Sc
 
 # Lab: The Tool Loop
 
-This lab goes with [Article 5: Tool Calling](index.html). It shows the one idea the whole article rests on: the model never runs anything itself. It asks for a tool by name, and the application decides whether to run it, runs it, and sends the result back.
+This lab goes with [Article 5: Tool Calling](index.html). It shows the idea the whole article rests on, which is that the model never runs anything itself. It asks for a tool by name, and the application decides whether to run it, runs it, and sends the result back.
 
 **What you will do:**
 
@@ -46,8 +46,8 @@ To use it, pick a tool, edit the JSON on the left, and watch the three checks on
 
 Things to try:
 
-* **A hostile value** - set `"order_id": "4417; DROP TABLE orders"`. The format check fails, so the tool never runs.
+* **A hostile value** - set `"order_id": "4417; DROP TABLE orders"`, a classic attempt to slip a database command into a form field. The format check fails, so the tool never runs.
 * **A missing field** - delete `order_id` entirely.
 * **A refund that is too large** - pick `issue_refund` and raise the amount above 500, the most the schema allows.
 
-A passing schema check means the arguments have the right shape. It does not mean the person is allowed to do this. That is a separate check, covered in Article 15.
+A passing schema check means the arguments have the right shape. Whether the person is allowed to do this is a separate check, covered in Article 15.

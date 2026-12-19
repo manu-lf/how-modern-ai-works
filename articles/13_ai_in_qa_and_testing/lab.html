@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../../assets/css/lf-series.css?v=8d373d92">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=3937868c">
 </head>
 <body>
 <header class="lf-header">
@@ -39,6 +39,7 @@
     </a>
     <nav class="lf-nav" aria-label="Site">
       <a href="../../index.html">Series</a>
+      <a href="../../terms.html">Terms</a>
       <a href="../../resources.html">Index</a>
       <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
     </nav>
@@ -57,8 +58,8 @@
 </section>
 <nav class="lf-tabs" aria-label="Article 13 views"><div class="lf-tabs-inner"><a href="index.html">Article 13 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 13 (lab)</a></div></nav>
 <main class="lf-main"><article class="lf-prose lf-lab-page">
-<p>This lab goes with <a href="index.html">Article 13: AI in QA and Testing</a>. Models write unit tests quickly, and the tests usually pass. Passing is not the question. The question is whether the tests would fail if the code were wrong. Mutation testing answers it: make small deliberate bugs, called mutants, and see whether any test notices.</p><p><strong>What you will do:</strong></p><ul>
-<li><strong>Run real mutation testing on a small function</strong> - and see which bugs the generated tests miss.</li>
+<p>This lab goes with <a href="index.html">Article 13: AI in QA and Testing</a>. <span tabindex="0" aria-describedby="lf-tip-324" class="lf-term">Models<span role="tooltip" id="lf-tip-324" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> write <span tabindex="0" aria-describedby="lf-tip-322" class="lf-term">unit tests<span role="tooltip" id="lf-tip-322" class="lf-tip">A small automated check that one piece of code, such as a single function, does what it should.</span></span> quickly, and the tests usually pass. What matters is whether the tests would fail if the code were wrong. <span tabindex="0" aria-describedby="lf-tip-321" class="lf-term">Mutation testing<span role="tooltip" id="lf-tip-321" class="lf-tip">Making small deliberate bugs in code to check whether the tests notice.</span></span> answers it: make small deliberate bugs, called mutants, and see whether any test notices.</p><p><strong>What you will do:</strong></p><ul>
+<li><strong>Run real mutation testing on a small <span tabindex="0" aria-describedby="lf-tip-323" class="lf-term">function<span role="tooltip" id="lf-tip-323" class="lf-tip">A small, named piece of code that does one job, like &quot;look up an order.&quot; You hand it a few details and it hands back a result.</span></span></strong> - and see which bugs the generated tests miss.</li>
 <li><strong>Add stronger tests</strong> - and watch the score climb.</li>
 </ul><p>The tests and mutants run for real in your browser. The tests are the kind a model writes when asked to &quot;write unit tests for this function.&quot; Nothing is sent anywhere.</p><h2 id="1-the-function-and-its-tests">1. The function and its tests</h2>
 <p>The function works out a shipping fee from the order total, the country and whether express shipping was chosen. Six generated tests sit beside it, and all six pass on the real code.</p><p>To use it:</p><ol>
@@ -70,18 +71,18 @@
 <li><strong>Two tests catch nothing</strong> - &quot;returns a number&quot; and &quot;result is consistent&quot; pass whatever the function does. They raise the test count, not the protection.</li>
 <li><strong>The survivors are at the edges</strong> - an order of exactly 50, and express shipping on a free order. Edge cases are where real bugs live.</li>
 <li><strong>The suggested tests are specific</strong> - each checks one exact value at one boundary.</li>
-</ul><p>The point is not a perfect score. It is knowing which behaviors nothing protects.
+</ul><p>A perfect score is rarely the aim. What you want to know is which behaviors nothing protects.
 </p>
 </article></main>
 <footer class="lf-footer">
   <div class="lf-footer-inner">
     <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
-    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../terms.html">Concepts and terms</a> &middot; <a href="../../authored.html">How this series was authored</a>.</div>
     <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
   </div>
 </footer>
 <script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
-<script src="../../assets/js/lf-figures.js?v=423bd956"></script>
+<script src="../../assets/js/lf-figures.js?v=56f07939"></script>
 <script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
 <script src="../../assets/js/lf-site.js?v=da2d3760"></script>
 <script src="lab.js"></script>

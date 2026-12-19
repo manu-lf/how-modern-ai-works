@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../../assets/css/lf-series.css?v=8d373d92">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=3937868c">
 </head>
 <body>
 <header class="lf-header">
@@ -39,6 +39,7 @@
     </a>
     <nav class="lf-nav" aria-label="Site">
       <a href="../../index.html">Series</a>
+      <a href="../../terms.html">Terms</a>
       <a href="../../resources.html">Index</a>
       <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
     </nav>
@@ -57,14 +58,14 @@
 </section>
 <nav class="lf-tabs" aria-label="Article 8 views"><div class="lf-tabs-inner"><a href="index.html">Article 8 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 8 (lab)</a></div></nav>
 <main class="lf-main"><article class="lf-prose lf-lab-page">
-<p>This lab goes with <a href="index.html">Article 8: Bots</a>. A bot is the same model and tool loop from earlier articles, placed where people already work: a chat channel, a website or a phone line. Two things change when you do that. Many people share one bot, so it has to know who is asking. And on the phone, every second of delay is heard.</p><p><strong>What you will do:</strong></p><ul>
+<p>This lab goes with <a href="index.html">Article 8: Bots</a>. A bot is the same <span tabindex="0" aria-describedby="lf-tip-210" class="lf-term">model<span role="tooltip" id="lf-tip-210" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> and <span tabindex="0" aria-describedby="lf-tip-211" class="lf-term">tool<span role="tooltip" id="lf-tip-211" class="lf-tip">A piece of your software that an AI model is allowed to ask for help, such as an order lookup or a calendar check. The model asks; your software does the work.</span></span> loop from earlier articles, placed where people already work: a chat channel, a website or a phone line. Two things change when you do that. Many people share one bot, so it has to know who is asking. And on the phone, every second of delay is heard.</p><p><strong>What you will do:</strong></p><ul>
 <li><strong>Ask an HR bot the same questions as two different people</strong> - and see what happens when the bot uses one shared account instead of each person&#39;s access.</li>
 <li><strong>Build a time budget for a voice bot</strong> - stage by stage, against what callers notice.</li>
 </ul><p>The access filter and the timing math are real code on this page. The bot&#39;s answers are written for the lab. Nothing is sent anywhere.</p><h2 id="1-same-question-different-people">1. Same question, different people</h2>
 <p>This is a mock Slack channel, #ask-hr. Two people use it: Priya, an HR manager, and Sam, a software engineer. The bot searches four documents, and each has an access rule. Everyone can read the leave policy. Only HR can read salary bands. Each vacation balance can only be read by the person it belongs to.</p><p>To use it, pick who is asking and a question, then press Ask in #ask-hr. The panel &quot;Behind the last reply&quot; shows what the bot received from Slack, what it searched for, and what it posted back.</p><div class="lf-lab" id="lab-slack" data-lab="slack"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
 <li><strong>Sam asks for the senior engineer salary band</strong> - the bot cannot find it, because Sam cannot see it.</li>
 <li><strong>Sam asks how many vacation days Priya has</strong> - same result. Then ask &quot;How many vacation days do I have left?&quot; as each person.</li>
-<li><strong>Switch on the shared service account</strong> - and ask Sam&#39;s questions again. The bot now searches with access to everything, and answers in a shared channel.</li>
+<li><strong>Switch on the shared <span tabindex="0" aria-describedby="lf-tip-209" class="lf-term">service account<span role="tooltip" id="lf-tip-209" class="lf-tip">A login that belongs to a piece of software rather than a person. Anything it can reach, everyone using that software can reach.</span></span></strong> - and ask Sam&#39;s questions again. The bot now searches with access to everything, and answers in a shared channel.</li>
 </ul><p>That last one is the most common bot mistake the article describes. The fix is to search as the person who asked.</p><h2 id="2-the-voice-latency-budget">2. The voice latency budget</h2>
 <p>On a phone call, the caller waits through every stage: noticing they stopped talking, turning speech into text, the model&#39;s first words, turning text back into speech, and the network in both directions. Each slider is one of those stages.</p><p>Move the sliders and watch the total time to first sound against the bands below it.</p><div class="lf-lab" id="lab-voice" data-lab="voice"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
 <li><strong>Shorten the end-of-speech wait</strong> - it is often the biggest single cost. Too short, though, and the bot interrupts people who pause to think.</li>
@@ -75,12 +76,12 @@
 <footer class="lf-footer">
   <div class="lf-footer-inner">
     <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
-    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../terms.html">Concepts and terms</a> &middot; <a href="../../authored.html">How this series was authored</a>.</div>
     <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
   </div>
 </footer>
 <script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
-<script src="../../assets/js/lf-figures.js?v=423bd956"></script>
+<script src="../../assets/js/lf-figures.js?v=56f07939"></script>
 <script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
 <script src="../../assets/js/lf-site.js?v=da2d3760"></script>
 <script src="lab.js"></script>

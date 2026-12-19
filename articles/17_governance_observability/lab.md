@@ -30,7 +30,7 @@ To use it:
 Things to try:
 
 * **Filter to Errors** - one tool call timed out after 10 seconds. Look just below it for the retry that succeeded.
-* **Click the model spans in order** - the input token count grows with each one, because each call resends the whole conversation. That is the cost of an agent, measured.
+* **Click the model spans in order** - the input token count grows with each one, because each call resends the whole conversation. This is where an agent's cost comes from.
 * **Find the hops** - one tool goes through an MCP server, another hands work to a partner's agent over A2A. Both appear in the same trace.
 * **Record content, then switch off redaction** - the claimant's name, phone number and email appear in the stored trace. With redaction on, they are replaced before export.
 

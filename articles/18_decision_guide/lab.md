@@ -25,4 +25,4 @@ Things to try:
 * **"Take actions in other systems," with steps that vary a lot and mistakes that are easy to undo** - you get an agent with guardrails. Go back and say a wrong action cannot be undone, and the recommendation changes to a workflow with a person's approval.
 * **"Answer questions" using your company's documents** - with many documents that change often, you get retrieval. With one or two documents per task, you are told to paste them in instead.
 
-The recommendation is a starting point, not a verdict. If you find yourself needing the next pattern up, the article explains what it adds and what it costs.
+Treat the recommendation as a starting point. If you find you need the next pattern up, the article explains what it adds and what it costs.

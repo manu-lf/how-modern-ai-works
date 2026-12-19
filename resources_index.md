@@ -1,13 +1,13 @@
 ---
 title: "Index: Articles, Key Terms and Resources"
-description: "Index for the How Modern AI Works series: every article, a glossary of key terms with where each is introduced, and the primary sources behind the series."
+description: "Index for the How Modern AI Works series: every article, related Leapfrog posts, and the primary sources behind the series."
 author: Manu Chatterjee
 author_title: VP of AI, Leapfrog Technology
 ---
 
 # Index: Articles, Key Terms and Resources
 
-This page is the running index for the series. It lists the articles, the key terms with the article that introduces each one, and the sources we draw on. It grows as articles are written.
+This page is the running index for the series. It lists the articles, related Leapfrog posts and the sources we draw on. Key terms have their own page, [Concepts and Terms](terms.html).
 
 ## Articles
 
@@ -36,83 +36,7 @@ Each entry links to the article page and its interactive lab. All 18 articles ar
 
 ## Key terms
 
-Terms are listed alphabetically with a one-line meaning and the article where they first appear. Later articles add to this list.
-
-* **A2A** - Agent2Agent. An open protocol for one AI agent to discover another, give it a task and follow its progress. Article 9.
-* **Agent** - an AI system that runs the tool loop on its own: it decides the next step, acts and repeats until done or stopped. Article 11.
-* **Agent card** - a JSON file an A2A agent publishes describing what it can do, where to reach it and how to authenticate. Article 9.
-* **Assistant role** - the part of the messages array that holds what the model said. Article 1.
-* **Barge-in** - when a caller starts talking while a voice bot is speaking. The bot should stop and listen. Article 8.
-* **Base64** - a way to write binary data, like an image, as plain text characters so it can travel inside JSON. Article 4.
-* **BM25** - a classic keyword ranking formula used by search engines. It scores passages by matching words, weighted by how rare they are. Article 3.
-* **Canary release** - releasing a change to a small share of users first and watching for problems before going wider. Article 16.
-* **Chunk** - a passage cut from a longer document, sized so it can be searched and added to a prompt on its own. Article 3.
-* **Compaction** - summarizing older parts of a long session so it fits in the context window. Article 12.
-* **Context window** - the maximum number of tokens a model can consider at once, prompt and answer together. Article 1.
-* **Cosine similarity** - a score for how closely two embeddings point in the same direction. Higher means closer in meaning. Article 3.
-* **DAG** - directed acyclic graph. Steps connected by dependencies, with no loops. Article 10.
-* **Diffusion model** - the common kind of image generator. It starts from random noise and removes it step by step until a picture matching the prompt appears. Article 4.
-* **Durable execution** - a workflow engine that records each step's result so a run can resume after a crash without repeating work. Article 10.
-* **ELIZA** - Joseph Weizenbaum's 1966 pattern-matching chatbot at MIT. Article 1.
-* **ELIZA effect** - the tendency to attribute understanding to software that produces fluent text. Article 1.
-* **Embedding** - a list of numbers that represents the meaning of a piece of text. Texts with similar meanings get similar numbers. Article 3.
-* **Eval** - a fixed set of example inputs with a way to score outputs, run the same way every time. Article 11.
-* **Excessive agency** - an AI system given more tools, permissions or autonomy than its task needs. An OWASP LLM Top 10 risk. Article 5.
-* **Expert system** - software that encodes specialist knowledge as if-then rules, for example MYCIN. Article 1.
-* **Finish reason** - the field in a model response that says why generation stopped, for example `stop` or `length`. Article 1.
-* **Hallucination** - a fluent, plausible answer that is wrong, a consequence of generating text by prediction. Article 1.
-* **Hook** - your own scripts that run automatically before or after an AI tool's actions and can block them. Article 12.
-* **HTTPS** - the encrypted protocol web browsers and apps use to send requests to servers. Article 1.
-* **Human in the loop** - a person reviews or approves a step before the system continues. Article 10.
-* **Inference** - running a trained model to produce output. Article 1.
-* **JSON** - JavaScript Object Notation. A plain-text format for structured data, made of names, values, lists and nested objects. Article 1.
-* **JSON Schema** - a standard way to describe the shape of JSON data: which fields exist, their types, and which are required. Article 2.
-* **JSON-RPC** - a simple protocol for remote calls: a JSON message with a method name, parameters and an id, and a JSON reply. Article 6.
-* **Large language model (LLM)** - a model trained on large amounts of text to predict the next token. Article 1.
-* **Least privilege** - giving a person or system only the access its task needs, and no more. Article 15.
-* **LLM-as-judge** - using a language model to score another model's output against criteria. Article 14.
-* **Max tokens** - the request setting that caps how long the answer can be. Article 1.
-* **MCP** - Model Context Protocol. An open standard for connecting AI applications to tools and data through servers. Article 6.
-* **Messages array** - the list of role and content pairs sent to a chat model. The only way information gets in. Article 1.
-* **Middleware** - the application code between the model and the real systems. It validates, authorizes, runs and logs each tool call. Article 5.
-* **Model gateway** - one entry point for all model calls in an organization, handling routing, fallbacks, limits and logging. Article 16.
-* **Multimodal** - able to take more than one kind of input, such as text, images, documents and audio, in the same request. Article 4.
-* **Mutation testing** - making small deliberate bugs in code to check whether the tests notice. Article 13.
-* **Neural network** - a model that learns patterns from examples instead of hand-written rules. Article 1.
-* **Next-token prediction** - the loop at the heart of an LLM: score every possible next token, pick one, append it, repeat. Article 1.
-* **OCR** - optical character recognition. Software that turns pictures of text into text. Article 4.
-* **OpenTelemetry** - the open standard for traces, metrics and logs, with conventions for AI model and tool calls. Article 17.
-* **Plugin** - an installable bundle of skills, commands, hooks and tool connections for an AI application. Article 7.
-* **Policy as code** - rules written in files, versioned and tested like software, and evaluated by an engine. Article 15.
-* **Policy enforcement point** - the place in code where every action is checked against policy before it runs. Article 15.
-* **Progressive disclosure** - loading only short descriptions up front and the full content only when needed, to save context. Article 7.
-* **Prompt caching** - a provider feature that reuses work on a repeated start of a prompt, so those tokens cost less and the answer starts sooner. Article 2.
-* **Prompt injection** - text that tries to override the application's instructions, typed by a user or hidden in content the model reads. Article 2.
-* **Reranker** - a second, more careful model that re-scores the top search results so the best passages come first. Article 3.
-* **Retrieval-augmented generation** - RAG. Searching your own content for relevant passages and adding them to the prompt before the model answers. Article 3.
-* **Sandbox** - a restricted environment that limits which files, network and commands a program can reach. Article 12.
-* **Server-sent events** - a way for a server to push a stream of updates to a client over one HTTP connection. Article 9.
-* **Shadow testing** - running a new version on real traffic and recording its answers without showing them to anyone. Article 16.
-* **Skill** - a folder of instructions, scripts and references that teaches an AI how to do a specific job. Loaded when the task matches. Article 7.
-* **Span** - one timed step inside a trace, such as a model call or a tool call, with attributes describing it. Article 5.
-* **Speech-to-text** - software that turns spoken audio into written text. Also called transcription or speech recognition. Article 4.
-* **State machine** - a process described as named states and the allowed transitions between them. Article 10.
-* **Stateless** - keeps nothing between requests. Each call to a model starts from scratch, so anything it should know has to be sent again. Article 2.
-* **Structured output** - a mode where the provider forces the answer to match a schema you supply, so software can read it reliably. Article 2.
-* **Sub-agent** - a helper agent started by another agent for one piece of work, with its own context. Article 11.
-* **Supply chain attack** - an attack through software you install from others, such as a package, plugin, skill or model. Article 7.
-* **System prompt** - developer-written instructions at the start of the messages array. Article 1.
-* **Temperature** - the setting that controls how adventurous the model is when picking the next token. Article 1.
-* **Token** - the unit of text a model reads and writes, often a word or part of a word. Article 1.
-* **Tool call** - a structured request from the model to run a named function with arguments. The application decides whether to run it. Article 5.
-* **Tool poisoning** - hiding instructions in a tool's name or description so the model follows them. Article 6.
-* **Trace** - the record of one request end to end, made of spans for each step and hop. Article 17.
-* **Transformer** - the model architecture introduced in 2017 that made today's LLMs practical. Article 1.
-* **Usage** - the token counts returned with each response, and the basis of the bill. Article 1.
-* **User role** - the part of the messages array that holds what the person typed. Article 1.
-* **Vector database** - a database built to store embeddings and quickly find the ones closest to a query's embedding. Article 3.
-* **Vocabulary** - the fixed set of tokens a model knows, typically tens of thousands to a few hundred thousand entries. Article 1.
-* **Webhook** - a URL in your application that another service calls when something happens, such as a new chat message. Article 8.
+Every term used in the series, with a plain definition and the article that introduces it, is on its own page, [Concepts and Terms](terms.html). The same definitions appear when you hover over a dotted term in any article.
 
 ## Related articles on the Leapfrog blog
 

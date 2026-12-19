@@ -6,7 +6,7 @@ keywords: [mutation testing demo, AI generated tests, tautological test, mutatio
 
 # Lab: Do the Tests Catch Anything?
 
-This lab goes with [Article 13: AI in QA and Testing](index.html). Models write unit tests quickly, and the tests usually pass. Passing is not the question. The question is whether the tests would fail if the code were wrong. Mutation testing answers it: make small deliberate bugs, called mutants, and see whether any test notices.
+This lab goes with [Article 13: AI in QA and Testing](index.html). Models write unit tests quickly, and the tests usually pass. What matters is whether the tests would fail if the code were wrong. Mutation testing answers it: make small deliberate bugs, called mutants, and see whether any test notices.
 
 **What you will do:**
 
@@ -34,4 +34,4 @@ What to notice:
 * **The survivors are at the edges** - an order of exactly 50, and express shipping on a free order. Edge cases are where real bugs live.
 * **The suggested tests are specific** - each checks one exact value at one boundary.
 
-The point is not a perfect score. It is knowing which behaviors nothing protects.
+A perfect score is rarely the aim. What you want to know is which behaviors nothing protects.

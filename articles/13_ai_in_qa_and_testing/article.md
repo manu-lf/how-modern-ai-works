@@ -17,17 +17,17 @@ next: "Did It Do What I Asked?"
 
 *Article 13 of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.*
 
-Testing is one of the best uses of AI for engineering teams, and one of the easiest to fool yourself with. Ask a model to "write unit tests for this function" and it will produce a tidy file of tests that all pass, in seconds. The coverage report goes up. The question nobody asked is whether those tests would fail if the code were wrong.
+A test is a small program that checks another program does what it should, for example that a $60 order ships free. Writing tests is one of the best uses of AI for engineering teams, and also one of the easiest to fool yourself with. Ask a model to "write unit tests for this function" and within seconds it produces a tidy file of tests that all pass. The coverage report, which shows how much of the code the tests ran, goes up. What is easy to miss is whether those tests would actually fail if the code were wrong.
 
-This article covers where AI helps in quality work: writing tests, reviewing code and exploring applications like a user. It also covers the one technique that tells you whether AI-written tests are worth having, which is older than most of the people using it.
+This article covers where AI helps with quality work, in writing tests, reviewing code and trying out applications the way a user would. It also covers a technique from the 1970s that tells you whether AI-written tests are worth keeping.
 
 **The short version:**
 
-* **Generating tests is fast** - from code, from requirements or from bug reports. Each starting point has its own trap.
-* **Passing is not the goal** - a test that cannot fail is noise with a green check mark.
-* **Mutation testing measures it** - break the code on purpose, and see which tests notice.
-* **AI review is a first reader** - good at the obvious, weak on intent. Keep a person as the last reader.
-* **Agents complement scripts** - exploratory agents find surprises, scripted tests guard what must never break.
+* **Generating tests is fast** - from the code, from requirements or from bug reports, and each starting point has its own trap.
+* **Passing is not the goal** - a test that can never fail gives a green check mark and protects nothing.
+* **Mutation testing measures it** - break the code on purpose and see which tests notice.
+* **AI review is a first reader** - good at the obvious and weak on intent, so keep a person as the last reader.
+* **Agents add to scripts** - agents exploring an app find surprises, while scripted tests guard what must never break.
 
 If you are short on time, this box plus "Mutation testing" and "What can go wrong" cover the essentials.
 
@@ -35,11 +35,11 @@ If you are short on time, this box plus "Mutation testing" and "What can go wron
 
 There are three common starting points, and the choice decides what the tests can catch.
 
-* **From the code** - the model reads the function and writes tests for what it does. Fast and easy to automate. The trap: the tests describe the code's current behavior, including its bugs. If the function is wrong, the generated test usually agrees with it.
-* **From requirements** - the model reads a specification, a user story or the docstring, and writes tests for what should happen. These can catch real bugs. They need requirements that are written down and correct, which is less common than it should be.
-* **From bug reports** - the model writes a failing test that reproduces the reported bug, before anyone fixes it. When the fix lands, the test proves it and guards against the bug coming back. This is one of the highest-value uses of AI in testing.
+* **From the code** - the model reads the function and writes tests for what it does. This is fast and easy to automate. The catch is that the tests describe what the code does today, bugs included, so if the function is wrong the generated test usually agrees with it.
+* **From requirements** - the model reads a written description of what should happen and writes tests for that. These can catch real bugs, but they need requirements that are written down and correct, which is less common than it should be.
+* **From bug reports** - the model writes a test that shows the reported bug, before anyone fixes it. When the fix arrives, the test proves it worked and guards against the bug coming back. This is one of the most valuable uses of AI in testing.
 
-The most careful public study so far comes from Meta. Its TestGen-LLM tool generated extra tests for existing Android code and kept only those that compiled, passed reliably and added coverage. Of its candidates, 75 percent built correctly, 57 percent passed reliably, and 25 percent increased coverage. Engineers accepted 73 percent of the tests it finally proposed. The filters did most of the work: the model produced candidates, and ordinary tooling decided which were worth keeping.
+The most careful public study so far comes from Meta. Its TestGen-LLM tool generated extra tests for existing Android code and kept only those that compiled, passed reliably and added coverage. Of its candidates, 75 percent built correctly, 57 percent passed reliably, and 25 percent increased coverage. Engineers accepted 73 percent of the tests it finally proposed. The filters did most of the work, with the model producing candidates and ordinary software deciding which were worth keeping.
 
 ## A model writes some tests
 
@@ -64,11 +64,11 @@ test("result is consistent",              () => { const r = shippingFee(10, "US"
 test("US standard under 50",              () => expect(shippingFee(30, "US", false)).toBe(7));
 ```
 
-All six pass. Line coverage is 100 percent. Two of the six check nothing: any function that returns a number passes the first, and any function at all passes the fifth. And nothing tests the boundary that matters most to the business, an order of exactly $50.
+All six pass, and every line of the function was run. Two of the six check nothing useful, though. Any function that returns a number passes the first, and any function at all passes the fifth. Nothing tests the case that matters most to the business, an order of exactly $50.
 
 ## Mutation testing
 
-Mutation testing asks the question coverage cannot: if the code were wrong, would a test fail? The idea dates from the 1970s, from work by Richard Lipton and colleagues, and it has become practical because computers got fast enough to run a test suite hundreds of times.
+Mutation testing asks what coverage cannot, which is whether a test would fail if the code were wrong. The idea dates from the 1970s, from work by Richard Lipton and colleagues, and it has become practical because computers are now fast enough to run a full set of tests hundreds of times.
 
 <!-- figure: mutation -->
 
@@ -92,32 +92,32 @@ For the function above, a mutation tool makes seven mutants. The six generated t
 
 Adding two targeted tests, "exactly $50 ships free" and "express on an $80 US order costs $15", kills all seven. The lab lets you add them one at a time.
 
-This is also the best way to use AI in testing: let the model write tests, then let mutation testing tell you which ones matter, and ask the model to write tests that kill the survivors. The loop is mechanical, cheap and honest.
+This is also a good way to use AI in testing. Let the model write tests, let mutation testing show which ones matter, and then ask the model to write tests that catch the survivors. The whole cycle is mechanical, cheap and easy to check.
 
 Mature mutation tools exist for most languages: Stryker for JavaScript, TypeScript and .NET, PIT for Java, mutmut and Cosmic Ray for Python. Running them on every change is slow, so most teams run them nightly or on the files a change touched.
 
 > **Aside: Not every survivor is a problem**
 >
-> Some mutants change nothing anyone cares about, such as a log message or a default that is always overridden. These are called equivalent or unimportant mutants. The goal is not 100 percent. It is knowing which behaviors nothing protects, and deciding on purpose.
+> Some mutants change nothing anyone cares about, such as a log message or a default that is always overridden. These are called equivalent or unimportant mutants. The aim is not 100 percent, but knowing which behaviors nothing protects and deciding about them on purpose.
 
 ## AI code review
 
-Model reviewers on pull requests are now common. They read the diff, sometimes the surrounding code, and leave comments.
+AI reviewers on pull requests, the proposed changes a developer asks teammates to approve, are now common. They read the diff, sometimes the surrounding code, and leave comments.
 
-* **Good at** - unclear names, missing error handling, off-by-one errors, unhandled empty cases, inconsistent patterns, obvious security mistakes such as SQL built from strings.
+* **Good at** - unclear names, missing error handling, counting mistakes, forgotten empty cases, inconsistent patterns, and obvious security mistakes such as database queries pasted together from user input.
 * **Weak at** - design questions, business rules they were never told, and code that is correct in general but wrong for this system.
 * **Noisy by default** - a reviewer that leaves twenty comments per change gets ignored. Tune it to report fewer, higher-confidence findings.
 
-Wire it in as a first reader that catches the easy things before a person looks, not as the last reader who approves the merge. When the reviewer and the author are the same model family, they can share the same blind spots.
+It works best as a first reader that catches the easy things before a person looks, rather than as the last reader who approves the change. When the reviewer and the author are the same kind of model, they can share the same blind spots.
 
 ## Agents in end-to-end testing
 
-A browser agent can be told "sign up, add three items to the cart, and check out with an expired card," and work out the clicks itself, using computer-use tools or a browser automation server such as Playwright's MCP server.
+An agent that can drive a web browser can be told "sign up, add three items to the cart, and check out with an expired card," and work out the clicks itself, using tools that let it see and control the screen, or a browser-control MCP server such as Playwright's.
 
 * **Strengths** - exploring flows nobody scripted, noticing broken pages, adapting when a button moves, and drafting new scripted tests from what it found.
-* **Weaknesses** - slower and more expensive than scripted tests, and not perfectly repeatable. The same instruction can take a different path tomorrow.
-* **The mix** - scripted tests (Playwright, Cypress, Selenium) for the paths that must never break, run on every change. Agents for exploration, for new features before scripts exist, and to turn their findings into scripts.
-* **Judge agents by an eval** - run the same exploration many times and measure what it finds and how often it fails, as in Article 11. One good demo is not evidence.
+* **Weaknesses** - slower and more expensive than scripted tests, and not perfectly repeatable, since the same instruction can take a different path tomorrow.
+* **The mix** - scripted tests (Playwright, Cypress, Selenium) for the paths that must never break, run on every change, and agents for exploring, for new features before scripts exist, and for turning what they find into scripts.
+* **Judge agents by an eval** - run the same exploration many times and measure what it finds and how often it fails, as in Article 11, since one good demo is not evidence.
 
 ## Regulated testing
 
@@ -129,15 +129,17 @@ In medical devices, finance, aviation and other regulated work, testing has extr
 
 ## What can go wrong
 
-* **Tautological tests** - asserting that a result exists, has a type, or equals itself. They pass forever and protect nothing.
+Most of the problems here are tests that look like protection and are not.
+
+* **Tests that check nothing** - asserting that a result exists, has a type, or equals itself. They pass forever and protect nothing.
 * **Tests that encode bugs** - generated from current behavior, they lock the bug in and make the eventual fix look like a regression.
 * **Weakened tests** - an agent asked to make the build green edits the test instead of the code. Review test changes as carefully as code changes.
-* **Flaky agent tests** - a test that passes four times in five trains people to ignore failures, which is worse than no test.
-* **Coverage theater** - high line coverage with weak assertions. Coverage says the code ran. It does not say anything was checked.
+* **Unreliable agent tests** - a test that passes four times in five teaches people to ignore failures, which is worse than having no test.
+* **Coverage for show** - high coverage with weak checks. Coverage says the code ran, which is different from saying anything was checked.
 
 ## Questions to think about
 
-These apply the article to your own codebase.
+These questions apply the article to your own code.
 
 * **What is your test suite's mutation score?** Has anyone ever measured it?
 * **Which of your tests would still pass** if the function under test returned a constant?
@@ -152,7 +154,7 @@ The `code/` folder has `generate_tests.py`, which asks a model for tests (or use
 
 ## Next
 
-A test answers "does the code do what the test says?" Article 14 asks the harder question behind it: did the AI do what I actually meant? Ambiguous requests, silent assumptions, and how to check work you did not do yourself.
+A test answers whether the code does what the test says. Article 14 asks the harder question behind that, whether the AI did what you actually meant. It covers unclear requests, unstated assumptions, and how to check work you did not do yourself.
 
 ## Further reading
 

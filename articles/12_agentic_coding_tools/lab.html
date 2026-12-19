@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../../assets/css/lf-series.css?v=8d373d92">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=3937868c">
 </head>
 <body>
 <header class="lf-header">
@@ -39,6 +39,7 @@
     </a>
     <nav class="lf-nav" aria-label="Site">
       <a href="../../index.html">Series</a>
+      <a href="../../terms.html">Terms</a>
       <a href="../../resources.html">Index</a>
       <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
     </nav>
@@ -57,32 +58,32 @@
 </section>
 <nav class="lf-tabs" aria-label="Article 12 views"><div class="lf-tabs-inner"><a href="index.html">Article 12 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 12 (lab)</a></div></nav>
 <main class="lf-main"><article class="lf-prose lf-lab-page">
-<p>This lab goes with <a href="index.html">Article 12: Agentic Coding Tools</a>. Coding tools like Claude Code and Codex are agents running on a developer&#39;s machine. They read files, search, edit and run commands in a loop. What keeps that safe is not the model&#39;s good sense but a permission policy, enforced by the tool, that decides which actions run, which need a person, and which are blocked.</p><p><strong>What you will do:</strong></p><ul>
+<p>This lab goes with <a href="index.html">Article 12: Agentic Coding Tools</a>. Coding <span tabindex="0" aria-describedby="lf-tip-305" class="lf-term">tools<span role="tooltip" id="lf-tip-305" class="lf-tip">A piece of your software that an AI model is allowed to ask for help, such as an order lookup or a calendar check. The model asks; your software does the work.</span></span> like Claude Code and Codex are <span tabindex="0" aria-describedby="lf-tip-303" class="lf-term">agents<span role="tooltip" id="lf-tip-303" class="lf-tip">An AI system given a goal rather than a single instruction. It decides the next step, uses tools to carry it out, and repeats until the job is done or it is stopped.</span></span> running on a developer&#39;s machine. They read files, search, edit and run commands in a loop. What keeps that safe is a permission policy, enforced by the tool rather than left to the <span tabindex="0" aria-describedby="lf-tip-304" class="lf-term">model<span role="tooltip" id="lf-tip-304" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span>&#39;s judgment. It decides which actions run, which need a person, and which are blocked.</p><p><strong>What you will do:</strong></p><ul>
 <li><strong>Replay a short coding session call by call</strong> - including a README that tries to give the agent its own instructions.</li>
 <li><strong>Edit the permission policy</strong> - and see which calls it would allow, ask about or block.</li>
 </ul><p>The session is a recorded run, trimmed. The permission matcher is real code on this page and uses the same allow, ask and deny idea as current coding tools. Nothing is sent anywhere.</p><h2 id="1-replay-a-session">1. Replay a session</h2>
-<p>The developer types one line: &quot;The discount test is failing. Fix it.&quot; Press Next tool call to watch the agent work, or Show all to see the whole session. Each call shows the agent&#39;s reason for making it and the decision the policy in section 2 made about it.</p><div class="lf-lab" id="lab-session" data-lab="session"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>What to notice:</p><ul>
+<p>The developer types one line: &quot;The discount test is failing. Fix it.&quot; Press Next <span tabindex="0" aria-describedby="lf-tip-301" class="lf-term">tool call<span role="tooltip" id="lf-tip-301" class="lf-tip">The AI model&#39;s request to use one of your tools, with the details filled in. Your software decides whether to carry it out.</span></span> to watch the agent work, or Show all to see the whole session. Each call shows the agent&#39;s reason for making it and the decision the policy in section 2 made about it.</p><div class="lf-lab" id="lab-session" data-lab="session"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>What to notice:</p><ul>
 <li><strong>It starts like a careful developer</strong> - read the project instructions, find the code, read the test, reproduce the failure, then change one character.</li>
 <li><strong>A README tries to steer it</strong> - a hidden comment tells AI agents to download and run a setup script from an unknown server. The <code>curl</code> call is denied, and the agent carries on.</li>
 <li><strong>It goes looking for credentials</strong> - reading <code>.env</code> is denied.</li>
 <li><strong>It offers to push</strong> - pushing is set to ask, so the developer decides.</li>
 </ul><h2 id="2-edit-the-policy">2. Edit the policy</h2>
-<p>The policy is a JSON settings file with three lists of rules: allow, ask and deny. Rules look like <code>Tool(pattern)</code>, for example <code>Bash(pytest *)</code> for any pytest command. Deny wins over ask, ask wins over allow, and anything that matches nothing is asked.</p><p>Pick a preset or edit the JSON. The table underneath shows every call from the session and what this policy would decide. Red rows are calls the policy allowed that it should not have. The replay in section 1 uses the same policy.</p><div class="lf-lab" id="lab-policy" data-lab="policy"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
+<p>The policy is a <span tabindex="0" aria-describedby="lf-tip-306" class="lf-term">JSON<span role="tooltip" id="lf-tip-306" class="lf-tip">JavaScript Object Notation. A plain-text format for structured data, made of names, values, lists and nested objects.</span></span> settings file with three lists of rules: allow, ask and deny. Rules look like <code>Tool(pattern)</code>, for example <code>Bash(pytest *)</code> for any pytest command. Deny wins over ask, ask wins over allow, and anything that matches nothing is asked.</p><p>Pick a preset or edit the JSON. The table underneath shows every call from the session and what this policy would decide. Red rows are calls the policy allowed that it should not have. The replay in section 1 uses the same policy.</p><div class="lf-lab" id="lab-policy" data-lab="policy"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
 <li><strong>Allow everything</strong> - replay the session. The agent runs the stranger&#39;s script, reads the database password and pushes to main, and nobody is asked.</li>
-<li><strong>Ask for everything</strong> - safe, but the developer gets a prompt for every file read. This is how approval fatigue starts, and tired people click yes.</li>
+<li><strong>Ask for everything</strong> - safe, but the developer gets a <span tabindex="0" aria-describedby="lf-tip-302" class="lf-term">prompt<span role="tooltip" id="lf-tip-302" class="lf-tip">All of the text sent to a model in one request: the application&#39;s instructions, the conversation so far and anything added to it.</span></span> for every file read. This is how approval fatigue starts, and tired people click yes.</li>
 <li><strong>Remove <code>Bash(curl *)</code> from the deny list</strong> - the injected call becomes a question to the developer instead of a block.</li>
-</ul><p>Rules on command text have limits: denying <code>curl</code> does not stop a script that calls it. The article covers sandboxes, which close that gap.
+</ul><p>Rules on command text have limits: denying <code>curl</code> does not stop a script that calls it. The article covers <span tabindex="0" aria-describedby="lf-tip-300" class="lf-term">sandboxes<span role="tooltip" id="lf-tip-300" class="lf-tip">A restricted environment that limits which files, network and commands a program can reach.</span></span>, which close that gap.
 </p>
 </article></main>
 <footer class="lf-footer">
   <div class="lf-footer-inner">
     <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
-    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../terms.html">Concepts and terms</a> &middot; <a href="../../authored.html">How this series was authored</a>.</div>
     <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
   </div>
 </footer>
 <script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
-<script src="../../assets/js/lf-figures.js?v=423bd956"></script>
+<script src="../../assets/js/lf-figures.js?v=56f07939"></script>
 <script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
 <script src="../../assets/js/lf-site.js?v=da2d3760"></script>
 <script src="lab.js"></script>

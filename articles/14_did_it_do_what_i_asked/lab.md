@@ -6,7 +6,7 @@ keywords: [AI ambiguity demo, clarifying questions example, rubric scoring, LLM 
 
 # Lab: Ambiguity, Rubrics and Judges
 
-This lab goes with [Article 14: Did It Do What I Asked?](index.html). Many AI failures are not wrong answers. They are fair answers to a different question, because the request left something out. And once you have outputs, you need a way to tell good from bad that is better than reading a few and feeling fine about them.
+This lab goes with [Article 14: Did It Do What I Asked?](index.html). Many AI failures are fair answers to a different question, because the request left something out. Once you have outputs, you also need a way to tell good from bad that is better than reading a few and feeling fine about them.
 
 **What you will do:**
 

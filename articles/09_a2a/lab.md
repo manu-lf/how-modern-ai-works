@@ -13,7 +13,7 @@ This lab goes with [Article 9: A2A](index.html). A2A, the Agent2Agent protocol, 
 * **Hand off a task between two agents** - from finding the other agent to getting the finished result, including a question it asks you halfway.
 * **Check an agent's card before trusting it** - the way you would check a vendor before sending them work.
 
-The two agents are simulated on this page. The message shapes follow the A2A 1.0 specification (JSON-RPC binding), and the agent card checks are real code. Nothing is sent anywhere.
+The two agents are simulated on this page. The messages follow the A2A 1.0 specification, using its JSON-RPC format, and the agent card checks are real code. Nothing is sent anywhere.
 
 ## 1. Hand off a task
 

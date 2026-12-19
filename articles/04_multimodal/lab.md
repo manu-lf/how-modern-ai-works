@@ -19,12 +19,12 @@ Use the sample invoice or pick an image from your computer. The lab shows what t
 
 <!-- lab: inspect -->
 
-The token estimates use each provider's published formula for image inputs at the time of writing: GPT-4o's 512 pixel tiles, and Claude's width times height divided by 750. Newer models may count differently, so check `usage` on real requests.
+The token estimates use each provider's published formula for images at the time of writing. GPT-4o cuts the image into 512 pixel tiles, and Claude divides width times height by 750. Newer models may count differently, so check the token counts reported back on real requests.
 
 ## 2. Invoice to structured data
 
-This is an example extraction of the sample invoice, in the shape a schema-enforced request returns. One digit was misread. Run the checks, find it on the image, and send it to review.
+This is an example of the fields a model read from the sample invoice, in the fixed shape a structured output request returns (Article 2). One digit was misread. Run the checks, find it on the image, and send it to review.
 
 <!-- lab: extract -->
 
-Every check here is a few lines of ordinary code. That is the point: the model does the reading, and plain code decides whether to trust it.
+Every check here is a few lines of ordinary code. The model does the reading, and plain code decides whether to trust what it read.

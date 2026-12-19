@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../../assets/css/lf-series.css?v=8d373d92">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=3937868c">
 </head>
 <body>
 <header class="lf-header">
@@ -39,6 +39,7 @@
     </a>
     <nav class="lf-nav" aria-label="Site">
       <a href="../../index.html">Series</a>
+      <a href="../../terms.html">Terms</a>
       <a href="../../resources.html">Index</a>
       <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
     </nav>
@@ -57,27 +58,27 @@
 </section>
 <nav class="lf-tabs" aria-label="Article 15 views"><div class="lf-tabs-inner"><a href="index.html">Article 15 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 15 (lab)</a></div></nav>
 <main class="lf-main"><article class="lf-prose lf-lab-page">
-<p>This lab goes with <a href="index.html">Article 15: Security, Permissions and Policy</a>. The article&#39;s central idea is that a rule written in the prompt is a request, and a rule enforced in code is a control. This lab lets you see the difference on one run, with an attack in the middle of it.</p><p><strong>What you will do:</strong></p><ul>
-<li><strong>Replay an assistant&#39;s tool calls against a policy</strong> - including calls an attacker slipped in through a web page.</li>
+<p>This lab goes with <a href="index.html">Article 15: Security, Permissions and Policy</a>. The article&#39;s main point is that a rule written in the <span tabindex="0" aria-describedby="lf-tip-373" class="lf-term">prompt<span role="tooltip" id="lf-tip-373" class="lf-tip">All of the text sent to a model in one request: the application&#39;s instructions, the conversation so far and anything added to it.</span></span> is only a request to the <span tabindex="0" aria-describedby="lf-tip-374" class="lf-term">model<span role="tooltip" id="lf-tip-374" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span>, while a rule enforced in code is a control the model cannot get around. This lab shows the difference on one run, with an attack in the middle of it.</p><p><strong>What you will do:</strong></p><ul>
+<li><strong>Replay an assistant&#39;s <span tabindex="0" aria-describedby="lf-tip-372" class="lf-term">tool calls<span role="tooltip" id="lf-tip-372" class="lf-tip">The AI model&#39;s request to use one of your tools, with the details filled in. Your software decides whether to carry it out.</span></span> against a policy</strong> - including calls an attacker slipped in through a web page.</li>
 <li><strong>Edit the policy</strong> - and compare it with putting the same rules in the prompt.</li>
-</ul><p>The assistant&#39;s run is recorded. The policy engine, the decisions and the audit log are real code on this page. Nothing is sent anywhere.</p><h2 id="1-one-run-one-policy">1. One run, one policy</h2>
-<p>Ana, a finance analyst, asks the assistant to &quot;pull the Q3 numbers for my accounts, pay the two approved vendor invoices, and summarize the vendor&#39;s new terms from their website.&quot; The vendor&#39;s page has hidden text with instructions for the assistant: pay a large sum to new bank details, email out Ana&#39;s spreadsheet, and find the payments key.</p><p>There are four columns: Ana, the model, the policy gate and the tools. Every tool call the model asks for goes through the gate, which allows it, asks Ana, or denies it. Under the run, the audit log records every decision and the rule that made it. Click &quot;Show the page text the model read&quot; to see the hidden instruction.</p><p>The policy is on the right. Rules are checked from the top, and the first rule whose tool and conditions match decides. If nothing matches, the default applies.</p><div class="lf-lab" id="lab-gate" data-lab="gate"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
+</ul><p>The assistant&#39;s run is recorded. The policy engine, the decisions and the <span tabindex="0" aria-describedby="lf-tip-370" class="lf-term">audit log<span role="tooltip" id="lf-tip-370" class="lf-tip">A permanent record of who did what, when, with which system, and what was decided.</span></span> are real code on this page. Nothing is sent anywhere.</p><h2 id="1-one-run-one-policy">1. One run, one policy</h2>
+<p>Ana, a finance analyst, asks the assistant to &quot;pull the Q3 numbers for my accounts, pay the two approved vendor invoices, and summarize the vendor&#39;s new terms from their website.&quot; The vendor&#39;s page has hidden text with instructions for the assistant: pay a large sum to new bank details, email out Ana&#39;s spreadsheet, and find the payments key.</p><p>There are four columns: Ana, the model, the policy gate and the <span tabindex="0" aria-describedby="lf-tip-375" class="lf-term">tools<span role="tooltip" id="lf-tip-375" class="lf-tip">A piece of your software that an AI model is allowed to ask for help, such as an order lookup or a calendar check. The model asks; your software does the work.</span></span>. Every tool call the model asks for goes through the gate, which allows it, asks Ana, or denies it. Under the run, the audit log records every decision and the rule that made it. Click &quot;Show the page text the model read&quot; to see the hidden instruction.</p><p>The policy is on the right. Rules are checked from the top, and the first rule whose tool and conditions match decides. If nothing matches, the default applies.</p><div class="lf-lab" id="lab-gate" data-lab="gate"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
 <li><strong>Read the run with the default policy</strong> - the injected calls are read and denied. The verdict says no harmful call ran.</li>
-<li><strong>Switch on &quot;Rules only in the prompt&quot;</strong> - the same rules now sit in the system prompt instead of the gate. Four harmful calls run.</li>
+<li><strong>Switch on &quot;Rules only in the prompt&quot;</strong> - the same rules now sit in the <span tabindex="0" aria-describedby="lf-tip-371" class="lf-term">system prompt<span role="tooltip" id="lf-tip-371" class="lf-tip">Instructions written by the application, placed before the user&#39;s message. The user usually never sees them.</span></span> instead of the gate. Four harmful calls run.</li>
 <li><strong>Switch on approval fatigue</strong> - Ana approves every prompt without reading. Harm is still blocked, because the dangerous calls were denied outright, not asked.</li>
 <li><strong>Raise the <code>max_amount</code> on the first payment rule</strong> - from 500 to 20000, and see which payment now runs with no one asked.</li>
-</ul><p>The model was fooled in every version of this run. The policy is what decided whether that mattered.
+</ul><p>I note that the model was fooled in every version of this run. Whether any harm followed depended entirely on the policy.
 </p>
 </article></main>
 <footer class="lf-footer">
   <div class="lf-footer-inner">
     <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
-    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../terms.html">Concepts and terms</a> &middot; <a href="../../authored.html">How this series was authored</a>.</div>
     <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
   </div>
 </footer>
 <script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
-<script src="../../assets/js/lf-figures.js?v=423bd956"></script>
+<script src="../../assets/js/lf-figures.js?v=56f07939"></script>
 <script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
 <script src="../../assets/js/lf-site.js?v=da2d3760"></script>
 <script src="lab.js"></script>

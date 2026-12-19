@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../../assets/css/lf-series.css?v=8d373d92">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=3937868c">
 </head>
 <body>
 <header class="lf-header">
@@ -39,6 +39,7 @@
     </a>
     <nav class="lf-nav" aria-label="Site">
       <a href="../../index.html">Series</a>
+      <a href="../../terms.html">Terms</a>
       <a href="../../resources.html">Index</a>
       <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
     </nav>
@@ -57,16 +58,16 @@
 </section>
 <nav class="lf-tabs" aria-label="Article 7 views"><div class="lf-tabs-inner"><a href="index.html">Article 7 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 7 (lab)</a></div></nav>
 <main class="lf-main"><article class="lf-prose lf-lab-page">
-<p>This lab goes with <a href="index.html">Article 7: Skills and Plugins</a>. A skill is a folder of instructions, and sometimes scripts, that teaches the model how to do one kind of task. The trick that makes skills cheap is that the model only reads a skill&#39;s short description until it decides the skill is needed. This lab shows that trick, and the risk that comes with it.</p><p><strong>What you will do:</strong></p><ul>
-<li><strong>Ask for a task and watch which skill loads</strong> - and how many tokens that saves compared with loading every skill up front.</li>
+<p>This lab goes with <a href="index.html">Article 7: Skills and Plugins</a>. A <span tabindex="0" aria-describedby="lf-tip-189" class="lf-term">skill<span role="tooltip" id="lf-tip-189" class="lf-tip">A folder of instructions, scripts and references that teaches an AI how to do a specific job. Loaded when the task matches.</span></span> is a folder of instructions, and sometimes scripts, that teaches the <span tabindex="0" aria-describedby="lf-tip-191" class="lf-term">model<span role="tooltip" id="lf-tip-191" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> how to do one kind of task. The trick that makes skills cheap is that the model only reads a skill&#39;s short description until it decides the skill is needed. This lab shows that trick, and the risk that comes with it.</p><p><strong>What you will do:</strong></p><ul>
+<li><strong>Ask for a task and watch which skill loads</strong> - and how many <span tabindex="0" aria-describedby="lf-tip-188" class="lf-term">tokens<span role="tooltip" id="lf-tip-188" class="lf-tip">The unit of text a model reads and writes, often a short word or part of a longer one. About three quarters of an English word on average.</span></span> that saves compared with loading every skill up front.</li>
 <li><strong>Inspect a suspicious skill before installing it</strong> - with a simple scanner, and your own eyes.</li>
 </ul><p>The skill matching here is a simple word-overlap score standing in for the model&#39;s judgment. The token counts and the scanner are real code on this page. Nothing is sent anywhere.</p><h2 id="1-which-skill-loads">1. Which skill loads?</h2>
 <p>The library holds six skills, among them one that writes statements of work, one that makes charts and one that summarizes contracts. Pick a task from the list. The panels show:</p><ul>
 <li><strong>What loads</strong> - the steps the model takes: read the skill list, choose a skill, open its instructions, then any reference file it needs.</li>
 <li><strong>Match scores</strong> - how well the task matched each skill&#39;s description.</li>
-<li><strong>Tokens spent</strong> - what this request cost with progressive disclosure, against what it would cost if every skill were pasted into every request.</li>
+<li><strong>Tokens spent</strong> - what this request cost with <span tabindex="0" aria-describedby="lf-tip-187" class="lf-term">progressive disclosure<span role="tooltip" id="lf-tip-187" class="lf-tip">Loading only short descriptions up front and the full content only when needed, to save context.</span></span>, against what it would cost if every skill were pasted into every request.</li>
 </ul><div class="lf-lab" id="lab-library" data-lab="library"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
-<li><strong>The statement of work task</strong> - one skill loads, then its template and its checking script. Scripts are marked, because a script runs with the permissions of whoever runs the agent.</li>
+<li><strong>The statement of work task</strong> - one skill loads, then its template and its checking script. Scripts are marked, because a script runs with the permissions of whoever runs the <span tabindex="0" aria-describedby="lf-tip-190" class="lf-term">agent<span role="tooltip" id="lf-tip-190" class="lf-tip">An AI system given a goal rather than a single instruction. It decides the next step, uses tools to carry it out, and repeats until the job is done or it is stopped.</span></span>.</li>
 <li><strong>Each of the other tasks</strong> - a different skill loads each time, and the other five stay as one line each in the skill list.</li>
 <li><strong>&quot;What time is it in Kathmandu?&quot;</strong> - no skill matches, so nothing loads. The only cost is the skill list itself.</li>
 </ul><h2 id="2-inspect-a-skill-before-you-install-it">2. Inspect a skill before you install it</h2>
@@ -80,12 +81,12 @@
 <footer class="lf-footer">
   <div class="lf-footer-inner">
     <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
-    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../terms.html">Concepts and terms</a> &middot; <a href="../../authored.html">How this series was authored</a>.</div>
     <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
   </div>
 </footer>
 <script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
-<script src="../../assets/js/lf-figures.js?v=423bd956"></script>
+<script src="../../assets/js/lf-figures.js?v=56f07939"></script>
 <script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
 <script src="../../assets/js/lf-site.js?v=da2d3760"></script>
 <script src="lab.js"></script>

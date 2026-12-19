@@ -33,8 +33,8 @@ Things to try:
 
 * **Candidate A, a newer model** - it fixes two cases and breaks a critical one. Look at which one, then decide whether you would accept it.
 * **Candidate B, a prompt asking for more concise answers** - a one-line prompt change that breaks things a person would not expect.
-* **Candidate C, a smaller and cheaper model** - cheaper, and worse.
-* **"Provider updated the alias we use"** - nobody on your side changed anything, and results still moved. This is why the article recommends pinning model versions.
+* **Candidate C, a smaller and cheaper model** - it costs less and gets more cases wrong.
+* **"Provider updated the alias we use"** - the general model name now points at a newer version. Nobody on your side changed anything, and results still moved. This is why the article recommends pinning model versions.
 
 ## 2. Canary rollout
 

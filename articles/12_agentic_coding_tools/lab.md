@@ -6,7 +6,7 @@ keywords: [coding agent demo, Claude Code permissions example, allow ask deny ru
 
 # Lab: A Coding Session and Its Permissions
 
-This lab goes with [Article 12: Agentic Coding Tools](index.html). Coding tools like Claude Code and Codex are agents running on a developer's machine. They read files, search, edit and run commands in a loop. What keeps that safe is not the model's good sense but a permission policy, enforced by the tool, that decides which actions run, which need a person, and which are blocked.
+This lab goes with [Article 12: Agentic Coding Tools](index.html). Coding tools like Claude Code and Codex are agents running on a developer's machine. They read files, search, edit and run commands in a loop. What keeps that safe is a permission policy, enforced by the tool rather than left to the model's judgment. It decides which actions run, which need a person, and which are blocked.
 
 **What you will do:**
 

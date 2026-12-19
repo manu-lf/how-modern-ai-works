@@ -17,10 +17,10 @@ This lab goes with [Article 3: Enhanced Recall](index.html). RAG, retrieval-augm
 
 The handbook has eleven short documents, including a 2023 travel policy and a 2025 memo that changes it, salary bands only HR may see, and a team wiki page that someone has tampered with.
 
-* **Vector search** - uses small, older word vectors (spaCy's English model, averaged per passage) so it can run here. They are weaker than modern embedding models, which makes the failures easy to see.
-* **Keyword search** - BM25, the classic search engine formula, computed live.
-* **Hybrid** - merges both rankings with reciprocal rank fusion. This is what most production systems do.
-* **Answers** - example answers written for the sample questions, matched to what was actually retrieved. Typed questions show the retrieval and the prompt, without an answer.
+* **Vector search** - searches by meaning. To run in a browser it uses small, older word embeddings (from spaCy's English model, averaged over each passage). They are weaker than modern embedding models, which makes the failures easy to see.
+* **Keyword search** - searches by matching words, using BM25, the classic search engine formula, worked out live on this page.
+* **Hybrid** - combines both result lists, giving credit to passages that rank high in either (a method called reciprocal rank fusion). This is what most real systems do.
+* **Answers** - example answers written for the sample questions, matched to what was actually found. Questions you type yourself show the search results and the prompt, without an answer.
 
 ## Ask the handbook
 

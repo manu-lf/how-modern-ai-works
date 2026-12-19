@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../../assets/css/lf-series.css?v=8d373d92">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=3937868c">
 </head>
 <body>
 <header class="lf-header">
@@ -39,6 +39,7 @@
     </a>
     <nav class="lf-nav" aria-label="Site">
       <a href="../../index.html">Series</a>
+      <a href="../../terms.html">Terms</a>
       <a href="../../resources.html">Index</a>
       <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
     </nav>
@@ -57,21 +58,21 @@
 </section>
 <nav class="lf-tabs" aria-label="Article 16 views"><div class="lf-tabs-inner"><a href="index.html">Article 16 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 16 (lab)</a></div></nav>
 <main class="lf-main"><article class="lf-prose lf-lab-page">
-<p>This lab goes with <a href="index.html">Article 16: Model Upgrades and AI DevOps</a>. Changing a model, a prompt or a setting is a release, like changing code. The safe way to ship one is the same too: test the change against a fixed set of real cases, block it if it gets worse, and roll it out a little at a time.</p><p><strong>What you will do:</strong></p><ul>
-<li><strong>Test candidate changes against an eval set</strong> - and set the rules that decide whether a change ships.</li>
+<p>This lab goes with <a href="index.html">Article 16: Model Upgrades and AI DevOps</a>. Changing a <span tabindex="0" aria-describedby="lf-tip-406" class="lf-term">model<span role="tooltip" id="lf-tip-406" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span>, a <span tabindex="0" aria-describedby="lf-tip-405" class="lf-term">prompt<span role="tooltip" id="lf-tip-405" class="lf-tip">All of the text sent to a model in one request: the application&#39;s instructions, the conversation so far and anything added to it.</span></span> or a setting is a release, like changing code. The safe way to ship one is the same too: test the change against a fixed set of real cases, block it if it gets worse, and roll it out a little at a time.</p><p><strong>What you will do:</strong></p><ul>
+<li><strong>Test candidate changes against an <span tabindex="0" aria-describedby="lf-tip-407" class="lf-term">eval<span role="tooltip" id="lf-tip-407" class="lf-tip">A fixed set of example inputs with a way to score outputs, run the same way every time.</span></span> set</strong> - and set the rules that decide whether a change ships.</li>
 <li><strong>Roll a change out in stages</strong> - and watch an automatic rollback.</li>
 </ul><p>The eval results were recorded for the lab. The gate logic and the rollout math are real code on this page. Nothing is sent anywhere.</p><h2 id="1-the-release-gate">1. The release gate</h2>
-<p>The feature reads customer support emails and pulls out the order numbers and refund amounts. Its eval set has twelve real cases, from a polite refund request to an email in Spanish and one with a prompt injection in the body. Some are marked critical, which means a mistake there is not acceptable.</p><p>To use it, pick a candidate change, then set the gate&#39;s rules:</p><ul>
+<p>The feature reads customer support emails and pulls out the order numbers and refund amounts. Its eval set has twelve real cases, from a polite refund request to an email in Spanish and one with a <span tabindex="0" aria-describedby="lf-tip-402" class="lf-term">prompt injection<span role="tooltip" id="lf-tip-402" class="lf-tip">Text that tries to override the application&#39;s instructions, typed by a user or hidden in content the model reads.</span></span> in the body. Some are marked critical, which means a mistake there is not acceptable.</p><p>To use it, pick a candidate change, then set the gate&#39;s rules:</p><ul>
 <li><strong>Minimum pass rate</strong> - the share of cases the candidate must get right.</li>
 <li><strong>Maximum cost vs current</strong> - how much more expensive per request it may be.</li>
-<li><strong>Block any regression on a critical case</strong> - any critical case that used to pass and now fails stops the release.</li>
+<li><strong>Block any <span tabindex="0" aria-describedby="lf-tip-403" class="lf-term">regression<span role="tooltip" id="lf-tip-403" class="lf-tip">Something that used to work and stopped working after a change.</span></span> on a critical case</strong> - any critical case that used to pass and now fails stops the release.</li>
 </ul><p>The table shows each case under the current setup and the candidate, and which ones changed.</p><div class="lf-lab" id="lab-gate" data-lab="gate"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
 <li><strong>Candidate A, a newer model</strong> - it fixes two cases and breaks a critical one. Look at which one, then decide whether you would accept it.</li>
 <li><strong>Candidate B, a prompt asking for more concise answers</strong> - a one-line prompt change that breaks things a person would not expect.</li>
-<li><strong>Candidate C, a smaller and cheaper model</strong> - cheaper, and worse.</li>
-<li><strong>&quot;Provider updated the alias we use&quot;</strong> - nobody on your side changed anything, and results still moved. This is why the article recommends pinning model versions.</li>
+<li><strong>Candidate C, a smaller and cheaper model</strong> - it costs less and gets more cases wrong.</li>
+<li><strong>&quot;Provider updated the alias we use&quot;</strong> - the general model name now points at a newer version. Nobody on your side changed anything, and results still moved. This is why the article recommends pinning model versions.</li>
 </ul><h2 id="2-canary-rollout">2. Canary rollout</h2>
-<p>Suppose a candidate passed the gate. Candidate A does once you switch off the critical-case check, which means a person has reviewed that regression and accepted it. Now roll it out in stages: first in shadow, where it runs on real traffic but nobody sees its answers, then to 1 percent of users, 10, 50 and everyone.</p><p>Set the error rate that should trigger a rollback, then press Next stage. The current setup&#39;s error rate is 1.2 percent.</p><div class="lf-lab" id="lab-canary" data-lab="canary"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
+<p>Suppose a candidate passed the gate. Candidate A does once you switch off the critical-case check, which means a person has reviewed that regression and accepted it. Now roll it out in stages: first in <span tabindex="0" aria-describedby="lf-tip-404" class="lf-term">shadow<span role="tooltip" id="lf-tip-404" class="lf-tip">Running a new version on real traffic and recording its answers without showing them to anyone.</span></span>, where it runs on real traffic but nobody sees its answers, then to 1 percent of users, 10, 50 and everyone.</p><p>Set the error rate that should trigger a rollback, then press Next stage. The current setup&#39;s error rate is 1.2 percent.</p><div class="lf-lab" id="lab-canary" data-lab="canary"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
 <li><strong>Keep the default limit of 2 percent</strong> - errors jump at 50 percent of traffic, and the rollout rolls back automatically.</li>
 <li><strong>Raise the limit to 3 percent</strong> - it goes all the way. Whether that was right depends on what those errors cost.</li>
 </ul><p>Problems that only show up under real traffic are why rollouts are staged. The rollback should be automatic, and it should be practiced.
@@ -80,12 +81,12 @@
 <footer class="lf-footer">
   <div class="lf-footer-inner">
     <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
-    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../terms.html">Concepts and terms</a> &middot; <a href="../../authored.html">How this series was authored</a>.</div>
     <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
   </div>
 </footer>
 <script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
-<script src="../../assets/js/lf-figures.js?v=423bd956"></script>
+<script src="../../assets/js/lf-figures.js?v=56f07939"></script>
 <script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
 <script src="../../assets/js/lf-site.js?v=da2d3760"></script>
 <script src="lab.js"></script>

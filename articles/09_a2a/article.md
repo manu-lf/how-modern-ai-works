@@ -17,29 +17,31 @@ next: "Deterministic Workflows: AI Inside a Process You Control"
 
 *Article 9 of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.*
 
-MCP connects an application to tools: call a function, get a result, usually in under a second. Some work does not fit in one call. Finding a meeting time for three busy people takes back-and-forth, a question or two, and sometimes hours. If another team, or another company, already runs an agent that does it well, you want to hand it the task rather than rebuild it.
+MCP, in Article 6, lets an application reach tools in other programs. You call a function, pass it the arguments and get a result, usually in under a second. Some work does not fit in a single call like that. Finding a meeting time for three busy people takes some back-and-forth, a question or two, and sometimes hours.
 
-A2A, short for Agent2Agent, is the open protocol for that hand-off. One agent finds another, sends it a task, follows its progress, answers its questions and collects the result, without either side seeing the other's prompts, models or tools.
+That kind of work is usually given to an agent. An agent is an AI system that is given a goal rather than a single instruction, and works out and carries out the steps itself, calling tools along the way and coming back with questions when it needs to. Article 11 covers agents in depth. For now it is enough to think of one as a capable assistant that takes on a job. If another team, or another company, already runs an agent that does a job well, you would rather hand it the task than build your own.
+
+A2A, short for Agent2Agent, is an open protocol for that hand-off. One agent finds another, sends it a task, follows its progress, answers its questions and collects the result, without either side seeing the other's instructions, models or tools.
 
 **The short version:**
 
-* **MCP is for tools, A2A is for agents** - a tool returns an answer. An agent takes on a task and may come back with questions.
-* **Agents publish a card** - a JSON file that says what the agent can do, where to reach it and how to sign in.
+* **MCP is for tools, A2A is for agents** - a tool returns an answer, while an agent takes on a task and may come back with questions.
+* **Agents publish a card** - a small JSON file that says what the agent can do, where to reach it and how to sign in.
 * **Work is a task with a state** - submitted, working, input required, completed, failed and a few more.
-* **Both sides stay opaque** - you see messages and results, never the other agent's internals.
+* **Each side keeps its workings private** - you see messages and results, never how the other agent works inside.
 * **Trust is the real question** - you are handing work and data to software you did not write and do not run.
 
 If you are short on time, this box plus "MCP versus A2A" and "What can go wrong" cover the essentials.
 
 ## MCP versus A2A
 
-The two protocols are complements, not rivals, and an agent often uses both. A travel-booking agent might use MCP to reach its own flight-search tool and A2A to ask the company's calendar agent for a time that suits everyone.
+The two protocols do different jobs, and an agent often uses both. A travel-booking agent might use MCP to reach its own flight-search tool and A2A to ask the company's calendar agent for a time that suits everyone.
 
-* **MCP** - the caller is in charge. It picks a function, sends arguments and gets a result. The server has no judgment of its own.
+* **MCP** - the caller is in charge. It picks a function, sends arguments and gets a result, and the server makes no decisions of its own.
 * **A2A** - the remote agent is in charge of its part. It decides how to do the work, can ask questions, can take minutes or hours, and returns files or data.
-* **Opaque by design** - the caller does not see the other agent's prompts, tools or reasoning, only messages and results. That protects each side's intellectual property and lets each change its internals freely.
+* **Private by design** - the caller does not see the other agent's instructions, tools or reasoning, only messages and results. That protects each side's work and lets each change how it works inside without breaking the other.
 
-A useful test: if you could describe the work as one function with fixed inputs, it is a tool and MCP fits. If you would describe it to a colleague as a job, with "let me know if you have questions," it is a task and A2A fits.
+One way to tell them apart is to ask how you would describe the work. If it fits as one function with fixed inputs, it is a tool and MCP fits. If you would describe it to a colleague as a job, with "let me know if you have questions," it is a task and A2A fits.
 
 ## Where A2A came from
 
@@ -47,7 +49,7 @@ Google announced A2A in April 2025 with more than fifty partners, and donated it
 
 ## Discovery: the agent card
 
-An agent describes itself in a JSON document called an agent card, served from a well-known address: `https://<host>/.well-known/agent-card.json`. Here is a card for a company calendar agent.
+An agent describes itself in a JSON document called an agent card, published at a standard address: `https://<host>/.well-known/agent-card.json`. Here is a card for a company calendar agent.
 
 ```json
 {
@@ -75,12 +77,12 @@ An agent describes itself in a JSON document called an agent card, served from a
 }
 ```
 
-* **supportedInterfaces** - where to send requests and in which form. A2A 1.0 defines three bindings: JSON-RPC, gRPC and plain HTTP with JSON.
+* **supportedInterfaces** - where to send requests and in which format. A2A 1.0 allows three, JSON-RPC (as in MCP), gRPC and plain web requests with JSON.
 * **skills** - what the agent is good at, in words another agent's model can read when choosing whom to ask.
-* **securitySchemes and securityRequirements** - how to sign in. Here, an OAuth token with two scopes.
-* **signatures** - optional. A card can be signed, so a caller can check that it really came from the stated provider.
+* **securitySchemes and securityRequirements** - how to sign in, here with OAuth (the "sign in with..." standard from Article 6) and two specific permissions.
+* **signatures** - optional. A card can be digitally signed, so a caller can check that it really came from the stated provider.
 
-Callers find cards in three ways: they are given the URL, they look the agent up in a company registry of approved agents, or the card is published openly on a public domain. A card is a claim by whoever runs the server. Unless it is signed and you trust the signer, it proves nothing.
+Callers find cards in three ways. They are given the address, they look the agent up in a company list of approved agents, or the card is published openly on a public website. Either way, a card is only a claim by whoever runs the agent, and unless it is signed by someone you trust it does not prove anything.
 
 ## The life of a task
 
@@ -95,11 +97,11 @@ Every piece of work in A2A is a task with an id and a state. Following the state
 * **COMPLETED** - done, with results attached as artifacts.
 * **FAILED, CANCELED, REJECTED** - ended without a result. Rejected means the agent declined the task.
 
-On the wire each state carries a prefix, such as `TASK_STATE_WORKING`. The results of a task are artifacts: named outputs made of parts, which can be text, a file or structured data.
+In the actual messages each state carries a prefix, such as `TASK_STATE_WORKING`. The results of a task are called artifacts, named outputs made of parts, which can be text, a file or structured data.
 
 ## One task on the wire
 
-*This section shows the payloads. If you are reading for the big picture, skip to "Build a pair."*
+*This section shows the actual messages. If you are reading for the big picture, skip to "Build a pair."*
 
 A travel agent needs a one-hour planning meeting with Dana, Lee and Pat next week. It hands the scheduling to the calendar agent above, using the JSON-RPC binding and streaming.
 
@@ -128,7 +130,7 @@ Content-Type: application/json
 }
 ```
 
-**Step 3. Progress streams back.** The response is a stream of server-sent events, each holding exactly one of `task`, `message`, `statusUpdate` or `artifactUpdate`.
+**Step 3. Progress streams back.** The response is a stream of server-sent events, a standard way for a server to keep sending updates over one open connection. Each event holds exactly one of `task`, `message`, `statusUpdate` or `artifactUpdate`.
 
 ```text
 data: {"jsonrpc":"2.0","id":1,"result":{"task":{"id":"task-7c1e","contextId":"ctx-41a0","status":{"state":"TASK_STATE_SUBMITTED"}}}}
@@ -166,24 +168,24 @@ Other methods cover the rest of a task's life: `SendMessage` for a single non-st
 
 ## Build a pair
 
-The `code/` folder has `calendar_agent.py` and `travel_agent.py`, written with the standard library so every byte is visible. The calendar agent serves its card and handles `SendMessage` and `GetTask`. It asks one question back, "mornings or afternoons?", so the input-required path runs. The travel agent fetches the card, checks it, sends the task, answers the question and prints the artifact.
+The `code/` folder has `calendar_agent.py` and `travel_agent.py`, written in plain Python with no extra libraries so every message is visible. The calendar agent serves its card and handles `SendMessage` and `GetTask`. It asks one question back, "mornings or afternoons?", so the input-required path runs. The travel agent fetches the card, checks it, sends the task, answers the question and prints the artifact.
 
-For production, use an official A2A SDK. They exist for Python, JavaScript, Java, Go and .NET, and they handle the bindings, streaming and authentication.
+For real use, build on an official A2A software kit. They exist for Python, JavaScript, Java, Go and .NET, and they handle the formats, streaming and sign-in.
 
 ## What can go wrong
 
-Delegation multiplies the trust questions from Articles 5 and 6. With a tool, you hand over arguments. With an agent, you hand over a job, the data it needs and some authority to act.
+Handing work to another agent raises the trust questions from Articles 5 and 6 again, with more at stake. With a tool you hand over some arguments. With an agent you hand over a job, the data it needs and some authority to act.
 
-* **Impersonation** - a server claims to be the company's calendar agent, with a card that copies the real one. Use a registry of approved agents, check the domain, and prefer signed cards.
+* **Impersonation** - a server claims to be the company's calendar agent, with a card that copies the real one. Keep a list of approved agents, check the web address, and prefer signed cards.
 * **Over-delegation** - passing more data than the task needs. The calendar agent needs three email addresses, not the meeting's confidential agenda.
-* **Borrowed authority** - the remote agent acts with the token you gave it. Narrow scopes and short-lived tokens limit what a misbehaving agent can do.
+* **Borrowed authority** - the remote agent acts with the access you gave it. Narrow permissions that expire quickly limit what a misbehaving agent can do.
 * **Loops and cost** - two agents delegating back and forth, or a task that never finishes. Limit delegation depth, total time and spend.
 * **Injection through results** - an artifact can contain instructions aimed at your agent's model, the same risk as a tool result in Article 5.
 * **Data crossing company lines** - the other agent's logs, retention rules and jurisdiction are now part of your risk, and your contracts should say so.
 
 ## Questions to think about
 
-These apply the article to your own business.
+These questions apply the article to your own business.
 
 * **Which tasks already cross a team or company boundary** by email or ticket, and could an agent handle the other side?
 * **What would you need to know about an outside agent** before sending it customer data?
@@ -196,7 +198,7 @@ The [lab](lab.html) runs a travel agent and a calendar agent side by side. Step 
 
 ## Next
 
-Part II gave AI ways to reach tools, people and other agents. Part III asks how much freedom to give it. Article 10 starts at the controlled end: deterministic workflows, where your code decides the steps and the model fills in specific ones.
+Part II gave AI ways to reach tools, people and other agents. Part III is about how much freedom to give it. Article 10 starts at the most controlled end, with deterministic workflows, where your code decides the steps and the model only fills in particular ones.
 
 ## Further reading
 

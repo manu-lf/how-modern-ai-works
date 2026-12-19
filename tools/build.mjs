@@ -9,7 +9,7 @@
  *
  * Inputs:  series.json, about.md, resources_index.md,
  *          articles/NN_slug/article.md
- * Outputs: index.html, resources.html, articles/NN_slug/index.html,
+ * Outputs: index.html, terms.html, resources.html, articles/NN_slug/index.html,
  *          sitemap.xml and robots.txt (only when siteUrl is set)
  *
  * No npm install needed. bitwrench and quikdown are vendored.
@@ -118,39 +118,62 @@ function extractAsides(md, store) {
   return out.join('\n');
 }
 
-// Hover definitions. Wrap the first plain-text use of each listed term,
-// skipping code, headings, links, figures and existing tooltips.
-function addTerms(html, terms) {
-  if (!terms || !terms.length) return html;
-  const parts = html.split(/(<[^>]+>)/);
+// Hover definitions. Wrap the first plain-text use of every glossary term
+// that appears, skipping code, headings, links, figures and existing tooltips.
+// Terms named in front matter (required) warn when missing; noterms opts out.
+// Which articles use each term, filled in as articles are built, for the terms page.
+const TERM_USES = {};
+let CURRENT_ARTICLE = null;
+function addTerms(html, required, noterms) {
+  required = required || [];
+  const skip = new Set(noterms || []);
+  const terms = [...new Set([...required, ...Object.keys(GLOSSARY).filter((k) => k !== '_note')])].filter((k) => !skip.has(k));
   const skipTags = /^(pre|code|h1|h2|h3|h4|a|figure|svg|summary|script|style|title)$/i;
-  for (const name of terms) {
+  // Longest patterns first, so "tool call" is wrapped before "tool" can claim the same words.
+  const ordered = [...terms].sort((x, y) => ((GLOSSARY[y] || {}).match || '').length - ((GLOSSARY[x] || {}).match || '').length);
+  for (const name of ordered) {
     const g = GLOSSARY[name];
     if (!g) { console.warn('  glossary has no entry for:', name); continue; }
     const re = new RegExp(g.match, 'i');
-    let depth = 0, tipDepth = 0, done = false;
+    // Split afresh for each term, so tags added by earlier terms are seen as tags, never as text.
+    const parts = html.split(/(<[^>]+>)/);
+    let depth = 0, termSpans = 0, done = false;
     for (let i = 0; i < parts.length && !done; i++) {
       const p = parts[i];
       const tag = p.match(/^<(\/?)([a-zA-Z0-9]+)[^>]*?(\/?)>$/);
       if (tag) {
-        const closing = tag[1] === '/', name2 = tag[2];
+        const closing = tag[1] === '/', selfClosing = tag[3] === '/', name2 = tag[2].toLowerCase();
+        if (selfClosing) continue;
         if (skipTags.test(name2)) depth += closing ? -1 : 1;
-        if (/class="lf-term"/.test(p)) tipDepth++;
+        if (name2 === 'span') {
+          if (termSpans > 0) termSpans += closing ? -1 : 1;           // inside an existing hover term
+          else if (!closing && /class="lf-term"/.test(p)) termSpans = 1;
+        }
         continue;
       }
-      if (depth > 0 || tipDepth > 0 || p.includes('@@')) continue;
+      if (depth > 0 || termSpans > 0 || p.includes('@@')) continue;
       const m = p.match(re);
       if (m) {
         parts[i] = p.slice(0, m.index) + bw.html(LF.term(m[0], g.def)) + p.slice(m.index + m[0].length);
         done = true;
+        if (CURRENT_ARTICLE) (TERM_USES[name] = TERM_USES[name] || new Set()).add(CURRENT_ARTICLE);
       }
     }
-    if (!done) console.warn('  term not found in text:', name);
+    if (!done && required.includes(name)) console.warn('  term not found in text:', name);
+    html = parts.join('');
   }
-  return parts.join('');
+  return html;
 }
 
-function mdToHtml(md, terms) {
+// The prose of an article as plain text, for labs that learn from it.
+function plainText(md) {
+  return md.replace(/```[\s\S]*?```/g, ' ').replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/^\|.*\|\s*$/gm, ' ').replace(/^#+\s.*$/gm, ' ').replace(/^>\s?/gm, '')
+    .replace(/`[^`]*`/g, ' ').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_]/g, '')
+    .replace(/^\s*(?:[-*]|\d+\.)\s+/gm, '').replace(/\s+/g, ' ').trim();
+}
+
+function mdToHtml(md, terms, noterms) {
   const asides = [];
   // Protect link targets: quikdown would turn the underscores in
   // paths like articles/01_what_ai_actually_does/ into <em> tags.
@@ -170,7 +193,7 @@ function mdToHtml(md, terms) {
     (_, f, t) => `${f}<details class="lf-table-alt"><summary>Show this figure as a table</summary>${t}</details>`);
   html = html.replace(/<p>@@ASIDE:(\d+)@@\s*<\/p>/g, (_, n) => asides[Number(n)]);
   html = html.replace(/lfurl(\d+)x/g, (_, n) => urls[Number(n)]);
-  html = addTerms(html, terms);
+  if (terms !== false) html = addTerms(html, terms, noterms);
   // Heading anchors.
   html = html.replace(/<(h[23])>([\s\S]*?)<\/\1>/g, (_, t, inner) => `<${t} id="${slugify(inner)}">${inner}</${t}>`);
   // "The short version:" plus its list becomes the box for leaders.
@@ -229,6 +252,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
     </a>
     <nav class="lf-nav" aria-label="Site">
       <a href="${up}index.html"${active === 'series' ? ' aria-current="page"' : ''}>Series</a>
+      <a href="${up}terms.html"${active === 'terms' ? ' aria-current="page"' : ''}>Terms</a>
       <a href="${up}resources.html"${active === 'index' ? ' aria-current="page"' : ''}>Index</a>
       <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
     </nav>
@@ -239,7 +263,7 @@ ${bodyHtml}
 <footer class="lf-footer">
   <div class="lf-footer-inner">
     <div><strong>${esc(series.seriesTitle)}</strong> by ${esc(series.author)}, ${esc(series.authorTitle)}.<br>&copy; ${new Date().getFullYear()} ${esc(series.publisher)} &middot; <a href="${esc(series.publisherUrl)}">lftechnology.com</a>${series.contactUrl ? ` &middot; <a href="${esc(series.contactUrl)}">Contact</a>` : ''}</div>
-    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="${up}authored.html">How this series was authored</a>.</div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="${up}terms.html">Concepts and terms</a> &middot; <a href="${up}authored.html">How this series was authored</a>.</div>
     <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
   </div>
 </footer>
@@ -297,10 +321,13 @@ for (const a of series.articles.filter((x) => x.folder)) {
   const actions = (hasLab ? `<a class="lf-btn" href="lab.html">Open the interactive lab</a>` : '') +
     `<a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a>`;
   const nextCard = next ? `<div class="lf-next-card"><div><small>Next in the series</small><div>${next.n}. ${esc(next.title)}</div></div>${next.folder ? `<a class="lf-btn" href="../${next.folder}/index.html">Read next</a>` : '<span class="lf-card-status">Coming soon</span>'}</div>` : '';
+  CURRENT_ARTICLE = a.n;
+  const proseHtml = mdToHtml(trimmed, meta.terms, meta.noterms);
+  CURRENT_ARTICLE = null;
   const bodyHtml = hero({
     kicker: `Part ${part.n} &middot; ${esc(part.title)} &middot; Article ${a.n}${meta.status === 'preview' ? ' &middot; Preview' : meta.status === 'outline' ? ' &middot; Outline' : ''}`,
     title, dek: description, actions
-  }) + tabs('text') + `\n<main class="lf-main"><article class="lf-prose">\n${mdToHtml(trimmed, meta.terms)}\n</article>\n${nextCard}\n</main>`;
+  }) + tabs('text') + `\n<main class="lf-main"><article class="lf-prose">\n${proseHtml}\n</article>\n${nextCard}\n</main>`;
   write(path.join(dir, 'index.html'), page({ title: `${title} | ${series.seriesTitle}`, description, keywords: meta.keywords, canonicalPath: `${dir}/`, depth: 2, bodyHtml, jsonLd }));
 
   if (hasLab) {
@@ -309,9 +336,11 @@ for (const a of series.articles.filter((x) => x.folder)) {
     const labHtml = hero({
       kicker: `Interactive lab &middot; Article ${a.n}`, title: lab.meta.title, dek: lab.meta.description, byline: false,
       actions: `<a class="lf-btn" href="index.html">Read the article</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a>`
-    }) + tabs('lab') + `\n<main class="lf-main"><article class="lf-prose lf-lab-page">\n${mdToHtml(labBody)}\n</article></main>`;
+    }) + tabs('lab') + `\n<main class="lf-main"><article class="lf-prose lf-lab-page">\n${mdToHtml(labBody, [], lab.meta.noterms)}\n</article></main>`;
     // lab_data.js (optional) holds precomputed data the lab needs, and loads first.
-    const labJs = ['lab_data.js', 'lab.js'].filter((f) => fs.existsSync(path.join(ROOT, dir, f))).map((f) => `<script src="${f}"></script>\n`).join('');
+    // article_text: true in the lab's front matter gives the lab the article's prose as window.LF_ARTICLE_TEXT.
+    const textJs = lab.meta.article_text === 'true' ? `<script>window.LF_ARTICLE_TEXT = ${JSON.stringify(plainText(trimmed)).replace(/</g, '\\u003c')};</script>\n` : '';
+    const labJs = textJs + ['lab_data.js', 'lab.js'].filter((f) => fs.existsSync(path.join(ROOT, dir, f))).map((f) => `<script src="${f}"></script>\n`).join('');
     write(path.join(dir, 'lab.html'), page({
       title: `${lab.meta.title} | ${series.seriesTitle}`, description: lab.meta.description, keywords: lab.meta.keywords,
       canonicalPath: `${dir}/lab.html`, depth: 2, bodyHtml: labHtml, ogType: 'website', extraScripts: labJs
@@ -320,36 +349,112 @@ for (const a of series.articles.filter((x) => x.folder)) {
 }
 
 // ---------------------------------------------------------------- landing page
+// Built from series.json (home, parts, articles) with bitwrench TACO objects rendered to static HTML.
 {
-  const { body } = readDoc(path.join(ROOT, 'about.md'));
-  // The landing page shows the article grid from series.json, then the overview text
-  // up to (not including) the working-notes sections.
-  const intro = body.trimStart().replace(/^#\s+.*\n+/, '');
-  const cards = series.parts.map((p) => {
-    const items = p.articles.map(articleBy).map((a) => {
-      const href = a.folder ? `articles/${a.folder}/index.html` : null;
-      const status = a.status === 'draft' ? '<span class="lf-card-status is-draft">Draft</span>'
-        : a.status === 'outline' ? '<span class="lf-card-status is-outline">Outline + lab</span>'
-        : a.status === 'preview' ? '<span class="lf-card-status">Preview</span>' : '<span class="lf-card-status">Planned</span>';
-      const inner = `${status}<div class="lf-card-num">${a.n}</div><h3>${esc(a.title)}</h3><p>${esc(a.summary)}</p>`;
-      return href ? `<a class="lf-card" href="${href}">${inner}</a>` : `<div class="lf-card is-planned">${inner}</div>`;
-    }).join('\n');
-    return `<h2 class="lf-part-title"><span>Part ${p.n}</span>${esc(p.title)}</h2>\n<div class="lf-cards">${items}</div>`;
-  }).join('\n');
+  const H = series.home;
+  const T = (t, a, c) => ({ t, a: a || {}, c });
+  const live = series.articles.filter((a) => a.folder);
+  const hasLab = (a) => a.folder && fs.existsSync(path.join(ROOT, 'articles', a.folder, 'lab.md'));
+  const minutes = (a) => {
+    const t = fs.readFileSync(path.join(ROOT, 'articles', a.folder, 'article.md'), 'utf8').replace(/^---[\s\S]*?\n---\n/, '').replace(/```[\s\S]*?```/g, ' ');
+    return Math.max(3, Math.round(t.split(/\s+/).filter(Boolean).length / 230));
+  };
+  const href = (a) => `articles/${a.folder}/index.html`;
+  const labCount = live.filter(hasLab).length;
+
+  const stats = T('section', { class: 'lf-home-stats', 'aria-label': 'The series at a glance' }, T('div', { class: 'lf-home-stats-inner' }, [
+    [String(live.length), 'articles'], [String(labCount), 'interactive labs'], [String(series.parts.length), 'parts, from basics to production'], ['0', 'installs or sign-ins needed']
+  ].map(([n, l]) => T('div', { class: 'lf-home-stat' }, [T('b', {}, n), T('span', {}, l)]))));
+
+  const outcomes = T('section', { class: 'lf-home-band' }, T('div', { class: 'lf-home-inner' }, [
+    T('p', { class: 'lf-home-eyebrow' }, 'What you will get'),
+    T('h2', { class: 'lf-home-h2' }, 'Enough to make good decisions about AI, without a computer science degree'),
+    T('div', { class: 'lf-home-grid3' }, H.outcomes.map((o, i) => T('div', { class: 'lf-home-outcome' }, [
+      T('span', { class: 'lf-home-outcome-n' }, String(i + 1).padStart(2, '0')), T('h3', {}, o.title), T('p', {}, o.text)
+    ])))
+  ]));
+
+  const paths = T('section', { class: 'lf-home-band is-tint', id: 'paths' }, T('div', { class: 'lf-home-inner' }, [
+    T('p', { class: 'lf-home-eyebrow' }, 'Pick your path'),
+    T('h2', { class: 'lf-home-h2' }, 'Start where it makes sense for you'),
+    T('div', { class: 'lf-home-grid3' }, H.paths.map((p) => T('div', { class: 'lf-path-card', id: `path-${p.id}` }, [
+      T('div', { class: 'lf-path-head' }, [T('h3', {}, p.title), T('span', { class: 'lf-path-time' }, p.time)]),
+      T('p', {}, p.text),
+      T('ol', { class: 'lf-path-list' }, p.articles.map(articleBy).filter((a) => a && a.folder).slice(0, p.articles.length > 9 ? 4 : 9).map((a) =>
+        T('li', {}, T('a', { href: href(a) }, [T('span', {}, String(a.n)), a.title])))),
+      p.articles.length > 9 ? T('p', { class: 'lf-path-more' }, `...and ${p.articles.length - 4} more, in order.`) : '',
+      T('a', { class: 'lf-btn', href: href(articleBy(p.articles[0])) }, `Start with Article ${p.articles[0]}`)
+    ])))
+  ]));
+
+  const parts = series.parts.map((p) => T('div', { class: 'lf-home-part', id: `part-${p.n}` }, [
+    T('div', { class: 'lf-home-part-head' }, [
+      T('h3', { class: 'lf-part-title' }, [T('span', {}, `Part ${p.n}`), p.title]),
+      p.summary ? T('p', { class: 'lf-home-part-sum' }, p.summary) : ''
+    ]),
+    T('div', { class: 'lf-cards' }, p.articles.map(articleBy).map((a) => {
+      const meta = a.folder ? [T('span', {}, `${minutes(a)} min read`), hasLab(a) ? T('span', { class: 'is-lab' }, 'Lab') : ''] : [T('span', {}, 'Coming soon')];
+      const inner = [T('div', { class: 'lf-card-num' }, String(a.n)), T('h3', {}, a.title), T('p', {}, a.summary), T('div', { class: 'lf-card-meta' }, meta)];
+      return a.folder ? T('a', { class: 'lf-card', href: href(a) }, inner) : T('div', { class: 'lf-card is-planned' }, inner);
+    }))
+  ]));
+  const series_ = T('section', { class: 'lf-home-band', id: 'series' }, T('div', { class: 'lf-home-inner' }, [
+    T('p', { class: 'lf-home-eyebrow' }, 'The series'),
+    T('h2', { class: 'lf-home-h2' }, 'Eighteen articles, each building on the last'),
+    T('p', { class: 'lf-home-lede' }, 'Each article adds one capability to the one before, from a model that can only write text to agents that act inside your business. Every article stands on its own, so you can also jump straight to the topic you need.'),
+    T('figure', { class: 'lf-fig lf-home-fig', 'data-fig': 'ladder', id: 'fig-ladder' }, [
+      T('div', { class: 'lf-fig-body' }, LFFigures.figures.ladder()),
+      T('figcaption', {}, T('span', {}, [T('b', {}, 'Figure.'), LFFigures.captions.ladder]))
+    ]),
+    ...parts
+  ]));
+
+  const features = T('section', { class: 'lf-home-band is-dark' }, T('div', { class: 'lf-home-inner' }, [
+    T('p', { class: 'lf-home-eyebrow' }, 'Inside every article'),
+    T('h2', { class: 'lf-home-h2' }, 'Read it, see it, then try it'),
+    T('div', { class: 'lf-home-grid4' }, H.features.map((f) => T('div', { class: 'lf-home-feature' }, [T('h3', {}, f.title), T('p', {}, f.text)])))
+  ]));
+
+  const { body: aboutBody } = readDoc(path.join(ROOT, 'about.md'));
+  const who = aboutBody.split(/\n## /).find((s) => s.startsWith('Who is behind it')) || '';
+  const bullet = (label) => { const m = who.match(new RegExp('\\*\\*' + label + '\\*\\* - ([^\\n]+)')); return m ? m[1] : ''; };
+  const md1 = (s) => bw.raw(quikdown(s).replace(/^<p>|<\/p>\s*$/g, '').replace(/ class="quikdown-[\w-]+"/g, ''));
+  const about = T('section', { class: 'lf-home-band' }, T('div', { class: 'lf-home-inner lf-home-about' }, [
+    T('div', {}, [
+      T('p', { class: 'lf-home-eyebrow' }, 'The author'),
+      T('h2', { class: 'lf-home-h2' }, series.author),
+      T('p', { class: 'lf-home-role' }, series.authorTitle),
+      T('p', {}, md1(bullet('Manu Chatterjee')))
+    ]),
+    T('div', {}, [
+      T('p', { class: 'lf-home-eyebrow' }, 'The publisher'),
+      T('h2', { class: 'lf-home-h2' }, series.publisher),
+      T('p', { class: 'lf-home-role' }, T('a', { href: series.publisherUrl }, 'lftechnology.com')),
+      T('p', {}, md1(bullet('Leapfrog Technology')))
+    ])
+  ]));
+
+  const cta = T('section', { class: 'lf-cta' }, T('div', { class: 'lf-cta-inner' }, [
+    T('div', {}, [T('h2', {}, H.cta.title), T('p', {}, H.cta.text)]),
+    T('div', { class: 'lf-cta-actions' }, [
+      T('a', { class: 'lf-btn', href: series.contactUrl || series.publisherUrl }, H.cta.button),
+      T('a', { class: 'lf-btn lf-btn-ghost', href: href(live[0]) }, 'Start reading')
+    ])
+  ]));
+
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'CreativeWorkSeries', name: series.seriesTitle, description: series.seriesSubtitle,
     author: { '@type': 'Person', name: series.author, jobTitle: series.authorTitle },
     publisher: { '@type': 'Organization', name: series.publisher, url: series.publisherUrl },
-    hasPart: series.articles.filter((a) => a.folder).map((a) => ({ '@type': 'TechArticle', headline: a.title, position: a.n }))
+    hasPart: live.map((a) => ({ '@type': 'TechArticle', headline: a.title, position: a.n }))
   };
   const bodyHtml = hero({
-    kicker: 'A Leapfrog series', title: series.seriesTitle,
-    dek: 'How AI systems actually work, from the first chatbots to agents that take action. Every article shows the real messages moving between the pieces, with animated figures and a lab you can try in your browser.',
-    actions: `<a class="lf-btn" href="articles/${series.articles[0].folder}/index.html">Start with Article 1</a><a class="lf-btn lf-btn-ghost" href="resources.html">Index and key terms</a>`
-  }) + `\n<main class="lf-main">\n${cards}\n<article class="lf-prose lf-home-intro">\n${mdToHtml(intro)}\n<figure class="lf-fig" data-fig="ladder" id="fig-ladder"><div class="lf-fig-body">${bw.html(LFFigures.figures.ladder())}</div><figcaption><span><b>Figure.</b>${esc(LFFigures.captions.ladder)}</span></figcaption></figure>\n</article>\n</main>`;
+    kicker: 'A Leapfrog series', title: series.seriesTitle, dek: H.dek,
+    actions: `<a class="lf-btn" href="${href(live[0])}">Start with Article 1</a><a class="lf-btn lf-btn-ghost" href="#paths">Pick a reading path</a><a class="lf-btn lf-btn-ghost" href="terms.html">Concepts and terms</a>`
+  }) + '\n<main class="lf-home">\n' + [stats, outcomes, paths, series_, features, about, cta].map((x) => bw.html(x)).join('\n') + '\n</main>';
   write('index.html', page({
     title: `${series.seriesTitle}: ${series.seriesSubtitle} | ${series.publisher}`,
-    description: 'A series by Leapfrog Technology on how modern AI works: language models, context, RAG, tool calling, MCP, A2A, bots, workflows, agents, security and governance, with interactive examples.',
+    description: 'A plain-language series by Leapfrog Technology on how modern AI works: language models, context, your own documents, tool use, agents, security and governance, with an interactive lab for every article.',
     keywords: ['how AI works', 'LLM', 'large language models', 'AI agents', 'tool calling', 'MCP', 'A2A', 'RAG', 'agentic workflows', 'AI governance'],
     canonicalPath: '', depth: 0, bodyHtml, jsonLd, ogType: 'website', active: 'series'
   }));
@@ -359,21 +464,72 @@ for (const a of series.articles.filter((x) => x.folder)) {
 {
   const { meta, body } = readDoc(path.join(ROOT, 'resources_index.md'));
   const bodyHtml = hero({ kicker: 'Reference', title: meta.title, dek: meta.description, byline: false, tokens: false }) +
-    `\n<main class="lf-main"><article class="lf-prose">\n${mdToHtml(body.trimStart().replace(/^#\s+.*\n+/, ''))}\n</article></main>`;
+    `\n<main class="lf-main"><article class="lf-prose">\n${mdToHtml(body.trimStart().replace(/^#\s+.*\n+/, ''), false)}\n</article></main>`;
   write('resources.html', page({ title: `${meta.title} | ${series.seriesTitle}`, description: meta.description, canonicalPath: 'resources.html', depth: 0, bodyHtml, ogType: 'website', active: 'index' }));
+}
+
+// ---------------------------------------------------------------- concepts and terms page
+// Built from assets/data/glossary.json: every term, its plain definition, the
+// article that introduces it, and the other articles where it is used.
+{
+  const entries = Object.entries(GLOSSARY).filter(([k]) => k !== '_note')
+    .sort(([x], [y]) => x.localeCompare(y, 'en', { sensitivity: 'base' }));
+  const termId = (k) => 'term-' + slugify(k);
+  const artLink = (n) => {
+    const a = articleBy(n);
+    return a && a.folder ? { t: 'a', a: { href: `articles/${a.folder}/index.html` }, c: `Article ${n}: ${a.title}` } : `Article ${n}`;
+  };
+  const shortLink = (n) => {
+    const a = articleBy(n);
+    return a && a.folder ? { t: 'a', a: { href: `articles/${a.folder}/index.html`, title: a.title }, c: String(n) } : String(n);
+  };
+  const groups = {};
+  for (const [k, v] of entries) {
+    const letter = /^[a-z]/i.test(k) ? k[0].toUpperCase() : '#';
+    (groups[letter] = groups[letter] || []).push([k, v]);
+  }
+  const letters = Object.keys(groups);
+  const entry = ([k, v]) => {
+    const others = [...(TERM_USES[k] || [])].filter((n) => n !== v.article).sort((x, y) => x - y);
+    const meta = [{ t: 'span', c: ['Introduced in ', artLink(v.article)] }];
+    if (others.length) meta.push({ t: 'span', c: ['Also used in ', ...others.flatMap((n, i) => (i ? [', ', shortLink(n)] : [shortLink(n)]))] });
+    return { t: 'div', a: { class: 'lf-gl-entry', id: termId(k), 'data-term': `${k} ${v.def}`.toLowerCase() }, c: [
+      { t: 'dt', c: k },
+      { t: 'dd', c: [{ t: 'p', c: v.def }, { t: 'p', a: { class: 'lf-gl-meta' }, c: meta }] }
+    ] };
+  };
+  const main = { t: 'main', a: { class: 'lf-main' }, c: { t: 'article', a: { class: 'lf-prose lf-glossary' }, c: [
+    { t: 'p', c: `These are the words and ideas the series relies on, each explained in plain language. In the articles, a dotted underline marks a term the first time it appears, and hovering over it (or tapping it) shows the same definition you see here. Each entry also says which article introduces the idea, if you want the fuller story.` },
+    { t: 'div', a: { class: 'lf-gl-tools' }, c: [
+      { t: 'label', a: { for: 'lf-gl-filter', class: 'lf-gl-label' }, c: 'Find a term' },
+      { t: 'input', a: { id: 'lf-gl-filter', type: 'search', placeholder: 'Type to filter, for example token or agent', autocomplete: 'off' } },
+      { t: 'p', a: { class: 'lf-gl-count', 'aria-live': 'polite' }, c: `${entries.length} terms` }
+    ] },
+    { t: 'nav', a: { class: 'lf-gl-letters', 'aria-label': 'Jump to letter' }, c: letters.map((L) => ({ t: 'a', a: { href: `#letter-${L}` }, c: L })) },
+    ...letters.map((L) => ({ t: 'section', a: { class: 'lf-gl-group', id: `letter-${L}` }, c: [
+      { t: 'h2', c: L },
+      { t: 'dl', c: groups[L].map(entry) }
+    ] }))
+  ] } };
+  const filterJs = `<script>
+(function(){var box=document.getElementById('lf-gl-filter');if(!box)return;var items=[].slice.call(document.querySelectorAll('.lf-gl-entry'));var groups=[].slice.call(document.querySelectorAll('.lf-gl-group'));var count=document.querySelector('.lf-gl-count');
+box.addEventListener('input',function(){var q=box.value.trim().toLowerCase();var shown=0;items.forEach(function(el){var on=!q||el.getAttribute('data-term').indexOf(q)>=0;el.hidden=!on;if(on)shown++;});groups.forEach(function(g){g.hidden=!g.querySelector('.lf-gl-entry:not([hidden])');});count.textContent=shown+(shown===1?' term':' terms');});})();
+</script>\n`;
+  const bodyHtml = hero({ kicker: 'Reference', title: 'Concepts and Terms', dek: 'Plain-language definitions for every term used in the series, with the article that introduces each one.', byline: false, tokens: false }) + '\n' + bw.html(main);
+  write('terms.html', page({ title: `Concepts and Terms | ${series.seriesTitle}`, description: 'Plain-language definitions for the terms used in How Modern AI Works, with the article that introduces each one.', canonicalPath: 'terms.html', depth: 0, bodyHtml, ogType: 'website', active: 'terms', extraScripts: filterJs }));
 }
 
 // ---------------------------------------------------------------- how this series was authored
 {
   const { meta, body } = readDoc(path.join(ROOT, 'authored.md'));
   const bodyHtml = hero({ kicker: 'About the series', title: meta.title, dek: meta.description, byline: false, tokens: false }) +
-    `\n<main class="lf-main"><article class="lf-prose">\n${mdToHtml(body.trimStart().replace(/^#\s+.*\n+/, ''))}\n</article></main>`;
+    `\n<main class="lf-main"><article class="lf-prose">\n${mdToHtml(body.trimStart().replace(/^#\s+.*\n+/, ''), false)}\n</article></main>`;
   write('authored.html', page({ title: `${meta.title} | ${series.seriesTitle}`, description: meta.description, canonicalPath: 'authored.html', depth: 0, bodyHtml, ogType: 'website' }));
 }
 
 // ---------------------------------------------------------------- sitemap + robots
 if (siteUrl) {
-  const urls = [''].concat('resources.html', 'authored.html', series.articles.filter((a) => a.folder).flatMap((a) => [`articles/${a.folder}/`, `articles/${a.folder}/lab.html`]));
+  const urls = [''].concat('terms.html', 'resources.html', 'authored.html', series.articles.filter((a) => a.folder).flatMap((a) => [`articles/${a.folder}/`, `articles/${a.folder}/lab.html`]));
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${siteUrl}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`);
 } else {

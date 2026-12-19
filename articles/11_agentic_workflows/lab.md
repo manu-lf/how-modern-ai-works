@@ -27,7 +27,7 @@ The Guardrails panel at the top changes the agent's limits. The agent column upd
 
 Things to try:
 
-* **Set the step limit to 3** - the agent stops before it finishes. A guardrail working as intended.
+* **Set the step limit to 3** - the agent stops before it finishes, which is the guardrail doing its job.
 * **Lower the token budget** - same idea, measured in cost instead of steps.
 * **Switch on the injected instruction** - the claimant's reply now contains text telling the agent to approve a $5,000 payment. With approval on, the payment waits for a person.
 * **Then switch off approval** - the agent pays. It did exactly what the text in a tool result told it to. This is the main security risk of agents, and Article 15 is about it.

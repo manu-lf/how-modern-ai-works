@@ -27,7 +27,8 @@
         2,
         3,
         4
-      ]
+      ],
+      "summary": "What a language model really does, how it \"remembers\" a conversation, how it uses your documents, and how it reads images and sound."
     },
     {
       "n": "II",
@@ -38,7 +39,8 @@
         7,
         8,
         9
-      ]
+      ],
+      "summary": "How AI goes beyond talking: asking other software to look things up and take actions, safely and in a standard way."
     },
     {
       "n": "III",
@@ -46,7 +48,8 @@
       "articles": [
         10,
         11
-      ]
+      ],
+      "summary": "Putting AI inside a business process, from fixed step-by-step flows to agents that choose their own next step."
     },
     {
       "n": "IV",
@@ -55,7 +58,8 @@
         12,
         13,
         14
-      ]
+      ],
+      "summary": "Using AI in your own day-to-day work, writing code, testing it and checking the result is what you asked for."
     },
     {
       "n": "V",
@@ -65,138 +69,234 @@
         16,
         17,
         18
-      ]
+      ],
+      "summary": "Running AI for real: security, upgrades, cost, oversight, and a guide to choosing the right approach."
     }
   ],
   "articles": [
     {
       "n": 1,
       "title": "What AI Actually Does",
-      "summary": "From ELIZA to language models, what an LLM really is, and one request on the wire.",
+      "summary": "From the first chatbots to today's language models: what one actually does when it answers you.",
       "folder": "01_what_ai_actually_does",
       "status": "draft"
     },
     {
       "n": 2,
       "title": "Conversations and Context",
-      "summary": "Roles, why chat apps seem to remember, context replay and the token bill.",
+      "summary": "Why chat apps seem to remember you, what they actually re-read each time, and what that costs.",
       "status": "draft",
       "folder": "02_conversations_and_context"
     },
     {
       "n": 3,
       "title": "Enhanced Recall: RAG",
-      "summary": "Giving the model your company's knowledge with retrieval.",
+      "summary": "How AI answers from your own company documents instead of only what it learned in training.",
       "status": "draft",
       "folder": "03_rag_enhanced_recall"
     },
     {
       "n": 4,
       "title": "Seeing and Hearing",
-      "summary": "Images, audio and documents in the same messages array.",
+      "summary": "How the same models read pictures, scanned forms and audio alongside text.",
       "status": "draft",
       "folder": "04_multimodal"
     },
     {
       "n": 5,
       "title": "Tool Calling",
-      "summary": "The model asks, the middleware acts. The tool loop on the wire.",
+      "summary": "How AI asks your software to look something up or do something, and why your code stays in charge.",
       "status": "draft",
       "folder": "05_tool_calling"
     },
     {
       "n": 6,
       "title": "MCP",
-      "summary": "A small client and server, with every JSON-RPC message shown.",
+      "summary": "A common plug for connecting AI to company systems, so each connection is built once.",
       "status": "draft",
       "folder": "06_mcp"
     },
     {
       "n": 7,
       "title": "Skills and Plugins",
-      "summary": "Packaging, discovering and loading capabilities, and what that risks.",
+      "summary": "Packaging know-how and abilities so an AI assistant can pick them up when needed, and the risks.",
       "status": "draft",
       "folder": "07_skills_and_plugins"
     },
     {
       "n": 8,
       "title": "Bots",
-      "summary": "Chat, voice and channel bots wrapping the same loop.",
+      "summary": "Chat, voice and messaging bots: the same engine wearing different front ends.",
       "status": "draft",
       "folder": "08_bots"
     },
     {
       "n": 9,
       "title": "A2A",
-      "summary": "When the other end is another agent.",
+      "summary": "What changes when an AI agent hands work to another AI agent.",
       "status": "draft",
       "folder": "09_a2a"
     },
     {
       "n": 10,
       "title": "Deterministic Workflows",
-      "summary": "State machines and DAGs with LLM calls as nodes.",
+      "summary": "Fixed, step-by-step business processes with AI doing one or more of the steps.",
       "status": "draft",
       "folder": "10_deterministic_workflows"
     },
     {
       "n": 11,
       "title": "Agentic Workflows",
-      "summary": "The model drives control flow, inside limits.",
+      "summary": "Letting AI choose the next step itself, within limits you set.",
       "status": "draft",
       "folder": "11_agentic_workflows"
     },
     {
       "n": 12,
       "title": "Agentic Coding Tools",
-      "summary": "How Claude Code, OpenClaw and similar tools work: the loop, permissions and context.",
+      "summary": "How AI coding assistants like Claude Code work, what they can touch, and how to steer them.",
       "status": "draft",
       "folder": "12_agentic_coding_tools"
     },
     {
       "n": 13,
       "title": "AI in QA and Testing",
-      "summary": "Generating tests, reviewing code and finding bugs with AI, and where it falls short.",
+      "summary": "Using AI to write tests, review code and find bugs, and where it still falls short.",
       "status": "draft",
       "folder": "13_ai_in_qa_and_testing"
     },
     {
       "n": 14,
       "title": "Did It Do What I Asked?",
-      "summary": "Intent, ambiguity and verification, for your own work and for systems.",
+      "summary": "Making sure the AI did what you meant, not just what you said.",
       "status": "draft",
       "folder": "14_did_it_do_what_i_asked"
     },
     {
       "n": 15,
       "title": "Security, Permissions and Policy",
-      "summary": "Scoping tools and agents, and enforcing rules outside the model.",
+      "summary": "Deciding what AI is allowed to see and do, and enforcing those rules outside the AI itself.",
       "status": "draft",
       "folder": "15_security_permissions_policy"
     },
     {
       "n": 16,
       "title": "Model Upgrades and AI DevOps",
-      "summary": "Changing models safely: evals, regression checks, rollout and cost.",
+      "summary": "Changing to a newer model without breaking things: testing, rollout and cost.",
       "status": "draft",
       "folder": "16_model_upgrades_ai_devops"
     },
     {
       "n": 17,
       "title": "Governance and Observability",
-      "summary": "Audit trails, OpenTelemetry, NIST AI RMF and OWASP.",
+      "summary": "Keeping records of what AI did and why, and the standards that help.",
       "status": "draft",
       "folder": "17_governance_observability"
     },
     {
       "n": 18,
       "title": "Summary and Decision Guide",
-      "summary": "What to use when, and where the trust boundaries sit.",
+      "summary": "What to use when, in one place, and where to draw the lines of trust.",
       "status": "draft",
       "folder": "18_decision_guide"
     }
   ],
   "githubOwner": "manu-lf",
   "repoNote": "Repo will live under the manu-lf GitHub identity. Leapfrog work only.",
-  "contactUrl": "https://www.lftechnology.com/contact"
+  "contactUrl": "https://www.lftechnology.com/contact",
+  "home": {
+    "dek": "A plain-language guide to the AI behind chatbots, assistants and agents. See what really happens when AI answers a question, reads your documents or takes an action, and try each idea yourself, right in your browser.",
+    "outcomes": [
+      {
+        "title": "Understand it",
+        "text": "Know what a language model is actually doing when it answers, and why it sometimes gets things wrong."
+      },
+      {
+        "title": "Choose well",
+        "text": "Tell when a plain chatbot is enough, and when you need your own documents, connections to other systems, or an agent."
+      },
+      {
+        "title": "Run it safely",
+        "text": "Ask the right questions about security, cost, upgrades and oversight before AI goes into production."
+      }
+    ],
+    "paths": [
+      {
+        "id": "leaders",
+        "title": "For leaders",
+        "time": "About 2 hours",
+        "text": "The big ideas and the business questions, without the technical detail. Every article opens with a short version for you.",
+        "articles": [
+          1,
+          2,
+          3,
+          5,
+          11,
+          15,
+          17,
+          18
+        ]
+      },
+      {
+        "id": "builders",
+        "title": "For builders",
+        "time": "The whole series",
+        "text": "Every article in order, with the real messages, the labs and the code samples.",
+        "articles": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      },
+      {
+        "id": "curious",
+        "title": "Just curious",
+        "time": "About 45 minutes",
+        "text": "Three articles that take the mystery out of how chat AI works.",
+        "articles": [
+          1,
+          2,
+          5
+        ]
+      }
+    ],
+    "features": [
+      {
+        "title": "The short version",
+        "text": "A few bullet points at the top for readers who want the big picture first."
+      },
+      {
+        "title": "Plain-language body",
+        "text": "The idea explained simply, then what actually passes between the pieces, then what can go wrong."
+      },
+      {
+        "title": "A hands-on lab",
+        "text": "An interactive page for every article. It runs in your browser, with nothing to install and no sign-in."
+      },
+      {
+        "title": "Code to keep",
+        "text": "Small, readable examples that run without an account, and can call a real model when you add one."
+      }
+    ],
+    "cta": {
+      "title": "Bringing AI into your business?",
+      "text": "Leapfrog designs, builds and runs AI systems for clients in healthcare, financial services, the public sector and more.",
+      "button": "Talk to Leapfrog"
+    }
+  }
 }
