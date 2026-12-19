@@ -670,3 +670,42 @@ code, pre, .lf-code, .lf-edit, .lf-tl-arrow span, .lf-wf-name { font-variant-lig
 .lf-home-lede p { font-size: 1.15rem; line-height: 1.7; color: var(--lf-obsidian); margin: 0 0 1.1rem; }
 .lf-home-lede p:first-child { font-size: 1.3rem; color: var(--lf-abyss); }
 .lf-home-lede a { color: var(--lf-green); font-weight: 600; }
+
+/* Article 2 lab: alignment and attention */
+.lf-toks { display: flex; flex-wrap: wrap; gap: .35rem; }
+.lf-tok { font: inherit; font-size: .9rem; border: 1px solid var(--lf-ivory); background: var(--lf-white); border-radius: 6px; padding: .25rem .55rem; color: var(--lf-abyss); }
+button.lf-tok { cursor: pointer; }
+button.lf-tok:disabled { cursor: default; }
+.lf-tok.is-src { background: var(--lf-abyss); color: var(--lf-white) !important; border-color: var(--lf-abyss); }
+.lf-tok.is-hit { background: var(--lf-green); color: var(--lf-white); border-color: var(--lf-green); }
+.lf-tok.is-none { border-style: dashed; color: #777; }
+.lf-tok.is-pick { border: 2px solid var(--lf-abyss); }
+.lf-align-row { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: .6rem; margin: .5rem 0 .15rem; }
+.lf-align-tr .lf-note { margin: 0 0 .6rem 7.1rem; }
+.lf-attn-toks { display: flex; flex-wrap: wrap; gap: .35rem; margin: .6rem 0; }
+.lf-attn-cell { display: flex; flex-direction: column; align-items: center; gap: .15rem; }
+.lf-attn-pct { font-size: .72rem; color: #555; }
+.lf-bar-row { display: grid; grid-template-columns: 6rem 1fr 3rem; gap: .5rem; align-items: center; margin: .25rem 0; font-size: .88rem; }
+.lf-bar { display: block; height: .7rem; background: #EEE; border-radius: 99px; overflow: hidden; min-width: 6rem; }
+.lf-bar > span { display: block; height: 100%; background: var(--lf-green); transition: width .25s; }
+.lf-math-tbl { width: 100%; border-collapse: collapse; font-size: .88rem; margin: .5rem 0; }
+.lf-math-tbl th, .lf-math-tbl td { text-align: left; padding: .3rem .4rem; border-bottom: 1px solid #EEE; }
+.lf-math .lf-field { flex: 1; min-width: 14rem; }
+.lf-math .lf-field input { width: 100%; }
+@media (max-width: 640px) { .lf-align-row { grid-template-columns: 1fr; } .lf-align-tr .lf-note { margin-left: 0; } }
+
+/* Neural networks and Quiet Decades labs */
+.lf-nn-grid { display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; align-items: start; margin: .6rem 0; }
+.lf-nn-cv { width: 280px; height: 280px; border: 1px solid var(--lf-ivory); border-radius: 10px; display: block; }
+.lf-cl-cv { width: 300px; height: 300px; cursor: crosshair; }
+.lf-nn .lf-field input, .lf-fuzzy .lf-field input { width: 100%; }
+.lf-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.lf-cl-tree { font-size: .8rem; background: #F7F7F7; border-radius: 8px; padding: .6rem .8rem; white-space: pre; overflow-x: auto; }
+.lf-cl-tree[hidden] { display: none; }
+.lf-hmm-idle { background: #EEF2F7; }
+.lf-hmm-running { background: var(--lf-green10, #B4FFD6); }
+.lf-hmm-faulty { background: #FBD3E3; }
+.lf-hmm-o0 { background: #FFF; } .lf-hmm-o1 { background: #F3F3F3; } .lf-hmm-o2 { background: #DDD; }
+.lf-hmm .lf-align-row { grid-template-columns: 11rem 1fr; }
+.lf-bayes textarea { width: 100%; }
+@media (max-width: 720px) { .lf-nn-grid, .lf-two { grid-template-columns: 1fr; } .lf-hmm .lf-align-row { grid-template-columns: 1fr; } }

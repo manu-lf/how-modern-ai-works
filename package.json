@@ -10,7 +10,8 @@
     "export": "node tools/export.mjs",
     "fetch-assets": "bash tools/fetch_brand_assets.sh",
     "dev": "node tools/dev.mjs",
-    "serve": "bwcli serve . --port 6573 --listen 6574 --bind 127.0.0.1"
+    "serve": "bwcli serve . --port 6573 --listen 6574 --bind 127.0.0.1",
+    "book": "node tools/book.mjs"
   },
   "devDependencies": {
     "bitwrench": "^2.1.16"

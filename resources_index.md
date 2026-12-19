@@ -11,28 +11,9 @@ This page is the running index for the series. It lists the articles, related Le
 
 ## Articles
 
-Each entry links to the article page and its interactive lab. All 18 articles are drafted, and every lab works.
+Each entry links to the article page and its interactive lab. Every article is drafted, and every lab works.
 
-| # | Article | Status | Lab |
-|---|---------|--------|-----|
-| 1 | [What AI Actually Does](articles/01_what_ai_actually_does/index.html) | First draft | [Lab](articles/01_what_ai_actually_does/lab.html) |
-| 2 | [Conversations and Context](articles/02_conversations_and_context/index.html) | Draft | [Lab](articles/02_conversations_and_context/lab.html) |
-| 3 | [Enhanced Recall: RAG](articles/03_rag_enhanced_recall/index.html) | Draft | [Lab](articles/03_rag_enhanced_recall/lab.html) |
-| 4 | [Seeing and Hearing](articles/04_multimodal/index.html) | Draft | [Lab](articles/04_multimodal/lab.html) |
-| 5 | [Tool Calling](articles/05_tool_calling/index.html) | Draft | [Lab](articles/05_tool_calling/lab.html) |
-| 6 | [MCP](articles/06_mcp/index.html) | Draft | [Lab](articles/06_mcp/lab.html) |
-| 7 | [Skills and Plugins](articles/07_skills_and_plugins/index.html) | Draft | [Lab](articles/07_skills_and_plugins/lab.html) |
-| 8 | [Bots](articles/08_bots/index.html) | Draft | [Lab](articles/08_bots/lab.html) |
-| 9 | [A2A](articles/09_a2a/index.html) | Draft | [Lab](articles/09_a2a/lab.html) |
-| 10 | [Deterministic Workflows](articles/10_deterministic_workflows/index.html) | Draft | [Lab](articles/10_deterministic_workflows/lab.html) |
-| 11 | [Agentic Workflows](articles/11_agentic_workflows/index.html) | Draft | [Lab](articles/11_agentic_workflows/lab.html) |
-| 12 | [Agentic Coding Tools](articles/12_agentic_coding_tools/index.html) | Draft | [Lab](articles/12_agentic_coding_tools/lab.html) |
-| 13 | [AI in QA and Testing](articles/13_ai_in_qa_and_testing/index.html) | Draft | [Lab](articles/13_ai_in_qa_and_testing/lab.html) |
-| 14 | [Did It Do What I Asked?](articles/14_did_it_do_what_i_asked/index.html) | Draft | [Lab](articles/14_did_it_do_what_i_asked/lab.html) |
-| 15 | [Security, Permissions and Policy](articles/15_security_permissions_policy/index.html) | Draft | [Lab](articles/15_security_permissions_policy/lab.html) |
-| 16 | [Model Upgrades and AI DevOps](articles/16_model_upgrades_ai_devops/index.html) | Draft | [Lab](articles/16_model_upgrades_ai_devops/lab.html) |
-| 17 | [Governance and Observability](articles/17_governance_observability/index.html) | Draft | [Lab](articles/17_governance_observability/lab.html) |
-| 18 | [Summary and Decision Guide](articles/18_decision_guide/index.html) | Draft | [Lab](articles/18_decision_guide/lab.html) |
+<!-- articles-table -->
 
 ## Key terms
 
@@ -44,7 +25,7 @@ These are earlier Leapfrog posts on topics the series covers, grouped by the art
 
 ### Language models in general
 
-These relate to Articles 1 and 2.
+These relate to Articles {{n:backstory}} and {{n:conversations-and-context}}.
 
 * **[Do's and don'ts of LLMs today](https://www.lftechnology.com/blogs/do-dont-llm-today)**
 * **[Beyond pre-trained LLMs](https://www.lftechnology.com/blogs/beyond-pre-trained-LLMs)**
@@ -52,7 +33,7 @@ These relate to Articles 1 and 2.
 
 ### Retrieval and RAG
 
-These relate to Article 3.
+These relate to Article {{n:rag}}.
 
 * **[Retrieval-augmented generation demystified](https://www.lftechnology.com/blogs/retrieval-augmented-generation-demystified)**
 * **[How RAG Works: An Essential Guide](https://www.lftechnology.com/blogs/how-RAG-works-essential-guide)**
@@ -66,7 +47,7 @@ These relate to Article 3.
 
 ### Bots and voice
 
-These relate to Article 8.
+These relate to Article {{n:bots}}.
 
 * **[Building a secure Slackbot with Confluence](https://www.lftechnology.com/blogs/build-secure-slackbot-with-confluence)**
 * **[From IVR to conversational voice AI](https://www.lftechnology.com/blogs/interactive-voice-response-conversational-voice-ai-imporved-interaction)**
@@ -74,7 +55,7 @@ These relate to Article 8.
 
 ### Agents and AI-assisted engineering
 
-These relate to Articles 11 to 13.
+These relate to Articles {{n:agentic-workflows}} to {{n:ai-in-qa-and-testing}}.
 
 * **[The power of collaborative AI](https://www.lftechnology.com/blogs/power-of-collaborative-ai)**
 * **[Leapfrog earns the AWS Agentic AI Consulting Services competency](https://www.lftechnology.com/blogs/aws-agentic-ai-consulting-services-competency)**
@@ -85,7 +66,7 @@ These relate to Articles 11 to 13.
 
 ### The Securing GenAI series
 
-These relate to Article 15.
+These relate to Article {{n:security-permissions-policy}}.
 
 * **[Securing GenAI in the enterprise: challenges and opportunities](https://www.lftechnology.com/blogs/securing-genai-in-enterprise-challenges-opportunities)**
 * **[Securing GenAI: prompt injection mitigation](https://www.lftechnology.com/blogs/securing-genai-prompt-injection-mitigation)**
@@ -100,7 +81,7 @@ These relate to Article 15.
 
 ### Getting to production and governance
 
-These relate to Articles 16 and 17.
+These relate to Articles {{n:model-upgrades-ai-devops}} and {{n:governance-observability}}.
 
 * **[The POC is the easy part: eight considerations for production-ready GenAI](https://www.lftechnology.com/blogs/poc-is-easy-part-eigth-considerations-for-production-ready-genai)**
 * **[From prompts to production: a five-stage AI DevOps readiness path](https://www.lftechnology.com/blogs/from-prompts-to-production-five-stage-ai-devops-readiness-path)**
@@ -117,7 +98,7 @@ These are the primary sources the series draws on, grouped by topic. Each articl
 
 ### History of AI
 
-The early history is covered in Article 1.
+The early history is covered in Article {{n:backstory}}.
 
 * **Weizenbaum, J. (1966)** - "ELIZA: A Computer Program for the Study of Natural Language Communication Between Man and Machine." *Communications of the ACM*, 9(1).
 * **Weizenbaum, J. (1976)** - *Computer Power and Human Reason.* W. H. Freeman. His own account of how people reacted to ELIZA.
@@ -134,14 +115,14 @@ The request and response shapes in the series follow the provider documentation.
 
 ### Protocols
 
-These are the specifications used in Articles 6 and 9.
+These are the specifications used in Articles {{n:mcp}} and {{n:a2a}}.
 
 * **Model Context Protocol** - specification at modelcontextprotocol.io.
 * **Agent2Agent (A2A) Protocol** - specification at a2a-protocol.org.
 
 ### Governance, security and observability
 
-These sources anchor Articles 15 to 17.
+These sources anchor Articles {{n:security-permissions-policy}} to {{n:governance-observability}}.
 
 * **NIST AI Risk Management Framework (AI RMF 1.0)** - nist.gov.
 * **OWASP Top 10 for LLM Applications** - genai.owasp.org.

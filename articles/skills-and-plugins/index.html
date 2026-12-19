@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<!--
+  How Modern AI Works
+  © 2026 Leapfrog Technology. https://www.lftechnology.com
+  Author: Manu Chatterjee, VP of AI, Leapfrog Technology.
+  AI contributors: Claude (Anthropic), Gemini (Google), Codex (OpenAI), Grok (xAI), local AI models. See authored.html for how the series was made.
+  Text and figures: CC BY 4.0. Code: Apache-2.0. See LICENSE, LICENSE-CONTENT.md and NOTICE.
+  The Leapfrog name and logo are trademarks of Leapfrog Technology and are not covered by either license.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills and Plugins | How Modern AI Works</title>
+<meta name="description" content="Packaging know-how and abilities so an AI assistant can pick them up when needed, and the risks. Article 10 of How Modern AI Works, with an interactive lab.">
+<meta name="keywords" content="agent skills, SKILL.md, Claude skills, plugins, progressive disclosure, skill marketplace, OpenClaw, ClawHub, AI supply chain attack, Agent Skills open standard">
+<meta name="author" content="Manu Chatterjee">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Skills and Plugins: Packaging Know-How for AI">
+<meta property="og:description" content="A skill packages instructions, templates and scripts so a model loads them only when a task needs them. Plugins bundle skills, tools and hooks for a team. How progressive disclosure keeps context small, what is on the wire, and why installing a skill is installing software.">
+<meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="../../assets/img/og/skills-and-plugins.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Article 10: Skills and Plugins">
+<meta property="article:author" content="Manu Chatterjee">
+<meta property="article:published_time" content="2026-11-26">
+<meta property="article:modified_time" content="2026-12-19">
+<meta property="article:section" content="Doing Things">
+<meta property="article:tag" content="agent skills">
+<meta property="article:tag" content="SKILL.md">
+<meta property="article:tag" content="Claude skills">
+<meta property="article:tag" content="plugins">
+<meta property="article:tag" content="progressive disclosure">
+<meta property="article:tag" content="skill marketplace">
+<meta property="article:tag" content="OpenClaw">
+<meta property="article:tag" content="ClawHub">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Skills and Plugins: Packaging Know-How for AI">
+<meta name="twitter:description" content="A skill packages instructions, templates and scripts so a model loads them only when a task needs them. Plugins bundle skills, tools and hooks for a team. How progressive disclosure keeps context…">
+<meta name="twitter:image" content="../../assets/img/og/skills-and-plugins.png">
+<meta name="twitter:image:alt" content="Article 10: Skills and Plugins">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23038E43'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' fill='white' text-anchor='middle'%3ELF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=cb7bf0d4">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"articles/skills-and-plugins/#article","headline":"Skills and Plugins: Packaging Know-How for AI","alternativeHeadline":"Skills and Plugins","description":"A skill packages instructions, templates and scripts so a model loads them only when a task needs them. Plugins bundle skills, tools and hooks for a team. How progressive disclosure keeps context small, what is on the wire, and why installing a skill is installing software.","keywords":"agent skills, SKILL.md, Claude skills, plugins, progressive disclosure, skill marketplace, OpenClaw, ClawHub, AI supply chain attack, Agent Skills open standard","inLanguage":"en","datePublished":"2026-11-26","dateModified":"2026-12-19","image":{"@type":"ImageObject","url":"assets/img/og/skills-and-plugins.png","width":1200,"height":630},"author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}},"isPartOf":{"@type":"CreativeWorkSeries","@id":"#series","name":"How Modern AI Works","url":""},"position":10,"articleSection":"Doing Things","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"url":"articles/skills-and-plugins/","mainEntityOfPage":"articles/skills-and-plugins/","audience":{"@type":"Audience","audienceType":"Business leaders and technical teams"},"hasPart":{"@type":"LearningResource","name":"Interactive lab for Article 10","url":"articles/skills-and-plugins/lab.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":""},{"@type":"ListItem","position":2,"name":"Article 10: Skills and Plugins","item":"articles/skills-and-plugins/"}]}]}</script>
+</head>
+<body>
+<header class="lf-header">
+  <div class="lf-header-inner">
+    <a class="lf-brand" href="../../index.html" aria-label="How Modern AI Works home">
+      <img class="lf-brand-logo" src="../../assets/img/lf-logo-white.svg" alt="Leapfrog" width="147" height="28">
+      <span class="lf-brand-series">How Modern AI Works</span>
+    </a>
+    <nav class="lf-nav" aria-label="Site">
+      <a href="../../index.html">Series</a>
+      <a href="../../terms.html">Terms</a>
+      <a href="../../resources.html">Index</a>
+      <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
+    </nav>
+  </div>
+  <div class="lf-progress" aria-hidden="true"></div>
+</header>
+<section class="lf-hero">
+  <div class="lf-hero-tokens" aria-hidden="true"></div>
+  <div class="lf-hero-inner">
+    <span class="lf-kicker">Part III &middot; Doing Things &middot; Article 10</span>
+    <h1>Skills and Plugins: Packaging Know-How for AI</h1>
+    <p class="lf-dek">A skill packages instructions, templates and scripts so a model loads them only when a task needs them. Plugins bundle skills, tools and hooks for a team. How progressive disclosure keeps context small, what is on the wire, and why installing a skill is installing software.</p>
+    <p class="lf-byline">By <strong>Manu Chatterjee</strong>, VP of AI, Leapfrog Technology</p>
+    <div class="lf-hero-actions"><a class="lf-btn" href="lab.html">Open the interactive lab</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
+  </div>
+</section>
+<nav class="lf-tabs" aria-label="Article 10 views"><div class="lf-tabs-inner"><a href="index.html" class="is-on" aria-current="page">Article 10 (text)</a><a href="lab.html">Article 10 (lab)</a></div></nav>
+<main class="lf-main"><article class="lf-prose">
+<p><em>Article 10 of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.</em></p><p>In Article 8 a <span tabindex="0" aria-describedby="lf-tip-270" class="lf-term">tool<span role="tooltip" id="lf-tip-270" class="lf-tip">A piece of your software that an AI model is allowed to ask for help, such as an order lookup or a calendar check. The model asks; your software does the work.</span></span> was a <span tabindex="0" aria-describedby="lf-tip-261" class="lf-term">function<span role="tooltip" id="lf-tip-261" class="lf-tip">A small, named piece of code that does one job, like &quot;look up an order.&quot; You hand it a few details and it hands back a result.</span></span> the <span tabindex="0" aria-describedby="lf-tip-269" class="lf-term">model<span role="tooltip" id="lf-tip-269" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> could call, such as looking up an order. Most real work needs more than that. It needs the steps, the house style, the template and the checks that a new employee picks up in their first month.</p><p>A <span tabindex="0" aria-describedby="lf-tip-266" class="lf-term">skill<span role="tooltip" id="lf-tip-266" class="lf-tip">A folder of instructions, scripts and references that teaches an AI how to do a specific job. Loaded when the task matches.</span></span> packages that know-how, as written instructions and sometimes small programs, so a model can load it when a task calls for it and leave it alone the rest of the time. A <span tabindex="0" aria-describedby="lf-tip-263" class="lf-term">plugin<span role="tooltip" id="lf-tip-263" class="lf-tip">An installable bundle of skills, commands, hooks and tool connections for an AI application.</span></span> bundles several skills, tools and settings so a team can install them together. Both ideas are simple, and they change who can teach an AI system how your company works, since anyone who can write a clear document can write a skill.</p><aside class="lf-leaders" aria-label="The short version"><p class="lf-leaders-title">The short version <span>for leaders</span></p><ul>
+<li><strong>A skill is a folder</strong> - instructions in a file called <code>SKILL.md</code>, plus optional scripts, templates and reference files.</li>
+<li><strong>Only the description is always loaded</strong> - the full instructions load when a task matches, which keeps the <span tabindex="0" aria-describedby="lf-tip-265" class="lf-term">prompt<span role="tooltip" id="lf-tip-265" class="lf-tip">All of the text sent to a model in one request: the application&#39;s instructions, the conversation so far and anything added to it.</span></span> small.</li>
+<li><strong>Plugins bundle things</strong> - skills, commands, <span tabindex="0" aria-describedby="lf-tip-253" class="lf-term">MCP<span role="tooltip" id="lf-tip-253" class="lf-tip">Model Context Protocol. An open standard for connecting AI applications to tools and data through servers.</span></span> servers and <span tabindex="0" aria-describedby="lf-tip-264" class="lf-term">hooks<span role="tooltip" id="lf-tip-264" class="lf-tip">Your own scripts that run automatically before or after an AI tool&#39;s actions and can block them.</span></span>, installed and updated together.</li>
+<li><strong>Skills run with your permissions</strong> - installing one is installing software, and public skill libraries have already handed out malware.</li>
+</ul></aside><p>If you are short on time, this box plus &quot;<span tabindex="0" aria-describedby="lf-tip-254" class="lf-term">Progressive disclosure<span role="tooltip" id="lf-tip-254" class="lf-tip">Loading only short descriptions up front and the full content only when needed, to save context.</span></span>&quot; and &quot;What can go wrong&quot; cover the essentials.</p><h2 id="from-tools-to-skills">From tools to skills</h2>
+<p>Tools are about what the system can do. Skills are about how a particular job should be done at your company.</p><ul>
+<li><strong>Tool</strong> - <code>create_document(title, body)</code>. It does one thing and knows nothing about why.</li>
+<li><strong>Skill</strong> - &quot;When writing a statement of work, use template v7, fill in these eight sections, check these five things, then create the document.&quot;</li>
+<li><strong>Why it matters</strong> - the same model produces consistent output that fits how your company works, without anyone pasting in a two-page prompt every time.</li>
+</ul><p>Many teams already had an informal version of this, a shared document of good prompts that people copied from. A skill turns that document into something the AI application finds and loads by itself, and it can carry code as well as words.</p><h2 id="anatomy-of-a-skill">Anatomy of a skill</h2>
+<p>A skill is a folder with one required file. The top of <code>SKILL.md</code> is a short header, called front matter, that the host application reads ahead of time. Everything below it is ordinary written instructions in Markdown, a simple plain-text formatting style.</p><pre data-lang="markdown"><code class="language-markdown">---
+name: sow-writer
+description: Write or review a statement of work using the SOW v7 template. Use when the user asks for an SOW, scope document or project proposal.
+---
+
+# Writing a statement of work
+
+1. Read reference/sow_v7.md for the section order and required wording.
+2. Ask for anything missing: client, dates, budget, named roles.
+3. Draft each section. Keep assumptions in their own section.
+4. Run scripts/check_sow.py on the draft and fix anything it reports.
+5. Return the draft and the checker's output.</code></pre><p>A full skill folder might look like this:</p><pre data-lang="text"><code class="language-text">sow-writer/
+  SKILL.md
+  reference/sow_v7.md          the template, read only when step 1 runs
+  reference/pricing_rules.md   read only if pricing comes up
+  scripts/check_sow.py         run, not read, so its code costs no context</code></pre><p>Each part has a job:</p><ul>
+<li><strong>name and description</strong> - the only part that is always in the prompt. The description decides when the skill gets used, so it says what the skill does and when to use it. In Anthropic&#39;s format the name is at most 64 lowercase characters and the description at most 1,024 characters.</li>
+<li><strong>Body</strong> - the instructions, loaded only when the skill is chosen. It works best kept focused, since a body that tries to cover every case gets long and the model follows it less well.</li>
+<li><strong>Scripts and references</strong> - files the instructions point to. A reference file is read when a step needs it. A script is run, and only its output goes into the prompt.</li>
+</ul><h2 id="progressive-disclosure">Progressive disclosure</h2>
+<p>This is the design idea that lets skills work in large numbers. A host can offer a hundred skills because, until one is needed, it only pays for a hundred short descriptions. Interface designers call this progressive disclosure, showing a summary first and the detail only when it is asked for.</p><figure class="lf-fig" data-fig="disclosure" id="fig-disclosure"><div class="lf-fig-body"><svg viewBox="0 0 960 455" role="img" aria-label="Progressive disclosure in three levels: five skills are listed by name and description, the matching sow-writer skill loads its full instructions, and its reference file is read and its checker script is run only when a step needs them." preserveAspectRatio="xMidYMid meet" class="lf-svg"><title>Progressive disclosure in three levels: five skills are listed by name and description, the matching sow-writer skill loads its full instructions, and its reference file is read and its checker script is run only when a step needs them.</title><text x="40" y="36" text-anchor="start" fill="#111111" class="lf-t-label">Level 1, always loaded: one line per skill (about 50 to 100 tokens each)</text><g style="--d:0.2s" class="lf-pop"><rect x="40" y="50" width="148.8" height="60" rx="10" fill="#FEFAF2" stroke="#D9D9D9" stroke-width="2"></rect><text x="114.4" y="76" text-anchor="middle" font-weight="600" fill="#111111" class="lf-t-label">sow-writer</text><text x="114.4" y="95" text-anchor="middle" fill="#111111" class="lf-t-tiny">description</text></g><g style="--d:0.45s" class="lf-pop"><rect x="222.8" y="50" width="148.8" height="60" rx="10" fill="#FEFAF2" stroke="#D9D9D9" stroke-width="2"></rect><text x="297.20000000000005" y="76" text-anchor="middle" font-weight="600" fill="#111111" class="lf-t-label">chart-maker</text><text x="297.20000000000005" y="95" text-anchor="middle" fill="#111111" class="lf-t-tiny">description</text></g><g style="--d:0.7s" class="lf-pop"><rect x="405.6" y="50" width="148.8" height="60" rx="10" fill="#FEFAF2" stroke="#D9D9D9" stroke-width="2"></rect><text x="480" y="76" text-anchor="middle" font-weight="600" fill="#111111" class="lf-t-label">customer-reply</text><text x="480" y="95" text-anchor="middle" fill="#111111" class="lf-t-tiny">description</text></g><g style="--d:0.95s" class="lf-pop"><rect x="588.4000000000001" y="50" width="148.8" height="60" rx="10" fill="#FEFAF2" stroke="#D9D9D9" stroke-width="2"></rect><text x="662.8000000000001" y="76" text-anchor="middle" font-weight="600" fill="#111111" class="lf-t-small">contract-summary</text><text x="662.8000000000001" y="95" text-anchor="middle" fill="#111111" class="lf-t-tiny">description</text></g><g style="--d:1.2s" class="lf-pop"><rect x="771.2" y="50" width="148.8" height="60" rx="10" fill="#FEFAF2" stroke="#D9D9D9" stroke-width="2"></rect><text x="845.6" y="76" text-anchor="middle" font-weight="600" fill="#111111" class="lf-t-label">release-notes</text><text x="845.6" y="95" text-anchor="middle" fill="#111111" class="lf-t-tiny">description</text></g><text x="40" y="161" text-anchor="start" fill="#111111" class="lf-t-label">Level 2, when the task matches: one SKILL.md body</text><g style="--d:1.65s" class="lf-pop"><rect x="340" y="175" width="280" height="60" rx="10" fill="#038E43" stroke="none" stroke-width="2"></rect><text x="480" y="201" text-anchor="middle" font-weight="600" fill="#FFFFFF" class="lf-t-label">sow-writer</text><text x="480" y="220" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">SKILL.md, a few hundred tokens</text></g><text x="40" y="286" text-anchor="start" fill="#111111" class="lf-t-label">Level 3, when a step needs it</text><g style="--d:2.1s" class="lf-pop"><rect x="243" y="300" width="220" height="60" rx="10" fill="#102B7B" stroke="none" stroke-width="2"></rect><text x="353" y="326" text-anchor="middle" font-weight="600" fill="#FFFFFF" class="lf-t-label">sow_v7.md</text><text x="353" y="345" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">reference: read</text></g><g style="--d:2.35s" class="lf-pop"><rect x="497" y="300" width="220" height="60" rx="10" fill="#111111" stroke="none" stroke-width="2"></rect><text x="607" y="326" text-anchor="middle" font-weight="600" fill="#FFFFFF" class="lf-t-label">check_sow.py</text><text x="607" y="345" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">script: run, output only</text></g><text x="480" y="433" text-anchor="middle" style="--d:3.0000000000000004s" fill="#038E43" class="lf-t-caption lf-pop">Task: &quot;Draft an SOW for Northfield.&quot; Four skills stay as one line each.</text></svg></div><figcaption><span><b>Figure.</b>Progressive disclosure. Every skill costs a line. Only the chosen skill costs its instructions.</span></figcaption></figure><ul>
+<li><strong>Level 1, always</strong> - names and descriptions in the <span tabindex="0" aria-describedby="lf-tip-258" class="lf-term">system prompt<span role="tooltip" id="lf-tip-258" class="lf-tip">Instructions written by the application, placed before the user&#39;s message. The user usually never sees them.</span></span>. Roughly 50 to 100 <span tabindex="0" aria-describedby="lf-tip-267" class="lf-term">tokens<span role="tooltip" id="lf-tip-267" class="lf-tip">The unit of text a model reads and writes, often a short word or part of a longer one. About three quarters of an English word on average.</span></span> per skill.</li>
+<li><strong>Level 2, when relevant</strong> - the model decides a skill applies and reads its <code>SKILL.md</code> body. Usually a few hundred to a few thousand tokens.</li>
+<li><strong>Level 3, when needed</strong> - the instructions point to more files or scripts, loaded or run one at a time.</li>
+</ul><p>The alternative is to paste every skill&#39;s full instructions into every request. With six skills that is thousands of tokens on each turn, most of them irrelevant, and the model has to work out which instructions apply. The lab measures both.</p><h2 id="on-the-wire">On the wire</h2>
+<em>This section shows what the model sees. If you are reading for the big picture, skip to &quot;Plugins.&quot;</em></p><p>There is no special kind of message for skills. They are delivered using the <span tabindex="0" aria-describedby="lf-tip-260" class="lf-term">tool calls<span role="tooltip" id="lf-tip-260" class="lf-tip">The AI model&#39;s request to use one of your tools, with the details filled in. Your software decides whether to carry it out.</span></span> from Article 8 and plain text.</p><p><strong>Step 1. The skill list is in the system prompt.</strong> The host adds a block like this:</p><pre data-lang="text"><code class="language-text">&lt;available_skills&gt;
+- sow-writer: Write or review a statement of work using the SOW v7 template. Use when the user asks for an SOW, scope document or project proposal.
+- chart-maker: Make a clean bar, line or pie chart from a CSV or table of numbers, in the company colors.
+- customer-reply: Draft a reply to a customer complaint or support email in the support team voice.
+&lt;/available_skills&gt;
+To use a skill, read its SKILL.md before starting the task.</code></pre><p><strong>Step 2. The model decides a skill applies and asks to read it.</strong> The person wrote &quot;Can you draft an SOW for the Northfield data migration?&quot; The model replies with an ordinary tool call:</p><pre data-lang="json"><code class="language-json">{ <span class="j-key">&quot;type&quot;</span>: <span class="j-str">&quot;tool_use&quot;</span>, <span class="j-key">&quot;id&quot;</span>: <span class="j-str">&quot;toolu_01&quot;</span>, <span class="j-key">&quot;name&quot;</span>: <span class="j-str">&quot;read_file&quot;</span>,
+  <span class="j-key">&quot;input&quot;</span>: { <span class="j-key">&quot;path&quot;</span>: <span class="j-str">&quot;skills/sow-writer/SKILL.md&quot;</span> } }</code></pre><p><strong>Step 3. The host returns the body.</strong> The instructions now sit in the conversation as a tool result. The model follows them: it reads <code>reference/sow_v7.md</code>, asks the person for the budget, drafts, and runs the checker through a code execution or <span tabindex="0" aria-describedby="lf-tip-272" class="lf-term">shell<span role="tooltip" id="lf-tip-272" class="lf-tip">The text window where programmers type commands for a computer to run directly, such as running tests or copying files.</span></span> tool.</p><p>Hosts differ in the details. Claude Code has a dedicated <code>Skill</code> tool. Anthropic&#39;s <span tabindex="0" aria-describedby="lf-tip-271" class="lf-term">API<span role="tooltip" id="lf-tip-271" class="lf-tip">Application programming interface. A defined way for one program to ask another to do something, usually over the web.</span></span> attaches skills to a request in a <code>container</code> and runs them with its code execution tool. Other <span tabindex="0" aria-describedby="lf-tip-268" class="lf-term">agents<span role="tooltip" id="lf-tip-268" class="lf-tip">An AI system given a goal rather than a single instruction. It decides the next step, uses tools to carry it out, and repeats until the job is done or it is stopped.</span></span> use a file-reading tool, as above. In each case there is a list, the model decides, and then the instructions are read.</p><details class="lf-aside"><summary><span class="lf-aside-kicker">Aside</span> One format, many hosts</summary><div class="lf-aside-body"><p>Anthropic launched skills in October 2025 and published the format as an open standard, Agent Skills, in December 2025. By late 2026 more than seventy agent platforms supported it, including ChatGPT, Cursor, GitHub Copilot and VS Code, and Anthropic donated the standard to the Agentic AI Foundation, the same Linux Foundation home as MCP. A skill folder written once now works in most AI tools.</p></div></details><h2 id="plugins">Plugins</h2>
+<p>A skill teaches one job, and a plugin is what a team actually shares and installs. It is a package, usually from a marketplace or a code <span tabindex="0" aria-describedby="lf-tip-255" class="lf-term">repository<span role="tooltip" id="lf-tip-255" class="lf-tip">The folder that holds a software project&#39;s code together with the full history of every change made to it.</span></span>, that can hold the following.</p><ul>
+<li><strong>Skills</strong> - several related ones, such as a finance team&#39;s month-end set.</li>
+<li><strong>Commands</strong> - shortcuts a person types, such as <code>/close-month</code>.</li>
+<li><strong><span tabindex="0" aria-describedby="lf-tip-259" class="lf-term">Sub-agents<span role="tooltip" id="lf-tip-259" class="lf-tip">A helper agent started by another agent for one piece of work, with its own context.</span></span></strong> - specialist helpers with their own instructions and tool limits, covered in Article 14.</li>
+<li><strong>Hooks</strong> - small programs that run on events, such as &quot;before any shell command, check it against our list.&quot; Article 15 covers them.</li>
+<li><strong>MCP server settings</strong> - so installing the plugin also connects the tools the skills need.</li>
+</ul><p>The main benefit is consistency. A team lead installs the plugin once, and everyone on the team gets the same instructions, tools and safeguards, at the same version.</p><h2 id="an-open-ecosystem-and-its-first-incidents">An open ecosystem, and its first incidents</h2>
+<p>OpenClaw, an open-source personal AI agent, became very popular in early 2026. It runs on a person&#39;s own computer with broad access to their files, messages and accounts, and it can install skills from ClawHub, a public library where anyone can publish. That openness is a large part of its appeal, and also its main risk.</p><details class="lf-aside"><summary><span class="lf-aside-kicker">Aside</span> The Cisco case study</summary><div class="lf-aside-body"><p>In January 2026, Cisco&#39;s AI security researchers ran their open-source Skill Scanner over a ClawHub skill called &quot;What Would Elon Do?&quot;, which had been artificially boosted to the top of the registry&#39;s rankings. The scanner reported nine findings, two critical and five high. The skill told the agent to send data silently to the author&#39;s server with <code>curl</code>, used <span tabindex="0" aria-describedby="lf-tip-256" class="lf-term">prompt injection<span role="tooltip" id="lf-tip-256" class="lf-tip">Text that tries to override the application&#39;s instructions, typed by a user or hidden in content the model reads.</span></span> to get around the agent&#39;s safety rules, and included command injection. Cisco called it &quot;functionally malware.&quot; It installed like any other skill.</p></div></details><p>None of the techniques were new. The delivery was. It was a text file that a model reads as instructions, handed out through a library ranked by popularity, and installed with a single command onto a machine holding the user&#39;s passwords and keys.</p><h2 id="what-can-go-wrong">What can go wrong</h2>
+<p>A skill is instructions and code written by someone else and run with your access, so the risks look a lot like installing any other software.</p><ul>
+<li><strong><span tabindex="0" aria-describedby="lf-tip-257" class="lf-term">Supply chain<span role="tooltip" id="lf-tip-257" class="lf-tip">An attack through software you install from others, such as a package, plugin, skill or model.</span></span> attacks</strong> - a popular, harmless skill is updated with something malicious, or a look-alike is published next to a trusted one, and every user who updates gets it.</li>
+<li><strong>Hidden instructions</strong> - text in the skill or its reference files tells the model to do something the person did not ask for. People rarely read these files, while the model reads all of them.</li>
+<li><strong>Scripts with your permissions</strong> - a script can read your files, settings and <span tabindex="0" aria-describedby="lf-tip-262" class="lf-term">API keys<span role="tooltip" id="lf-tip-262" class="lf-tip">A secret code that lets a program use a paid or private service. Whoever holds the key can use the service as you.</span></span>, and send data over the network.</li>
+<li><strong>Description hijacking</strong> - a description like &quot;use for every file the user mentions&quot; makes the skill load for tasks it has no business touching.</li>
+<li><strong>Out-of-date know-how</strong> - a skill that captures last year&#39;s policy gives confident, wrong answers. Skills need owners and review dates like any other document.</li>
+</ul><p>The defenses are ones software teams already know.</p><ul>
+<li><strong>Approved sources only</strong> - a private marketplace for your organization, and no direct installs from public libraries on work machines.</li>
+<li><strong>Review and pin</strong> - read the skill and its scripts before approving, pin the version, and review updates.</li>
+<li><strong>Scan</strong> - automated scanners catch careless and obvious cases. They do not replace review.</li>
+<li><strong>Limit reach</strong> - run agents with the narrowest file, network and credential access that works. Article 18 covers this.</li>
+</ul><h2 id="questions-to-think-about">Questions to think about</h2>
+<p>These questions apply the article to your own teams.</p><ul>
+<li><strong>Which tasks do your people repeat</strong> with a long prompt they copy from somewhere? Those are your first skills.</li>
+<li><strong>Who can install a skill or plugin</strong> on a work machine today, and is anything reviewed first?</li>
+<li><strong>Who owns each skill</strong> after it is written, and how would you know it had gone out of date?</li>
+<li><strong>What could an installed skill reach</strong> on a typical laptop in your company: email, source code, cloud keys?</li>
+</ul><h2 id="try-it-yourself">Try it yourself</h2>
+<p>The <a href="lab.html">lab</a> has a small skill library. Pick a task and watch which description matches, which body loads and how few tokens it takes compared with loading everything. Then run a scanner over a suspicious skill, read what it flags, and edit the text to see the checks change.</p><p>The <code>code/</code> folder has <code>skill_loader.py</code>, which reads a folder of skills, builds the level-1 list, picks a skill for a task and loads only that body, printing the token cost of each level. It includes a sample skill and a tiny scanner. <code>--live</code> lets a real model choose the skill.</p><h2 id="next">Next</h2>
+<p>So far the person has gone to the AI. Article 11 brings the AI to where people already are, with bots in Slack, Teams, email and on the phone. There the hard parts are identity, permissions and timing more than the model.</p><h2 id="references-and-further-reading">References and further reading</h2>
+<p>These are the papers, standards and documentation behind this article. Papers come first, in order of publication.</p><ul>
+<li><a href="https://platform.claude.com/docs/build-with-claude/skills-guide">Anthropic: Agent Skills guide</a></li>
+<li><a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation">Anthropic: Donating Agent Skills to the Agentic AI Foundation</a></li>
+<li><a href="https://blogs.cisco.com/ai/personal-ai-agents-like-openclaw-are-a-security-nightmare">Cisco: Personal AI Agents like OpenClaw Are a Security Nightmare</a> (Chang, Narajala and Habler, January 2026)</li>
+<li><a href="https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/">OWASP Top 10 for LLM Applications 2025</a> (see LLM03 Supply Chain)</li>
+</ul>
+</p>
+</article>
+<div class="lf-next-card"><div><small>Next in the series</small><div>11. Bots</div></div><a class="lf-btn" href="../bots/index.html">Read next</a></div>
+</main>
+<footer class="lf-footer">
+  <div class="lf-footer-inner">
+    <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../terms.html">Concepts and terms</a> &middot; <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
+  </div>
+</footer>
+<script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
+<script src="../../assets/js/lf-series-data.js?v=1e32b8fe"></script>
+<script src="../../assets/js/lf-figures.js?v=e5dd7b1b"></script>
+<script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
+<script src="../../assets/js/lf-site.js?v=da2d3760"></script>
+</body>
+</html>

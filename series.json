@@ -20,185 +20,189 @@
   "siteUrl": "",
   "parts": [
     {
-      "n": "I",
-      "title": "Foundations",
+      "title": "How We Got Here",
       "articles": [
-        1,
-        2,
-        3,
-        4
+        "backstory",
+        "neural-networks",
+        "quiet-decades",
+        "transformers"
       ],
-      "summary": "What a language model really does, how it \"remembers\" a conversation, how it uses your documents, and how it reads images and sound."
+      "summary": "From Shannon and ELIZA through neural networks, the classic machine learning methods and the transformer: how modern AI came to be."
     },
     {
-      "n": "II",
+      "title": "Foundations",
+      "articles": [
+        "conversations-and-context",
+        "rag",
+        "multimodal"
+      ],
+      "summary": "How a language model \"remembers\" a conversation, how it uses your documents, and how it reads images and sound."
+    },
+    {
       "title": "Doing Things",
       "articles": [
-        5,
-        6,
-        7,
-        8,
-        9
+        "tool-calling",
+        "mcp",
+        "skills-and-plugins",
+        "bots",
+        "a2a"
       ],
       "summary": "How AI goes beyond talking: asking other software to look things up and take actions, safely and in a standard way."
     },
     {
-      "n": "III",
       "title": "Systems That Decide",
       "articles": [
-        10,
-        11
+        "deterministic-workflows",
+        "agentic-workflows"
       ],
       "summary": "Putting AI inside a business process, from fixed step-by-step flows to agents that choose their own next step."
     },
     {
-      "n": "IV",
       "title": "AI for Your Own Work",
       "articles": [
-        12,
-        13,
-        14
+        "agentic-coding-tools",
+        "ai-in-qa-and-testing",
+        "did-it-do-what-i-asked"
       ],
       "summary": "Using AI in your own day-to-day work, writing code, testing it and checking the result is what you asked for."
     },
     {
-      "n": "V",
       "title": "Putting AI Into Production",
       "articles": [
-        15,
-        16,
-        17,
-        18
+        "security-permissions-policy",
+        "model-upgrades-ai-devops",
+        "governance-observability",
+        "decision-guide"
       ],
       "summary": "Running AI for real: security, upgrades, cost, oversight, and a guide to choosing the right approach."
     }
   ],
   "articles": [
     {
-      "n": 1,
-      "title": "What AI Actually Does",
+      "slug": "backstory",
+      "title": "Introduction and Backstory of Modern AI",
       "summary": "From the first chatbots to today's language models: what one actually does when it answers you.",
-      "folder": "01_what_ai_actually_does",
       "status": "draft"
     },
     {
-      "n": 2,
+      "slug": "neural-networks",
+      "title": "Neural Networks and Deep Learning",
+      "summary": "How machines learned from examples instead of rules, from the perceptron to the 2012 moment when graphics chips made deep learning work. Skippable for a first read.",
+      "status": "draft"
+    },
+    {
+      "slug": "quiet-decades",
+      "title": "The Quiet Decades",
+      "summary": "Fuzzy logic, hidden Markov models, support vector machines and random forests: very good, still widely used, and not the breakthrough.",
+      "status": "draft"
+    },
+    {
+      "slug": "transformers",
+      "title": "How Transformers Work",
+      "summary": "Why translation is more than swapping words, how attention works, and how longer context turned translation systems into models that seem to know things.",
+      "status": "draft"
+    },
+    {
+      "slug": "conversations-and-context",
       "title": "Conversations and Context",
       "summary": "Why chat apps seem to remember you, what they actually re-read each time, and what that costs.",
-      "status": "draft",
-      "folder": "02_conversations_and_context"
+      "status": "draft"
     },
     {
-      "n": 3,
+      "slug": "rag",
       "title": "Enhanced Recall: RAG",
       "summary": "How AI answers from your own company documents instead of only what it learned in training.",
-      "status": "draft",
-      "folder": "03_rag_enhanced_recall"
+      "status": "draft"
     },
     {
-      "n": 4,
+      "slug": "multimodal",
       "title": "Seeing and Hearing",
       "summary": "How the same models read pictures, scanned forms and audio alongside text.",
-      "status": "draft",
-      "folder": "04_multimodal"
+      "status": "draft"
     },
     {
-      "n": 5,
+      "slug": "tool-calling",
       "title": "Tool Calling",
       "summary": "How AI asks your software to look something up or do something, and why your code stays in charge.",
-      "status": "draft",
-      "folder": "05_tool_calling"
+      "status": "draft"
     },
     {
-      "n": 6,
+      "slug": "mcp",
       "title": "MCP",
       "summary": "A common plug for connecting AI to company systems, so each connection is built once.",
-      "status": "draft",
-      "folder": "06_mcp"
+      "status": "draft"
     },
     {
-      "n": 7,
+      "slug": "skills-and-plugins",
       "title": "Skills and Plugins",
       "summary": "Packaging know-how and abilities so an AI assistant can pick them up when needed, and the risks.",
-      "status": "draft",
-      "folder": "07_skills_and_plugins"
+      "status": "draft"
     },
     {
-      "n": 8,
+      "slug": "bots",
       "title": "Bots",
       "summary": "Chat, voice and messaging bots: the same engine wearing different front ends.",
-      "status": "draft",
-      "folder": "08_bots"
+      "status": "draft"
     },
     {
-      "n": 9,
+      "slug": "a2a",
       "title": "A2A",
       "summary": "What changes when an AI agent hands work to another AI agent.",
-      "status": "draft",
-      "folder": "09_a2a"
+      "status": "draft"
     },
     {
-      "n": 10,
+      "slug": "deterministic-workflows",
       "title": "Deterministic Workflows",
       "summary": "Fixed, step-by-step business processes with AI doing one or more of the steps.",
-      "status": "draft",
-      "folder": "10_deterministic_workflows"
+      "status": "draft"
     },
     {
-      "n": 11,
+      "slug": "agentic-workflows",
       "title": "Agentic Workflows",
       "summary": "Letting AI choose the next step itself, within limits you set.",
-      "status": "draft",
-      "folder": "11_agentic_workflows"
+      "status": "draft"
     },
     {
-      "n": 12,
+      "slug": "agentic-coding-tools",
       "title": "Agentic Coding Tools",
       "summary": "How AI coding assistants like Claude Code work, what they can touch, and how to steer them.",
-      "status": "draft",
-      "folder": "12_agentic_coding_tools"
+      "status": "draft"
     },
     {
-      "n": 13,
+      "slug": "ai-in-qa-and-testing",
       "title": "AI in QA and Testing",
       "summary": "Using AI to write tests, review code and find bugs, and where it still falls short.",
-      "status": "draft",
-      "folder": "13_ai_in_qa_and_testing"
+      "status": "draft"
     },
     {
-      "n": 14,
+      "slug": "did-it-do-what-i-asked",
       "title": "Did It Do What I Asked?",
       "summary": "Making sure the AI did what you meant, not just what you said.",
-      "status": "draft",
-      "folder": "14_did_it_do_what_i_asked"
+      "status": "draft"
     },
     {
-      "n": 15,
+      "slug": "security-permissions-policy",
       "title": "Security, Permissions and Policy",
       "summary": "Deciding what AI is allowed to see and do, and enforcing those rules outside the AI itself.",
-      "status": "draft",
-      "folder": "15_security_permissions_policy"
+      "status": "draft"
     },
     {
-      "n": 16,
+      "slug": "model-upgrades-ai-devops",
       "title": "Model Upgrades and AI DevOps",
       "summary": "Changing to a newer model without breaking things: testing, rollout and cost.",
-      "status": "draft",
-      "folder": "16_model_upgrades_ai_devops"
+      "status": "draft"
     },
     {
-      "n": 17,
+      "slug": "governance-observability",
       "title": "Governance and Observability",
       "summary": "Keeping records of what AI did and why, and the standards that help.",
-      "status": "draft",
-      "folder": "17_governance_observability"
+      "status": "draft"
     },
     {
-      "n": 18,
+      "slug": "decision-guide",
       "title": "Summary and Decision Guide",
       "summary": "What to use when, in one place, and where to draw the lines of trust.",
-      "status": "draft",
-      "folder": "18_decision_guide"
+      "status": "draft"
     }
   ],
   "githubOwner": "manu-lf",
@@ -209,7 +213,8 @@
     "lede": [
       "This is a series of articles about how modern AI works, written for people who use it, buy it or make decisions about it. It starts with the basics, the early ideas behind computing and language, and goes from there to large language models, tools and agents, and finally to running AI safely inside a business.",
       "Each article is written for a general business reader, with everyday words and a short summary up front if you are pressed for time. Each one also has an interactive lab for those who want to see the mechanics, with diagrams, working code and charts you can change. The labs run in your browser, so there is nothing to install and nothing to sign in to.",
-      "The articles build on each other, so starting with Article 1 is the easiest way in, though each one stands on its own if you already know the earlier material. When a term is unfamiliar, hover over it for a short definition, or look it up in the [Concepts and Terms](terms.html) dictionary at any time."
+      "The articles build on each other, so starting with Article 1 is the easiest way in, though each one stands on its own if you already know the earlier material. When a term is unfamiliar, hover over it for a short definition, or look it up in the [Concepts and Terms](terms.html) dictionary at any time.",
+      "If you would rather read offline, the articles are also collected as a book, as a [PDF](downloads/how-modern-ai-works.pdf) for print or an [EPUB](downloads/how-modern-ai-works.epub) for e-readers. The labs stay on this site."
     ],
     "outcomes": [
       {
@@ -303,5 +308,6 @@
       "text": "Leapfrog designs, builds and runs AI systems for clients in healthcare, financial services, the public sector and more.",
       "button": "Talk to Leapfrog"
     }
-  }
+  },
+  "_order": "Reading order is the order of \"articles\" below. Numbers and Roman part numbers are worked out by tools/series.mjs at build time, so to reorder, move entries here and rebuild."
 }

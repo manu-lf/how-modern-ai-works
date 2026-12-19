@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<!--
+  How Modern AI Works
+  © 2026 Leapfrog Technology. https://www.lftechnology.com
+  Author: Manu Chatterjee, VP of AI, Leapfrog Technology.
+  AI contributors: Claude (Anthropic), Gemini (Google), Codex (OpenAI), Grok (xAI), local AI models. See authored.html for how the series was made.
+  Text and figures: CC BY 4.0. Code: Apache-2.0. See LICENSE, LICENSE-CONTENT.md and NOTICE.
+  The Leapfrog name and logo are trademarks of Leapfrog Technology and are not covered by either license.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summary and Decision Guide | How Modern AI Works</title>
+<meta name="description" content="What to use when, in one place, and where to draw the lines of trust. Article 21 of How Modern AI Works, with an interactive lab.">
+<meta name="keywords" content="AI decision guide, choosing AI architecture, RAG vs agents, workflow vs agent, AI patterns comparison, AI trust boundaries, AI vendor questions, AI anti-patterns, AI system review">
+<meta name="author" content="Manu Chatterjee">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Summary and Decision Guide: Choosing the Right AI Pattern">
+<meta property="og:description" content="The series in one place: what each layer adds, what it costs, where the trust boundaries sit, and how to choose. A comparison table, ten common starting points, the questions leaders should ask about any AI system, and the anti-patterns builders should avoid.">
+<meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="../../assets/img/og/decision-guide.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Article 21: Summary and Decision Guide">
+<meta property="article:author" content="Manu Chatterjee">
+<meta property="article:published_time" content="2026-11-26">
+<meta property="article:modified_time" content="2026-12-19">
+<meta property="article:section" content="Putting AI Into Production">
+<meta property="article:tag" content="AI decision guide">
+<meta property="article:tag" content="choosing AI architecture">
+<meta property="article:tag" content="RAG vs agents">
+<meta property="article:tag" content="workflow vs agent">
+<meta property="article:tag" content="AI patterns comparison">
+<meta property="article:tag" content="AI trust boundaries">
+<meta property="article:tag" content="AI vendor questions">
+<meta property="article:tag" content="AI anti-patterns">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Summary and Decision Guide: Choosing the Right AI Pattern">
+<meta name="twitter:description" content="The series in one place: what each layer adds, what it costs, where the trust boundaries sit, and how to choose. A comparison table, ten common starting points, the questions leaders should ask about…">
+<meta name="twitter:image" content="../../assets/img/og/decision-guide.png">
+<meta name="twitter:image:alt" content="Article 21: Summary and Decision Guide">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23038E43'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' fill='white' text-anchor='middle'%3ELF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=cb7bf0d4">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"articles/decision-guide/#article","headline":"Summary and Decision Guide: Choosing the Right AI Pattern","alternativeHeadline":"Summary and Decision Guide","description":"The series in one place: what each layer adds, what it costs, where the trust boundaries sit, and how to choose. A comparison table, ten common starting points, the questions leaders should ask about any AI system, and the anti-patterns builders should avoid.","keywords":"AI decision guide, choosing AI architecture, RAG vs agents, workflow vs agent, AI patterns comparison, AI trust boundaries, AI vendor questions, AI anti-patterns, AI system review","inLanguage":"en","datePublished":"2026-11-26","dateModified":"2026-12-19","image":{"@type":"ImageObject","url":"assets/img/og/decision-guide.png","width":1200,"height":630},"author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}},"isPartOf":{"@type":"CreativeWorkSeries","@id":"#series","name":"How Modern AI Works","url":""},"position":21,"articleSection":"Putting AI Into Production","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"url":"articles/decision-guide/","mainEntityOfPage":"articles/decision-guide/","audience":{"@type":"Audience","audienceType":"Business leaders and technical teams"},"hasPart":{"@type":"LearningResource","name":"Interactive lab for Article 21","url":"articles/decision-guide/lab.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":""},{"@type":"ListItem","position":2,"name":"Article 21: Summary and Decision Guide","item":"articles/decision-guide/"}]}]}</script>
+</head>
+<body>
+<header class="lf-header">
+  <div class="lf-header-inner">
+    <a class="lf-brand" href="../../index.html" aria-label="How Modern AI Works home">
+      <img class="lf-brand-logo" src="../../assets/img/lf-logo-white.svg" alt="Leapfrog" width="147" height="28">
+      <span class="lf-brand-series">How Modern AI Works</span>
+    </a>
+    <nav class="lf-nav" aria-label="Site">
+      <a href="../../index.html">Series</a>
+      <a href="../../terms.html">Terms</a>
+      <a href="../../resources.html">Index</a>
+      <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
+    </nav>
+  </div>
+  <div class="lf-progress" aria-hidden="true"></div>
+</header>
+<section class="lf-hero">
+  <div class="lf-hero-tokens" aria-hidden="true"></div>
+  <div class="lf-hero-inner">
+    <span class="lf-kicker">Part VI &middot; Putting AI Into Production &middot; Article 21</span>
+    <h1>Summary and Decision Guide: Choosing the Right AI Pattern</h1>
+    <p class="lf-dek">The series in one place: what each layer adds, what it costs, where the trust boundaries sit, and how to choose. A comparison table, ten common starting points, the questions leaders should ask about any AI system, and the anti-patterns builders should avoid.</p>
+    <p class="lf-byline">By <strong>Manu Chatterjee</strong>, VP of AI, Leapfrog Technology</p>
+    <div class="lf-hero-actions"><a class="lf-btn" href="lab.html">Open the interactive lab</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
+  </div>
+</section>
+<nav class="lf-tabs" aria-label="Article 21 views"><div class="lf-tabs-inner"><a href="index.html" class="is-on" aria-current="page">Article 21 (text)</a><a href="lab.html">Article 21 (lab)</a></div></nav>
+<main class="lf-main"><article class="lf-prose">
+<p><em>Article 21 of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.</em></p><p>Across seventeen articles one idea kept coming back. A <span tabindex="0" aria-describedby="lf-tip-558" class="lf-term">model<span role="tooltip" id="lf-tip-558" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> takes <span tabindex="0" aria-describedby="lf-tip-555" class="lf-term">tokens<span role="tooltip" id="lf-tip-555" class="lf-tip">The unit of text a model reads and writes, often a short word or part of a longer one. About three quarters of an English word on average.</span></span> in and predicts the tokens that come next. Everything useful is built around it by ordinary software that decides what goes in, what comes out, and what is allowed to happen. Retrieval, <span tabindex="0" aria-describedby="lf-tip-560" class="lf-term">tools<span role="tooltip" id="lf-tip-560" class="lf-tip">A piece of your software that an AI model is allowed to ask for help, such as an order lookup or a calendar check. The model asks; your software does the work.</span></span>, <span tabindex="0" aria-describedby="lf-tip-530" class="lf-term">MCP<span role="tooltip" id="lf-tip-530" class="lf-tip">Model Context Protocol. An open standard for connecting AI applications to tools and data through servers.</span></span>, <span tabindex="0" aria-describedby="lf-tip-557" class="lf-term">skills<span role="tooltip" id="lf-tip-557" class="lf-tip">A folder of instructions, scripts and references that teaches an AI how to do a specific job. Loaded when the task matches.</span></span>, bots, workflows and <span tabindex="0" aria-describedby="lf-tip-554" class="lf-term">agents<span role="tooltip" id="lf-tip-554" class="lf-tip">An AI system given a goal rather than a single instruction. It decides the next step, uses tools to carry it out, and repeats until the job is done or it is stopped.</span></span> are all different ways of arranging that software.</p><p>This article puts the pieces side by side, so you can pick the simplest one that does the job, see where each one needs guarding, and ask useful questions of any AI system, whether your team built it or a vendor is selling it.</p><aside class="lf-leaders" aria-label="The short version"><p class="lf-leaders-title">The short version <span>for leaders</span></p><ul>
+<li><strong>Start at the bottom of the ladder</strong> - most problems need less machinery than the demo suggests.</li>
+<li><strong>Each step up adds reach</strong> - and each new capability is also a new way for mistakes or attackers to get in.</li>
+<li><strong>Three habits apply everywhere</strong> - run <span tabindex="0" aria-describedby="lf-tip-559" class="lf-term">evals<span role="tooltip" id="lf-tip-559" class="lf-tip">A fixed set of example inputs with a way to score outputs, run the same way every time.</span></span> before changes, enforce rules in code, and keep <span tabindex="0" aria-describedby="lf-tip-556" class="lf-term">traces<span role="tooltip" id="lf-tip-556" class="lf-tip">The record of one request end to end, made of spans for each step along the way.</span></span> in production.</li>
+<li><strong>Ask the same six questions of every system</strong> - what can it touch, who checks it, how do you know it works, what happens when the model changes, can you show a trace, and who owns it?</li>
+</ul></aside><h2 id="the-ladder">The ladder</h2>
+<p>Each article added one capability on top of the ones before. Read from the bottom up, the list is also the order to consider them in, starting with the simplest.</p><figure class="lf-fig" data-fig="ladder" id="fig-ladder"><div class="lf-fig-body"><svg viewBox="0 0 960 330" role="img" aria-label="The series as a staircase: how we got here, context, RAG, multimodal, tools, MCP, skills, bots, A2A, workflows, agents, AI for your own work, and AI in production" preserveAspectRatio="xMidYMid meet" class="lf-svg"><title>The series as a staircase: how we got here, context, RAG, multimodal, tools, MCP, skills, bots, A2A, workflows, agents, AI for your own work, and AI in production</title><line x1="40" y1="290" x2="920" y2="290" stroke="#333333" stroke-width="2"></line><text x="480" y="318" text-anchor="middle" fill="#333333" class="lf-t-tiny">Shading darkens part by part, from how we got here to production</text><g style="--d:0.15s;transform-origin:71.42857142857143px 290px" class="lf-rise"><rect x="43" y="250" width="56.857142857142854" height="40" rx="6" fill="#B4FFD6" stroke="#111111" stroke-width="3"></rect><text x="71.42857142857143" y="272" text-anchor="middle" fill="#111111" class="lf-t-small">1</text><text x="71.42857142857143" y="240" text-anchor="middle" fill="#333333" class="lf-t-tiny">Prediction</text></g><g style="--d:0.29000000000000004s;transform-origin:134.28571428571428px 290px" class="lf-rise"><rect x="105.85714285714286" y="234" width="56.857142857142854" height="56" rx="6" fill="#B4FFD6" stroke="none" stroke-width="3"></rect><text x="134.28571428571428" y="256" text-anchor="middle" fill="#111111" class="lf-t-small">2-4</text><text x="134.28571428571428" y="224" text-anchor="middle" fill="#333333" class="lf-t-tiny">Learning</text></g><g style="--d:0.43000000000000005s;transform-origin:197.14285714285714px 290px" class="lf-rise"><rect x="168.71428571428572" y="218" width="56.857142857142854" height="72" rx="6" fill="#8DE6B5" stroke="none" stroke-width="3"></rect><text x="197.14285714285714" y="240" text-anchor="middle" fill="#111111" class="lf-t-small">5</text><text x="197.14285714285714" y="208" text-anchor="middle" fill="#333333" class="lf-t-tiny">Context</text></g><g style="--d:0.5700000000000001s;transform-origin:260px 290px" class="lf-rise"><rect x="231.57142857142856" y="202" width="56.857142857142854" height="88" rx="6" fill="#8DE6B5" stroke="none" stroke-width="3"></rect><text x="260" y="224" text-anchor="middle" fill="#111111" class="lf-t-small">6</text><text x="260" y="192" text-anchor="middle" fill="#333333" class="lf-t-tiny">RAG</text></g><g style="--d:0.7100000000000001s;transform-origin:322.8571428571429px 290px" class="lf-rise"><rect x="294.42857142857144" y="186" width="56.857142857142854" height="104" rx="6" fill="#8DE6B5" stroke="none" stroke-width="3"></rect><text x="322.8571428571429" y="208" text-anchor="middle" fill="#111111" class="lf-t-small">7</text><text x="322.8571428571429" y="176" text-anchor="middle" fill="#333333" class="lf-t-tiny">Multimodal</text></g><g style="--d:0.8500000000000001s;transform-origin:385.7142857142857px 290px" class="lf-rise"><rect x="357.2857142857143" y="170" width="56.857142857142854" height="120" rx="6" fill="#65CD95" stroke="none" stroke-width="3"></rect><text x="385.7142857142857" y="192" text-anchor="middle" fill="#111111" class="lf-t-small">8</text><text x="385.7142857142857" y="160" text-anchor="middle" fill="#333333" class="lf-t-tiny">Tools</text></g><g style="--d:0.9900000000000001s;transform-origin:448.57142857142856px 290px" class="lf-rise"><rect x="420.1428571428571" y="154" width="56.857142857142854" height="136" rx="6" fill="#65CD95" stroke="none" stroke-width="3"></rect><text x="448.57142857142856" y="176" text-anchor="middle" fill="#111111" class="lf-t-small">9</text><text x="448.57142857142856" y="144" text-anchor="middle" fill="#333333" class="lf-t-tiny">MCP</text></g><g style="--d:1.1300000000000001s;transform-origin:511.42857142857144px 290px" class="lf-rise"><rect x="483" y="138" width="56.857142857142854" height="152" rx="6" fill="#65CD95" stroke="none" stroke-width="3"></rect><text x="511.42857142857144" y="160" text-anchor="middle" fill="#111111" class="lf-t-small">10</text><text x="511.42857142857144" y="128" text-anchor="middle" fill="#333333" class="lf-t-tiny">Skills</text></g><g style="--d:1.27s;transform-origin:574.2857142857143px 290px" class="lf-rise"><rect x="545.8571428571429" y="122" width="56.857142857142854" height="168" rx="6" fill="#65CD95" stroke="none" stroke-width="3"></rect><text x="574.2857142857143" y="144" text-anchor="middle" fill="#111111" class="lf-t-small">11</text><text x="574.2857142857143" y="112" text-anchor="middle" fill="#333333" class="lf-t-tiny">Bots</text></g><g style="--d:1.4100000000000001s;transform-origin:637.1428571428571px 290px" class="lf-rise"><rect x="608.7142857142857" y="106" width="56.857142857142854" height="184" rx="6" fill="#65CD95" stroke="none" stroke-width="3"></rect><text x="637.1428571428571" y="128" text-anchor="middle" fill="#111111" class="lf-t-small">12</text><text x="637.1428571428571" y="96" text-anchor="middle" fill="#333333" class="lf-t-tiny">A2A</text></g><g style="--d:1.55s;transform-origin:700px 290px" class="lf-rise"><rect x="671.5714285714286" y="90" width="56.857142857142854" height="200" rx="6" fill="#2AA764" stroke="none" stroke-width="3"></rect><text x="700" y="112" text-anchor="middle" fill="#111111" class="lf-t-small">13</text><text x="700" y="80" text-anchor="middle" fill="#333333" class="lf-t-tiny">Workflows</text></g><g style="--d:1.69s;transform-origin:762.8571428571429px 290px" class="lf-rise"><rect x="734.4285714285714" y="74" width="56.857142857142854" height="216" rx="6" fill="#2AA764" stroke="none" stroke-width="3"></rect><text x="762.8571428571429" y="96" text-anchor="middle" fill="#111111" class="lf-t-small">14</text><text x="762.8571428571429" y="64" text-anchor="middle" fill="#333333" class="lf-t-tiny">Agents</text></g><g style="--d:1.83s;transform-origin:825.7142857142857px 290px" class="lf-rise"><rect x="797.2857142857142" y="58" width="56.857142857142854" height="232" rx="6" fill="#038E43" stroke="none" stroke-width="3"></rect><text x="825.7142857142857" y="80" text-anchor="middle" fill="#FFFFFF" class="lf-t-small">15-17</text><text x="825.7142857142857" y="48" text-anchor="middle" fill="#333333" class="lf-t-tiny">Your work</text></g><g style="--d:1.9700000000000002s;transform-origin:888.5714285714286px 290px" class="lf-rise"><rect x="860.1428571428571" y="42" width="56.857142857142854" height="248" rx="6" fill="#111111" stroke="none" stroke-width="3"></rect><text x="888.5714285714286" y="64" text-anchor="middle" fill="#FFFFFF" class="lf-t-small">18-21</text><text x="888.5714285714286" y="32" text-anchor="middle" fill="#333333" class="lf-t-tiny">Production</text></g></svg></div><figcaption><span><b>Figure.</b>The series as a staircase. Each article adds one capability on top of the last.</span></figcaption></figure><ul>
+<li><strong>Chat</strong> (Article 1) - the model continues a <span tabindex="0" aria-describedby="lf-tip-552" class="lf-term">prompt<span role="tooltip" id="lf-tip-552" class="lf-tip">All of the text sent to a model in one request: the application&#39;s instructions, the conversation so far and anything added to it.</span></span>. Useful for drafting, explaining and brainstorming.</li>
+<li><strong>Context</strong> (2) - the application decides what the model sees, such as the conversation so far, your instructions or a pasted document.</li>
+<li><strong><span tabindex="0" aria-describedby="lf-tip-561" class="lf-term">RAG<span role="tooltip" id="lf-tip-561" class="lf-tip">Short for retrieval-augmented generation. Searching your own documents for passages that fit a question and adding them to the prompt before the model answers.</span></span></strong> (3) - <span tabindex="0" aria-describedby="lf-tip-531" class="lf-term">retrieval-augmented generation<span role="tooltip" id="lf-tip-531" class="lf-tip">RAG. Searching your own content for relevant passages and adding them to the prompt before the model answers.</span></span>, where your documents are searched for each question and the relevant passages are added to the prompt, with citations.</li>
+<li><strong><span tabindex="0" aria-describedby="lf-tip-550" class="lf-term">Multimodal<span role="tooltip" id="lf-tip-550" class="lf-tip">Able to take more than one kind of input, such as text, images, documents and audio, in the same request.</span></span></strong> (4) - images, scans, PDFs and audio, turned into tokens and sent alongside the text.</li>
+<li><strong>Tools</strong> (5) - the model writes a request and your software decides whether to carry it out, which brings live data and real actions behind your checks.</li>
+<li><strong>MCP</strong> (6) - a standard way to offer tools, so one connector works in many AI applications.</li>
+<li><strong>Skills</strong> (7) - packaged know-how, loaded only when a task needs it.</li>
+<li><strong>Bots</strong> (8) - the same loop, brought to Slack, Teams, email and the phone.</li>
+<li><strong><span tabindex="0" aria-describedby="lf-tip-528" class="lf-term">A2A<span role="tooltip" id="lf-tip-528" class="lf-tip">Agent2Agent. An open protocol for one AI agent to discover another, give it a task and follow its progress.</span></span></strong> (9) - handing a task to another agent, possibly another company&#39;s.</li>
+<li><strong>Workflows</strong> (10) - a fixed path, drawn in advance, with model steps inside it.</li>
+<li><strong>Agents</strong> (11) - the model chooses the path, inside limits.</li>
+</ul><p>Articles 15 to 20 are about using and running all of these: coding agents, testing, checking intent, security, release engineering and governance.</p><h2 id="comparison">Comparison</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Adds</th>
+<th>Complexity</th>
+<th>Cost per task</th>
+<th>Main risk</th>
+<th>Key control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chat with good context</td>
+<td>Clear instructions, your data pasted in</td>
+<td>Low</td>
+<td>Low</td>
+<td>Wrong or stale answer</td>
+<td>A person reads it</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>Your documents at scale</td>
+<td>Medium</td>
+<td>Low to medium</td>
+<td>Retrieval misses, leaks across permissions</td>
+<td>Filter by user at search time</td>
+</tr>
+<tr>
+<td>Tool calling</td>
+<td>Live data and actions</td>
+<td>Medium</td>
+<td>Medium</td>
+<td><span tabindex="0" aria-describedby="lf-tip-536" class="lf-term">Excessive agency<span role="tooltip" id="lf-tip-536" class="lf-tip">An AI system given more tools, permissions or autonomy than its task needs. An OWASP LLM Top 10 risk.</span></span></td>
+<td>Validate, authorize, approve in code</td>
+</tr>
+<tr>
+<td><span tabindex="0" aria-describedby="lf-tip-546" class="lf-term">Deterministic<span role="tooltip" id="lf-tip-546" class="lf-tip">Always behaving the same way for the same input. A deterministic workflow follows a path drawn in advance, even when a model is one of its steps.</span></span> workflow</td>
+<td>A reliable multi-step process</td>
+<td>Medium</td>
+<td>Predictable</td>
+<td>A confident wrong branch</td>
+<td>Thresholds and review steps</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>Handles the unplanned</td>
+<td>High</td>
+<td>Variable</td>
+<td>Loops, cost, injected instructions</td>
+<td>Step limits, budgets, policy gate</td>
+</tr>
+<tr>
+<td>Multi-agent (A2A)</td>
+<td>Work across teams and companies</td>
+<td>High</td>
+<td>Variable</td>
+<td>Trust and data crossing boundaries</td>
+<td>Approved registry, narrow tokens</td>
+</tr>
+</tbody>
+</table><p>Two rows deserve a second look. A deterministic workflow, where the steps are fixed in advance, is often seen as the cautious choice, but for most business processes it is the right one, since it is cheaper, easier to test and easier to explain. An agent gives up some predictability in exchange for flexibility, and it is worth using where that flexibility is actually needed.</p><h2 id="trust-boundaries">Trust boundaries</h2>
+<p>If you draw any AI system and mark every place where text you did not write comes in, those marks are its trust boundaries.</p><figure class="lf-fig" data-fig="trustmap" id="fig-trustmap"><div class="lf-fig-body"><svg viewBox="0 0 960 430" role="img" aria-label="Trust boundaries: the user message, retrieved documents, tool results, skills plugins and MCP servers, and other agents all cross a trust boundary into the model, which treats them as data. The model proposes actions, a policy check in code decides and logs, and only then do tools run. A note says to break the lethal trifecta of private data, untrusted content and a way to send data out." preserveAspectRatio="xMidYMid meet" class="lf-svg"><title>Trust boundaries: the user message, retrieved documents, tool results, skills plugins and MCP servers, and other agents all cross a trust boundary into the model, which treats them as data. The model proposes actions, a policy check in code decides and logs, and only then do tools run. A note says to break the lethal trifecta of private data, untrusted content and a way to send data out.</title><text x="140" y="28" text-anchor="middle" fill="#111111" class="lf-t-label">Text you did not write</text><g style="--d:0.1s" class="lf-pop"><rect x="30" y="44" width="220" height="50" rx="10" fill="#FDE2EC"></rect><text x="140" y="66" text-anchor="middle" font-weight="700" fill="#111111" class="lf-t-small">The user&#39;s message</text><text x="140" y="83" text-anchor="middle" fill="#333333" class="lf-t-tiny">mistake or attack</text><path d="M 250 69 C 300 69, 300 199, 352 199" fill="none" stroke="#EA4C89" stroke-width="2"></path></g><g style="--d:0.30000000000000004s" class="lf-pop"><rect x="30" y="106" width="220" height="50" rx="10" fill="#FDE2EC"></rect><text x="140" y="128" text-anchor="middle" font-weight="700" fill="#111111" class="lf-t-small">Retrieved documents</text><text x="140" y="145" text-anchor="middle" fill="#333333" class="lf-t-tiny">anyone who can edit</text><path d="M 250 131 C 300 131, 300 199, 352 199" fill="none" stroke="#EA4C89" stroke-width="2"></path></g><g style="--d:0.5s" class="lf-pop"><rect x="30" y="168" width="220" height="50" rx="10" fill="#FDE2EC"></rect><text x="140" y="190" text-anchor="middle" font-weight="700" fill="#111111" class="lf-t-small">Tool results</text><text x="140" y="207" text-anchor="middle" fill="#333333" class="lf-t-tiny">pages, emails, tickets</text><path d="M 250 193 C 300 193, 300 199, 352 199" fill="none" stroke="#EA4C89" stroke-width="2"></path></g><g style="--d:0.7000000000000001s" class="lf-pop"><rect x="30" y="230" width="220" height="50" rx="10" fill="#FDE2EC"></rect><text x="140" y="252" text-anchor="middle" font-weight="700" fill="#111111" class="lf-t-small">Skills, plugins, MCP</text><text x="140" y="269" text-anchor="middle" fill="#333333" class="lf-t-tiny">outside code and text</text><path d="M 250 255 C 300 255, 300 199, 352 199" fill="none" stroke="#EA4C89" stroke-width="2"></path></g><g style="--d:0.9s" class="lf-pop"><rect x="30" y="292" width="220" height="50" rx="10" fill="#FDE2EC"></rect><text x="140" y="314" text-anchor="middle" font-weight="700" fill="#111111" class="lf-t-small">Other agents</text><text x="140" y="331" text-anchor="middle" fill="#333333" class="lf-t-tiny">agents you do not run</text><path d="M 250 317 C 300 317, 300 199, 352 199" fill="none" stroke="#EA4C89" stroke-width="2"></path></g><g style="--d:0.4s" class="lf-pop"><line x1="290" y1="34" x2="290" y2="364" stroke="#EA4C89" stroke-width="2" stroke-dasharray="6 5"></line><text x="290" y="382" text-anchor="middle" fill="#EA4C89" class="lf-t-tiny">trust boundary</text></g><g style="--d:1.2s" class="lf-pop"><rect x="354" y="160" width="160" height="78" rx="12" fill="#038E43"></rect><text x="434" y="195" text-anchor="middle" fill="#FFFFFF" class="lf-t-label">Model</text><text x="434" y="214" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">treats all of it as data</text></g><g style="--d:1.4s" class="lf-pop"><line x1="514" y1="199" x2="576" y2="199" stroke="#333333" stroke-width="2.5"></line><path d="M 584 199 l -11 -6 l 0 12 z" fill="#333333"></path><text x="549" y="190" text-anchor="middle" fill="#111111" class="lf-t-tiny">proposes</text></g><g style="--d:1.6s" class="lf-pop"><rect x="586" y="150" width="170" height="98" rx="12" fill="#FFD700"></rect><text x="671" y="190" text-anchor="middle" fill="#111111" class="lf-t-label">Policy check</text><text x="671" y="210" text-anchor="middle" fill="#111111" class="lf-t-tiny">in code, logged</text></g><g style="--d:1.8s" class="lf-pop"><line x1="756" y1="199" x2="796" y2="199" stroke="#333333" stroke-width="2.5"></line><path d="M 804 199 l -11 -6 l 0 12 z" fill="#333333"></path><text x="780" y="190" text-anchor="middle" fill="#111111" class="lf-t-tiny"></text></g><g style="--d:1.9s" class="lf-pop"><rect x="806" y="160" width="136" height="78" rx="12" fill="#111111"></rect><text x="874" y="195" text-anchor="middle" fill="#FFFFFF" class="lf-t-label">Actions</text><text x="874" y="214" text-anchor="middle" fill="#FFFFFF" class="lf-t-tiny">tools, sends, writes</text></g><g style="--d:2.1s" class="lf-pop"><rect x="354" y="300" width="580" height="56" rx="10" fill="#FEFAF2" stroke="#D9D9D9" stroke-width="2"></rect><text x="644" y="323" text-anchor="middle" font-weight="700" fill="#111111" class="lf-t-small">Break the trifecta: private data + untrusted content + a way to send data out.</text><text x="644" y="342" text-anchor="middle" fill="#333333" class="lf-t-tiny">Remove any one of the three and an injected instruction has much less to work with.</text></g><text x="480" y="412" text-anchor="middle" style="--d:2.4s" fill="#038E43" class="lf-t-caption lf-pop">Every input can carry instructions. Only code decides what runs.</text></svg></div><figcaption><span><b>Figure.</b>Trust boundaries. Every input can carry instructions. Only code decides what runs.</span></figcaption></figure><ul>
+<li><strong>The user&#39;s message</strong> - which may contain a mistake or an attack.</li>
+<li><strong>Retrieved documents</strong> - anyone who can edit a wiki page can put words in front of the model (Article 6).</li>
+<li><strong>Tool results</strong> - web pages, emails, tickets and database rows can all carry instructions (Article 8).</li>
+<li><strong>Skills, <span tabindex="0" aria-describedby="lf-tip-553" class="lf-term">plugins<span role="tooltip" id="lf-tip-553" class="lf-tip">An installable bundle of skills, commands, hooks and tool connections for an AI application.</span></span> and MCP servers</strong> - code and text from outside, running with your access (Articles 9 and 10).</li>
+<li><strong>Other agents</strong> - results from an agent you do not run (Article 12).</li>
+</ul><p>Any of these can carry <span tabindex="0" aria-describedby="lf-tip-541" class="lf-term">prompt injection<span role="tooltip" id="lf-tip-541" class="lf-tip">Text that tries to override the application&#39;s instructions, typed by a user or hidden in content the model reads.</span></span>, hidden instructions aimed at the model. The defense is the same at each one. Treat the text as data, keep it away from anything it could misuse, and put every action behind a policy check in code that the model cannot talk its way past, the <span tabindex="0" aria-describedby="lf-tip-532" class="lf-term">policy enforcement point<span role="tooltip" id="lf-tip-532" class="lf-tip">The place in code where every action is checked against policy before it runs.</span></span> from Article 18. Then watch for the dangerous combination of private data, untrusted content and a way to send data out, and break it up where you can.</p><h2 id="if-you-are-building-x-start-with-y">If you are building X, start with Y</h2>
+<p>Ten common starting points, with the simplest pattern that usually works and the article that covers it.</p><ul>
+<li><strong>Internal Q&amp;A over policies and documents</strong> - RAG with per-user access filters and citations (3).</li>
+<li><strong>Invoice, claim or form processing</strong> - read the document with a multimodal model into fixed fields, inside a deterministic workflow with a review step (4, 10).</li>
+<li><strong>Customer support assistant</strong> - RAG plus read-only tools, with approval or hard limits on refunds and account changes (3, 5).</li>
+<li><strong>A Slack or Teams helper</strong> - a bot that acts as the asking user and replies privately when the answer is personal (8).</li>
+<li><strong>Connecting AI to many internal systems</strong> - one reviewed, scoped MCP server per system, shared across AI applications (6).</li>
+<li><strong>Repeatable team know-how</strong> - skills for the tasks your people repeat with long copied prompts, with owners and review dates (7).</li>
+<li><strong>High-volume back-office process</strong> - a deterministic workflow with confidence thresholds and <span tabindex="0" aria-describedby="lf-tip-529" class="lf-term">human review<span role="tooltip" id="lf-tip-529" class="lf-tip">A person reviews or approves a step before the system continues.</span></span> (10).</li>
+<li><strong>Messy, varied cases</strong> - a workflow for the routine majority, with one agent step for the rest that has a step limit and makes a recommendation rather than taking an action (10, 11).</li>
+<li><strong>Engineering productivity</strong> - a coding agent with an instructions file, a permission policy and a <span tabindex="0" aria-describedby="lf-tip-537" class="lf-term">sandbox<span role="tooltip" id="lf-tip-537" class="lf-tip">A restricted environment that limits which files, network and commands a program can reach.</span></span> to run in (12).</li>
+<li><strong>Test generation</strong> - generate tests, measure them with <span tabindex="0" aria-describedby="lf-tip-538" class="lf-term">mutation testing<span role="tooltip" id="lf-tip-538" class="lf-tip">Making small deliberate bugs in code to check whether the tests notice.</span></span>, and ask for tests that catch what slipped through (13).</li>
+</ul><h2 id="for-leaders">For leaders</h2>
+<p>Here are six questions to ask a team or a vendor about any AI system. A good answer to each is short and specific, and a long, vague answer to any of them is worth following up.</p><ul>
+<li><strong>What can it touch?</strong> - which data, which systems and which actions, and whether it can only read or can also change things.</li>
+<li><strong>Who checks it?</strong> - which actions need a person, and which rules are enforced in code rather than in the prompt?</li>
+<li><strong>How do you know it works?</strong> - the eval set, meaning how many real cases, which are critical, and the latest score.</li>
+<li><strong>What happens when the model changes?</strong> - pinned versions, a release gate and a tested rollback.</li>
+<li><strong>Can you show me a trace?</strong> - of one real request, end to end, including <span tabindex="0" aria-describedby="lf-tip-549" class="lf-term">tool calls<span role="tooltip" id="lf-tip-549" class="lf-tip">The AI model&#39;s request to use one of your tools, with the details filled in. Your software decides whether to carry it out.</span></span>.</li>
+<li><strong>Who owns it?</strong> - a named person, who knows they own it.</li>
+</ul><p>For systems that act on their own or face customers, a few more are worth asking.</p><ul>
+<li><strong>What is the worst single action it could take,</strong> and what stops it?</li>
+<li><strong>Whose identity does it use</strong> when it calls other systems?</li>
+<li><strong>What does it cost per task,</strong> on average and in the worst case?</li>
+</ul><h2 id="for-builders">For builders</h2>
+<p>These are the common mistakes that came up again and again across the series, with the article that has the fix.</p><ul>
+<li><strong>Rules in the prompt</strong> - rather than enforced in code (15).</li>
+<li><strong>One shared <span tabindex="0" aria-describedby="lf-tip-540" class="lf-term">service account<span role="tooltip" id="lf-tip-540" class="lf-tip">A login that belongs to a piece of software rather than a person. Anything it can reach, everyone using that software can reach.</span></span></strong> - rather than acting as the user (8, 15).</li>
+<li><strong>An agent where a workflow would do</strong> - paying in cost and unpredictability for flexibility you do not need (10, 11).</li>
+<li><strong>No eval set</strong> - judging changes by trying three examples by hand (14, 16).</li>
+<li><strong>General model names in production</strong> - rather than exact versions upgraded on purpose (16).</li>
+<li><strong>Trusting tool results and documents</strong> - as if retrieved text could not contain instructions (3, 5, 15).</li>
+<li><strong>Logging everything</strong> - including personal data nobody needed (17).</li>
+<li><strong>Tests that cannot fail</strong> - passing tests that protect nothing (13).</li>
+<li><strong>Asking about everything</strong> - approval prompts so frequent that people stop reading them (12, 15).</li>
+</ul><h2 id="where-this-is-heading">Where this is heading</h2>
+<p>The foundations in this series change slowly, even as models and products change every month. I note three trends worth watching.</p><ul>
+<li><strong>Standards are settling</strong> - MCP, A2A and the Agent Skills format now share one neutral home in the Agentic AI Foundation, and the <span tabindex="0" aria-describedby="lf-tip-547" class="lf-term">OpenTelemetry<span role="tooltip" id="lf-tip-547" class="lf-tip">The open standard for traces, metrics and logs, with conventions for AI model and tool calls.</span></span> conventions for AI are maturing, so building on them is getting safer.</li>
+<li><strong>Agents are moving from demos into daily operations</strong> - which moves the hard problems from &quot;can it do this?&quot; to permissions, cost control, evals and audit, the subjects of Articles 17 to 20.</li>
+<li><strong>Security is still open</strong> - prompt injection has no complete fix inside the model, so systems that assume some attacks will get through, and limit what those attacks can reach, will hold up over time.</li>
+</ul><p>Models will keep improving, and I expect the questions in this article to stay useful for some time.</p><h2 id="questions-to-think-about">Questions to think about</h2>
+<p>These bring the series back to your own organization.</p><ul>
+<li><strong>Which rung of the ladder</strong> are your most valuable AI uses on today, and would a lower rung serve as well?</li>
+<li><strong>For which of your AI systems</strong> could you answer all six leader questions today?</li>
+<li><strong>Where are your trust boundaries,</strong> and which of them have a control in code?</li>
+<li><strong>What task do your people repeat every week</strong> that one of these patterns could take off their plate?</li>
+</ul><h2 id="try-it-yourself">Try it yourself</h2>
+<p>The <a href="lab.html">lab</a> is a short <span tabindex="0" aria-describedby="lf-tip-544" class="lf-term">decision tree<span role="tooltip" id="lf-tip-544" class="lf-tip">A flowchart of yes or no questions learned from data, ending in an answer at each branch.</span></span>. Answer a few questions about what you are building and it recommends a pattern, what to start with and what to watch for, with links back to the articles.</p><p>The <code>code/</code> folder has <code>review_card.py</code>, which turns answers to the leader questions into a one-page review card in Markdown for any AI system, and flags missing or weak answers. A filled-in example for the claims workflow is included, with one missing answer and one weak one.</p><h2 id="key-papers-along-the-way">Key papers along the way</h2>
+<p>A handful of papers mark the turns in the story this series tells, from counting letters to agents. Each one is cited in full in the article listed.</p><ul>
+<li><strong>1913, Markov</strong> - counted letter pairs in <em>Eugene Onegin</em>, the first chain of the kind language models still use (Article 1).</li>
+<li><strong>1948, Shannon</strong> - &quot;A Mathematical Theory of Communication,&quot; which founded <span tabindex="0" aria-describedby="lf-tip-539" class="lf-term">information theory<span role="tooltip" id="lf-tip-539" class="lf-tip">The math of measuring and sending messages, founded by Claude Shannon in 1948. It measures information in bits and shows how predictable a language is.</span></span> and built English-like text from <span tabindex="0" aria-describedby="lf-tip-534" class="lf-term">probability<span role="tooltip" id="lf-tip-534" class="lf-tip">How likely something is, given as a number from 0 (never) to 1 (certain), or as a percentage.</span></span> chains (Article 1).</li>
+<li><strong>1966, Weizenbaum</strong> - <span tabindex="0" aria-describedby="lf-tip-542" class="lf-term">ELIZA<span role="tooltip" id="lf-tip-542" class="lf-tip">An early chatbot written by Joseph Weizenbaum at MIT in 1966. It matched patterns in what you typed and filled in canned replies, with no understanding at all.</span></span>, the first well-known <span tabindex="0" aria-describedby="lf-tip-551" class="lf-term">chatbot<span role="tooltip" id="lf-tip-551" class="lf-tip">A program you talk to by typing (or speaking), which answers in ordinary language.</span></span>, built from rules with no learning at all (Article 1).</li>
+<li><strong>1986, Rumelhart, Hinton and Williams</strong> - <span tabindex="0" aria-describedby="lf-tip-543" class="lf-term">backpropagation<span role="tooltip" id="lf-tip-543" class="lf-tip">The standard method for training a neural network. It works out how much each internal number contributed to an error, and adjusts them all a little.</span></span> for networks with hidden layers, still how every model is trained (Articles 1 and 4).</li>
+<li><strong>1990, Brown and colleagues at IBM</strong> - statistical <span tabindex="0" aria-describedby="lf-tip-535" class="lf-term">machine translation<span role="tooltip" id="lf-tip-535" class="lf-tip">Translating text from one language to another by computer. The problem that produced the transformer.</span></span>, learned from documents in two languages (Article 4).</li>
+<li><strong>2013, Mikolov and colleagues</strong> - word <span tabindex="0" aria-describedby="lf-tip-548" class="lf-term">embeddings<span role="tooltip" id="lf-tip-548" class="lf-tip">A list of numbers that represents the meaning of a piece of text. Texts with similar meanings get similar numbers.</span></span> with structure, where meaning shows up as direction (Article 4).</li>
+<li><strong>2014 and 2015, Sutskever, Bahdanau and colleagues</strong> - neural translation, and the first <span tabindex="0" aria-describedby="lf-tip-533" class="lf-term">attention<span role="tooltip" id="lf-tip-533" class="lf-tip">The step inside a transformer where each token works out how much every other token matters to it, and takes a weighted blend of them.</span></span> (Article 4).</li>
+<li><strong>2017, Vaswani and colleagues</strong> - &quot;Attention Is All You Need,&quot; the <span tabindex="0" aria-describedby="lf-tip-545" class="lf-term">transformer<span role="tooltip" id="lf-tip-545" class="lf-tip">The model design introduced by Google researchers in 2017 that today&#39;s large language models are built on. It uses attention to relate every token to every other.</span></span> (Article 4).</li>
+<li><strong>2020, Lewis and colleagues</strong> - retrieval-augmented generation (Article 6).</li>
+<li><strong>2021, Radford and colleagues</strong> - CLIP, which put images and text in the same space (Article 7).</li>
+<li><strong>2023, Yao and colleagues</strong> - ReAct, the reason-then-act loop behind most agents (Articles 8 and 14).</li>
+</ul><h2 id="references-and-further-reading">References and further reading</h2>
+<p>The reference lists in each article are the best next step, and these five sources cover most of the ground.</p><ul>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic: Building effective agents</a></li>
+<li><a href="https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/">OWASP Top 10 for LLM Applications 2025</a></li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a></li>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28">Model Context Protocol specification</a></li>
+<li><a href="https://github.com/open-telemetry/semantic-conventions-genai">OpenTelemetry semantic conventions for generative AI</a></li>
+</ul>
+</p>
+</article>
+
+</main>
+<footer class="lf-footer">
+  <div class="lf-footer-inner">
+    <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../terms.html">Concepts and terms</a> &middot; <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
+  </div>
+</footer>
+<script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
+<script src="../../assets/js/lf-series-data.js?v=1e32b8fe"></script>
+<script src="../../assets/js/lf-figures.js?v=e5dd7b1b"></script>
+<script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
+<script src="../../assets/js/lf-site.js?v=da2d3760"></script>
+</body>
+</html>

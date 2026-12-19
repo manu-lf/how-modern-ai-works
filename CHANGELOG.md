@@ -6,6 +6,45 @@ Each entry says what changed, who directed it, and which AI tools helped.
 
 ## Unreleased
 
+### New opening order, two new history articles, reorder-proof structure - 2026-12-19
+
+Directed by Manu Chatterjee. The series now opens with four history articles in Part I, "How We Got Here": the backstory (Shannon to ELIZA), a new "Neural Networks and Deep Learning" (skippable, from the perceptron to AlexNet and GPUs), a new "The Quiet Decades" (the AI winters, then fuzzy logic, hidden Markov models, naive Bayes, support vector machines, decision trees, random forests and boosting, and why they are still used), and transformers. The old Part I becomes Part II, "Foundations," and the series has 21 articles in six parts.
+
+* **New articles** - both are in Manu's voice with references, figures (`neuron`, `layers`, `nntimeline`, `winters`, `classicml`) and labs. The neural networks lab sets a neuron's weights by hand and trains a small network by backpropagation in the page. The Quiet Decades lab has a fuzzy fan controller, a hidden Markov model reading machine states (Viterbi), a naive Bayes spam filter you can correct, and nearest neighbors, a decision tree and a margin classifier on points you place. Sixteen glossary terms were added.
+* **Backstory** - a new aside on rule-based systems, expert systems and fuzzy logic, and pointers to the new articles.
+* **Transformers** - a new section, "Why 2017, and not 1987," on GPUs, TPUs and web-scale text making attention affordable to try.
+* **Reordering is now a one-place change** - article folders are named by slug only (`articles/transformers/`), so web addresses no longer change with the order. `series.json` lists articles and parts by slug in reading order, and the new `tools/series.mjs` works out every number, part numeral and next link at build time. Markdown cross-references use `{{n:slug}}` tokens, the glossary names articles by slug, the resources page's article table is generated, and browser code (the decision guide, the ladder figure) reads the order from the generated `assets/js/lf-series-data.js`. The book and export tools follow the same order.
+
+AI assistance: Claude (Anthropic) drafted the two articles, figures and labs, and restructured the build for Manu's review.
+
+### New Article 2 on transformers, references across the series - 2026-12-19
+
+Directed by Manu Chatterjee. A new Article 2, "How Transformers Work: Attention, Translation and Learning From Context," sits between the backstory and conversations. It covers the history of machine translation from the 1954 Georgetown-IBM demonstration to "Attention Is All You Need," why translation is more than swapping words (word order, gender and agreement, Turkish's genderless pronoun, Hawaiian reduplication, Chinese characters), how attention works step by step, and how longer context and deeper learning led to inferred knowledge. It has three new figures (`mtarc`, `wordorder`, `attention`) and a lab with three parts: word alignment across five languages, an attention explorer, and the attention arithmetic with a query you set. Four glossary terms were added (attention, backpropagation, machine translation, softmax).
+
+Articles 2 to 18 are now 3 to 19. Their folders, share images, cross-references, the glossary's article numbers, the decision guide's links and the ladder figure were renumbered to match. Nothing had been published, so no redirects were needed.
+
+Every article now ends with "References and further reading" in one style, with papers first in order of publication, followed by documentation. Citations were checked and completed with volumes, pages and links where available. Article 1 now cites Rumelhart, Hinton and Williams (1986) on backpropagation, and Article 19 adds "Key papers along the way," a short timeline from Markov (1913) to ReAct (2023).
+
+AI assistance: Claude (Anthropic) drafted the article, figures and lab and did the renumbering for Manu's review.
+
+### Article 1 retitled, book downloads, CI publishing - 2026-12-19
+
+Directed by Manu Chatterjee. Article 1 is now "Introduction and Backstory of Modern AI: From Shannon and ELIZA to Language Models". Its folder and web address are unchanged, so existing links still work. The home page links to the book as a PDF and an EPUB, served from `downloads/`. A new GitHub Actions workflow (`.github/workflows/pages.yml`) builds the site and the book on every push to main, with the Pages address as the site URL, and publishes both to GitHub Pages, so the book is never built by hand. The link checker allows `downloads/` to be missing locally.
+
+AI assistance: Claude (Anthropic) made the changes and wrote the workflow for Manu's review.
+
+### Book edition, PDF and EPUB - 2026-12-19
+
+Directed by Manu Chatterjee, for the marketing team. A new `npm run book` (`tools/book.mjs`) builds the whole series as one book in `exports/`. The PDF, about 200 pages and printed by headless Chrome or Edge, has a cover, copyright and license page, contents by part, part dividers, every article with its figures shown still, asides printed open, and a Concepts and Terms appendix. The EPUB is built by pandoc from the Markdown export, with the figures as images and the same appendix. Hover definitions and lab widgets stay on the website, and lab links become web addresses once `siteUrl` is set.
+
+AI assistance: Claude (Anthropic) built the book tool for Manu's review.
+
+### Series intro, home page lede, SEO - 2026-12-19
+
+Directed by Manu Chatterjee. Article 1 now opens more slowly, from Manu's wording: what the series is, who it is for, the labs for technical readers, the Concepts and Terms dictionary, and a lead-in to the brief history. On the home page, a fuller lede under the hero replaces the numbers strip. Every page now gets a search-length title and description, with the longer versions kept for social cards. Pages also get Open Graph and Twitter card tags with a 1200 by 630 share image, and structured data: TechArticle with breadcrumbs for articles, LearningResource for labs, a DefinedTermSet for the terms page, and WebSite, Organization, Person and CreativeWorkSeries on the home page. When `siteUrl` is set, the build also writes canonical links, absolute image URLs, `sitemap.xml` with last-changed dates, `robots.txt` and an RSS feed. The share images are made by `tools/og-images.mjs`, which uses a local Chrome or Edge in headless mode and is run by hand when titles change.
+
+AI assistance: Claude (Anthropic) drafted the copy and built the SEO and share-image tooling for Manu's review.
+
 ### Shannon and Markov before ELIZA - 2026-12-18
 
 Directed by Manu Chatterjee. Article 1 has a new section, "Before ELIZA, chains of letters and words". It covers probability and information theory, Markov's 1913 letter counts in *Eugene Onegin*, and Shannon's 1948 ladder of approximations to English, from random letters to word-like groupings to chains of words. A new figure shows the ladder with samples made from the article's own text. The lab has a new first section where readers build the chains themselves from Article 1 or from text they paste in. The build can now pass an article's prose to its lab (`article_text: true` in the lab's front matter). New glossary entries cover probability, information theory and Markov chain, and the Shannon and Markov papers were added to further reading.

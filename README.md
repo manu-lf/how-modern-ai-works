@@ -11,10 +11,14 @@ The folder is arranged so it can become a standalone site or the start of a book
 * **about.md** - what the series is for, who it is for, and who is behind it. Rendered on the landing page.
 * **resources_index.md** - articles, key terms, and sources. Rendered to `resources.html`.
 * **authored.md** - how the series was authored and which AI tools helped. Rendered to `authored.html`.
-* **series.json** - the article list used to build the landing page and next links. Set `siteUrl` here once the site has a home.
-* **articles/NN_slug/** - one folder per article, with `article.md`, `lab.md`, `lab.js`, `code/`, and the generated pages.
+* **series.json** - the reading order. Articles are listed by slug in the order they are read, and each part lists its slugs. Article numbers, part numerals, next links, the book's chapter order and the decision guide's links are all worked out from this list at build time by `tools/series.mjs`. To reorder the series, move entries here and run `npm run build`. Set `siteUrl` here once the site has a home.
+* **articles/&lt;slug&gt;/** - one folder per article, named by slug only (for example `articles/transformers/`), so its web address never changes when the order does. Each holds `article.md`, `lab.md`, `lab.js`, sometimes `code/`, and the generated pages.
+
+Article numbers are never typed by hand. In Markdown, write `Article {{n:rag}}` for another article's number, `{{n}}` for the article's own, or `{{title:rag}}` for its title, and put `<!-- articles-table -->` where a table of all articles should go. Glossary entries name their article by slug. Browser code reads the order from `assets/js/lf-series-data.js`, which the build writes.
 * **assets/** - shared CSS, the animated figures (`lf-figures.js`), small site script (`lf-site.js`), and a vendored copy of bitwrench.js.
 * **tools/build.mjs** - the build. It needs Node 18 or later and nothing else.
+* **tools/book.mjs** - `npm run book` builds the whole series as a PDF (with Chrome or Edge) and an EPUB (with pandoc) in `exports/`, for print and e-readers.
+* **tools/og-images.mjs** - makes the social share images in `assets/img/og/` with a local Chrome or Edge. Run it by hand when titles or summaries change.
 * **index.html, resources.html** - generated pages.
 
 ## Building

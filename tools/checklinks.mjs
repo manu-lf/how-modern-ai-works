@@ -33,6 +33,8 @@ export function checkLinks({ external = false } = {}) {
       const rawPath = beforeHash.split('?')[0];
       let target = rawPath ? path.resolve(path.dirname(p), decodeURIComponent(rawPath)) : p;
       if (rawPath.endsWith('/')) target = path.join(target, 'index.html');
+      // The book downloads are built by tools/book.mjs (and in CI), so they may not exist yet.
+      if (!fs.existsSync(target) && /^downloads\//.test(path.relative(ROOT, target))) continue;
       if (!fs.existsSync(target)) { bad.push([p, u, 'missing file']); continue; }
       if (frag && target.endsWith('.html') && !(ids.get(target) || new Set()).has(frag)) bad.push([p, u, 'missing anchor']);
     }

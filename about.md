@@ -31,7 +31,7 @@ There are two readers, and every article is written for both. Executives and CIO
 
 What the series assumes about you:
 
-* **No ML background needed** - Article 1 covers the inside of a model lightly, and after that we treat the model as a box with text in and text out.
+* **No ML background needed** - Article {{n:backstory}} covers the inside of a model lightly, and after that we treat the model as a box with text in and text out.
 * **Comfortable with a little JSON** - payloads appear in every article, and each one is explained in plain terms next to it.
 * **Short on time** - each article works on its own, with a short summary at the top.
 

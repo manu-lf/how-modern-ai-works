@@ -23,6 +23,7 @@ import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { loadSeries } from './series.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -31,9 +32,10 @@ const FIG_DIR = path.join(OUT, 'figures');
 
 const bwMod = require(path.join(ROOT, 'assets/js/bitwrench.umd.min.js'));
 const bw = bwMod.default || bwMod;
+const series = loadSeries();
+globalThis.LF_SERIES = series.browser;
+const GLOSSARY = series.glossary;
 const LFFigures = require(path.join(ROOT, 'assets/js/lf-figures.js'));
-const GLOSSARY = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/glossary.json'), 'utf8'));
-const series = JSON.parse(fs.readFileSync(path.join(ROOT, 'series.json'), 'utf8'));
 
 const args = process.argv.slice(2);
 const baseIdx = args.indexOf('--base');
@@ -41,7 +43,8 @@ const BASE = (baseIdx >= 0 ? args[baseIdx + 1] : series.siteUrl || '').replace(/
 const only = args.filter((a, i) => /^\d+$/.test(a) && i !== baseIdx + 1).map(Number);
 
 function readDoc(file) {
-  const raw = fs.readFileSync(file, 'utf8');
+  const self = (path.relative(ROOT, file).match(/^articles\/([\w-]+)\//) || [])[1];
+  const raw = series.refs(fs.readFileSync(file, 'utf8'), self);
   const m = raw.match(/^---\n([\s\S]*?)\n---\n/);
   const meta = {};
   if (m) m[1].split('\n').forEach((line) => {

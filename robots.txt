@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://manu-lf.github.io/how-modern-ai-works/sitemap.xml

@@ -1,0 +1,67 @@
+# Builds the site and the book (PDF and EPUB) on every push to main, and
+# publishes both to GitHub Pages. Nothing is built by hand.
+#   - tools/book.mjs runs the site build with SITE_URL set to the Pages
+#     address, so canonical links, sitemap.xml, robots.txt and feed.xml are
+#     written, then prints the PDF with headless Chrome and makes the EPUB
+#     with pandoc, and copies both into downloads/.
+#   - The repo's Pages source must be "GitHub Actions".
+name: Build and publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install pandoc and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc fonts-noto-color-emoji
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build the site and the book
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          CHROME: /usr/bin/google-chrome
+        run: node tools/book.mjs --base "$SITE_URL"
+
+      - name: Collect the published files
+        run: |
+          mkdir -p _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'exports' --exclude 'node_modules' \
+            --exclude '_site' --exclude '.claude' ./ _site/
+          ls -la _site/downloads
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

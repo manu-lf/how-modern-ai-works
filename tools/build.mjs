@@ -8,8 +8,8 @@
  *   node tools/build.mjs
  *
  * Inputs:  series.json, about.md, resources_index.md,
- *          articles/NN_slug/article.md
- * Outputs: index.html, terms.html, resources.html, articles/NN_slug/index.html,
+ *          articles/<slug>/article.md (order and numbers come from series.json, see tools/series.mjs)
+ * Outputs: index.html, terms.html, resources.html, articles/<slug>/index.html,
  *          sitemap.xml and robots.txt (only when siteUrl is set)
  *
  * No npm install needed. bitwrench and quikdown are vendored.
@@ -20,6 +20,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import quikdown from './quikdown.mjs';
+import { loadSeries, writeBrowserData } from './series.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -34,10 +35,11 @@ const ICON_FILE = firstFile('assets/img/leapfrog-ic-sq.svg', 'assets/img/leapfro
 const ver = (rel) => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, rel))).digest('hex').slice(0, 8);
 const bwMod = require(path.join(ROOT, 'assets/js/bitwrench.umd.min.js'));
 const bw = bwMod.default || bwMod;
+const series = loadSeries();
+writeBrowserData(series);
 const LFFigures = require(path.join(ROOT, 'assets/js/lf-figures.js'));
 const LF = require(path.join(ROOT, 'assets/js/lf-components.js'))(bw);
-const GLOSSARY = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/glossary.json'), 'utf8'));
-const series = JSON.parse(fs.readFileSync(path.join(ROOT, 'series.json'), 'utf8'));
+const GLOSSARY = series.glossary;
 const siteUrl = (process.env.SITE_URL || series.siteUrl || '').replace(/\/$/, '');
 // SEO helpers. Absolute URLs need siteUrl; without it, links stay relative.
 const abs = (rel) => (siteUrl ? `${siteUrl}/${rel}` : rel);
@@ -48,6 +50,8 @@ const SERIES_REF = { '@type': 'CreativeWorkSeries', '@id': abs('#series'), name:
 const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
 const ogImage = (name) => (fs.existsSync(path.join(ROOT, 'assets/img/og', name)) ? `assets/img/og/${name}` : 'assets/img/og/home.png');
 const SITEMAP = [];
+// Search results cut titles near 60 characters and descriptions near 160, so clip at a word.
+const clip = (t, n) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n - 1)).replace(/[,;:.]$/, '') + '…');
 
 // ---------------------------------------------------------------- helpers
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -55,7 +59,9 @@ const slugify = (s) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;
 
 // Minimal front matter reader: "key: value" and "key: [a, b]".
 function readDoc(file) {
-  const raw = fs.readFileSync(file, 'utf8');
+  // Cross-reference tokens such as {{n:rag}} become the article's current number.
+  const self = (path.relative(ROOT, file).match(/^articles\/([\w-]+)\//) || [])[1];
+  const raw = series.refs(fs.readFileSync(file, 'utf8'), self);
   const m = raw.match(/^---\n([\s\S]*?)\n---\n/);
   const meta = {};
   if (m) {
@@ -185,7 +191,7 @@ function plainText(md) {
 function mdToHtml(md, terms, noterms) {
   const asides = [];
   // Protect link targets: quikdown would turn the underscores in
-  // paths like articles/01_what_ai_actually_does/ into <em> tags.
+  // paths like articles/backstory/ into <em> tags.
   const urls = [];
   md = md.replace(/\]\(([^)\s]+)\)/g, (_, u) => `](lfurl${urls.push(u) - 1}x)`);
   md = extractAsides(md, asides);
@@ -224,7 +230,7 @@ const provenance = `<!--
   Text and figures: ${series.licenses?.content || 'CC BY 4.0'}. Code: ${series.licenses?.code || 'Apache-2.0'}. See LICENSE, LICENSE-CONTENT.md and NOTICE.
   The Leapfrog name and logo are trademarks of ${series.publisher} and are not covered by either license.
 -->`;
-function page({ title, description, keywords = [], canonicalPath, depth, bodyHtml, jsonLd, ogType = 'article', active = '', extraScripts = '', image = 'assets/img/og/home.png', imageAlt = '', published = '', modified = '', section = '', lastmod = '' }) {
+function page({ title, description, keywords = [], canonicalPath, depth, bodyHtml, jsonLd, ogType = 'article', active = '', extraScripts = '', image = 'assets/img/og/home.png', imageAlt = '', ogTitle = '', ogDescription = '', published = '', modified = '', section = '', lastmod = '' }) {
   const up = depth ? '../'.repeat(depth) : './';
   const canonical = siteUrl ? `${siteUrl}/${canonicalPath}` : '';
   SITEMAP.push({ loc: canonicalPath, lastmod: lastmod || modified || new Date().toISOString().slice(0, 10) });
@@ -245,13 +251,13 @@ ${provenance}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
+<meta name="description" content="${esc(clip(description, 160))}">
 ${kw ? `<meta name="keywords" content="${esc(kw)}">\n` : ''}<meta name="author" content="${esc(series.author)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#111111">
 ${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n` : ''}<meta property="og:type" content="${ogType}">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
+<meta property="og:title" content="${esc(ogTitle || title)}">
+<meta property="og:description" content="${esc(ogDescription || description)}">
 <meta property="og:site_name" content="${esc(series.seriesTitle)} | ${esc(series.publisher)}">
 <meta property="og:locale" content="en_US">
 ${canonical ? `<meta property="og:url" content="${esc(canonical)}">\n` : ''}<meta property="og:image" content="${esc(img)}">
@@ -259,8 +265,8 @@ ${canonical ? `<meta property="og:url" content="${esc(canonical)}">\n` : ''}<met
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(alt)}">
 ${articleMeta}<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:title" content="${esc(ogTitle || title)}">
+<meta name="twitter:description" content="${esc(clip(ogDescription || description, 200))}">
 <meta name="twitter:image" content="${esc(img)}">
 <meta name="twitter:image:alt" content="${esc(alt)}">
 ${siteUrl ? `<link rel="alternate" type="application/rss+xml" title="${esc(series.seriesTitle)}" href="${siteUrl}/feed.xml">\n` : ''}
@@ -295,6 +301,7 @@ ${bodyHtml}
   </div>
 </footer>
 <script src="${up}assets/js/bitwrench.umd.min.js?v=${ver('assets/js/bitwrench.umd.min.js')}"></script>
+<script src="${up}assets/js/lf-series-data.js?v=${ver('assets/js/lf-series-data.js')}"></script>
 <script src="${up}assets/js/lf-figures.js?v=${ver('assets/js/lf-figures.js')}"></script>
 <script src="${up}assets/js/lf-components.js?v=${ver('assets/js/lf-components.js')}"></script>
 <script src="${up}assets/js/lf-site.js?v=${ver('assets/js/lf-site.js')}"></script>
@@ -363,7 +370,7 @@ for (const a of series.articles.filter((x) => x.folder)) {
     kicker: `Part ${part.n} &middot; ${esc(part.title)} &middot; Article ${a.n}${meta.status === 'preview' ? ' &middot; Preview' : meta.status === 'outline' ? ' &middot; Outline' : ''}`,
     title, dek: description, actions
   }) + tabs('text') + `\n<main class="lf-main"><article class="lf-prose">\n${proseHtml}\n</article>\n${nextCard}\n</main>`;
-  write(path.join(dir, 'index.html'), page({ title: `${title} | ${series.seriesTitle}`, description, keywords: meta.keywords, canonicalPath: `${dir}/`, depth: 2, bodyHtml, jsonLd, image, imageAlt: `Article ${a.n}: ${a.title}`, published: meta.date, modified, section: part.title }));
+  write(path.join(dir, 'index.html'), page({ title: `${a.title} | ${series.seriesTitle}`, ogTitle: title, description: `${a.summary} Article ${a.n} of ${series.seriesTitle}, with an interactive lab.`, ogDescription: description, keywords: meta.keywords, canonicalPath: `${dir}/`, depth: 2, bodyHtml, jsonLd, image, imageAlt: `Article ${a.n}: ${a.title}`, published: meta.date, modified, section: part.title }));
 
   if (hasLab) {
     const lab = readDoc(path.join(ROOT, dir, 'lab.md'));
@@ -377,7 +384,7 @@ for (const a of series.articles.filter((x) => x.folder)) {
     const textJs = lab.meta.article_text === 'true' ? `<script>window.LF_ARTICLE_TEXT = ${JSON.stringify(plainText(trimmed)).replace(/</g, '\\u003c')};</script>\n` : '';
     const labJs = textJs + ['lab_data.js', 'lab.js'].filter((f) => fs.existsSync(path.join(ROOT, dir, f))).map((f) => `<script src="${f}"></script>\n`).join('');
     write(path.join(dir, 'lab.html'), page({
-      title: `${lab.meta.title} | ${series.seriesTitle}`, description: lab.meta.description, keywords: lab.meta.keywords,
+      title: clip(`Lab: ${a.title} | ${series.seriesTitle}`, 70), ogTitle: lab.meta.title, description: `Interactive lab for Article ${a.n} of ${series.seriesTitle}. ${a.summary}`, ogDescription: lab.meta.description, keywords: lab.meta.keywords,
       canonicalPath: `${dir}/lab.html`, depth: 2, bodyHtml: labHtml, ogType: 'website', extraScripts: labJs,
       image, imageAlt: `Interactive lab for Article ${a.n}: ${a.title}`, lastmod: fileDate(path.join(dir, 'lab.md')),
       jsonLd: { '@context': 'https://schema.org', '@graph': [
@@ -452,7 +459,7 @@ for (const a of series.articles.filter((x) => x.folder)) {
   ]));
   const series_ = T('section', { class: 'lf-home-band', id: 'series' }, T('div', { class: 'lf-home-inner' }, [
     T('p', { class: 'lf-home-eyebrow' }, 'The series'),
-    T('h2', { class: 'lf-home-h2' }, 'Eighteen articles, each building on the last'),
+    T('h2', { class: 'lf-home-h2' }, `${['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 'Nineteen', 'Twenty', 'Twenty-one', 'Twenty-two', 'Twenty-three', 'Twenty-four', 'Twenty-five'][series.articles.length] || series.articles.length} articles, each building on the last`),
     T('p', { class: 'lf-home-lede' }, 'Each article adds one capability to the one before, from a model that can only write text to agents that act inside your business. Every article stands on its own, so you can also jump straight to the topic you need.'),
     T('figure', { class: 'lf-fig lf-home-fig', 'data-fig': 'ladder', id: 'fig-ladder' }, [
       T('div', { class: 'lf-fig-body' }, LFFigures.figures.ladder()),
@@ -506,8 +513,9 @@ for (const a of series.articles.filter((x) => x.folder)) {
     actions: `<a class="lf-btn" href="${href(live[0])}">Start with Article 1</a><a class="lf-btn lf-btn-ghost" href="#paths">Pick a reading path</a><a class="lf-btn lf-btn-ghost" href="terms.html">Concepts and terms</a>`
   }) + '\n<main class="lf-home">\n' + [lede, outcomes, paths, series_, features, about, cta].map((x) => bw.html(x)).join('\n') + '\n</main>';
   write('index.html', page({
-    title: `${series.seriesTitle}: ${series.seriesSubtitle} | ${series.publisher}`,
-    description: 'A plain-language series by Leapfrog Technology on how modern AI works: language models, context, your own documents, tool use, agents, security and governance, with an interactive lab for every article.',
+    title: `${series.seriesTitle}: a plain-language AI series | ${series.publisher}`, ogTitle: `${series.seriesTitle}: ${series.seriesSubtitle}`,
+    description: 'How modern AI works, in plain language: language models, tools, agents, security and governance, with an interactive lab for every article.',
+    ogDescription: 'A plain-language series by Leapfrog Technology on how modern AI works: language models, context, your own documents, tool use, agents, security and governance, with an interactive lab for every article.',
     keywords: ['how AI works', 'LLM', 'large language models', 'AI agents', 'tool calling', 'MCP', 'A2A', 'RAG', 'agentic workflows', 'AI governance'],
     canonicalPath: '', depth: 0, bodyHtml, jsonLd, ogType: 'website', active: 'series', imageAlt: `${series.seriesTitle}, a Leapfrog series by ${series.author}`
   }));
@@ -518,7 +526,8 @@ for (const a of series.articles.filter((x) => x.folder)) {
   const { meta, body } = readDoc(path.join(ROOT, 'resources_index.md'));
   const bodyHtml = hero({ kicker: 'Reference', title: meta.title, dek: meta.description, byline: false, tokens: false }) +
     `\n<main class="lf-main"><article class="lf-prose">\n${mdToHtml(body.trimStart().replace(/^#\s+.*\n+/, ''), false)}\n</article></main>`;
-  write('resources.html', page({ title: `${meta.title} | ${series.seriesTitle}`, description: meta.description, canonicalPath: 'resources.html', depth: 0, bodyHtml, ogType: 'website', active: 'index', lastmod: fileDate('resources_index.md') }));
+  write('resources.html', page({ title: `${meta.title} | ${series.seriesTitle}`, description: meta.description, canonicalPath: 'resources.html', depth: 0, bodyHtml, ogType: 'website', active: 'index', lastmod: fileDate('resources_index.md'),
+    jsonLd: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: meta.title, description: meta.description, url: abs('resources.html'), inLanguage: 'en', isPartOf: SERIES_REF, publisher: ORG } }));
 }
 
 // ---------------------------------------------------------------- concepts and terms page
@@ -582,7 +591,8 @@ box.addEventListener('input',function(){var q=box.value.trim().toLowerCase();var
   const { meta, body } = readDoc(path.join(ROOT, 'authored.md'));
   const bodyHtml = hero({ kicker: 'About the series', title: meta.title, dek: meta.description, byline: false, tokens: false }) +
     `\n<main class="lf-main"><article class="lf-prose">\n${mdToHtml(body.trimStart().replace(/^#\s+.*\n+/, ''), false)}\n</article></main>`;
-  write('authored.html', page({ title: `${meta.title} | ${series.seriesTitle}`, description: meta.description, canonicalPath: 'authored.html', depth: 0, bodyHtml, ogType: 'website', lastmod: fileDate('authored.md') }));
+  write('authored.html', page({ title: `${meta.title} | ${series.seriesTitle}`, description: meta.description, canonicalPath: 'authored.html', depth: 0, bodyHtml, ogType: 'website', lastmod: fileDate('authored.md'),
+    jsonLd: { '@context': 'https://schema.org', '@type': 'AboutPage', name: meta.title, description: meta.description, url: abs('authored.html'), inLanguage: 'en', isPartOf: SERIES_REF, author: PERSON, publisher: ORG } }));
 }
 
 // ---------------------------------------------------------------- sitemap + robots

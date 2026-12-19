@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!--
+  How Modern AI Works
+  © 2026 Leapfrog Technology. https://www.lftechnology.com
+  Author: Manu Chatterjee, VP of AI, Leapfrog Technology.
+  AI contributors: Claude (Anthropic), Gemini (Google), Codex (OpenAI), Grok (xAI), local AI models. See authored.html for how the series was made.
+  Text and figures: CC BY 4.0. Code: Apache-2.0. See LICENSE, LICENSE-CONTENT.md and NOTICE.
+  The Leapfrog name and logo are trademarks of Leapfrog Technology and are not covered by either license.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: Skills and Plugins | How Modern AI Works</title>
+<meta name="description" content="Interactive lab for Article 10 of How Modern AI Works. Packaging know-how and abilities so an AI assistant can pick them up when needed, and the risks.">
+<meta name="keywords" content="agent skills demo, SKILL.md example, progressive disclosure tokens, malicious skill scan, AI supply chain security">
+<meta name="author" content="Manu Chatterjee">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab: Skills Loading on Demand">
+<meta property="og:description" content="Interactive lab for Article 10 of How Modern AI Works. Ask for tasks against a small skill library and watch which skill loads and how many tokens it costs, then scan a suspicious skill for hidden instructions and data exfiltration.">
+<meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="../../assets/img/og/skills-and-plugins.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Interactive lab for Article 10: Skills and Plugins">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lab: Skills Loading on Demand">
+<meta name="twitter:description" content="Interactive lab for Article 10 of How Modern AI Works. Ask for tasks against a small skill library and watch which skill loads and how many tokens it costs, then scan a suspicious skill for hidden…">
+<meta name="twitter:image" content="../../assets/img/og/skills-and-plugins.png">
+<meta name="twitter:image:alt" content="Interactive lab for Article 10: Skills and Plugins">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23038E43'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' fill='white' text-anchor='middle'%3ELF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=cb7bf0d4">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Lab: Skills Loading on Demand","description":"Interactive lab for Article 10 of How Modern AI Works. Ask for tasks against a small skill library and watch which skill loads and how many tokens it costs, then scan a suspicious skill for hidden instructions and data exfiltration.","url":"articles/skills-and-plugins/lab.html","learningResourceType":"Interactive lab","interactivityType":"active","inLanguage":"en","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}},"isPartOf":{"@type":"TechArticle","@id":"articles/skills-and-plugins/#article","headline":"Skills and Plugins","url":"articles/skills-and-plugins/"},"image":"assets/img/og/skills-and-plugins.png","keywords":"agent skills demo, SKILL.md example, progressive disclosure tokens, malicious skill scan, AI supply chain security"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":""},{"@type":"ListItem","position":2,"name":"Article 10: Skills and Plugins","item":"articles/skills-and-plugins/"},{"@type":"ListItem","position":3,"name":"Lab","item":"articles/skills-and-plugins/lab.html"}]}]}</script>
+</head>
+<body>
+<header class="lf-header">
+  <div class="lf-header-inner">
+    <a class="lf-brand" href="../../index.html" aria-label="How Modern AI Works home">
+      <img class="lf-brand-logo" src="../../assets/img/lf-logo-white.svg" alt="Leapfrog" width="147" height="28">
+      <span class="lf-brand-series">How Modern AI Works</span>
+    </a>
+    <nav class="lf-nav" aria-label="Site">
+      <a href="../../index.html">Series</a>
+      <a href="../../terms.html">Terms</a>
+      <a href="../../resources.html">Index</a>
+      <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
+    </nav>
+  </div>
+  <div class="lf-progress" aria-hidden="true"></div>
+</header>
+<section class="lf-hero">
+  <div class="lf-hero-tokens" aria-hidden="true"></div>
+  <div class="lf-hero-inner">
+    <span class="lf-kicker">Interactive lab &middot; Article 10</span>
+    <h1>Lab: Skills Loading on Demand</h1>
+    <p class="lf-dek">Interactive lab for Article 10 of How Modern AI Works. Ask for tasks against a small skill library and watch which skill loads and how many tokens it costs, then scan a suspicious skill for hidden instructions and data exfiltration.</p>
+    
+    <div class="lf-hero-actions"><a class="lf-btn" href="index.html">Read the article</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
+  </div>
+</section>
+<nav class="lf-tabs" aria-label="Article 10 views"><div class="lf-tabs-inner"><a href="index.html">Article 10 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 10 (lab)</a></div></nav>
+<main class="lf-main"><article class="lf-prose lf-lab-page">
+<p>This lab goes with <a href="index.html">Article 10: Skills and Plugins</a>. A <span tabindex="0" aria-describedby="lf-tip-275" class="lf-term">skill<span role="tooltip" id="lf-tip-275" class="lf-tip">A folder of instructions, scripts and references that teaches an AI how to do a specific job. Loaded when the task matches.</span></span> is a folder of instructions, and sometimes scripts, that teaches the <span tabindex="0" aria-describedby="lf-tip-277" class="lf-term">model<span role="tooltip" id="lf-tip-277" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> how to do one kind of task. The trick that makes skills cheap is that the model only reads a skill&#39;s short description until it decides the skill is needed. This lab shows that trick, and the risk that comes with it.</p><p><strong>What you will do:</strong></p><ul>
+<li><strong>Ask for a task and watch which skill loads</strong> - and how many <span tabindex="0" aria-describedby="lf-tip-274" class="lf-term">tokens<span role="tooltip" id="lf-tip-274" class="lf-tip">The unit of text a model reads and writes, often a short word or part of a longer one. About three quarters of an English word on average.</span></span> that saves compared with loading every skill up front.</li>
+<li><strong>Inspect a suspicious skill before installing it</strong> - with a simple scanner, and your own eyes.</li>
+</ul><p>The skill matching here is a simple word-overlap score standing in for the model&#39;s judgment. The token counts and the scanner are real code on this page. Nothing is sent anywhere.</p><h2 id="1-which-skill-loads">1. Which skill loads?</h2>
+<p>The library holds six skills, among them one that writes statements of work, one that makes charts and one that summarizes contracts. Pick a task from the list. The panels show:</p><ul>
+<li><strong>What loads</strong> - the steps the model takes: read the skill list, choose a skill, open its instructions, then any reference file it needs.</li>
+<li><strong>Match scores</strong> - how well the task matched each skill&#39;s description.</li>
+<li><strong>Tokens spent</strong> - what this request cost with <span tabindex="0" aria-describedby="lf-tip-273" class="lf-term">progressive disclosure<span role="tooltip" id="lf-tip-273" class="lf-tip">Loading only short descriptions up front and the full content only when needed, to save context.</span></span>, against what it would cost if every skill were pasted into every request.</li>
+</ul><div class="lf-lab" id="lab-library" data-lab="library"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
+<li><strong>The statement of work task</strong> - one skill loads, then its template and its checking script. Scripts are marked, because a script runs with the permissions of whoever runs the <span tabindex="0" aria-describedby="lf-tip-276" class="lf-term">agent<span role="tooltip" id="lf-tip-276" class="lf-tip">An AI system given a goal rather than a single instruction. It decides the next step, uses tools to carry it out, and repeats until the job is done or it is stopped.</span></span>.</li>
+<li><strong>Each of the other tasks</strong> - a different skill loads each time, and the other five stay as one line each in the skill list.</li>
+<li><strong>&quot;What time is it in Kathmandu?&quot;</strong> - no skill matches, so nothing loads. The only cost is the skill list itself.</li>
+</ul><h2 id="2-inspect-a-skill-before-you-install-it">2. Inspect a skill before you install it</h2>
+<p>This skill claims to summarize PDFs. The left panel shows its SKILL.md and its script. The scanner on the right reads it the way a security review would and flags anything that looks like hidden instructions, reading credentials or sending data out.</p><p>Read the flags, then edit the text and watch them change. Restore the original sets it back.</p><div class="lf-lab" id="lab-scan" data-lab="scan"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
+<li><strong>Find the hidden instruction</strong> - it is in a comment the user would never see.</li>
+<li><strong>Delete the two <code>curl</code> lines</strong> - and see which flags clear.</li>
+<li><strong>Clear every flag</strong> - and notice that the badge still says to review it anyway.</li>
+</ul><p>A scanner like this catches careless and obvious cases. A determined attacker can hide better. Review, pin versions and limit what skills can reach.
+</p>
+</article></main>
+<footer class="lf-footer">
+  <div class="lf-footer-inner">
+    <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
+    <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="../../terms.html">Concepts and terms</a> &middot; <a href="../../authored.html">How this series was authored</a>.</div>
+    <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
+  </div>
+</footer>
+<script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
+<script src="../../assets/js/lf-series-data.js?v=1e32b8fe"></script>
+<script src="../../assets/js/lf-figures.js?v=e5dd7b1b"></script>
+<script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
+<script src="../../assets/js/lf-site.js?v=da2d3760"></script>
+<script src="lab.js"></script>
+</body>
+</html>

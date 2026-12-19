@@ -12,9 +12,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { loadSeries } from './series.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const series = JSON.parse(fs.readFileSync(path.join(ROOT, 'series.json'), 'utf8'));
+const series = loadSeries();
 const OUT = path.join(ROOT, 'assets/img/og');
 const CHROME = process.env.CHROME || [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -57,7 +58,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lf-og-'));
 for (const j of jobs) {
   const html = path.join(tmp, 'card.html');
   fs.writeFileSync(html, card(j));
-  execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--user-data-dir=${path.join(tmp, 'profile')}`,
+  execFileSync(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--user-data-dir=${path.join(tmp, 'profile')}`,
     '--window-size=1200,630', '--virtual-time-budget=4000', `--screenshot=${path.join(OUT, j.file)}`, `file://${html}`], { stdio: 'ignore' });
   console.log('  assets/img/og/' + j.file);
 }
