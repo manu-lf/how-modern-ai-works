@@ -26,7 +26,7 @@ A2A, short for Agent2Agent, is an open protocol for that hand-off. One agent fin
 * **MCP is for tools, A2A is for agents** - a tool returns an answer, while an agent takes on a task and may come back with questions.
 * **Agents publish a card** - a small JSON file that says what the agent can do, where to reach it and how to sign in.
 * **Work is a task with a state** - submitted, working, input required, completed, failed and a few more.
-* **Each side keeps its workings private** - you see messages and results, never how the other agent works inside.
+* **Each side keeps its own workings** - you see the task, its updates and the result, not how the other agent works inside. Each team still decides what data the other service may receive.
 * **Trust is the real question** - you are handing work and data to software you did not write and do not run.
 
 If you are short on time, this box plus "MCP versus A2A" and "What can go wrong" cover the essentials.

@@ -15,7 +15,7 @@ status: draft
 
 *Article {{n}} of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.*
 
-Part II gave AI ways to reach tools, people and other agents. Part III is about systems that carry out a whole business process, and about how much of the deciding to hand to the model.
+Part {{part:tool-calling}} gave AI ways to reach tools, people and other agents. Part {{part:deterministic-workflows}} is about systems that carry out a whole business process, and about how much of the deciding to hand to the model.
 
 There are two broad ways to build one. In a deterministic workflow, people draw the path in advance, much like a flowchart, and the model does particular jobs at particular steps, such as reading a form, sorting an email or drafting a letter. Deterministic just means the same input always follows the same path. In an agentic workflow, the subject of Article {{n:agentic-workflows}}, the model chooses the path as it goes. Most AI in real use today is the first kind, and there are good reasons for that.
 
@@ -58,7 +58,7 @@ A mid-size insurer receives a few thousand claims a week, by upload, email and s
 
 1. **Receive** - a claim form arrives and is stored. Plain code.
 2. **Extract** - a multimodal model reads the form (Article {{n:multimodal}}) and returns the policy number, date of loss, amount and description, with how confident it is in what it read.
-3. **Classify** - a model labels the type of claim (auto, home, renters) and gives a confidence and a one-line reason.
+3. **Classify** - a model labels the type of claim (auto, home, renters) and gives a confidence score and a one-line reason. The score is the model's own estimate, so it is only useful once it has been checked against claims with known answers.
 4. **Check policy** - rules in code: is the policy active, is the amount within its limit, is the item excluded, is the date present?
 5. **Route** - code compares the confidence with a threshold and the amount with an auto-approve limit. Everything that passes goes to the fast track. Anything else goes to a person.
 6. **Draft letter** - a model writes the acknowledgment or approval letter from a template.

@@ -67,7 +67,11 @@ execFileSync(process.execPath, [path.join(ROOT, 'tools/build.mjs')], { stdio: 'i
 // The cover, drawn from the series order (tools/cover.mjs).
 // Version comes from package.json, the date from the build.
 const VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
-const EDITION_DATE = new Date().toISOString().slice(0, 10);
+// Dates are Pacific time, where the author works (override with LF_TZ).
+const EDITION_DATE = new Date().toLocaleDateString('en-CA', { timeZone: process.env.LF_TZ || 'America/Los_Angeles' });
+// Website-only directions in the articles, reworded for print and e-readers.
+const PRINT_HOVER = /In the articles, a word with a dotted underline[\s\S]*?if you are curious\./;
+const PRINT_HOVER_TEXT = 'In this book, the terms are defined in the Concepts and Terms appendix at the back, and the shaded boxes are optional detail.';
 const COVER_PRINT = path.join(BOOK_DIR, 'cover-print.png'), COVER_EBOOK = path.join(BOOK_DIR, 'cover-ebook.png');
 if (CHROME) renderCovers(series, CHROME);
 const articles = series.articles.filter((a) => a.folder);
@@ -83,6 +87,7 @@ function chapter(a) {
   body = body
     .replace(/<p><em>Article \d+ of [^<]*<\/em><\/p>/, '')                             // byline, shown in the chapter head
     .replace(/<span role="tooltip"[^>]*class="lf-tip">[\s\S]*?<\/span>/g, '')         // hover definitions
+    .replace(PRINT_HOVER, PRINT_HOVER_TEXT)                                            // website-only directions
     .replace(/<details class="lf-table-alt">[\s\S]*?<\/details>/g, '')                 // table copies of figures
     .replace(/<details class="lf-aside">/g, '<details class="lf-aside" open>')         // asides printed open
     .replace(/ id="([^"]+)"/g, (_, id) => ` id="${ch(a)}-${id}"`)                    // ids unique across the book
@@ -103,8 +108,8 @@ function chapter(a) {
 <h1 class="bk-title">${title}</h1>
 ${dek ? `<p class="bk-dek">${dek}</p>` : ''}
 <p class="bk-byline">By ${esc(series.author)}, ${esc(series.authorTitle)}</p>
+<p class="bk-labnote">${lab ? `Interactive lab for this chapter: <a href="${lab}">${esc(lab.replace(/^https?:\/\//, ''))}</a>` : 'The interactive lab for this chapter is on the series website.'}</p>
 <div class="lf-prose bk-prose">${body}</div>
-<p class="bk-labnote">${lab ? `The interactive lab for this article is at <a href="${lab}">${esc(lab.replace(/^https?:\/\//, ''))}</a>.` : 'The interactive lab for this article is on the series website.'}</p>
 </section>`;
 }
 
@@ -160,9 +165,11 @@ body { font-size: 10.5pt; }
 .bk-toc { break-after: page; }
 .bk-toc h1 { font-family: 'Space Grotesk', Arial, sans-serif; }
 .bk-toc ol { list-style: none; padding: 0; margin: 0; }
-.bk-toc-part { margin: 0 0 .14in; }
+.bk-toc { font-size: 10pt; }
+.bk-toc h1 { margin-bottom: .15in; }
+.bk-toc-part { margin: 0 0 .09in; }
 .bk-toc-part > span { font-weight: 700; color: #038E43; text-transform: uppercase; letter-spacing: .06em; font-size: 9pt; }
-.bk-toc-part li a { display: flex; color: #111; text-decoration: none; padding: .03in 0; }
+.bk-toc-part li a { display: flex; color: #111; text-decoration: none; padding: .012in 0; }
 .bk-part { break-before: page; break-after: page; padding-top: 2.6in; }
 .bk-part h1 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32pt; margin: .05in 0 .15in; }
 .bk-chapter { break-before: page; }
@@ -177,7 +184,9 @@ body { font-size: 10.5pt; }
 .bk-prose .lf-term { border-bottom: 0; cursor: auto; }
 .bk-prose pre { white-space: pre-wrap; font-size: 8.5pt; }
 .bk-prose details > summary { list-style: none; }
-.bk-labnote { font-size: 9.5pt; color: #555; border-top: 1px solid #ddd; padding-top: .1in; margin-top: .3in; }
+.bk-prose p:empty { display: none; }
+.bk-prose > :last-child, .bk-prose > :last-child > :last-child { margin-bottom: 0; }
+.bk-labnote { font-size: 9pt; color: #555; border-bottom: 1px solid #ddd; padding-bottom: .08in; margin: 0 0 .25in; }
 .bk-glossary dl > div { break-inside: avoid; margin: 0 0 .08in; }
 .bk-glossary dt { font-weight: 700; }
 .bk-glossary dd { margin: 0 0 0 .2in; }
@@ -248,18 +257,20 @@ if (wantEpub) {
         md = md.replace(/^# .*\n+/m, '').replace(/^(#{2,5}) /gm, '#$1 ');
         md = `## Article ${a.n}. ${t}\n\n` + md;
         md = md.replace(/^\*Article \d+ of [^\n]*\*\n+/m, '');
+        // Book wording, and links to the terms page go to the appendix.
+        md = md.replace(PRINT_HOVER, PRINT_HOVER_TEXT).replace(/\]\((?:\.\.\/)*terms\.html(?:#[\w-]*)?\)/g, '](#glossary)');
         parts.push(md);
       }
     }
     const terms = Object.entries(GLOSSARY).filter(([k]) => k !== '_note').sort(([x], [y]) => x.localeCompare(y, 'en', { sensitivity: 'base' }));
-    parts.push('# Appendix. Concepts and Terms\n\n' + terms.map(([k, v]) => `**${k}**\n:   ${v.def}${v.article ? ` (Article ${v.article})` : ''}\n`).join('\n'));
+    parts.push('# Appendix. Concepts and Terms {#glossary}\n\n' + terms.map(([k, v]) => `**${k}**\n:   ${v.def}${v.article ? ` (Article ${v.article})` : ''}\n`).join('\n'));
     const src = path.join(BOOK_DIR, `${NAME}.md`);
     fs.writeFileSync(src, parts.join('\n\n'));
     const meta = path.join(BOOK_DIR, 'metadata.yaml');
     fs.writeFileSync(meta, [
       '---', `title: "${series.seriesTitle}"`, `subtitle: "${series.seriesSubtitle}"`, `author: "${series.author}"`,
       `publisher: "${series.publisher}"`, `rights: "${(series.copyright || `© ${year} ${series.publisher}`).replace(/"/g, '\\"')}. Text and figures CC BY 4.0, code Apache-2.0. The Leapfrog name and logo are not covered by either license. Version ${VERSION}."`,
-      'lang: en-US', `date: "${new Date().toISOString().slice(0, 10)}"`, '...', ''].join('\n'));
+      'lang: en-US', `date: "${EDITION_DATE}"`, '...', ''].join('\n'));
     const epubCss = path.join(BOOK_DIR, 'epub.css');
     fs.writeFileSync(epubCss, `body { font-family: serif; line-height: 1.5; }
 h1, h2, h3 { font-family: sans-serif; } h1 { color: #038E43; } h2 { margin-top: 2em; }

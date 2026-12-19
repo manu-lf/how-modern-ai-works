@@ -37,6 +37,8 @@ const bwMod = require(path.join(ROOT, 'assets/js/bitwrench.umd.min.js'));
 const bw = bwMod.default || bwMod;
 const series = loadSeries();
 // Version shown in the footer; bump it in package.json.
+// Analytics settings for every page (series.json "analytics", read by assets/js/lf-analytics.js).
+const ANALYTICS = (({ _note, ...a }) => a)(series.analytics || { provider: 'none' });
 const SITE_VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
 writeBrowserData(series);
 const LFFigures = require(path.join(ROOT, 'assets/js/lf-figures.js'));
@@ -45,7 +47,9 @@ const GLOSSARY = series.glossary;
 const siteUrl = (process.env.SITE_URL || series.siteUrl || '').replace(/\/$/, '');
 // SEO helpers. Absolute URLs need siteUrl; without it, links stay relative.
 const abs = (rel) => (siteUrl ? `${siteUrl}/${rel}` : rel);
-const fileDate = (rel) => { try { return fs.statSync(path.join(ROOT, rel)).mtime.toISOString().slice(0, 10); } catch { return new Date().toISOString().slice(0, 10); } };
+// Dates are Pacific time, where the author works (override with LF_TZ).
+const dayOf = (d) => d.toLocaleDateString('en-CA', { timeZone: process.env.LF_TZ || 'America/Los_Angeles' });
+const fileDate = (rel) => { try { return dayOf(fs.statSync(path.join(ROOT, rel)).mtime); } catch { return dayOf(new Date()); } };
 const PERSON = { '@type': 'Person', '@id': abs('#author'), name: series.author, jobTitle: series.authorTitle, worksFor: { '@id': abs('#publisher') } };
 const ORG = { '@type': 'Organization', '@id': abs('#publisher'), name: series.publisher, url: series.publisherUrl, logo: { '@type': 'ImageObject', url: abs('assets/img/lf-logo.svg') } };
 const SERIES_REF = { '@type': 'CreativeWorkSeries', '@id': abs('#series'), name: series.seriesTitle, url: abs('') };
@@ -235,7 +239,7 @@ const provenance = `<!--
 function page({ title, description, keywords = [], canonicalPath, depth, bodyHtml, jsonLd, ogType = 'article', active = '', extraScripts = '', image = 'assets/img/og/home.png', imageAlt = '', ogTitle = '', ogDescription = '', published = '', modified = '', section = '', lastmod = '' }) {
   const up = depth ? '../'.repeat(depth) : './';
   const canonical = siteUrl ? `${siteUrl}/${canonicalPath}` : '';
-  SITEMAP.push({ loc: canonicalPath, lastmod: lastmod || modified || new Date().toISOString().slice(0, 10) });
+  SITEMAP.push({ loc: canonicalPath, lastmod: lastmod || modified || dayOf(new Date()) });
   const img = siteUrl ? `${siteUrl}/${image}` : up + image;
   const alt = imageAlt || title;
   const articleMeta = ogType === 'article' ? [
@@ -254,6 +258,7 @@ ${provenance}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(clip(description, 160))}">
+<meta name="lf-analytics" content="${esc(JSON.stringify(ANALYTICS))}">
 ${kw ? `<meta name="keywords" content="${esc(kw)}">\n` : ''}<meta name="author" content="${esc(series.author)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#111111">
@@ -309,6 +314,7 @@ ${bodyHtml}
 <script src="${up}assets/js/lf-figures.js?v=${ver('assets/js/lf-figures.js')}"></script>
 <script src="${up}assets/js/lf-components.js?v=${ver('assets/js/lf-components.js')}"></script>
 <script src="${up}assets/js/lf-site.js?v=${ver('assets/js/lf-site.js')}"></script>
+<script src="${up}assets/js/lf-analytics.js?v=${ver('assets/js/lf-analytics.js')}" defer></script>
 ${extraScripts}</body>
 </html>
 `;
@@ -440,7 +446,8 @@ for (const a of series.articles.filter((x) => x.folder)) {
   const paths = T('section', { class: 'lf-home-band is-tint', id: 'paths' }, T('div', { class: 'lf-home-inner' }, [
     T('p', { class: 'lf-home-eyebrow' }, 'Pick your path'),
     T('h2', { class: 'lf-home-h2' }, 'Start where it makes sense for you'),
-    T('div', { class: 'lf-home-grid3' }, H.paths.map((p) => T('div', { class: 'lf-path-card', id: `path-${p.id}` }, [
+    // Paths list article slugs, or "all" for the whole series in reading order.
+    T('div', { class: 'lf-home-grid3' }, H.paths.map((p0) => ({ ...p0, articles: p0.articles === 'all' ? series.articles.map((a) => a.n) : p0.articles.map((x) => typeof x === 'string' ? series.num(x) : x) })).map((p) => T('div', { class: 'lf-path-card', id: `path-${p.id}` }, [
       T('div', { class: 'lf-path-head' }, [T('h3', {}, p.title), T('span', { class: 'lf-path-time' }, p.time)]),
       T('p', {}, p.text),
       T('ol', { class: 'lf-path-list' }, p.articles.map(articleBy).filter((a) => a && a.folder).slice(0, p.articles.length > 9 ? 4 : 9).map((a) =>

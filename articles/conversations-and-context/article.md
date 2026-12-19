@@ -21,7 +21,7 @@ The model itself remembers nothing. The application, the app or website around t
 
 **The short version:**
 
-* **Models have no memory** - the application keeps the history and sends it every time.
+* **The model keeps nothing between requests** - in the examples here, the application keeps the history and sends it back every time.
 * **Context costs money** - every earlier turn is paid for again on every new turn, so long conversations get expensive quickly.
 * **Pasting is the simplest way in** - putting a document in the prompt is the easiest way to make a model useful on your own content, with no other software needed.
 * **The answer is just text** - if software needs to read the answer, ask for a fixed structure and check what comes back.

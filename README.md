@@ -63,3 +63,14 @@ These keep the blog copy, the site, and a future book in step.
 This repository is public and holds only the articles, their lab code and the static site. The generated pages are committed, so GitHub Pages can serve the repo root as it is (`.nojekyll` stops Jekyll from touching it). Turn it on under Settings, Pages, "Deploy from a branch", `main`, `/ (root)`.
 
 The private Leapfrog demo deploy (Docker image, login, Lilypad) lives in a separate private repository and builds from a copy of this one. Nothing in this repository depends on it.
+
+## Analytics
+
+Every page loads `assets/js/lf-analytics.js`, a small cookieless hook. It records page views, first use of each lab, Concepts and Terms explainers opened, book downloads, outbound links and pages read 75 percent of the way down. Where the events go is set in `series.json` under `analytics`:
+
+* **none** - the default. Nothing leaves the browser; events collect in `window.lfEvents` for checking in the console.
+* **plausible** - Plausible's Events API, with `domain` set to the site name registered there (and `endpoint` only for a self-hosted instance).
+* **endpoint** - a JSON POST to a log drain of your own.
+
+Nothing is sent from localhost, or when the browser sends Do Not Track or Global Privacy Control.
+

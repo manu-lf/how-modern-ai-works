@@ -45,11 +45,14 @@ jobs:
           CHROME: /usr/bin/google-chrome
         run: node tools/book.mjs --base "$SITE_URL"
 
+      - name: Check the book before publishing
+        run: node tools/checkbook.mjs
+
       - name: Collect the published files
         run: |
           mkdir -p _site
           rsync -a --exclude '.git' --exclude '.github' --exclude 'exports' --exclude 'node_modules' \
-            --exclude '_site' --exclude '.claude' ./ _site/
+            --exclude '_site' --exclude '.claude' --exclude 'tmp' ./ _site/
           ls -la _site/downloads
 
       - uses: actions/upload-pages-artifact@v3

@@ -8,6 +8,19 @@ Each entry says what changed, who directed it, and which AI tools helped.
 
 Manu Chatterjee directed an editorial review. Codex (OpenAI) reviewed the articles, labs, glossary, mini-site, and book builds and recommended edits to the reading order, first-use definitions, author anecdotes, and publishing.
 
+### Review fixes from the Codex editorial review, analytics hook - 2026-12-19
+
+Directed by Manu Chatterjee, who chose which review findings to act on. Codex (OpenAI) wrote the editorial review these fixes come from (December 18), covering the reading map, the book build and overstated wording.
+
+* **Reading map** - the decision guide's article numbers, "seventeen articles", the About page and two chapter openings now use the series tokens, so they follow `series.json`. Reading paths in `series.json` list slugs, and the builder path is "all".
+* **Book** - EPUB links to Concepts and Terms go to the appendix, the "hover or tap" directions are reworded for print, the contents fit on one page, each chapter's lab address sits under its byline, and stray blank pages are gone.
+* **Publish checks** - new `tools/checkbook.mjs` (`npm run check-book`) fails the CI build if a download is missing or the EPUB has a broken link, missing image, website-only link or wrong chapter count. The Pages workflow no longer copies `tmp/`.
+* **Wording** - about twenty claims narrowed to what the example or evidence shows, keeping the understated voice (memory between requests, "sources come almost for free", "most widely used agent", the 95 percent example, the model-upgrade release rule, and others).
+* **Analytics** - new `assets/js/lf-analytics.js`, a cookieless hook on every page (page views, first lab use, explainer opens, book downloads, outbound links, read 75 percent). It sends nothing until `series.json` "analytics" names a provider, never on localhost, and never when Do Not Track or Global Privacy Control is on.
+* **Dates** - build dates are stamped in Pacific time.
+
+AI assistance: Claude (Anthropic) made the changes for Manu's review.
+
 ### Version number, book copyright page - 2026-12-19
 
 Directed by Manu Chatterjee. The version in `package.json` (0.1.0) is now the single source: it shows in small type in every page footer and on the book's second page. That page now carries the title, author, publisher, version and date, the Leapfrog Technology copyright, both licenses with links, the trademark notice, a suggested attribution line, the AI contributors and a currency disclaimer. The EPUB rights field carries the version too. The Book page tagline and the staircase labels ("History", "How models learn") were also updated.

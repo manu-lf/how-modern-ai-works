@@ -23,7 +23,7 @@ The transformer did not come from chatbots. It came from machine translation, a 
 
 * **Translation is not word swapping** - languages put words in different orders, mark gender and number differently, and build words in different ways, so a word-for-word swap breaks quickly.
 * **Context is the hard part** - the right translation of a word often depends on words far away in the sentence, or in earlier sentences.
-* **Attention weighs every word against every other** - for each word, the model works out how much each other word should count, and blends them together.
+* **Attention weighs words against each other** - for each word, the model works out how much each word it is allowed to see should count, and blends them together. When writing, that means only the words so far.
 * **The transformer is attention, stacked** - "Attention Is All You Need" (Vaswani and colleagues, 2017) dropped the older word-by-word reading and used attention throughout, which also made training much faster.
 * **More context, deeper learning** - with long context and many layers trained on huge amounts of text, models started to represent meaning and facts, not just translations.
 

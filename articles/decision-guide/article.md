@@ -15,7 +15,7 @@ status: draft
 
 *Article {{n}} of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.*
 
-Across seventeen articles one idea kept coming back. A model takes tokens in and predicts the tokens that come next. Everything useful is built around it by ordinary software that decides what goes in, what comes out, and what is allowed to happen. Retrieval, tools, MCP, skills, bots, workflows and agents are all different ways of arranging that software.
+Across the series one idea kept coming back. A model takes tokens in and predicts the tokens that come next. Everything useful is built around it by ordinary software that decides what goes in, what comes out, and what is allowed to happen. Retrieval, tools, MCP, skills, bots, workflows and agents are all different ways of arranging that software.
 
 This article puts the pieces side by side, so you can pick the simplest one that does the job, see where each one needs guarding, and ask useful questions of any AI system, whether your team built it or a vendor is selling it.
 
@@ -33,16 +33,16 @@ Each article added one capability on top of the ones before. Read from the botto
 <!-- figure: ladder -->
 
 * **Chat** (Article {{n:backstory}}) - the model continues a prompt. Useful for drafting, explaining and brainstorming.
-* **Context** (2) - the application decides what the model sees, such as the conversation so far, your instructions or a pasted document.
-* **RAG** (3) - retrieval-augmented generation, where your documents are searched for each question and the relevant passages are added to the prompt, with citations.
-* **Multimodal** (4) - images, scans, PDFs and audio, turned into tokens and sent alongside the text.
-* **Tools** (5) - the model writes a request and your software decides whether to carry it out, which brings live data and real actions behind your checks.
-* **MCP** (6) - a standard way to offer tools, so one connector works in many AI applications.
-* **Skills** (7) - packaged know-how, loaded only when a task needs it.
-* **Bots** (8) - the same loop, brought to Slack, Teams, email and the phone.
-* **A2A** (9) - handing a task to another agent, possibly another company's.
-* **Workflows** (10) - a fixed path, drawn in advance, with model steps inside it.
-* **Agents** (11) - the model chooses the path, inside limits.
+* **Context** ({{n:conversations-and-context}}) - the application decides what the model sees, such as the conversation so far, your instructions or a pasted document.
+* **RAG** ({{n:rag}}) - retrieval-augmented generation, where your documents are searched for each question and the relevant passages are added to the prompt, with citations.
+* **Multimodal** ({{n:multimodal}}) - images, scans, PDFs and audio, turned into tokens and sent alongside the text.
+* **Tools** ({{n:tool-calling}}) - the model writes a request and your software decides whether to carry it out, which brings live data and real actions behind your checks.
+* **MCP** ({{n:mcp}}) - a standard way to offer tools, so one connector works in many AI applications.
+* **Skills** ({{n:skills-and-plugins}}) - packaged know-how, loaded only when a task needs it.
+* **Bots** ({{n:bots}}) - the same loop, brought to Slack, Teams, email and the phone.
+* **A2A** ({{n:a2a}}) - handing a task to another agent, possibly another company's.
+* **Workflows** ({{n:deterministic-workflows}}) - a fixed path, drawn in advance, with model steps inside it.
+* **Agents** ({{n:agentic-workflows}}) - the model chooses the path, inside limits.
 
 Articles {{n:agentic-coding-tools}} to {{n:governance-observability}} are about using and running all of these: coding agents, testing, checking intent, security, release engineering and governance.
 
@@ -77,16 +77,16 @@ Any of these can carry prompt injection, hidden instructions aimed at the model.
 
 Ten common starting points, with the simplest pattern that usually works and the article that covers it.
 
-* **Internal Q&A over policies and documents** - RAG with per-user access filters and citations (3).
-* **Invoice, claim or form processing** - read the document with a multimodal model into fixed fields, inside a deterministic workflow with a review step (4, 10).
-* **Customer support assistant** - RAG plus read-only tools, with approval or hard limits on refunds and account changes (3, 5).
-* **A Slack or Teams helper** - a bot that acts as the asking user and replies privately when the answer is personal (8).
-* **Connecting AI to many internal systems** - one reviewed, scoped MCP server per system, shared across AI applications (6).
-* **Repeatable team know-how** - skills for the tasks your people repeat with long copied prompts, with owners and review dates (7).
-* **High-volume back-office process** - a deterministic workflow with confidence thresholds and human review (10).
-* **Messy, varied cases** - a workflow for the routine majority, with one agent step for the rest that has a step limit and makes a recommendation rather than taking an action (10, 11).
-* **Engineering productivity** - a coding agent with an instructions file, a permission policy and a sandbox to run in (12).
-* **Test generation** - generate tests, measure them with mutation testing, and ask for tests that catch what slipped through (13).
+* **Internal Q&A over policies and documents** - RAG with per-user access filters and citations ({{n:rag}}).
+* **Invoice, claim or form processing** - read the document with a multimodal model into fixed fields, inside a deterministic workflow with a review step ({{n:multimodal}}, {{n:deterministic-workflows}}).
+* **Customer support assistant** - RAG plus read-only tools, with approval or hard limits on refunds and account changes ({{n:rag}}, {{n:tool-calling}}).
+* **A Slack or Teams helper** - a bot that acts as the asking user and replies privately when the answer is personal ({{n:bots}}).
+* **Connecting AI to many internal systems** - one reviewed, scoped MCP server per system, shared across AI applications ({{n:mcp}}).
+* **Repeatable team know-how** - skills for the tasks your people repeat with long copied prompts, with owners and review dates ({{n:skills-and-plugins}}).
+* **High-volume back-office process** - a deterministic workflow with confidence thresholds and human review ({{n:deterministic-workflows}}).
+* **Messy, varied cases** - a workflow for the routine majority, with one agent step for the rest that has a step limit and makes a recommendation rather than taking an action ({{n:deterministic-workflows}}, {{n:agentic-workflows}}).
+* **Engineering productivity** - a coding agent with an instructions file, a permission policy and a sandbox to run in ({{n:agentic-coding-tools}}).
+* **Test generation** - generate tests, measure them with mutation testing, and ask for tests that catch what slipped through ({{n:ai-in-qa-and-testing}}).
 
 ## For leaders
 
@@ -109,15 +109,15 @@ For systems that act on their own or face customers, a few more are worth asking
 
 These are the common mistakes that came up again and again across the series, with the article that has the fix.
 
-* **Rules in the prompt** - rather than enforced in code (15).
-* **One shared service account** - rather than acting as the user (8, 15).
-* **An agent where a workflow would do** - paying in cost and unpredictability for flexibility you do not need (10, 11).
-* **No eval set** - judging changes by trying three examples by hand (14, 16).
-* **General model names in production** - rather than exact versions upgraded on purpose (16).
-* **Trusting tool results and documents** - as if retrieved text could not contain instructions (3, 5, 15).
-* **Logging everything** - including personal data nobody needed (17).
-* **Tests that cannot fail** - passing tests that protect nothing (13).
-* **Asking about everything** - approval prompts so frequent that people stop reading them (12, 15).
+* **Rules in the prompt** - rather than enforced in code ({{n:security-permissions-policy}}).
+* **One shared service account** - rather than acting as the user ({{n:bots}}, {{n:security-permissions-policy}}).
+* **An agent where a workflow would do** - paying in cost and unpredictability for flexibility you do not need ({{n:deterministic-workflows}}, {{n:agentic-workflows}}).
+* **No eval set** - judging changes by trying three examples by hand ({{n:did-it-do-what-i-asked}}, {{n:model-upgrades-ai-devops}}).
+* **General model names in production** - rather than exact versions upgraded on purpose ({{n:model-upgrades-ai-devops}}).
+* **Trusting tool results and documents** - as if retrieved text could not contain instructions ({{n:rag}}, {{n:tool-calling}}, {{n:security-permissions-policy}}).
+* **Logging everything** - including personal data nobody needed ({{n:governance-observability}}).
+* **Tests that cannot fail** - passing tests that protect nothing ({{n:ai-in-qa-and-testing}}).
+* **Asking about everything** - approval prompts so frequent that people stop reading them ({{n:agentic-coding-tools}}, {{n:security-permissions-policy}}).
 
 ## Where this is heading
 

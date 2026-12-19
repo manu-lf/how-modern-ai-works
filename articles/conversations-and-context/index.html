@@ -13,6 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conversations and Context | How Modern AI Works</title>
 <meta name="description" content="Why chat apps seem to remember you, what they actually re-read each time, and what that costs. Article 5 of How Modern AI Works, with an interactive lab.">
+<meta name="lf-analytics" content="{&quot;provider&quot;:&quot;none&quot;,&quot;domain&quot;:&quot;&quot;,&quot;endpoint&quot;:&quot;&quot;}">
 <meta name="keywords" content="LLM context, conversation history, context replay, messages array, system prompt, developer role, token cost, context window, prompt caching, structured output, JSON Schema, prompt injection">
 <meta name="author" content="Manu Chatterjee">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -81,7 +82,7 @@
 <nav class="lf-tabs" aria-label="Article 5 views"><div class="lf-tabs-inner"><a href="index.html" class="is-on" aria-current="page">Article 5 (text)</a><a href="lab.html">Article 5 (lab)</a></div></nav>
 <main class="lf-main"><article class="lf-prose">
 <p><em>Article 5 of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.</em></p><p>Article 1 ended on one idea. Everything a <span tabindex="0" aria-describedby="lf-tip-135" class="lf-term">model<span role="tooltip" id="lf-tip-135" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> reads arrives in the <span tabindex="0" aria-describedby="lf-tip-128" class="lf-term">messages array<span role="tooltip" id="lf-tip-128" class="lf-tip">The list of role and content pairs an application sends to a chat model. It is the model&#39;s only input.</span></span>, the list of messages an application sends with each request, and the model keeps nothing between requests. This article looks at what that means once a conversation goes past a single question.</p><p>The model itself remembers nothing. The application, the app or website around the model, keeps the conversation and sends all of it again on every turn. That one fact explains a lot of what follows, including how chat history works, how pasting a document helps, why the bill grows as a conversation goes on, and where a whole class of security problems comes from.</p><aside class="lf-leaders" aria-label="The short version"><p class="lf-leaders-title">The short version <span>for leaders</span></p><ul>
-<li><strong>Models have no memory</strong> - the application keeps the history and sends it every time.</li>
+<li><strong>The model keeps nothing between requests</strong> - in the examples here, the application keeps the history and sends it back every time.</li>
 <li><strong>Context costs money</strong> - every earlier turn is paid for again on every new turn, so long conversations get expensive quickly.</li>
 <li><strong>Pasting is the simplest way in</strong> - putting a document in the <span tabindex="0" aria-describedby="lf-tip-132" class="lf-term">prompt<span role="tooltip" id="lf-tip-132" class="lf-tip">All of the text sent to a model in one request: the application&#39;s instructions, the conversation so far and anything added to it.</span></span> is the easiest way to make a model useful on your own content, with no other software needed.</li>
 <li><strong>The answer is just text</strong> - if software needs to read the answer, ask for a fixed structure and check what comes back.</li>
@@ -238,5 +239,6 @@
 <script src="../../assets/js/lf-figures.js?v=8c27c101"></script>
 <script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
 <script src="../../assets/js/lf-site.js?v=da2d3760"></script>
+<script src="../../assets/js/lf-analytics.js?v=c0a296d5" defer></script>
 </body>
 </html>

@@ -13,6 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab: Deterministic Workflows | How Modern AI Works</title>
 <meta name="description" content="Interactive lab for Article 13 of How Modern AI Works. Fixed, step-by-step business processes with AI doing one or more of the steps.">
+<meta name="lf-analytics" content="{&quot;provider&quot;:&quot;none&quot;,&quot;domain&quot;:&quot;&quot;,&quot;endpoint&quot;:&quot;&quot;}">
 <meta name="keywords" content="LLM workflow demo, claim processing AI, confidence threshold, human review routing, durable execution retry">
 <meta name="author" content="Manu Chatterjee">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -68,10 +69,10 @@
 </section>
 <nav class="lf-tabs" aria-label="Article 13 views"><div class="lf-tabs-inner"><a href="index.html">Article 13 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 13 (lab)</a></div></nav>
 <main class="lf-main"><article class="lf-prose lf-lab-page">
-<p>This lab goes with <a href="index.html">Article 13: Deterministic Workflows</a>. A <span tabindex="0" aria-describedby="lf-tip-353" class="lf-term">deterministic<span role="tooltip" id="lf-tip-353" class="lf-tip">Always behaving the same way for the same input. A deterministic workflow follows a path drawn in advance, even when a model is one of its steps.</span></span> workflow is a fixed path drawn in advance, like a flowchart, where some boxes happen to be <span tabindex="0" aria-describedby="lf-tip-354" class="lf-term">model<span role="tooltip" id="lf-tip-354" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> calls. The model reads and extracts. Ordinary code decides where the work goes next. That split is what makes the workflow predictable, testable and easy to explain.</p><p><strong>What you will do:</strong></p><ul>
+<p>This lab goes with <a href="index.html">Article 13: Deterministic Workflows</a>. A <span tabindex="0" aria-describedby="lf-tip-352" class="lf-term">deterministic<span role="tooltip" id="lf-tip-352" class="lf-tip">Always behaving the same way for the same input. A deterministic workflow follows a path drawn in advance, even when a model is one of its steps.</span></span> workflow is a fixed path drawn in advance, like a flowchart, where some boxes happen to be <span tabindex="0" aria-describedby="lf-tip-353" class="lf-term">model<span role="tooltip" id="lf-tip-353" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> calls. The model reads and extracts. Ordinary code decides where the work goes next. That split is what makes the workflow predictable, testable and easy to explain.</p><p><strong>What you will do:</strong></p><ul>
 <li><strong>Run one insurance claim through the pipeline</strong> - step by step, seeing what went into and came out of each step.</li>
 <li><strong>Change the settings and run all three claims at once</strong> - the way you would test a change before making it in production.</li>
-</ul><p>The workflow engine, rules and routing are real code on this page. The model outputs for each document were written for the lab, in the shape a <span tabindex="0" aria-describedby="lf-tip-352" class="lf-term">schema<span role="tooltip" id="lf-tip-352" class="lf-tip">A written description of the shape some data must have, such as which fields it has and what kind of value goes in each.</span></span>-checked model step returns. Nothing is sent anywhere.</p><h2 id="1-run-a-claim">1. Run a claim</h2>
+</ul><p>The workflow engine, rules and routing are real code on this page. The model outputs for each document were written for the lab, in the shape a <span tabindex="0" aria-describedby="lf-tip-351" class="lf-term">schema<span role="tooltip" id="lf-tip-351" class="lf-tip">A written description of the shape some data must have, such as which fields it has and what kind of value goes in each.</span></span>-checked model step returns. Nothing is sent anywhere.</p><h2 id="1-run-a-claim">1. Run a claim</h2>
 <p>Three claims are waiting: a car accident with a police report, a burst pipe, and a handwritten note about a phone broken in a store with no date on it. Each row in the run is one step, labelled by who does it: the engine, a model step, the rules or a person. Click &quot;Show input and output&quot; on any row to see exactly what passed through.</p><p>To use it, pick a claim. It runs straight away. Then change the settings at the top and watch the route at the bottom change.</p><ul>
 <li><strong>Confidence threshold</strong> - how sure the extraction step must be before a claim can skip a person.</li>
 <li><strong>Auto-approve limit</strong> - the largest amount that can be fast-tracked.</li>
@@ -82,7 +83,7 @@
 <li><strong>Lower the threshold below 0.62 and switch off &quot;Policy problems force review&quot;</strong> - the same claim is now fast-tracked. That is the confident wrong answer the article warns about.</li>
 <li><strong>Switch on the timeout</strong> - the engine retries only the step that failed. The steps before it are not run again.</li>
 </ul><h2 id="2-all-three-claims-at-once">2. All three claims at once</h2>
-<p>This table applies the current settings from section 1 to every claim and compares each route with the correct one. Change a setting above and come back here to see its effect across the batch.</p><div class="lf-lab" id="lab-batch" data-lab="batch"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>A threshold that looks fine on one claim can be wrong on another. In a real system, this table would be your <span tabindex="0" aria-describedby="lf-tip-355" class="lf-term">eval<span role="tooltip" id="lf-tip-355" class="lf-tip">A fixed set of example inputs with a way to score outputs, run the same way every time.</span></span> set, run before any setting changes.
+<p>This table applies the current settings from section 1 to every claim and compares each route with the correct one. Change a setting above and come back here to see its effect across the batch.</p><div class="lf-lab" id="lab-batch" data-lab="batch"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>A threshold that looks fine on one claim can be wrong on another. In a real system, this table would be your <span tabindex="0" aria-describedby="lf-tip-354" class="lf-term">eval<span role="tooltip" id="lf-tip-354" class="lf-tip">A fixed set of example inputs with a way to score outputs, run the same way every time.</span></span> set, run before any setting changes.
 </p>
 </article></main>
 <footer class="lf-footer">
@@ -98,6 +99,7 @@
 <script src="../../assets/js/lf-figures.js?v=8c27c101"></script>
 <script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
 <script src="../../assets/js/lf-site.js?v=da2d3760"></script>
+<script src="../../assets/js/lf-analytics.js?v=c0a296d5" defer></script>
 <script src="lab.js"></script>
 </body>
 </html>

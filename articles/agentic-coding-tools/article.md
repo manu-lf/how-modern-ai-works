@@ -15,7 +15,7 @@ status: draft
 
 *Article {{n}} of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.*
 
-Part IV turns from building AI systems to working alongside them. The clearest example, and the most widely used agent today, is the coding agent: Claude Code, OpenAI's Codex, GitHub Copilot's agent mode, Cursor, Gemini CLI and others.
+Part {{part:agentic-coding-tools}} turns from building AI systems to working alongside them. The clearest example, and one of the most common agents in daily use, is the coding agent: Claude Code, OpenAI's Codex, GitHub Copilot's agent mode, Cursor, Gemini CLI and others.
 
 A coding agent is the agent loop from Article {{n:agentic-workflows}} with a particular set of tools, for reading a file, searching, editing and running a command. Running a command means typing instructions into the shell, the text window programmers use to tell a computer what to do directly. The agent is pointed at your project and runs with your permissions, on your own computer or on a rented one in the cloud. That makes it very useful, and it makes its permission system the most important part of the product.
 

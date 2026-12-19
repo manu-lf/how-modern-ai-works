@@ -17,7 +17,7 @@ status: draft
 
 In Article {{n:tool-calling}} the tools lived inside the application. The application described each tool to the model, the model wrote a request to use one, and the application ran the function itself. That works, but every application has to build each tool on its own. A company with a chat assistant, a coding tool and an internal agent that all need the calendar ends up writing the calendar connection three times.
 
-MCP, the Model Context Protocol, is a special case of tool calling where the tools live in a separate program instead. A protocol is simply an agreed set of rules for how two programs talk to each other. MCP sets out how an AI application can ask another program which tools it offers, and then ask it to run one. So a calendar or database connector written once as an MCP server can be used by any application that follows the same rules, much the way a USB keyboard works with any computer.
+MCP, the Model Context Protocol, is a special case of tool calling where the tools live in a separate program instead. A protocol is simply an agreed set of rules for how two programs talk to each other. MCP sets out how an AI application can ask another program which tools it offers, and then ask it to run one. So a calendar or database connector written once as an MCP server can be used by any application that supports the same version of MCP, much the way a USB keyboard works with any computer.
 
 The model's side of this does not change at all. It still sees tool descriptions and writes tool calls, exactly as in Article {{n:tool-calling}}. What changes is that the application passes the call on to another program instead of running it itself.
 
@@ -26,7 +26,7 @@ The model's side of this does not change at all. It still sees tool descriptions
 * **Tool calling, with the tools in another program** - a connector is written once and used by many AI applications.
 * **The model does not know about MCP** - only the application does. The model still just writes tool calls, as in Article {{n:tool-calling}}.
 * **Three roles** - the host application, a client inside it, and a server that offers tools and data.
-* **Every request stands alone** - since the 2026-07-28 revision there is no opening handshake, and each message says which version of the rules it follows.
+* **Each request carries its own context** - since the 2026-07-28 revision there is no opening handshake, and each message says which version of the rules it follows. Earlier versions started with a handshake.
 * **Every tool costs tokens** - each connected server adds tool descriptions to every request to the model.
 
 If you are short on time, this box plus "The whole chain" and "What can go wrong" cover the essentials.

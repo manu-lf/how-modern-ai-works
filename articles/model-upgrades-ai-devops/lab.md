@@ -17,7 +17,7 @@ The eval results were recorded for the lab. The gate logic and the rollout math 
 
 ## 1. The release gate
 
-The feature reads customer support emails and pulls out the order numbers and refund amounts. Its eval set has twelve real cases, from a polite refund request to an email in Spanish and one with a prompt injection in the body. Some are marked critical, which means a mistake there is not acceptable.
+The feature reads customer support emails and pulls out the order numbers and refund amounts. Its eval set has twelve sample cases, from a polite refund request to an email in Spanish and one with a prompt injection in the body. Some are marked critical, which means a mistake there is not acceptable.
 
 To use it, pick a candidate change, then set the gate's rules:
 
@@ -31,7 +31,7 @@ The table shows each case under the current setup and the candidate, and which o
 
 Things to try:
 
-* **Candidate A, a newer model** - it fixes two cases and breaks a critical one. Look at which one, then decide whether you would accept it.
+* **Candidate A, a newer model** - it passes 11 of 12 cases, up from 10, but fails one marked critical, so the release rule blocks it. Look at which one.
 * **Candidate B, a prompt asking for more concise answers** - a one-line prompt change that breaks things a person would not expect.
 * **Candidate C, a smaller and cheaper model** - it costs less and gets more cases wrong.
 * **"Provider updated the alias we use"** - the general model name now points at a newer version. Nobody on your side changed anything, and results still moved. This is why the article recommends pinning model versions.

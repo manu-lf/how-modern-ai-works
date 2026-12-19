@@ -15,7 +15,7 @@ status: draft
 
 *Article {{n}} of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.*
 
-A test is a small program that checks another program does what it should, for example that a $60 order ships free. Writing tests is one of the best uses of AI for engineering teams, and also one of the easiest to fool yourself with. Ask a model to "write unit tests for this function" and within seconds it produces a tidy file of tests that all pass. The coverage report, which shows how much of the code the tests ran, goes up. What is easy to miss is whether those tests would actually fail if the code were wrong.
+A test is a small program that checks another program does what it should, for example that a $60 order ships free. Writing tests is a good use of AI for engineering teams, and also one of the easiest to fool yourself with. Ask a model to "write unit tests for this function" and within seconds it produces a tidy file of tests that all pass. The coverage report, which shows how much of the code the tests ran, goes up. What is easy to miss is whether those tests would actually fail if the code were wrong.
 
 This article covers where AI helps with quality work, in writing tests, reviewing code and trying out applications the way a user would. It also covers a technique from the 1970s that tells you whether AI-written tests are worth keeping.
 

@@ -22,7 +22,7 @@ This is the most technical of the history articles, and it is optional. If you s
 **The short version:**
 
 * **A neuron is a weighted vote** - it multiplies each input by a weight, adds them up, and switches on if the total is high enough.
-* **One layer is not enough** - a single neuron can only draw one straight line between yes and no. Stacking layers lets a network draw any shape.
+* **Layers add up** - a single neuron can only draw one straight line between yes and no. With layers, a network can combine many simple boundaries to fit much more complicated patterns.
 * **Training is many small corrections** - backpropagation works out how much each weight contributed to an error, and gradient descent nudges them all a little in the right direction.
 * **It stalled for twenty years** - networks with many layers were hard to train, there was not enough data, and computers were too slow.
 * **Data and graphics chips changed that** - in 2012 a deep network trained on graphics chips won the ImageNet image recognition contest by a wide margin, and the field turned around.
@@ -47,7 +47,7 @@ The fix was already known in principle. Put a layer of neurons between the input
 
 ## Backpropagation and gradient descent
 
-The way to train hidden layers was published in 1986 by David Rumelhart, Geoffrey Hinton and Ronald Williams, building on earlier work by Paul Werbos and others. It is called backpropagation, and it is still how every neural network is trained, including the largest language models.
+The way to train hidden layers was published in 1986 by David Rumelhart, Geoffrey Hinton and Ronald Williams, building on earlier work by Paul Werbos and others. It is called backpropagation, and it is still how nearly all neural networks are trained, including the largest language models.
 
 Training works like this.
 

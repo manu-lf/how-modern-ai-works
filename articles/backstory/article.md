@@ -19,7 +19,7 @@ This is the first in a series of articles, each with an interactive lab, about h
 
 Each article is written for a general business audience, so no technical background is needed. For technical readers, each article also comes with a hands-on lab that shows the key ideas with diagrams, interactive code and charts. You can read the article on its own, try the lab on its own, or do both.
 
-To keep the vocabulary straight there is an interactive dictionary of terms, [Concepts and Terms](../../terms.html), which you can refer to at any time. In the articles, a word with a dotted underline has a short definition when you hover over it or tap it, and the shaded boxes are optional detail you can open if you are curious.
+To keep the vocabulary straight there is a dictionary of terms, [Concepts and Terms](../../terms.html), which you can refer to at any time. In the articles, a word with a dotted underline has a short definition when you hover over it or tap it, and the shaded boxes are optional detail you can open if you are curious.
 
 Before we get to the latest in AI and language models, it helps to walk through a brief history of how we got here. Computing has always been about making it easier to hand work to machines, and language models have moved that line further than anything before them. They are also easy to misread, partly because they sound so much like us. Seeing what came before makes it clearer what is actually different about them.
 
@@ -182,7 +182,7 @@ A few practical consequences come straight out of the loop.
 
 * **Answers are built, not looked up** - there is no database of facts inside the model. It produces the most plausible continuation, which is usually right and sometimes confidently wrong. A confident wrong answer is called a hallucination. It comes from how generation works, so it is managed with how the system around the model is designed rather than fixed once and for all.
 * **There is a limit on how much it can read** - the context window is the most tokens a model can consider at once, counting both what it is given and what it writes. Current models range from about a hundred thousand tokens to a million or more, and every token costs time and money.
-* **There is no memory between requests** - each request starts from nothing. If a chat app seems to remember you, the app sent the earlier conversation again. Article {{n:conversations-and-context}} shows how.
+* **The model keeps nothing between requests** - each request starts from nothing. If a chat app seems to remember you, the app kept the earlier conversation and sent it again. Article {{n:conversations-and-context}} shows how.
 
 ## One request, step by step
 

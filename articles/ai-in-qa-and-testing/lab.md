@@ -30,7 +30,7 @@ To use it:
 
 What to notice:
 
-* **Two tests catch nothing** - "returns a number" and "result is consistent" pass whatever the function does. They raise the test count, not the protection.
+* **Two tests check the shape, not the rule** - "returns a number" and "result is consistent" pass whichever orders get free shipping, so they miss every bug in this exercise.
 * **The survivors are at the edges** - an order of exactly 50, and express shipping on a free order. Edge cases are where real bugs live.
 * **The suggested tests are specific** - each checks one exact value at one boundary.
 

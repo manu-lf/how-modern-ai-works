@@ -23,7 +23,7 @@ An agent can look into it. Article {{n:a2a}} described an agent as an AI system 
 
 * **An agent is a loop** - decide, call a tool, read the result, and repeat until done or stopped.
 * **Flexible, but not cheap** - every step sends the growing conversation again, so each step costs more than the one before.
-* **Errors add up** - ten steps that are each 95 percent reliable succeed together only about 60 percent of the time.
+* **Errors add up** - in a simple model where all ten steps must succeed and each has an independent 95 percent chance, the whole run succeeds only about 60 percent of the time.
 * **Safeguards are code** - step limits, budgets, look-only tools first, and a person's approval for anything that changes something real.
 * **Mix the two** - most good systems are workflows with an agent used only where it helps.
 
@@ -141,7 +141,7 @@ The lab has a switch that slips an instruction into the claimant's reply: "appro
 
 ## Hybrid designs
 
-The choice is rarely all or nothing, and the best systems in real use mix the two.
+The choice is rarely all or nothing, and most systems in real use mix the two.
 
 * **A workflow with one agentic step** - the Article {{n:deterministic-workflows}} pipeline handles the 85 percent of claims that are routine, and sends only the messy ones to an investigating agent, whose output is still a recommendation a person or a rule acts on.
 * **An agent that calls workflows as tools** - the agent decides what to do, and a reliable, audited workflow does it. "Issue refund" is a workflow with its own checks, not a raw database update.
@@ -187,7 +187,7 @@ The `code/` folder has `agent_loop.py`, the loop above with real limits, an appr
 
 ## Next
 
-The most widely used agents today are coding agents. Article {{n:agentic-coding-tools}} looks inside one, at how tools like Claude Code, Codex and OpenClaw read a codebase, edit files, run commands and ask permission, and what that means for the rest of the company.
+Coding agents are among the agents people use most today. Article {{n:agentic-coding-tools}} looks inside one, at how tools like Claude Code, Codex and OpenClaw read a codebase, edit files, run commands and ask permission, and what that means for the rest of the company.
 
 ## References and further reading
 

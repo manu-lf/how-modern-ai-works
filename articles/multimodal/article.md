@@ -15,7 +15,7 @@ status: draft
 
 *Article {{n}} of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.*
 
-So far every message has been text. Current models can also read images, scanned documents, PDFs and audio, and they take them in through the same messages array as everything else. A model that handles more than one kind of input like this is called multimodal.
+So far every message has been text. Current models can also read images, scanned documents, PDFs and audio. In the APIs shown here, they arrive as parts of the same messages as the text, though providers differ in the details. A model that handles more than one kind of input like this is called multimodal.
 
 The change in the request itself is small. Instead of a message holding one piece of text, it holds a short list of parts, each labeled with its type, such as some text and then an image. Everything from Articles {{n:backstory}} to {{n:rag}} still applies. The application decides what goes in, every part costs tokens, and the answer is still a prediction that needs checking.
 
@@ -23,7 +23,7 @@ The change in the request itself is small. Instead of a message holding one piec
 
 * **One model, many inputs** - current models read text, images, documents and audio in one request.
 * **Same messages, new parts** - a message can hold a list of labeled pieces, such as some text, an image and a PDF.
-* **Documents are where most of the business value is** - scanned forms, invoices, faxes and PDFs turned into structured records.
+* **Documents are often the first use** - scanned forms, invoices, faxes and PDFs turned into structured records.
 * **Costs and limits differ** - an image can cost more tokens than a page of text, and accuracy varies by task, so check the numbers.
 
 If you are short on time, this box plus "Content parts, step by step" and "Documents in, records out" cover the essentials.

@@ -17,10 +17,10 @@ The approach is to show the actual traffic. When a model "uses a tool" or "talks
 
 After the foundations, the series splits along a line that comes up in almost every conversation about AI in engineering teams. There is AI as a tool for your own work, and there is AI as part of a system you ship and run.
 
-* **AI for your own work** - personal productivity for engineers. Coding tools like Claude Code, AI in QA and testing, and checking that the result is what you asked for. Part IV.
-* **Putting AI into production** - the deployment side. Security and permissions, policy enforcement, model upgrades and AI DevOps, governance and observability. Part V.
+* **AI for your own work** - personal productivity for engineers. Coding tools like Claude Code, AI in QA and testing, and checking that the result is what you asked for. Part {{part:agentic-coding-tools}}.
+* **Putting AI into production** - the deployment side. Security and permissions, policy enforcement, model upgrades and AI DevOps, governance and observability. Part {{part:security-permissions-policy}}.
 
-The two share the same machinery (context, tools, agents), which is why Parts I to III come first. They differ in who carries the risk and how much control you need.
+The two share the same machinery (context, tools, agents), which is why the earlier parts come first. They differ in who carries the risk and how much control you need.
 
 ## Who it is for
 

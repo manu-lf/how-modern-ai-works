@@ -237,14 +237,14 @@
         "time": "About 2 hours",
         "text": "The big ideas and the business questions, without the technical detail. Every article opens with a short version for you.",
         "articles": [
-          1,
-          2,
-          3,
-          5,
-          11,
-          15,
-          17,
-          18
+          "backstory",
+          "conversations-and-context",
+          "rag",
+          "tool-calling",
+          "agentic-workflows",
+          "security-permissions-policy",
+          "governance-observability",
+          "decision-guide"
         ]
       },
       {
@@ -252,26 +252,7 @@
         "title": "For builders",
         "time": "The whole series",
         "text": "Every article in order, with the real messages, the labs and the code samples.",
-        "articles": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15,
-          16,
-          17,
-          18
-        ]
+        "articles": "all"
       },
       {
         "id": "curious",
@@ -279,9 +260,9 @@
         "time": "About 45 minutes",
         "text": "Three articles that take the mystery out of how chat AI works.",
         "articles": [
-          1,
-          2,
-          5
+          "backstory",
+          "conversations-and-context",
+          "tool-calling"
         ]
       }
     ],
@@ -309,5 +290,11 @@
       "button": "Talk to Leapfrog"
     }
   },
-  "_order": "Reading order is the order of \"articles\" below. Numbers and Roman part numbers are worked out by tools/series.mjs at build time, so to reorder, move entries here and rebuild."
+  "_order": "Reading order is the order of \"articles\" below. Numbers and Roman part numbers are worked out by tools/series.mjs at build time, so to reorder, move entries here and rebuild.",
+  "analytics": {
+    "_note": "Where page events go. provider: none (nothing sent), plausible (Plausible Events API; domain is the site name registered there, endpoint only if self-hosted) or endpoint (JSON POST to your own log drain). See assets/js/lf-analytics.js.",
+    "provider": "none",
+    "domain": "",
+    "endpoint": ""
+  }
 }

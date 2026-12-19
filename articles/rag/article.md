@@ -23,14 +23,14 @@ Retrieval-augmented generation, usually shortened to RAG, handles this. Retrieva
 
 * **RAG is search plus a prompt** - the application finds the right passages, adds them to the prompt and asks the question.
 * **Quality depends on the search** - most bad RAG answers come from poor search results rather than a poor model.
-* **Sources come almost for free** - the application knows which passages it sent, so the answer can point back to them.
+* **Sources can be shown** - the application knows which passages it sent, so the answer can point back to them, and a reader can check whether the passage really says that.
 * **It is not memory or training** - the model learns nothing from it, and out-of-date documents give out-of-date answers.
 
 If you are short on time, this box plus "RAG in two phases" and "Where RAG breaks" cover the essentials.
 
 ## The problem
 
-A model knows what was in the text it was trained on, up to a cutoff date. It has never seen your policies, your contracts, your product specs or last week's meeting notes.
+Training gives a model patterns from the text it was trained on, up to a cutoff date. It has never seen your policies, your contracts, your product specs or last week's meeting notes.
 
 There are three ways to close that gap.
 
@@ -226,7 +226,7 @@ The `code/` folder has `ingest.py`, which chunks the handbook and can embed it w
 
 ## Next
 
-So far everything has been text. Article {{n:multimodal}} adds images, scanned documents and audio, which travel in the same messages as text. Most of the business value there is in documents, turning invoices, forms and PDFs into structured records.
+So far everything has been text. Article {{n:multimodal}} adds images, scanned documents and audio, which travel in the same messages as text. For many businesses the first use is documents, turning invoices, forms and PDFs into structured records.
 
 ## References and further reading
 

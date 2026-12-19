@@ -71,7 +71,7 @@ The eval set from Article {{n:did-it-do-what-i-asked}} becomes a gate in the rel
 * **Cost and latency limits** - the candidate must not cost more than, say, 1.2 times the current version, or be noticeably slower.
 * **Read the differences** - the gate reports which cases changed, both newly passing and newly failing, since a score that stays at 83 percent can hide two fixes and two new failures.
 
-The lab's gate compares the current configuration with four candidates on twelve cases from a support email extractor. One result surprises most people. The candidate that is a newer, cheaper and faster model fixes two cases and breaks a critical one, "amount with currency symbol after." Whether to ship it is a judgment call that the score alone cannot make.
+The lab's gate compares the current configuration with four candidates on twelve cases from a support email extractor. One result is worth a close look. The candidate that is a newer, cheaper and faster model passes 11 of 12 cases, up from 10, yet fails a critical one, "amount with currency symbol after." The release rule blocks it, because a better overall score does not make up for a critical failure.
 
 ## A gate in CI
 
