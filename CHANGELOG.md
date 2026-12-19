@@ -6,6 +6,12 @@ Each entry says what changed, who directed it, and which AI tools helped.
 
 ## Unreleased
 
+### Shannon and Markov before ELIZA - 2026-12-18
+
+Directed by Manu Chatterjee. Article 1 has a new section, "Before ELIZA, chains of letters and words". It covers probability and information theory, Markov's 1913 letter counts in *Eugene Onegin*, and Shannon's 1948 ladder of approximations to English, from random letters to word-like groupings to chains of words. A new figure shows the ladder with samples made from the article's own text. The lab has a new first section where readers build the chains themselves from Article 1 or from text they paste in. The build can now pass an article's prose to its lab (`article_text: true` in the lab's front matter). New glossary entries cover probability, information theory and Markov chain, and the Shannon and Markov papers were added to further reading.
+
+AI assistance: Claude (Anthropic) drafted the section, figure and lab for Manu's review.
+
 ### Lab text tightened - 2026-12-18
 
 Directed by Manu Chatterjee. The text around every lab was reread to match the plainer articles: jargon explained where it first appears (word embeddings, rank fusion, the database-command attack, model name aliases), stock AI phrasing removed, and the article 15 wording carried over. Lab pages now get hover definitions too, and the glossary now recognizes "Model Context Protocol" and "Agent2Agent" spelled out. The interactive parts of the labs are unchanged.
