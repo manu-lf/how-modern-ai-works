@@ -287,6 +287,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
       <a href="${up}index.html"${active === 'series' ? ' aria-current="page"' : ''}>Series</a>
       <a href="${up}terms.html"${active === 'terms' ? ' aria-current="page"' : ''}>Terms</a>
       <a href="${up}resources.html"${active === 'index' ? ' aria-current="page"' : ''}>Index</a>
+      <a href="${up}book.html"${active === 'book' ? ' aria-current="page"' : ''}>Book</a>
       <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
     </nav>
   </div>
@@ -422,7 +423,7 @@ for (const a of series.articles.filter((x) => x.folder)) {
     const m = bit.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     return m ? T('a', { href: m[2] }, m[1]) : bit;
   });
-  const lede = T('section', { class: 'lf-home-lede', 'aria-label': 'About the series' }, T('div', { class: 'lf-home-inner lf-home-lede-inner' },
+  const lede = T('section', { class: 'lf-home-intro', 'aria-label': 'About the series' }, T('div', { class: 'lf-home-inner lf-home-intro-inner' },
     (H.lede || []).map((para) => T('p', {}, linkify(para)))));
 
   const outcomes = T('section', { class: 'lf-home-band' }, T('div', { class: 'lf-home-inner' }, [
@@ -551,13 +552,26 @@ for (const a of series.articles.filter((x) => x.folder)) {
     (groups[letter] = groups[letter] || []).push([k, v]);
   }
   const letters = Object.keys(groups);
+  // Longer explainers, collapsed under the short definition (assets/data/explainers.md).
+  const MORE = {};
+  const exPath = path.join(ROOT, 'assets/data/explainers.md');
+  if (fs.existsSync(exPath)) {
+    const src = fs.readFileSync(exPath, 'utf8').replace(/^<!--[\s\S]*?-->\s*/, '');
+    for (const chunk of src.split(/^## /m).slice(1)) {
+      const nl = chunk.indexOf('\n'), name = chunk.slice(0, nl).trim();
+      if (!GLOSSARY[name]) { console.warn('  explainer for unknown term:', name); continue; }
+      MORE[name] = mdToHtml(chunk.slice(nl + 1).trim(), false);
+    }
+  }
   const entry = ([k, v]) => {
     const others = [...(TERM_USES[k] || [])].filter((n) => n !== v.article).sort((x, y) => x - y);
     const meta = [{ t: 'span', c: ['Introduced in ', artLink(v.article)] }];
     if (others.length) meta.push({ t: 'span', c: ['Also used in ', ...others.flatMap((n, i) => (i ? [', ', shortLink(n)] : [shortLink(n)]))] });
     return { t: 'div', a: { class: 'lf-gl-entry', id: termId(k), 'data-term': `${k} ${v.def}`.toLowerCase() }, c: [
       { t: 'dt', c: k },
-      { t: 'dd', c: [{ t: 'p', c: v.def }, { t: 'p', a: { class: 'lf-gl-meta' }, c: meta }] }
+      { t: 'dd', c: [{ t: 'p', c: v.def },
+        ...(MORE[k] ? [{ t: 'details', a: { class: 'lf-gl-more' }, c: [{ t: 'summary', c: 'Explain from the start' }, { t: 'div', a: { class: 'lf-gl-more-body' }, c: bw.raw(MORE[k]) }] }] : []),
+        { t: 'p', a: { class: 'lf-gl-meta' }, c: meta }] }
     ] };
   };
   const main = { t: 'main', a: { class: 'lf-main' }, c: { t: 'article', a: { class: 'lf-prose lf-glossary' }, c: [
@@ -593,6 +607,27 @@ box.addEventListener('input',function(){var q=box.value.trim().toLowerCase();var
     `\n<main class="lf-main"><article class="lf-prose">\n${mdToHtml(body.trimStart().replace(/^#\s+.*\n+/, ''), false)}\n</article></main>`;
   write('authored.html', page({ title: `${meta.title} | ${series.seriesTitle}`, description: meta.description, canonicalPath: 'authored.html', depth: 0, bodyHtml, ogType: 'website', lastmod: fileDate('authored.md'),
     jsonLd: { '@context': 'https://schema.org', '@type': 'AboutPage', name: meta.title, description: meta.description, url: abs('authored.html'), inLanguage: 'en', isPartOf: SERIES_REF, author: PERSON, publisher: ORG } }));
+}
+
+// ---------------------------------------------------------------- the book page
+// The PDF and EPUB are built by tools/book.mjs into downloads/ (in CI on every push).
+{
+  const title = `${series.seriesTitle}: the book`;
+  const description = `The whole ${series.seriesTitle} series as one book, as a PDF for print and an EPUB for e-readers. ${series.articles.length} articles in ${series.parts.length} parts, with every figure and a dictionary of terms.`;
+  const contents = series.parts.map((p) => `<li><strong>Part ${p.n}. ${esc(p.title)}</strong><ol start="${p.articles[0]}">` +
+    p.articles.map((n) => articleBy(n)).map((a) => `<li><a href="articles/${a.folder}/index.html">${esc(a.title)}</a></li>`).join('') + '</ol></li>').join('');
+  const cover = fs.existsSync(path.join(ROOT, 'assets/img/book/cover.png')) ? `<img class="lf-book-cover" src="assets/img/book/cover.png" width="400" height="600" alt="Cover of ${esc(series.seriesTitle)}, by ${esc(series.author)}">` : '';
+  const bodyHtml = hero({ kicker: 'The book', title, dek: 'Every article in one place, to read offline, print or share.', byline: false, tokens: false }) +
+    `\n<main class="lf-main"><div class="lf-book">${cover}<div class="lf-book-text lf-prose">
+<p>The book collects every article in the series, in reading order, with the figures shown as still images and a Concepts and Terms appendix at the back. The interactive labs stay on this site, and each chapter ends with the address of its lab.</p>
+<p class="lf-book-btns"><a class="lf-btn" href="downloads/how-modern-ai-works.pdf" download>Download the PDF</a> <a class="lf-btn lf-btn-light" href="downloads/how-modern-ai-works.epub" download>Download the EPUB</a></p>
+<p class="lf-note">The PDF is sized for US Letter paper. The EPUB works in Apple Books, Google Play Books, Kobo and most other e-readers. Both are rebuilt automatically whenever the series changes.</p>
+<h2>Contents</h2><ol class="lf-book-toc">${contents}<li><strong>Appendix</strong> Concepts and Terms</li></ol>
+</div></div></main>`;
+  write('book.html', page({ title: `The book | ${series.seriesTitle}`, ogTitle: title, description, canonicalPath: 'book.html', depth: 0, bodyHtml, ogType: 'website', active: 'book',
+    image: ogImage('home.png'), imageAlt: `${series.seriesTitle}, the book`, lastmod: fileDate('series.json'),
+    jsonLd: { '@context': 'https://schema.org', '@type': 'Book', name: series.seriesTitle, alternativeHeadline: series.seriesSubtitle, url: abs('book.html'), inLanguage: 'en', author: PERSON, publisher: ORG, isPartOf: SERIES_REF,
+      bookFormat: 'https://schema.org/EBook', license: LICENSE_URL, ...(fs.existsSync(path.join(ROOT, 'assets/img/book/cover.png')) ? { image: abs('assets/img/book/cover.png') } : {}) } }));
 }
 
 // ---------------------------------------------------------------- sitemap + robots

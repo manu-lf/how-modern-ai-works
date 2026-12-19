@@ -3,8 +3,8 @@ title: "Bots: Putting AI Where People Already Work"
 short_title: "Bots"
 slug: bots
 description: "A bot in Slack, Teams, a website or on the phone runs the same loop as every other AI application. The hard parts are identity, permissions, sessions and, for voice, a latency budget measured in milliseconds. How it works step by step, what is on the wire, and where bots go wrong."
-keywords: [Slack bot, Teams bot, AI chatbot, Events API, webhook, voice bot, speech to text, text to speech, barge-in, latency budget, human handoff, AI permissions]
-terms: [webhook, service account, barge-in, prompt injection, tool call]
+keywords: [AI coworker, Slack bot, Teams bot, AI chatbot, Events API, webhook, voice bot, speech to text, text to speech, barge-in, latency budget, human handoff, AI permissions]
+terms: [bot, AI coworker, webhook, service account, barge-in, prompt injection, tool call]
 author: Manu Chatterjee
 author_title: VP of AI, Leapfrog Technology
 date: 2026-11-26
@@ -161,6 +161,22 @@ A good bot knows when to pass the conversation to a person. These are the usual 
 
 Pass along the whole conversation and whatever the bot already looked up, so the customer does not have to repeat themselves. If the person who takes over has to start with "how can I help you today?", most of the value of the bot is lost.
 
+## From bot to AI coworker
+
+Most of this article is about a bot that answers when someone asks. In late 2026 several companies started selling something more, and the industry has started calling it an AI coworker. In everyday speech it is still a bot, and most people will keep calling it one.
+
+An agent, as in Article {{n:agentic-workflows}}, is driven. Someone starts it for one job, it works through the job and it stops. An AI coworker is the same loop run as a standing member of a team. These are the differences.
+
+* **Its own identity** - a name, its own accounts and often its own email address, rather than borrowing the login of whoever started it.
+* **Always on** - it keeps running when nobody is talking to it, watches the systems it is connected to and can raise something first.
+* **Many people** - it takes requests from a whole team, in the channels where they already work.
+* **Memory** - it remembers earlier requests, decisions and preferences between jobs, which the model itself never does (Article {{n:conversations-and-context}}).
+* **Priced like a hire** - it is bought and judged more like a staff member than a tool, by what it gets done in a month.
+
+The first products are recent and still in preview or early release. OpenAI's Dots are always-on agents for teams that work in ChatGPT, Slack and Teams. xAI's Grok Bot gives each agent a name and its own email address. Anthropic's Claude Duet is a personal version that runs in the background and can message you first. OpenClaw is an open-source agent people run on their own machines and talk to from chat apps.
+
+I note that every hard part in this article gets harder with a coworker. It acts on its own identity, so it needs its own permissions and its own audit trail. It serves many people, so it has to keep one person's data out of another's answers, and its memory becomes a store of company information that needs the same rules as any other. Articles {{n:security-permissions-policy}} and {{n:governance-observability}} cover the controls.
+
 ## What can go wrong
 
 Most of the serious problems with bots come back to identity and to shared spaces where many people can see and post.
@@ -195,6 +211,10 @@ Bots connect AI to people. Article {{n:a2a}} connects AI to other AI with A2A, a
 These are the papers, standards and documentation behind this article. Papers come first, in order of publication.
 
 * **Stivers, T. et al. (2009)** - "Universals and cultural variation in turn-taking in conversation." *Proceedings of the National Academy of Sciences*, 106(26), 10587-10592.
+* [OpenAI: Introducing dots](https://openai.com/index/introducing-dots/)
+* [xAI: Introducing Grok Bot](https://x.ai/news)
+* [Anthropic: Introducing Claude Duet](https://claude.com/blog/claude-duet)
+* [OpenClaw](https://openclaw.ai/)
 * [Slack Events API](https://docs.slack.dev/apis/events-api/)
 * [Slack: Verifying requests from Slack](https://docs.slack.dev/authentication/verifying-requests-from-slack)
 * [Slack Bolt for Python](https://docs.slack.dev/tools/bolt-python/)

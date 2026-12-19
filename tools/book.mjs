@@ -31,6 +31,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadSeries } from './series.mjs';
+import { renderCovers } from './cover.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'exports');
@@ -63,6 +64,9 @@ const year = (series.copyright || '').match(/\d{4}/)?.[0] || String(new Date().g
 // Build the site first, so the book uses the current pages and figures.
 execFileSync(process.execPath, [path.join(ROOT, 'tools/build.mjs')], { stdio: 'ignore', env: { ...process.env, ...(BASE ? { SITE_URL: BASE } : {}) } });
 
+// The cover, drawn from the series order (tools/cover.mjs).
+const COVER_PRINT = path.join(BOOK_DIR, 'cover-print.png'), COVER_EBOOK = path.join(BOOK_DIR, 'cover-ebook.png');
+if (CHROME) renderCovers(series, CHROME);
 const articles = series.articles.filter((a) => a.folder);
 const byFolder = Object.fromEntries(articles.map((a) => [a.folder, a]));
 const ch = (a) => `ch-${String(a.n).padStart(2, '0')}`;
@@ -134,9 +138,11 @@ function bookHtml() {
 .lf-pop, .lf-grow, .lf-rise, .lf-next { opacity: 1 !important; transform: none !important; }
 .lf-draw { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
 @page { size: Letter; margin: 0.8in 0.85in 0.9in; @bottom-center { content: counter(page); font: 9pt Inter, Arial, sans-serif; color: #666; } }
-@page :first { @bottom-center { content: none; } }
+@page :first { margin: 0; @bottom-center { content: none; } }
 html, body { background: #fff; }
 body { font-size: 10.5pt; }
+.bk-cover-img { width: 8.5in; height: 11in; margin: 0; break-after: page; overflow: hidden; }
+.bk-cover-img img { width: 8.5in; height: 11in; display: block; }
 .bk-cover { height: 9.2in; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
 .bk-cover .bk-logo svg { width: 2.1in; height: auto; }
 .bk-cover h1 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44pt; line-height: 1.05; margin: 0 0 .2in; color: #111; }
@@ -172,11 +178,11 @@ body { font-size: 10.5pt; }
 a { color: inherit; }
 </style></head>
 <body>
-<section class="bk-cover">
+${fs.existsSync(COVER_PRINT) ? `<section class="bk-cover-img"><img src="cover-print.png" alt="${esc(series.seriesTitle)}, by ${esc(series.author)}"></section>` : `<section class="bk-cover">
   <div class="bk-logo">${logo}</div>
   <div><h1>${esc(series.seriesTitle)}</h1><p class="bk-sub">${esc(series.seriesSubtitle)}</p></div>
   <p class="bk-author"><strong>${esc(series.author)}</strong><br>${esc(series.authorTitle)}</p>
-</section>
+</section>`}
 <section class="bk-front">
   <h2>${esc(series.seriesTitle)}</h2>
   <p>By ${esc(series.author)}, ${esc(series.authorTitle)}. Published by ${esc(series.publisher)}, <a href="${esc(series.publisherUrl)}">${esc(series.publisherUrl.replace(/^https?:\/\//, ''))}</a>.</p>
@@ -247,7 +253,7 @@ blockquote { border-left: 3px solid #038E43; margin-left: 0; padding-left: 1em; 
 table { border-collapse: collapse; } td, th { border: 1px solid #ccc; padding: .25em .5em; }
 dt { font-weight: bold; margin-top: .6em; } dd { margin-left: 1em; }`);
     const epub = path.join(OUT, `${NAME}.epub`);
-    const cover = path.join(ROOT, 'assets/img/og/home.png');
+    const cover = fs.existsSync(COVER_EBOOK) ? COVER_EBOOK : path.join(ROOT, 'assets/img/og/home.png');
     execFileSync(PANDOC, [meta, src, '-f', 'markdown', '-o', epub, '--toc', '--toc-depth=2', '--split-level=2',
       `--resource-path=${OUT}`, `--css=${epubCss}`, ...(fs.existsSync(cover) ? [`--epub-cover-image=${cover}`] : [])], { cwd: OUT, stdio: 'inherit' });
     if (fs.existsSync(epub)) made.push(`${NAME}.epub`);

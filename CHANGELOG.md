@@ -6,6 +6,24 @@ Each entry says what changed, who directed it, and which AI tools helped.
 
 ## Unreleased
 
+### Expandable explainers on Concepts and Terms - 2026-12-19
+
+Directed by Manu Chatterjee. Thirty foundational terms on the Concepts and Terms page now have an "Explain from the start" panel under the short definition, collapsed by default. Each one assumes no technical background (API starts from what programs and functions are, then requests, responses and REST) and many carry a figure. The text lives in `assets/data/explainers.md`, one "## Term" section per entry, so more can be added without touching code. Two new figures, `apicall` and `tokenbits`.
+
+AI assistance: Claude (Anthropic) wrote the explainers and figures for Manu's review.
+
+### AI coworker term and Bots section - 2026-12-19
+
+Directed by Manu Chatterjee, who set the framing. Concepts and Terms has a new "AI coworker" entry (a persistent agent with its own identity, always on, many requesters, memory, priced like a hire, in contrast to an agent started for one job) and a "bot" entry noting that bot is the everyday word for one. The Bots article has a new section, "From bot to AI coworker", with product examples checked against each company's announcement: OpenAI Dots, xAI Grok Bot, Anthropic Claude Duet and OpenClaw.
+
+AI assistance: Claude (Anthropic) drafted the entries and section and verified the product names for Manu's review.
+
+### Book page, nav link and branded cover - 2026-12-19
+
+Directed by Manu Chatterjee. The site has a new Book page (`book.html`) with the cover, PDF and EPUB download buttons and the contents by part, and "Book" is now in the top nav on every page. The home page lede links to it. A new `tools/cover.mjs` draws a Leapfrog-branded cover (dark background with green glow, white logo, the parts, and a rising staircase of all the articles in reading order) and renders it for the PDF as a full-bleed first page, for the EPUB as its cover image, and for the Book page. The cover follows `series.json`, so it updates when articles are added or reordered.
+
+AI assistance: Claude (Anthropic) designed the cover and built the page for Manu's review.
+
 ### New opening order, two new history articles, reorder-proof structure - 2026-12-19
 
 Directed by Manu Chatterjee. The series now opens with four history articles in Part I, "How We Got Here": the backstory (Shannon to ELIZA), a new "Neural Networks and Deep Learning" (skippable, from the perceptron to AlexNet and GPUs), a new "The Quiet Decades" (the AI winters, then fuzzy logic, hidden Markov models, naive Bayes, support vector machines, decision trees, random forests and boosting, and why they are still used), and transformers. The old Part I becomes Part II, "Foundations," and the series has 21 articles in six parts.

@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../../assets/css/lf-series.css?v=cb7bf0d4">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=593e4366">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Lab: One Neuron, Then a Network","description":"Interactive lab for the Neural Networks and Deep Learning article in How Modern AI Works. Set a single neuron's weights by hand and see why it cannot solve exclusive or, then train a small network with a hidden layer by backpropagation and watch it learn.","url":"articles/neural-networks/lab.html","learningResourceType":"Interactive lab","interactivityType":"active","inLanguage":"en","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}},"isPartOf":{"@type":"TechArticle","@id":"articles/neural-networks/#article","headline":"Neural Networks and Deep Learning","url":"articles/neural-networks/"},"image":"assets/img/og/neural-networks.png","keywords":"neural network demo, perceptron lab, XOR problem, backpropagation demo, train a neural network in the browser, gradient descent visualization"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":""},{"@type":"ListItem","position":2,"name":"Article 2: Neural Networks and Deep Learning","item":"articles/neural-networks/"},{"@type":"ListItem","position":3,"name":"Lab","item":"articles/neural-networks/lab.html"}]}]}</script>
 </head>
 <body>
@@ -50,6 +50,7 @@
       <a href="../../index.html">Series</a>
       <a href="../../terms.html">Terms</a>
       <a href="../../resources.html">Index</a>
+      <a href="../../book.html">Book</a>
       <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
     </nav>
   </div>
@@ -67,9 +68,9 @@
 </section>
 <nav class="lf-tabs" aria-label="Article 2 views"><div class="lf-tabs-inner"><a href="index.html">Article 2 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 2 (lab)</a></div></nav>
 <main class="lf-main"><article class="lf-prose lf-lab-page">
-<p>This lab goes with <a href="index.html">Article 2: Neural Networks and Deep Learning</a>. It starts with one artificial neuron, the <span tabindex="0" aria-describedby="lf-tip-62" class="lf-term">perceptron<span role="tooltip" id="lf-tip-62" class="lf-tip">A single artificial neuron that learns its weights from examples, described by Frank Rosenblatt in 1958.</span></span>, and then trains a small network with a hidden layer. Everything runs in your browser, and the arithmetic is real.</p><p><strong>What you will do:</strong></p><ul>
-<li><strong>Set a neuron&#39;s <span tabindex="0" aria-describedby="lf-tip-63" class="lf-term">weights<span role="tooltip" id="lf-tip-63" class="lf-tip">A number inside a neural network that says how much one input counts. Training adjusts the weights.</span></span> by hand</strong> - and solve AND and OR, then try exclusive or and find that no setting works.</li>
-<li><strong>Train a network with a hidden layer</strong> - and watch <span tabindex="0" aria-describedby="lf-tip-61" class="lf-term">backpropagation<span role="tooltip" id="lf-tip-61" class="lf-tip">The standard method for training a neural network. It works out how much each internal number contributed to an error, and adjusts them all a little.</span></span> move its weights until it learns shapes no single line can separate.</li>
+<p>This lab goes with <a href="index.html">Article 2: Neural Networks and Deep Learning</a>. It starts with one artificial neuron, the <span tabindex="0" aria-describedby="lf-tip-63" class="lf-term">perceptron<span role="tooltip" id="lf-tip-63" class="lf-tip">A single artificial neuron that learns its weights from examples, described by Frank Rosenblatt in 1958.</span></span>, and then trains a small network with a hidden layer. Everything runs in your browser, and the arithmetic is real.</p><p><strong>What you will do:</strong></p><ul>
+<li><strong>Set a neuron&#39;s <span tabindex="0" aria-describedby="lf-tip-64" class="lf-term">weights<span role="tooltip" id="lf-tip-64" class="lf-tip">A number inside a neural network that says how much one input counts. Training adjusts the weights.</span></span> by hand</strong> - and solve AND and OR, then try exclusive or and find that no setting works.</li>
+<li><strong>Train a network with a hidden layer</strong> - and watch <span tabindex="0" aria-describedby="lf-tip-62" class="lf-term">backpropagation<span role="tooltip" id="lf-tip-62" class="lf-tip">The standard method for training a neural network. It works out how much each internal number contributed to an error, and adjusts them all a little.</span></span> move its weights until it learns shapes no single line can separate.</li>
 </ul><h2 id="1-one-neuron">1. One neuron</h2>
 <p>The chart is the two inputs, each from off (left or bottom) to on (right or top). Filled points should come out on and open points off. Move the weights and the bias to place the neuron&#39;s line.</p><div class="lf-lab" id="lab-neuron" data-lab="neuron"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>AND and OR take a few seconds each. Exclusive or cannot be done, because the two on points sit in opposite corners, which is the problem Minsky and Papert described in 1969.</p><h2 id="2-train-a-small-network">2. Train a small network</h2>
 <p>Now the network has a hidden layer between the inputs and the output. Pick some data and a number of hidden neurons, then press Train. Each step is one pass of backpropagation over all eighty points.</p><div class="lf-lab" id="lab-train" data-lab="train"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>With one hidden neuron the network is no better than the single neuron above. With four it solves exclusive or, and with eight it can follow the wave. More weights let it draw more complicated shapes, which is also why large networks need so much data, since with too many weights and too few examples a network can memorize instead of learning.
@@ -84,7 +85,7 @@
 </footer>
 <script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
 <script src="../../assets/js/lf-series-data.js?v=1e32b8fe"></script>
-<script src="../../assets/js/lf-figures.js?v=e5dd7b1b"></script>
+<script src="../../assets/js/lf-figures.js?v=424aaac7"></script>
 <script src="../../assets/js/lf-components.js?v=91d3ab59"></script>
 <script src="../../assets/js/lf-site.js?v=da2d3760"></script>
 <script src="lab.js"></script>

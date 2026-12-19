@@ -827,6 +827,43 @@
     ], { laneH: 125, top: 50, caption: 'Task: "Draft an SOW for Northfield." Four skills stay as one line each.' });
     return draw(f, 'Progressive disclosure in three levels: five skills are listed by name and description, the matching sow-writer skill loads its full instructions, and its reference file is read and its checker script is run only when a step needs them.');
   }
+  // Figure: apicall (Concepts and Terms). One program asks another for something over the network.
+  function apicall() {
+    var W = 960, H = 330, out = [{ t: 'defs', c: [{ t: 'marker', a: { id: 'lf-api-arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, c: [{ t: 'path', a: { d: 'M0,0 L10,5 L0,10 z', fill: C.obsidian } }] }] }];
+    function box(x, label, sub, fill, tf, d) {
+      return g({ class: 'lf-pop', style: delay(d) }, [rect(x, 70, 230, 150, fill, { rx: 12 }),
+        text(x + 115, 130, label, { class: 'lf-t-label', fill: tf }), text(x + 115, 158, sub, { class: 'lf-t-tiny', fill: tf })]);
+    }
+    out.push(box(40, 'Your program', 'a calendar app', C.merino, C.abyss, 0.2));
+    out.push(box(690, 'Another service', 'a weather company', C.abyss, C.white, 0.4));
+    out.push(g({ class: 'lf-pop', style: delay(0.7) }, [
+      { t: 'path', a: { d: 'M 275 110 L 685 110', stroke: C.obsidian, 'stroke-width': 2.5, fill: 'none', 'marker-end': 'url(#lf-api-arrow)' } },
+      text(480, 92, 'Request', { class: 'lf-t-small', fill: C.obsidian, 'font-weight': 700 }),
+      text(480, 135, 'GET /forecast?city=Austin', { class: 'lf-t-mono-s', fill: C.abyss })]));
+    out.push(g({ class: 'lf-pop', style: delay(1.0) }, [
+      { t: 'path', a: { d: 'M 685 185 L 275 185', stroke: C.green, 'stroke-width': 2.5, fill: 'none', 'marker-end': 'url(#lf-api-arrow)' } },
+      text(480, 172, '{"high": 31, "rain": 0.1}', { class: 'lf-t-mono-s', fill: C.green }),
+      text(480, 210, 'Response', { class: 'lf-t-small', fill: C.green, 'font-weight': 700 })]));
+    out.push(text(W / 2, H - 40, 'The API is the published list of requests the service accepts, and what each one sends back.', { class: 'lf-t-caption lf-pop', style: delay(1.3), fill: C.green }));
+    return svg(W, H, 'An API call: your program sends a request, GET /forecast?city=Austin, to another company\'s service over the internet, and gets back a response in JSON with the high temperature and chance of rain.', out);
+  }
+  // Figure: tokenbits (Concepts and Terms). A sentence cut into tokens, each with its number.
+  function tokenbits() {
+    var toks = [['The', 791], [' invoice', 25809], [' is', 374], [' over', 927], ['due', 24343], ['.', 13], [' Pay', 11728], [' it', 433], [' today', 3432], ['!', 0]];
+    var W = 960, H = 250, x = 40, out = [], cols = [C.green30, C.ivory];
+    toks.forEach(function (t, i) {
+      var w = Math.max(48, t[0].length * 15 + 22);
+      out.push(g({ class: 'lf-pop', style: delay(0.15 + i * 0.12) }, [
+        rect(x, 70, w - 6, 54, cols[i % 2], { rx: 8 }),
+        text(x + (w - 6) / 2, 104, t[0].replace(/ /g, '·'), { class: 'lf-t-mono-s', fill: C.abyss }),
+        text(x + (w - 6) / 2, 148, String(t[1]), { class: 'lf-t-tiny', fill: C.obsidian })]));
+      x += w;
+    });
+    out.push(text(40, 48, 'Text in', { 'text-anchor': 'start', class: 'lf-t-small', fill: C.obsidian, 'font-weight': 700 }));
+    out.push(text(40, 180, 'What the model actually sees is the list of numbers.', { 'text-anchor': 'start', class: 'lf-t-small lf-pop', style: delay(1.5), fill: C.obsidian }));
+    out.push(text(W / 2, H - 22, 'Common words are one token. Rarer words split into pieces, like "over" and "due".', { class: 'lf-t-caption lf-pop', style: delay(1.7), fill: C.green }));
+    return svg(W, H, 'The sentence "The invoice is overdue. Pay it today!" cut into ten tokens, each with an illustrative number. The dot marks a leading space. Overdue becomes two tokens.', out);
+  }
   // Figure: botflow (Bots). Event, identity, context, model, reply.
   function botflow() {
     var f = flow(960, [
@@ -1101,7 +1138,7 @@
       replay: replay, spectrum: spectrum, cache: cache,
       ragpipeline: ragpipeline, embedspace: embedspace,
       parts: parts, imagecost: imagecost,
-      toolloop: toolloop, mcpchain: mcpchain, disclosure: disclosure, botflow: botflow, voicebudget: voicebudget, a2astates: a2astates, claimflow: claimflow, agentloop: agentloop, codingloop: codingloop, mutation: mutation, askassume: askassume, pep: pep, releasepipe: releasepipe, tracetree: tracetree, trustmap: trustmap /*@@REG@@*/ },
+      toolloop: toolloop, mcpchain: mcpchain, disclosure: disclosure, botflow: botflow, voicebudget: voicebudget, a2astates: a2astates, claimflow: claimflow, agentloop: agentloop, codingloop: codingloop, mutation: mutation, askassume: askassume, pep: pep, releasepipe: releasepipe, tracetree: tracetree, trustmap: trustmap, apicall: apicall, tokenbits: tokenbits /*@@REG@@*/ },
     captions: {
       arc: 'The long arc. Each step reduced the effort it takes to hand work to a machine.',
       neuron: 'One artificial neuron. Each input is multiplied by a weight, the results are added, and the neuron switches on if the total passes a threshold. The weights here are illustrative.',
@@ -1138,7 +1175,9 @@
       pep: "The policy enforcement point. The model proposes. Code decides, logs, and only then acts.",
       releasepipe: "A model change, released like code. Each stage can stop it, and rollback is one config change.",
       tracetree: "One trace, many spans. The trace context travels with every hop, so MCP servers and other agents join the same story.",
-      trustmap: "Trust boundaries. Every input can carry instructions. Only code decides what runs." /*@@CAP@@*/
+      trustmap: "Trust boundaries. Every input can carry instructions. Only code decides what runs.",
+      apicall: "An API call. One program asks another for something, in a format both agreed on, and gets an answer back.",
+      tokenbits: "Tokens. The model reads and writes numbered pieces of text, not letters or whole words. The numbers here are illustrative." /*@@CAP@@*/
     }
   };
 

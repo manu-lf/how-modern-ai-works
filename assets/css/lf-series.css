@@ -665,11 +665,10 @@ code, pre, .lf-code, .lf-edit, .lf-tl-arrow span, .lf-wf-name { font-variant-lig
 .lf-chain-out { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .95rem; line-height: 1.6; background: #F7F7F7; border-radius: 10px; padding: .8rem 1rem; min-height: 5.5rem; overflow-wrap: anywhere; margin: .4rem 0 .6rem; }
 
 /* ---------- Home page lede ---------- */
-.lf-home-lede { background: var(--lf-white); padding: 3rem var(--lf-gutter) 1rem; }
-.lf-home-lede-inner { max-width: 46rem; }
-.lf-home-lede p { font-size: 1.15rem; line-height: 1.7; color: var(--lf-obsidian); margin: 0 0 1.1rem; }
-.lf-home-lede p:first-child { font-size: 1.3rem; color: var(--lf-abyss); }
-.lf-home-lede a { color: var(--lf-green); font-weight: 600; }
+.lf-home-intro { background: var(--lf-white); padding: 3rem var(--lf-gutter) 1rem; }
+.lf-home-intro p { font-size: 1.15rem; line-height: 1.7; color: var(--lf-obsidian); margin: 0 0 1.1rem; max-width: 46rem; }
+.lf-home-intro p:first-child { font-size: 1.3rem; color: var(--lf-abyss); }
+.lf-home-intro a { color: var(--lf-green); font-weight: 600; }
 
 /* Article 2 lab: alignment and attention */
 .lf-toks { display: flex; flex-wrap: wrap; gap: .35rem; }
@@ -709,3 +708,25 @@ button.lf-tok:disabled { cursor: default; }
 .lf-hmm .lf-align-row { grid-template-columns: 11rem 1fr; }
 .lf-bayes textarea { width: 100%; }
 @media (max-width: 720px) { .lf-nn-grid, .lf-two { grid-template-columns: 1fr; } .lf-hmm .lf-align-row { grid-template-columns: 1fr; } }
+
+/* Book page */
+.lf-book { max-width: var(--lf-wide); margin: 0 auto; padding: 2.5rem var(--lf-gutter) 3rem; display: grid; grid-template-columns: minmax(14rem, 22rem) 1fr; gap: 2.8rem; align-items: start; }
+.lf-book-cover { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 18px 40px rgba(0,0,0,.28), 0 2px 6px rgba(0,0,0,.2); }
+.lf-book-text { padding: 0; max-width: 42rem; }
+.lf-book-btns { display: flex; flex-wrap: wrap; gap: .6rem; }
+.lf-book-toc { padding-left: 0; list-style: none; }
+.lf-book-toc > li { margin: 0 0 .7rem; }
+.lf-book-toc ol { margin: .3rem 0 0 1.2rem; }
+@media (max-width: 760px) { .lf-book { grid-template-columns: 1fr; } .lf-book-cover { max-width: 18rem; } }
+
+/* Concepts and Terms: longer explainers, collapsed by default */
+.lf-gl-more { margin: .3rem 0 .6rem; }
+.lf-gl-more > summary { cursor: pointer; color: var(--lf-green); font-weight: 600; font-size: .92rem; list-style: none; display: inline-flex; align-items: center; gap: .35rem; }
+.lf-gl-more > summary::-webkit-details-marker { display: none; }
+.lf-gl-more > summary::before { content: '+'; display: inline-grid; place-items: center; width: 1.15rem; height: 1.15rem; border: 1.5px solid currentColor; border-radius: 50%; font-size: .85rem; line-height: 1; }
+.lf-gl-more[open] > summary::before { content: '\2212'; }
+.lf-gl-more-body { margin-top: .7rem; padding: 1rem 1.2rem; background: var(--lf-merino, #f6f3ee); border-left: 3px solid var(--lf-green); border-radius: 0 6px 6px 0; }
+.lf-gl-more-body > :first-child { margin-top: 0; }
+.lf-gl-more-body > :last-child { margin-bottom: 0; }
+.lf-gl-more-body .lf-fig { margin: 1rem 0; }
+.lf-gl-more-body p, .lf-gl-more-body ul { margin: 0 0 .85rem; }
