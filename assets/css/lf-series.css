@@ -730,3 +730,4 @@ button.lf-tok:disabled { cursor: default; }
 .lf-gl-more-body > :last-child { margin-bottom: 0; }
 .lf-gl-more-body .lf-fig { margin: 1rem 0; }
 .lf-gl-more-body p, .lf-gl-more-body ul { margin: 0 0 .85rem; }
+.lf-footer-ver { font-size: .72rem; opacity: .6; letter-spacing: .02em; }

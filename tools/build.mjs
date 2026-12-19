@@ -36,6 +36,8 @@ const ver = (rel) => crypto.createHash('sha1').update(fs.readFileSync(path.join(
 const bwMod = require(path.join(ROOT, 'assets/js/bitwrench.umd.min.js'));
 const bw = bwMod.default || bwMod;
 const series = loadSeries();
+// Version shown in the footer; bump it in package.json.
+const SITE_VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
 writeBrowserData(series);
 const LFFigures = require(path.join(ROOT, 'assets/js/lf-figures.js'));
 const LF = require(path.join(ROOT, 'assets/js/lf-components.js'))(bw);
@@ -299,6 +301,7 @@ ${bodyHtml}
     <div><strong>${esc(series.seriesTitle)}</strong> by ${esc(series.author)}, ${esc(series.authorTitle)}.<br>&copy; ${new Date().getFullYear()} ${esc(series.publisher)} &middot; <a href="${esc(series.publisherUrl)}">lftechnology.com</a>${series.contactUrl ? ` &middot; <a href="${esc(series.contactUrl)}">Contact</a>` : ''}</div>
     <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="${up}terms.html">Concepts and terms</a> &middot; <a href="${up}authored.html">How this series was authored</a>.</div>
     <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
+    <div class="lf-footer-ver">Version ${esc(SITE_VERSION)}</div>
   </div>
 </footer>
 <script src="${up}assets/js/bitwrench.umd.min.js?v=${ver('assets/js/bitwrench.umd.min.js')}"></script>

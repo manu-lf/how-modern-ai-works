@@ -65,6 +65,9 @@ const year = (series.copyright || '').match(/\d{4}/)?.[0] || String(new Date().g
 execFileSync(process.execPath, [path.join(ROOT, 'tools/build.mjs')], { stdio: 'ignore', env: { ...process.env, ...(BASE ? { SITE_URL: BASE } : {}) } });
 
 // The cover, drawn from the series order (tools/cover.mjs).
+// Version comes from package.json, the date from the build.
+const VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
+const EDITION_DATE = new Date().toISOString().slice(0, 10);
 const COVER_PRINT = path.join(BOOK_DIR, 'cover-print.png'), COVER_EBOOK = path.join(BOOK_DIR, 'cover-ebook.png');
 if (CHROME) renderCovers(series, CHROME);
 const articles = series.articles.filter((a) => a.folder);
@@ -149,7 +152,11 @@ body { font-size: 10.5pt; }
 .bk-cover .bk-sub { font-size: 17pt; color: #333; margin: 0; max-width: 5.5in; }
 .bk-cover .bk-author { font-size: 13pt; color: #111; border-top: 4px solid #038E43; padding-top: .15in; }
 .bk-front { break-after: page; font-size: 9.5pt; color: #333; }
-.bk-front h2 { font-size: 12pt; }
+.bk-front h2 { font-size: 14pt; margin: 0 0 2pt; }
+.bk-front h3 { font-size: 9.5pt; margin: 12pt 0 3pt; text-transform: uppercase; letter-spacing: .06em; color: #038E43; }
+.bk-front p { margin: 0 0 5pt; line-height: 1.45; }
+.bk-front .bk-sub2 { font-size: 10.5pt; color: #555; margin-bottom: 10pt; }
+.bk-front .bk-ver { font-weight: 600; color: #111; }
 .bk-toc { break-after: page; }
 .bk-toc h1 { font-family: 'Space Grotesk', Arial, sans-serif; }
 .bk-toc ol { list-style: none; padding: 0; margin: 0; }
@@ -185,11 +192,19 @@ ${fs.existsSync(COVER_PRINT) ? `<section class="bk-cover-img"><img src="cover-pr
 </section>`}
 <section class="bk-front">
   <h2>${esc(series.seriesTitle)}</h2>
-  <p>By ${esc(series.author)}, ${esc(series.authorTitle)}. Published by ${esc(series.publisher)}, <a href="${esc(series.publisherUrl)}">${esc(series.publisherUrl.replace(/^https?:\/\//, ''))}</a>.</p>
-  <p>${esc(series.copyright || `© ${year} ${series.publisher}`)}. The text and figures are licensed under Creative Commons Attribution 4.0 (CC BY 4.0), and the code is licensed under Apache-2.0. The Leapfrog name and logo are not covered by either license.</p>
+  <p class="bk-sub2">${esc(series.seriesSubtitle)}</p>
+  <p>By ${esc(series.author)}, ${esc(series.authorTitle)}.<br>Published by ${esc(series.publisher)}, <a href="${esc(series.publisherUrl)}">${esc(series.publisherUrl.replace(/^https?:\/\//, ''))}</a>.</p>
+  <p class="bk-ver">Version ${esc(VERSION)}, ${esc(EDITION_DATE)}.</p>
+  <h3>Copyright and licenses</h3>
+  <p>${esc(series.copyright || `© ${year} ${series.publisher}`)}. All rights reserved except as granted below.</p>
+  <p>The text and figures are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0), <a href="https://creativecommons.org/licenses/by/4.0/">creativecommons.org/licenses/by/4.0</a>. The lab and example code is licensed under the Apache License, Version 2.0, <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>.</p>
+  <p>Leapfrog, Leapfrog Technology and the Leapfrog logo are trademarks of Leapfrog Technology and are not covered by either license. Other product names mentioned in this book are the property of their owners and are used only to identify those products.</p>
+  <h3>Attribution</h3>
+  <p>If you reuse or adapt this material, please credit it as: <em>${esc(series.seriesTitle)}</em> by ${esc(series.author)}, ${esc(series.publisher)}, licensed under CC BY 4.0${BASE ? `, ${esc(BASE.replace(/^https?:\/\//, ''))}` : ''}. Say whether you made changes.</p>
+  <h3>About this edition</h3>
   <p>Each article has an interactive lab on the series website${BASE ? `, <a href="${BASE}/">${esc(BASE.replace(/^https?:\/\//, ''))}</a>` : ''}. This edition holds the articles only, with figures shown as still images.</p>
-  <p>AI tools helped with drafting, editing and building the series: ${esc((series.aiContributors || []).join(', '))}. The author directed and reviewed the work.</p>
-  <p>Edition of ${new Date().toISOString().slice(0, 10)}.</p>
+  <p>AI tools helped with drafting, editing and building the series: ${esc((series.aiContributors || []).join(', '))}. The author directed and reviewed the work. The site is built with bitwrench.js and quikdown, both BSD-2-Clause.</p>
+  <p>This book describes products and practices as of its date. AI changes quickly, so check current documentation before relying on any detail, and nothing here is legal advice.</p>
 </section>
 <nav class="bk-toc"><h1>Contents</h1><ol>${toc}<li class="bk-toc-part"><span>Appendix</span><ol><li><a href="#glossary"><span>Concepts and Terms</span></a></li></ol></li></ol></nav>
 ${parts}
@@ -243,7 +258,7 @@ if (wantEpub) {
     const meta = path.join(BOOK_DIR, 'metadata.yaml');
     fs.writeFileSync(meta, [
       '---', `title: "${series.seriesTitle}"`, `subtitle: "${series.seriesSubtitle}"`, `author: "${series.author}"`,
-      `publisher: "${series.publisher}"`, `rights: "${(series.copyright || `© ${year} ${series.publisher}`).replace(/"/g, '\\"')}. Text and figures CC BY 4.0, code Apache-2.0. The Leapfrog name and logo are not covered by either license."`,
+      `publisher: "${series.publisher}"`, `rights: "${(series.copyright || `© ${year} ${series.publisher}`).replace(/"/g, '\\"')}. Text and figures CC BY 4.0, code Apache-2.0. The Leapfrog name and logo are not covered by either license. Version ${VERSION}."`,
       'lang: en-US', `date: "${new Date().toISOString().slice(0, 10)}"`, '...', ''].join('\n'));
     const epubCss = path.join(BOOK_DIR, 'epub.css');
     fs.writeFileSync(epubCss, `body { font-family: serif; line-height: 1.5; }

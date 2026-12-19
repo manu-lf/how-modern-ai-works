@@ -471,7 +471,7 @@
   function ladder() {
     // Steps name articles by slug. Numbers and part colors come from the series order.
     var steps = [
-      [['backstory'], 'Prediction'], [['neural-networks', 'quiet-decades', 'transformers'], 'Learning'],
+      [['backstory'], 'History'], [['neural-networks', 'quiet-decades', 'transformers'], 'How models\nlearn'],
       [['conversations-and-context'], 'Context'], [['rag'], 'RAG'], [['multimodal'], 'Multimodal'],
       [['tool-calling'], 'Tools'], [['mcp'], 'MCP'], [['skills-and-plugins'], 'Skills'], [['bots'], 'Bots'], [['a2a'], 'A2A'],
       [['deterministic-workflows'], 'Workflows'], [['agentic-workflows'], 'Agents'],
@@ -489,7 +489,8 @@
       return g({ class: 'lf-rise', style: delay(0.15 + i * 0.14) + ';transform-origin:' + (x + sw / 2) + 'px ' + base + 'px' }, [
         rect(x + 3, top, sw - 6, h, fill, { rx: 6, stroke: i === 0 ? C.abyss : 'none', 'stroke-width': 3 }),
         text(x + sw / 2, top + 22, label(s[0]), { class: 'lf-t-small', fill: pi >= 4 ? C.white : C.abyss }),
-        { t: 'text', a: { x: x + sw / 2, y: top - 10, 'text-anchor': 'middle', class: 'lf-t-tiny', fill: C.obsidian }, c: s[1] }
+        { t: 'text', a: { x: x + sw / 2, y: top - 10 - (s[1].split('\n').length - 1) * 13, 'text-anchor': 'middle', class: 'lf-t-tiny', fill: C.obsidian },
+          c: s[1].split('\n').map(function (ln, j) { return { t: 'tspan', a: { x: x + sw / 2, dy: j ? 13 : 0 }, c: ln }; }) }
       ]);
     });
     return svg(W, H, 'The series as a staircase: how we got here, context, RAG, multimodal, tools, MCP, skills, bots, A2A, workflows, agents, AI for your own work, and AI in production', [

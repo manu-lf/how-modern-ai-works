@@ -6,6 +6,14 @@ Each entry says what changed, who directed it, and which AI tools helped.
 
 ## Unreleased
 
+Manu Chatterjee directed an editorial review. Codex (OpenAI) reviewed the articles, labs, glossary, mini-site, and book builds and recommended edits to the reading order, first-use definitions, author anecdotes, and publishing.
+
+### Version number, book copyright page - 2026-12-19
+
+Directed by Manu Chatterjee. The version in `package.json` (0.1.0) is now the single source: it shows in small type in every page footer and on the book's second page. That page now carries the title, author, publisher, version and date, the Leapfrog Technology copyright, both licenses with links, the trademark notice, a suggested attribution line, the AI contributors and a currency disclaimer. The EPUB rights field carries the version too. The Book page tagline and the staircase labels ("History", "How models learn") were also updated.
+
+AI assistance: Claude (Anthropic) made the changes for Manu's review.
+
 ### Expandable explainers on Concepts and Terms - 2026-12-19
 
 Directed by Manu Chatterjee. Thirty foundational terms on the Concepts and Terms page now have an "Explain from the start" panel under the short definition, collapsed by default. Each one assumes no technical background (API starts from what programs and functions are, then requests, responses and REST) and many carry a figure. The text lives in `assets/data/explainers.md`, one "## Term" section per entry, so more can be added without touching code. Two new figures, `apicall` and `tokenbits`.
