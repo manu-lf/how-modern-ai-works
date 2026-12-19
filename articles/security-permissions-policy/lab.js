@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
  * lab.js  (Security, Permissions and Policy lab)
  *   #lab-gate  a replayed agent run against an editable policy, with an audit log

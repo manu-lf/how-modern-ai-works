@@ -41,6 +41,8 @@ jobs:
 
       - name: Build the site and the book
         env:
+          # Fallback only: siteUrl in series.json, once set to the lftechnology.com
+          # address, wins, so canonical links point at the real home even here.
           SITE_URL: ${{ steps.pages.outputs.base_url }}
           CHROME: /usr/bin/google-chrome
         run: node tools/book.mjs --base "$SITE_URL"

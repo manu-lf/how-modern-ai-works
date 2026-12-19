@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 # fetch_brand_assets.sh - download the official Leapfrog logo files into assets/img/.
 #
 # Run it from your own terminal (your normal network), from the repo folder:

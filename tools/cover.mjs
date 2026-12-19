@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 // cover.mjs - the book cover, drawn as HTML and photographed by headless Chrome.
 //
 // renderCovers(series, chrome) writes:

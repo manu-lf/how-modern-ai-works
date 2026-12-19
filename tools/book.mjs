@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
  * book.mjs - the whole series as one book, for print and e-readers.
  *
@@ -32,6 +34,8 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadSeries } from './series.mjs';
 import { renderCovers } from './cover.mjs';
+import { writePdfMeta } from './pdfmeta.mjs';
+import { writeManifest } from './manifest.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'exports');
@@ -42,7 +46,8 @@ const GLOSSARY = series.glossary;
 
 const args = process.argv.slice(2);
 const baseIdx = args.indexOf('--base');
-const BASE = (baseIdx >= 0 ? args[baseIdx + 1] : process.env.SITE_URL || series.siteUrl || '').replace(/\/$/, '');
+// siteUrl in series.json (the real home) wins; --base and SITE_URL are fallbacks for previews.
+const BASE = (series.siteUrl || (baseIdx >= 0 ? args[baseIdx + 1] : process.env.SITE_URL) || '').replace(/\/$/, '');
 const wantPdf = !args.includes('--epub') || args.includes('--pdf');
 const wantEpub = !args.includes('--pdf') || args.includes('--epub');
 
@@ -236,7 +241,18 @@ if (wantPdf) {
     execFileSync(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer', `--user-data-dir=${profile}`,
       '--virtual-time-budget=15000', `--print-to-pdf=${pdf}`, `file://${htmlFile}`], { stdio: 'ignore', timeout: 180000 });
     fs.rmSync(profile, { recursive: true, force: true });
-    if (fs.existsSync(pdf)) made.push(`${NAME}.pdf`);
+    if (fs.existsSync(pdf)) {
+      // Provenance: information dictionary and XMP metadata (tools/pdfmeta.mjs).
+      writePdfMeta(pdf, {
+        title: `${series.seriesTitle}: ${series.seriesSubtitle}`, author: series.author, publisher: series.publisher,
+        subject: `${series.seriesTitle}, version ${VERSION}, edition of ${EDITION_DATE}. ${series.articles.length} articles on how modern AI works.`,
+        keywords: ['how AI works', 'large language models', 'RAG', 'tool calling', 'MCP', 'AI agents', 'AI governance', series.publisher],
+        creator: `${series.seriesTitle} book build`, edition: `${VERSION} (${EDITION_DATE})`, identifier: series.publicationId,
+        source: BASE || series.publisherUrl, rights: `${series.copyright}. Text and figures CC BY 4.0, code Apache-2.0. The Leapfrog name and logo are not covered by either license.`,
+        license: 'Text and figures: CC BY 4.0. Code: Apache-2.0.', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/'
+      });
+      made.push(`${NAME}.pdf`);
+    }
   }
 }
 
@@ -270,7 +286,13 @@ if (wantEpub) {
     fs.writeFileSync(meta, [
       '---', `title: "${series.seriesTitle}"`, `subtitle: "${series.seriesSubtitle}"`, `author: "${series.author}"`,
       `publisher: "${series.publisher}"`, `rights: "${(series.copyright || `© ${year} ${series.publisher}`).replace(/"/g, '\\"')}. Text and figures CC BY 4.0, code Apache-2.0. The Leapfrog name and logo are not covered by either license. Version ${VERSION}."`,
-      'lang: en-US', `date: "${EDITION_DATE}"`, '...', ''].join('\n'));
+      'lang: en-US', `date: "${EDITION_DATE}"`,
+      // Dublin Core for e-readers and catalogues: a persistent identifier, description and subjects.
+      'identifier:', `  - scheme: UUID`, `    text: "${series.publicationId}"`,
+      `description: "${series.seriesSubtitle}. Version ${VERSION}, edition of ${EDITION_DATE}.${BASE ? ` Source: ${BASE}/` : ''}"`,
+      'subject: [Artificial intelligence, Large language models, AI agents, Software engineering]',
+      `contributor: "AI assistance: ${(series.aiContributors || []).join(', ').replace(/"/g, '')}"`,
+      '...', ''].join('\n'));
     const epubCss = path.join(BOOK_DIR, 'epub.css');
     fs.writeFileSync(epubCss, `body { font-family: serif; line-height: 1.5; }
 h1, h2, h3 { font-family: sans-serif; } h1 { color: #038E43; } h2 { margin-top: 2em; }
@@ -290,5 +312,7 @@ dt { font-weight: bold; margin-top: .6em; } dd { margin-left: 1em; }`);
 const DL = path.join(ROOT, 'downloads');
 fs.mkdirSync(DL, { recursive: true });
 for (const f of [`${NAME}.pdf`, `${NAME}.epub`]) if (made.includes(f)) fs.copyFileSync(path.join(OUT, f), path.join(DL, f));
+// The release manifest, now that the downloads exist (tools/manifest.mjs).
+writeManifest(series, { base: BASE, version: VERSION, date: EDITION_DATE });
 
 console.log('book: ' + (made.length ? made.map((m) => 'exports/' + m).join(', ') : 'nothing written') + (BASE ? '' : ' (no base URL: lab links kept as text)'));

@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
  * og-images.mjs
  * Makes the 1200x630 share images (Open Graph and Twitter cards) for the

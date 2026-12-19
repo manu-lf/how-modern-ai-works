@@ -7,13 +7,11 @@ author_title: VP of AI, Leapfrog Technology
 
 # How This Article Series Was Authored
 
-*Placeholder. Manu will write this page.*
-
 This series is written by Manu Chatterjee, VP of AI at Leapfrog Technology, and published by Leapfrog Technology. AI tools helped with drafting, editing, code, figures and labs. Every article was reviewed, and is owned, by its human author.
 
 ## AI contributors
 
-These tools contributed to the series. The sections below will say what each one did.
+These tools contributed to the series. The changelog in the series' source repository records each contribution as it was made.
 
 * **Claude** (Anthropic)
 * **Gemini** (Google)
@@ -23,15 +21,15 @@ These tools contributed to the series. The sections below will say what each one
 
 ## How the articles were written
 
-*To come: the outline, drafting and editing process, and where people and AI tools each did the work.*
+Manu chose the topics, the order and the framing of each article, and directed and edited the writing. AI tools drafted and revised passages in his voice, built figures and labs, and reviewed the series for clarity, accuracy and overstated claims. Every article was read and approved by Manu before it was published.
 
 ## How the figures and labs were built
 
-*To come: bitwrench.js, the build, and how the interactive labs were made and tested.*
+The site is plain HTML built from Markdown by a small Node.js script, with pages and figures written in [bitwrench.js](https://www.npmjs.com/package/bitwrench). Figures are drawn as SVG when the site is built and animate in the browser. Each lab is ordinary JavaScript in its article's folder and runs entirely in the browser, with no model calls and nothing sent to a server. The book is printed to PDF with headless Chrome and converted to EPUB with pandoc.
 
 ## How the content was checked
 
-*To come: fact checking, sources and review.*
+The facts in each article come from the sources listed at its end. AI tools helped check dates, figures and product details against those sources and against each company's own announcements, and product descriptions are as of the edition date. Every build checks each internal link, and the book build checks the EPUB's links, images and chapters before anything is published. Outside reviews of the full series are recorded in the changelog, along with the changes that came from them.
 
 ## Licenses
 

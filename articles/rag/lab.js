@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
  * lab.js  (Enhanced Recall: RAG lab)
  *   #lab-rag   a small RAG system over a fictional handbook: vector, keyword and

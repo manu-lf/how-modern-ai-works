@@ -15,7 +15,7 @@ status: draft
 
 *Article {{n}} of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.*
 
-People worry about hallucination, where a model states something false with confidence (Article {{n:rag}}), and they should. In day-to-day use, though, the more common failure is quieter, because the model answered a question you did not quite ask. "Summarize the report" came back as a page when you wanted three bullets for the board. Nothing in it was false, but it was not what you meant.
+People worry about hallucination, where a model states something false with confidence (Article {{n:rag}}), and they should. In day-to-day use, though, in my experience the more common failure is quieter, because the model answered a question you did not quite ask. "Summarize the report" came back as a page when you wanted three bullets for the board. Nothing in it was false, but it was not what you meant.
 
 This article looks at closing that gap from both sides. People using AI can learn how to ask so the answer fits. People building AI systems have to decide when to ask the user, when to make an assumption and say so, and how to check the result before anything acts on it.
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
  * lab.js  (AI in QA and Testing lab)
  *   #lab-mutate  real mutation testing of a small function against generated tests

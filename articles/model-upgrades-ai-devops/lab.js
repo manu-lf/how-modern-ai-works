@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
  * lab.js  (Model Upgrades and AI DevOps lab)
  *   #lab-gate    eval results per candidate, diffs, thresholds and a pass/block decision

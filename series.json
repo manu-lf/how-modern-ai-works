@@ -6,6 +6,7 @@
   "publisher": "Leapfrog Technology",
   "publisherUrl": "https://www.lftechnology.com",
   "copyright": "© 2026 Leapfrog Technology",
+  "publicationId": "urn:uuid:47d84ad1-4e4d-442f-9f8d-a83d661e0b59",
   "aiContributors": [
     "Claude (Anthropic)",
     "Gemini (Google)",
@@ -232,38 +233,57 @@
     ],
     "paths": [
       {
-        "id": "leaders",
-        "title": "For leaders",
-        "time": "About 2 hours",
-        "text": "The big ideas and the business questions, without the technical detail. Every article opens with a short version for you.",
+        "id": "quick",
+        "title": "I have ten minutes",
+        "text": "The summary and decision guide, then the short version at the top of any article that catches your eye.",
         "articles": [
-          "backstory",
+          "decision-guide"
+        ]
+      },
+      {
+        "id": "leaders",
+        "title": "I'm evaluating an AI investment",
+        "text": "The ideas that come up with vendors and your own technology team: context, your documents, tools, workflows, agents, checking results and security.",
+        "articles": [
           "conversations-and-context",
           "rag",
           "tool-calling",
+          "deterministic-workflows",
           "agentic-workflows",
+          "did-it-do-what-i-asked",
           "security-permissions-policy",
+          "decision-guide"
+        ]
+      },
+      {
+        "id": "technology",
+        "title": "I want to understand the technology",
+        "text": "Where modern AI came from, how models learn, and how a model reads a conversation.",
+        "articles": [
+          "backstory",
+          "neural-networks",
+          "quiet-decades",
+          "transformers",
+          "conversations-and-context"
+        ]
+      },
+      {
+        "id": "production",
+        "title": "I'm responsible for AI in production",
+        "text": "Checking results, security and permissions, model upgrades, and knowing what your AI did.",
+        "articles": [
+          "did-it-do-what-i-asked",
+          "security-permissions-policy",
+          "model-upgrades-ai-devops",
           "governance-observability",
           "decision-guide"
         ]
       },
       {
         "id": "builders",
-        "title": "For builders",
-        "time": "The whole series",
+        "title": "I'm building AI systems",
         "text": "Every article in order, with the real messages, the labs and the code samples.",
         "articles": "all"
-      },
-      {
-        "id": "curious",
-        "title": "Just curious",
-        "time": "About 45 minutes",
-        "text": "Three articles that take the mystery out of how chat AI works.",
-        "articles": [
-          "backstory",
-          "conversations-and-context",
-          "tool-calling"
-        ]
       }
     ],
     "features": [
@@ -288,7 +308,27 @@
       "title": "Bringing AI into your business?",
       "text": "Leapfrog designs, builds and runs AI systems for clients in healthcare, financial services, the public sector and more.",
       "button": "Talk to Leapfrog"
-    }
+    },
+    "tryit": [
+      {
+        "title": "Why does AI get things wrong?",
+        "text": "Ask the company handbook about business class to London. Change how many passages it retrieves and watch the answer flip, with a citation either way.",
+        "href": "articles/rag/lab.html#lab-rag",
+        "time": "2 min"
+      },
+      {
+        "title": "How does a chatbot work?",
+        "text": "Talk to ELIZA, a chatbot from 1966, and see the rule it matched and how it built each reply. Then watch a model predict the next word.",
+        "href": "articles/backstory/lab.html#lab-eliza",
+        "time": "3 min"
+      },
+      {
+        "title": "Do I need an agent?",
+        "text": "Answer a few questions about the problem you have in mind and see which approach fits, and what changes when a mistake cannot be undone.",
+        "href": "articles/decision-guide/lab.html",
+        "time": "2 min"
+      }
+    ]
   },
   "_order": "Reading order is the order of \"articles\" below. Numbers and Roman part numbers are worked out by tools/series.mjs at build time, so to reorder, move entries here and rebuild.",
   "analytics": {

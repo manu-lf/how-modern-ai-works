@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
  * build.mjs
  * Turns the markdown sources into static HTML pages with full text, meta
@@ -44,7 +46,10 @@ writeBrowserData(series);
 const LFFigures = require(path.join(ROOT, 'assets/js/lf-figures.js'));
 const LF = require(path.join(ROOT, 'assets/js/lf-components.js'))(bw);
 const GLOSSARY = series.glossary;
-const siteUrl = (process.env.SITE_URL || series.siteUrl || '').replace(/\/$/, '');
+// The one base URL. siteUrl in series.json is the site's real home (canonical links, sitemap,
+// share images) and wins when set; SITE_URL, e.g. a preview host, is the fallback. Every
+// link inside the pages is relative, so the files work under any host or folder.
+const siteUrl = (series.siteUrl || process.env.SITE_URL || '').replace(/\/$/, '');
 // SEO helpers. Absolute URLs need siteUrl; without it, links stay relative.
 const abs = (rel) => (siteUrl ? `${siteUrl}/${rel}` : rel);
 // Dates are Pacific time, where the author works (override with LF_TZ).
@@ -115,7 +120,8 @@ const fence = {
 function figureHtml(name) {
   const fn = LFFigures.figures[name];
   if (!fn) { console.warn('  unknown figure:', name); return ''; }
-  const svg = bw.html(fn());
+  // Provenance: each figure carries its id, source, publisher and license inside the SVG.
+  const svg = bw.html(fn()).replace(/^<svg([^>]*)>/, (m, attrs) => `<svg${attrs} data-lf-figure="${name}"><metadata>${esc(`${series.seriesTitle}, figure "${name}". ${series.copyright}. CC BY 4.0. ${series.publicationId}`)}</metadata>`);
   const cap = LFFigures.captions[name] || '';
   return `<figure class="lf-fig" data-fig="${name}" id="fig-${name}"><div class="lf-fig-body">${svg}</div><figcaption><span><b>Figure.</b>${esc(cap)}</span></figcaption></figure>`;
 }
@@ -262,7 +268,10 @@ ${provenance}
 ${kw ? `<meta name="keywords" content="${esc(kw)}">\n` : ''}<meta name="author" content="${esc(series.author)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#111111">
-${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n` : ''}<meta property="og:type" content="${ogType}">
+${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n` : ''}<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<meta name="dcterms.rightsHolder" content="${esc(series.publisher)}">
+<meta name="dcterms.isPartOf" content="${esc(series.seriesTitle)}, version ${esc(SITE_VERSION)}, ${esc(series.publicationId)}">
+<meta property="og:type" content="${ogType}">
 <meta property="og:title" content="${esc(ogTitle || title)}">
 <meta property="og:description" content="${esc(ogDescription || description)}">
 <meta property="og:site_name" content="${esc(series.seriesTitle)} | ${esc(series.publisher)}">
@@ -292,8 +301,9 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
     </a>
     <nav class="lf-nav" aria-label="Site">
       <a href="${up}index.html"${active === 'series' ? ' aria-current="page"' : ''}>Series</a>
+      <a href="${up}labs.html"${active === 'labs' ? ' aria-current="page"' : ''}>Labs</a>
       <a href="${up}terms.html"${active === 'terms' ? ' aria-current="page"' : ''}>Terms</a>
-      <a href="${up}resources.html"${active === 'index' ? ' aria-current="page"' : ''}>Index</a>
+      <a href="${up}resources.html"${active === 'index' ? ' aria-current="page"' : ''}>Resources</a>
       <a href="${up}book.html"${active === 'book' ? ' aria-current="page"' : ''}>Book</a>
       <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
     </nav>
@@ -343,7 +353,7 @@ for (const a of series.articles.filter((x) => x.folder)) {
   const dir = path.join('articles', a.folder);
   const { meta, body } = readDoc(path.join(ROOT, dir, 'article.md'));
   // The hero carries the title and byline, so drop the H1 and the italic byline line from the body.
-  const trimmed = body.trimStart().replace(/^#\s+.*\n+/, '').replace(/^\*Part[^\n]*\*\n+/, '');
+  const trimmed = body.trimStart().replace(/^#\s+.*\n+/, '').replace(/^\*Part[^\n]*\*\n+/, '').replace(/^\*Article \d+ of [^\n]*\*\n+/m, '');
   const part = partOf(a.n);
   const next = articleBy(a.n + 1);
   const hasLab = fs.existsSync(path.join(ROOT, dir, 'lab.md'));
@@ -358,6 +368,7 @@ for (const a of series.articles.filter((x) => x.folder)) {
       image: { '@type': 'ImageObject', url: abs(image), width: 1200, height: 630 },
       author: PERSON, publisher: ORG, isPartOf: SERIES_REF, position: a.n, articleSection: part.title,
       license: LICENSE_URL, isAccessibleForFree: true, url: abs(`${dir}/`), mainEntityOfPage: abs(`${dir}/`),
+      identifier: `${series.publicationId}#${a.slug}`, version: SITE_VERSION, copyrightHolder: ORG, copyrightYear: Number((series.copyright || '').match(/\d{4}/)?.[0]) || undefined, creditText: `${series.seriesTitle} by ${series.author}, ${series.publisher}`,
       audience: { '@type': 'Audience', audienceType: 'Business leaders and technical teams' },
       ...(hasLab ? { hasPart: { '@type': 'LearningResource', name: `Interactive lab for Article ${a.n}`, url: abs(`${dir}/lab.html`) } } : {})
     },
@@ -425,6 +436,14 @@ for (const a of series.articles.filter((x) => x.folder)) {
     return Math.max(3, Math.round(t.split(/\s+/).filter(Boolean).length / 230));
   };
   const href = (a) => `articles/${a.folder}/index.html`;
+  // Reading time for a path, from the articles' own word counts (labs not included).
+  const pathTime = (ns) => {
+    const m = ns.map(articleBy).filter((a) => a && a.folder).reduce((t, a) => t + minutes(a), 0);
+    if (ns.length > 12) return 'The whole series, at your own pace';
+    if (m < 50) return `About ${Math.round(m / 5) * 5 || 5} minutes`;
+    const hrs = Math.round(m / 30) / 2;
+    return `About ${hrs === 1 ? 'an hour' : `${hrs} hours`}`;
+  };
   const labCount = live.filter(hasLab).length;
 
   // The lede: a fuller welcome under the hero, before the sections below it.
@@ -434,6 +453,15 @@ for (const a of series.articles.filter((x) => x.folder)) {
   });
   const lede = T('section', { class: 'lf-home-intro', 'aria-label': 'About the series' }, T('div', { class: 'lf-home-inner lf-home-intro-inner' },
     (H.lede || []).map((para) => T('p', {}, linkify(para)))));
+
+  const tryit = T('section', { class: 'lf-home-band lf-home-try', id: 'try' }, T('div', { class: 'lf-home-inner' }, [
+    T('p', { class: 'lf-home-eyebrow' }, 'Try it yourself'),
+    T('h2', { class: 'lf-home-h2' }, 'Start with a two-minute experiment'),
+    T('p', { class: 'lf-home-facts' }, `${live.length} articles, ${labCount} interactive labs, free to read online or as a book. The labs run in your browser, with nothing to install and no account or API key.`),
+    T('div', { class: 'lf-home-grid3' }, (H.tryit || []).map((x) => T('a', { class: 'lf-try-card', href: x.href }, [
+      T('h3', {}, x.title), T('p', {}, x.text), T('span', { class: 'lf-try-go' }, `Try it, ${x.time}`)
+    ])))
+  ]));
 
   const outcomes = T('section', { class: 'lf-home-band' }, T('div', { class: 'lf-home-inner' }, [
     T('p', { class: 'lf-home-eyebrow' }, 'What you will get'),
@@ -448,7 +476,7 @@ for (const a of series.articles.filter((x) => x.folder)) {
     T('h2', { class: 'lf-home-h2' }, 'Start where it makes sense for you'),
     // Paths list article slugs, or "all" for the whole series in reading order.
     T('div', { class: 'lf-home-grid3' }, H.paths.map((p0) => ({ ...p0, articles: p0.articles === 'all' ? series.articles.map((a) => a.n) : p0.articles.map((x) => typeof x === 'string' ? series.num(x) : x) })).map((p) => T('div', { class: 'lf-path-card', id: `path-${p.id}` }, [
-      T('div', { class: 'lf-path-head' }, [T('h3', {}, p.title), T('span', { class: 'lf-path-time' }, p.time)]),
+      T('div', { class: 'lf-path-head' }, [T('h3', {}, p.title), T('span', { class: 'lf-path-time' }, p.time || pathTime(p.articles))]),
       T('p', {}, p.text),
       T('ol', { class: 'lf-path-list' }, p.articles.map(articleBy).filter((a) => a && a.folder).slice(0, p.articles.length > 9 ? 4 : 9).map((a) =>
         T('li', {}, T('a', { href: href(a) }, [T('span', {}, String(a.n)), a.title])))),
@@ -521,8 +549,8 @@ for (const a of series.articles.filter((x) => x.folder)) {
   ] };
   const bodyHtml = hero({
     kicker: 'A Leapfrog series', title: series.seriesTitle, dek: H.dek,
-    actions: `<a class="lf-btn" href="${href(live[0])}">Start with Article 1</a><a class="lf-btn lf-btn-ghost" href="#paths">Pick a reading path</a><a class="lf-btn lf-btn-ghost" href="terms.html">Concepts and terms</a>`
-  }) + '\n<main class="lf-home">\n' + [lede, outcomes, paths, series_, features, about, cta].map((x) => bw.html(x)).join('\n') + '\n</main>';
+    actions: `<a class="lf-btn" href="#try">Try an experiment</a><a class="lf-btn lf-btn-ghost" href="${href(live[0])}">Start reading</a><a class="lf-btn lf-btn-ghost" href="articles/decision-guide/lab.html">Help me choose an approach</a>`
+  }) + '\n<main class="lf-home">\n' + [tryit, lede, paths, outcomes, series_, features, about, cta].map((x) => bw.html(x)).join('\n') + '\n</main>';
   write('index.html', page({
     title: `${series.seriesTitle}: a plain-language AI series | ${series.publisher}`, ogTitle: `${series.seriesTitle}: ${series.seriesSubtitle}`,
     description: 'How modern AI works, in plain language: language models, tools, agents, security and governance, with an interactive lab for every article.',
@@ -619,6 +647,27 @@ box.addEventListener('input',function(){var q=box.value.trim().toLowerCase();var
     jsonLd: { '@context': 'https://schema.org', '@type': 'AboutPage', name: meta.title, description: meta.description, url: abs('authored.html'), inLanguage: 'en', isPartOf: SERIES_REF, author: PERSON, publisher: ORG } }));
 }
 
+// ---------------------------------------------------------------- the labs page
+// Every lab in reading order, grouped by part, with the experiments inside each one.
+{
+  const skip = /^(how this lab works|things to try|what to try|try it|the code|code|further reading|references|next)/i;
+  const cards = (p) => p.articles.map(articleBy).filter((a) => a && a.folder && fs.existsSync(path.join(ROOT, 'articles', a.folder, 'lab.md'))).map((a) => {
+    const lab = readDoc(path.join(ROOT, 'articles', a.folder, 'lab.md'));
+    const desc = String(lab.meta.description || '').replace(/^Interactive lab for [^.]*?How Modern AI Works\.\s*/, '');
+    const parts = [...lab.body.matchAll(/^## (.+)$/gm)].map((m) => m[1].replace(/^\d+\.\s*/, '').trim()).filter((h) => !skip.test(h));
+    return `<div class="lf-lab-card"><p class="lf-lab-card-n">Article ${a.n}</p><h3><a href="articles/${a.folder}/lab.html">${esc(String(lab.meta.title).replace(/^Lab:\s*/, ''))}</a></h3>
+<p>${esc(desc)}</p>${parts.length > 1 ? `<ul class="lf-lab-card-parts">${parts.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
+<p class="lf-lab-card-links"><a class="lf-btn" href="articles/${a.folder}/lab.html">Open the lab</a> <a href="articles/${a.folder}/index.html">Read the article</a></p></div>`;
+  }).join('');
+  const groups = series.parts.map((p) => `<section class="lf-labs-part"><h2>Part ${p.n}. ${esc(p.title)}</h2><div class="lf-labs-grid">${cards(p)}</div></section>`).join('\n');
+  const bodyHtml = hero({ kicker: 'Interactive labs', title: 'Labs', dek: 'Every experiment in the series, in one place. They run in your browser, with nothing to install and no account or API key.', byline: false, tokens: false }) +
+    `\n<main class="lf-main"><div class="lf-labs">
+<p class="lf-labs-note">Each lab goes with one article, and you can open it on its own. No lab calls a real model from your browser. The searching, scoring, routing and checking run in the page, and where a model's answer appears it is a prepared example. Several articles also have a Python example in their code folder that can call a real model with your own key.</p>
+${groups}</div></main>`;
+  write('labs.html', page({ title: `Labs | ${series.seriesTitle}`, description: `Every interactive lab in ${series.seriesTitle}, grouped by part: see tokens, retrieval, tool calls, agents and release checks at work in your browser.`, canonicalPath: 'labs.html', depth: 0, bodyHtml, ogType: 'website', active: 'labs', lastmod: fileDate('series.json'),
+    jsonLd: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Labs: ${series.seriesTitle}`, url: abs('labs.html'), inLanguage: 'en', isPartOf: SERIES_REF, publisher: ORG } }));
+}
+
 // ---------------------------------------------------------------- the book page
 // The PDF and EPUB are built by tools/book.mjs into downloads/ (in CI on every push).
 {
@@ -631,7 +680,7 @@ box.addEventListener('input',function(){var q=box.value.trim().toLowerCase();var
     `\n<main class="lf-main"><div class="lf-book">${cover}<div class="lf-book-text lf-prose">
 <p>The book collects every article in the series, in reading order, with the figures shown as still images and a Concepts and Terms appendix at the back. The interactive labs stay on this site, and each chapter ends with the address of its lab.</p>
 <p class="lf-book-btns"><a class="lf-btn" href="downloads/how-modern-ai-works.pdf" download>Download the PDF</a> <a class="lf-btn lf-btn-light" href="downloads/how-modern-ai-works.epub" download>Download the EPUB</a></p>
-<p class="lf-note">The PDF is sized for US Letter paper. The EPUB works in Apple Books, Google Play Books, Kobo and most other e-readers. Both are rebuilt automatically whenever the series changes.</p>
+<p class="lf-note">The PDF is sized for US Letter paper. The EPUB works in Apple Books, Google Play Books, Kobo and most other e-readers.</p>
 <h2>Contents</h2><ol class="lf-book-toc">${contents}<li><strong>Appendix</strong> Concepts and Terms</li></ol>
 </div></div></main>`;
   write('book.html', page({ title: `The book | ${series.seriesTitle}`, ogTitle: title, description, canonicalPath: 'book.html', depth: 0, bodyHtml, ogType: 'website', active: 'book',

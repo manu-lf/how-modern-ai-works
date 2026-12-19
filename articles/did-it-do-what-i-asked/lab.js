@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
  * lab.js  (Did It Do What I Asked? lab)
  *   #lab-ambiguity  literal vs assumptions vs clarifying question, for five vague requests

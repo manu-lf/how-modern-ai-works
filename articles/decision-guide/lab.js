@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
  * lab.js  (Summary and Decision Guide lab)
  *   #lab-tree  a decision tree that recommends a pattern and links back to the articles

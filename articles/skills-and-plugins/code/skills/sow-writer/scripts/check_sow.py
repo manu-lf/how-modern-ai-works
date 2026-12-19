@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 """Check that a draft SOW has every v7 section heading. Usage: python check_sow.py draft.md"""
 import sys
 

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 """
 policy_gate.py  (Security, Permissions and Policy)
 

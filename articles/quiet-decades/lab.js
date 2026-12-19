@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
  * lab.js  (The Quiet Decades lab)
  *   #lab-fuzzy    a fuzzy fan controller: temperature in, blended rules, fan speed out

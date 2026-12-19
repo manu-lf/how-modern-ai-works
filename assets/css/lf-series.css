@@ -731,3 +731,27 @@ button.lf-tok:disabled { cursor: default; }
 .lf-gl-more-body .lf-fig { margin: 1rem 0; }
 .lf-gl-more-body p, .lf-gl-more-body ul { margin: 0 0 .85rem; }
 .lf-footer-ver { font-size: .72rem; opacity: .6; letter-spacing: .02em; }
+
+/* Home: try-it band */
+.lf-home-try { padding-top: 3rem; }
+.lf-home-facts { max-width: 46rem; margin: -.8rem 0 1.6rem; color: var(--lf-obsidian); }
+.lf-try-card { display: flex; flex-direction: column; gap: .5rem; padding: 1.4rem 1.4rem 1.2rem; border: 1px solid var(--lf-ivory, #ddd); border-top: 4px solid var(--lf-green); border-radius: 8px; background: var(--lf-white); color: var(--lf-abyss); text-decoration: none; transition: box-shadow .15s, transform .15s; }
+.lf-try-card:hover, .lf-try-card:focus-visible { box-shadow: 0 10px 26px rgba(0,0,0,.12); transform: translateY(-2px); }
+.lf-try-card h3 { margin: 0; font-size: 1.15rem; }
+.lf-try-card p { margin: 0; color: var(--lf-obsidian); line-height: 1.55; flex: 1; }
+.lf-try-go { color: var(--lf-green); font-weight: 700; font-size: .95rem; }
+.lf-try-go::after { content: ' \2192'; }
+
+/* Labs page */
+.lf-labs { max-width: var(--lf-wide); margin: 0 auto; padding: 2rem var(--lf-gutter) 3rem; }
+.lf-labs-note { max-width: 46rem; color: var(--lf-obsidian); }
+.lf-labs-part h2 { font-family: var(--lf-font-display); font-size: 1.35rem; margin: 2.2rem 0 1rem; }
+.lf-labs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1.2rem; }
+.lf-lab-card { border: 1px solid #EFE6D2; border-top: 4px solid var(--lf-green); border-radius: 8px; padding: 1.2rem 1.3rem; background: var(--lf-white); display: flex; flex-direction: column; }
+.lf-lab-card h3 { margin: .1rem 0 .5rem; font-size: 1.1rem; line-height: 1.3; }
+.lf-lab-card h3 a { color: var(--lf-abyss); text-decoration: none; }
+.lf-lab-card p { margin: 0 0 .6rem; line-height: 1.55; color: var(--lf-obsidian); font-size: .95rem; }
+.lf-lab-card-n { font-size: .78rem !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--lf-green) !important; margin: 0 !important; }
+.lf-lab-card-parts { margin: 0 0 .8rem 1.1rem; padding: 0; font-size: .9rem; color: var(--lf-obsidian); }
+.lf-lab-card-links { margin-top: auto !important; display: flex; gap: 1rem; align-items: center; }
+.lf-home-try { padding-bottom: 1.5rem; }

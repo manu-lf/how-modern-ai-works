@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 // checklinks.mjs - checks every local href and src in the built pages.
 // Run on its own (node tools/checklinks.mjs) or from the end of build.mjs.
 // Reports links to missing files and to missing #anchors. External links are

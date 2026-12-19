@@ -11,3 +11,4 @@ public/
 *.key.pub
 downloads/
 tmp/
+release-manifest.json

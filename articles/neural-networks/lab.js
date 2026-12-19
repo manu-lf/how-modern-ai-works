@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
  * lab.js  (Neural Networks and Deep Learning lab)
  *   #lab-neuron  one neuron with weights you set by hand, on AND, OR and exclusive-or

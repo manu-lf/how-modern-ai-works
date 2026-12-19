@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 // series.mjs - the one place the series order comes from.
 //
 // series.json lists the articles in reading order, by slug, and each part

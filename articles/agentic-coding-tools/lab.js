@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
  * lab.js  (Agentic Coding Tools lab)
  *   #lab-session  a recorded coding session, each tool call checked against the policy

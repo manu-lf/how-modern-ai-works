@@ -50,5 +50,5 @@ The series is written by Manu Chatterjee, VP of AI at Leapfrog Technology, and d
 
 A little background on each:
 
-* **Manu Chatterjee** - electrical engineer by training. Worked on speech recognition, handwriting recognition and NLP at Motorola, Palm and HP, and on real-time computer vision in factories. Founded Lampdesk, acquired by Palm, where its WebVM became part of webOS. Founded TrensantAI, acquired by Interos.
-* **Leapfrog Technology** - builds software and AI products for clients in healthcare, financial services, the public sector and more. Leapfrog holds the AWS Generative AI and Agentic AI consulting competencies, is a Select tier member of the Claude Partner Network, and is SOC 2 Type II compliant. Client examples are on the [success stories](https://www.lftechnology.com/success-stories) page.
+* **Manu Chatterjee** - Electrical engineer by training. Worked on speech recognition, handwriting recognition and NLP at Motorola, Palm and HP, and on real-time computer vision in factories. Founded Lampdesk, acquired by Palm, where its WebVM became part of webOS. Founded TrensantAI, acquired by Interos.
+* **Leapfrog Technology** - Leapfrog builds software and AI products for clients in healthcare, financial services, the public sector and more. Leapfrog holds the AWS Generative AI and Agentic AI consulting competencies, is a Select tier member of the Claude Partner Network, and is SOC 2 Type II compliant. Client examples are on the [success stories](https://www.lftechnology.com/success-stories) page.

@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
  * dev.mjs  (npm run dev)
  * Builds the site, serves it with bitwrench's bwcli, and rebuilds whenever

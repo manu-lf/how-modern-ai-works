@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
  * lf-figures.js
  * Shared animated figures for the "How Modern AI Works" series.
@@ -1154,7 +1156,7 @@
       delegation: 'Who does what. Search made people faster. AI lets people delegate the planning and the work.',
       predict: 'One step of next-token prediction. The model scores candidates, one is picked and appended, and the loop runs again.',
       wire: 'The application sits between you and the model. Everything the model sees travels in the messages array.',
-      ladder: 'The series as a staircase. Each article adds one capability on top of the last.',
+      ladder: 'The series as a staircase. Each article adds one capability. A good solution often uses only one or two of them, and a higher step is not a better one.',
       replay: 'Context replay. Every request carries the whole conversation so far, so the prompt grows on every turn.',
       spectrum: 'The injection spectrum. Four ways your own content reaches the model, from pasting by hand to search.',
       cache: 'Prompt caching. When each request starts with the same tokens, the provider reuses that work.',

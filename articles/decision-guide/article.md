@@ -28,7 +28,7 @@ This article puts the pieces side by side, so you can pick the simplest one that
 
 ## The ladder
 
-Each article added one capability on top of the ones before. Read from the bottom up, the list is also the order to consider them in, starting with the simplest.
+Each article added one capability on top of the ones before. Read from the bottom up, the list is also the order to consider them in, starting with the simplest. It is not a maturity scale. A careful retrieval system can be harder to build well than a simple agent, and many good systems use only one or two of these steps, combined as needed.
 
 <!-- figure: ladder -->
 

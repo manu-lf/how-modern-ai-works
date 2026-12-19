@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
  * lab.js  (How Transformers Work lab)
  *   #lab-align   one sentence lined up with its translations, click a word to see where it went

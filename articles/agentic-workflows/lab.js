@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
  * lab.js  (Agentic Workflows lab)
  *   #lab-agent        pipeline vs agent on one claim, with step limit, budget, approval and injection

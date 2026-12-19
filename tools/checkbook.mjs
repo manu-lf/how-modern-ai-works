@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 // checkbook.mjs - checks the built book before it is published.
 //
 // Fails (exit 1) if either download is missing or empty, or if the EPUB has

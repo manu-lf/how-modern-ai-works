@@ -17,6 +17,9 @@
 <meta name="author" content="Manu Chatterjee">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#111111">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<meta name="dcterms.rightsHolder" content="Leapfrog Technology">
+<meta name="dcterms.isPartOf" content="How Modern AI Works, version 0.1.0, urn:uuid:47d84ad1-4e4d-442f-9f8d-a83d661e0b59">
 <meta property="og:type" content="website">
 <meta property="og:title" content="How This Article Series Was Authored | How Modern AI Works">
 <meta property="og:description" content="Who wrote How Modern AI Works, which AI tools helped, and how the articles, figures and labs were made and checked.">
@@ -36,7 +39,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="./assets/css/lf-series.css?v=05c458f9">
+<link rel="stylesheet" href="./assets/css/lf-series.css?v=6b940faa">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"How This Article Series Was Authored","description":"Who wrote How Modern AI Works, which AI tools helped, and how the articles, figures and labs were made and checked.","url":"authored.html","inLanguage":"en","isPartOf":{"@type":"CreativeWorkSeries","@id":"#series","name":"How Modern AI Works","url":""},"author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}}}</script>
 </head>
 <body>
@@ -48,8 +51,9 @@
     </a>
     <nav class="lf-nav" aria-label="Site">
       <a href="./index.html">Series</a>
+      <a href="./labs.html">Labs</a>
       <a href="./terms.html">Terms</a>
-      <a href="./resources.html">Index</a>
+      <a href="./resources.html">Resources</a>
       <a href="./book.html">Book</a>
       <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
     </nav>
@@ -67,17 +71,17 @@
   </div>
 </section>
 <main class="lf-main"><article class="lf-prose">
-<p><em>Placeholder. Manu will write this page.</em></p><p>This series is written by Manu Chatterjee, VP of AI at Leapfrog Technology, and published by Leapfrog Technology. AI tools helped with drafting, editing, code, figures and labs. Every article was reviewed, and is owned, by its human author.</p><h2 id="ai-contributors">AI contributors</h2>
-<p>These tools contributed to the series. The sections below will say what each one did.</p><ul>
+<p>This series is written by Manu Chatterjee, VP of AI at Leapfrog Technology, and published by Leapfrog Technology. AI tools helped with drafting, editing, code, figures and labs. Every article was reviewed, and is owned, by its human author.</p><h2 id="ai-contributors">AI contributors</h2>
+<p>These tools contributed to the series. The changelog in the series&#39; source repository records each contribution as it was made.</p><ul>
 <li><strong>Claude</strong> (Anthropic)</li>
 <li><strong>Gemini</strong> (Google)</li>
 <li><strong>Codex</strong> (OpenAI)</li>
 <li><strong>Grok</strong> (xAI)</li>
 <li><strong>Local AI models</strong> running on the author&#39;s own hardware</li>
 </ul><h2 id="how-the-articles-were-written">How the articles were written</h2>
-<em>To come: the outline, drafting and editing process, and where people and AI tools each did the work.</em></p><h2 id="how-the-figures-and-labs-were-built">How the figures and labs were built</h2>
-<em>To come: bitwrench.js, the build, and how the interactive labs were made and tested.</em></p><h2 id="how-the-content-was-checked">How the content was checked</h2>
-<em>To come: fact checking, sources and review.</em></p><h2 id="licenses">Licenses</h2>
+<p>Manu chose the topics, the order and the framing of each article, and directed and edited the writing. AI tools drafted and revised passages in his voice, built figures and labs, and reviewed the series for clarity, accuracy and overstated claims. Every article was read and approved by Manu before it was published.</p><h2 id="how-the-figures-and-labs-were-built">How the figures and labs were built</h2>
+<p>The site is plain HTML built from Markdown by a small Node.js script, with pages and figures written in <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures are drawn as SVG when the site is built and animate in the browser. Each lab is ordinary JavaScript in its article&#39;s folder and runs entirely in the browser, with no model calls and nothing sent to a server. The book is printed to PDF with headless Chrome and converted to EPUB with pandoc.</p><h2 id="how-the-content-was-checked">How the content was checked</h2>
+<p>The facts in each article come from the sources listed at its end. AI tools helped check dates, figures and product details against those sources and against each company&#39;s own announcements, and product descriptions are as of the edition date. Every build checks each internal link, and the book build checks the EPUB&#39;s links, images and chapters before anything is published. Outside reviews of the full series are recorded in the changelog, along with the changes that came from them.</p><h2 id="licenses">Licenses</h2>
 <p>The text and figures are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. You may share and adapt them with credit to Leapfrog Technology. The code (lab scripts, samples and build tools) is licensed under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are trademarks of Leapfrog Technology and are not covered by either license.
 </p>
 </article></main>
@@ -91,9 +95,9 @@
 </footer>
 <script src="./assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
 <script src="./assets/js/lf-series-data.js?v=1e32b8fe"></script>
-<script src="./assets/js/lf-figures.js?v=8c27c101"></script>
-<script src="./assets/js/lf-components.js?v=91d3ab59"></script>
-<script src="./assets/js/lf-site.js?v=da2d3760"></script>
-<script src="./assets/js/lf-analytics.js?v=c0a296d5" defer></script>
+<script src="./assets/js/lf-figures.js?v=9ca5564b"></script>
+<script src="./assets/js/lf-components.js?v=e96555fe"></script>
+<script src="./assets/js/lf-site.js?v=b42acddb"></script>
+<script src="./assets/js/lf-analytics.js?v=fa84b8e6" defer></script>
 </body>
 </html>

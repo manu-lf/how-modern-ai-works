@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 # Tests a model wrote when asked to "write unit tests for this function".
 # All of them pass. Two of them check nothing. Run mutate.py to find out which.
 from shipping import shipping_fee

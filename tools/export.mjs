@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 // export.mjs - standalone copies of each article for publishing elsewhere
 // (Google Drive, the company blog, LinkedIn), outside this website.
 //

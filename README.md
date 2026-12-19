@@ -39,6 +39,25 @@ npm run dev        # builds, serves http://localhost:6573, rebuilds on every sav
 
 Edit any markdown, lab script, figure or CSS file and refresh the browser. `PORT=3000 npm run dev` uses another port. `npm run build` builds without serving.
 
+## Editorial principle
+
+Every article must be worth reading even if the reader never becomes a Leapfrog customer. The series explains the technology and answers the questions readers actually have. It does not sell Leapfrog services, gate the book or labs behind a form, or turn examples into success stories. The trust it earns comes from the teaching.
+
+## What 1.0 needs
+
+The end-of-year release is a first edition, coherent and technically sound, with the understanding that a living publication keeps changing. Before tagging 1.0:
+
+* **Accuracy** - all 21 articles reviewed for technical accuracy and consistency.
+* **Labs** - every lab works and says clearly what runs in the browser and what is a prepared example.
+* **Onboarding** - the home page experiments and reading paths in place.
+* **The author's voice** - personal observations from Manu's own work added where they help.
+* **References** - references, cross-links and glossary entries checked.
+* **Book** - the PDF and EPUB complete and passing `npm run check-book`.
+* **Authorship** - the page on how the series was written and the AI tools used, finished.
+* **Licensing** - licensing, attribution and version information clear on the site, in the book and in the release manifest.
+
+Everything after that can change continuously.
+
 ## Writing conventions
 
 These keep the blog copy, the site, and a future book in step.
@@ -60,7 +79,12 @@ These keep the blog copy, the site, and a future book in step.
 
 ## Publishing
 
-This repository is public and holds only the articles, their lab code and the static site. The generated pages are committed, so GitHub Pages can serve the repo root as it is (`.nojekyll` stops Jekyll from touching it). Turn it on under Settings, Pages, "Deploy from a branch", `main`, `/ (root)`.
+The site's real home will be a page on lftechnology.com. GitHub Pages is a preview copy.
+
+* **One base URL** - set `siteUrl` in `series.json` to the final address, for example `https://www.lftechnology.com/how-modern-ai-works`. It is used only where a full address is required: canonical links, share images, the sitemap, the feed, the structured data, the book's lab links and the release manifest. When it is set it wins everywhere, so the GitHub Pages copy also points search engines at the real home.
+* **Everything else is relative** - links, scripts, styles, images and lab data inside the pages are relative paths, so the built files work unchanged in any folder on any host. A check of the built site with a test base URL found no absolute or root-relative links inside the pages.
+* **Deploying elsewhere** - run `npm run book` (which also builds the site), then copy the repository root without `.git`, `.github`, `exports`, `node_modules`, `tmp` and `.claude`, the same set the Pages workflow excludes. `robots.txt` only takes effect at the root of a domain, so on a subfolder the sitemap needs to be listed in the domain's own `robots.txt` or submitted to search engines directly.
+* **GitHub Pages** - `.github/workflows/pages.yml` builds the site and book on every push to `main` and publishes them. Its Pages address is used as the base URL only while `siteUrl` is empty.
 
 The private Leapfrog demo deploy (Docker image, login, Lilypad) lives in a separate private repository and builds from a copy of this one. Nothing in this repository depends on it.
 
@@ -73,4 +97,15 @@ Every page loads `assets/js/lf-analytics.js`, a small cookieless hook. It record
 * **endpoint** - a JSON POST to a log drain of your own.
 
 Nothing is sent from localhost, or when the browser sends Do Not Track or Global Privacy Control.
+
+## Provenance
+
+Each release records where its material came from, so correct attribution is easy and copies can be traced back. The text is openly licensed, so the aim is recognition, not restriction.
+
+* **Web pages** - canonical URLs, a license link, `dcterms` tags and Schema.org metadata with the author, publisher, dates, license, version and an identifier made from the publication id and the article's slug.
+* **PDF** - a full information dictionary and an XMP packet (Dublin Core, rights, license URL, edition and publication id), added by `tools/pdfmeta.mjs`.
+* **EPUB** - Dublin Core metadata with the same persistent `urn:uuid` identifier (`publicationId` in `series.json`), rights, description and contributors.
+* **Figures** - every SVG carries `data-lf-figure` and a `<metadata>` element naming the series, the figure, the copyright, the license and the publication id.
+* **Code** - project code files start with an SPDX license line and the copyright holder.
+* **Release manifest** - `release-manifest.json`, built with the book, lists each article's id, URL, revision date and SHA-256 hashes of its sources, and hashes of the PDF and EPUB. It is generated in CI and not committed.
 

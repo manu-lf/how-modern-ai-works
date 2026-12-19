@@ -8,6 +8,24 @@ Each entry says what changed, who directed it, and which AI tools helped.
 
 Manu Chatterjee directed an editorial review. Codex (OpenAI) reviewed the articles, labs, glossary, mini-site, and book builds and recommended edits to the reading order, first-use definitions, author anecdotes, and publishing.
 
+### Provenance metadata, release manifest, 1.0 checklist - 2026-12-19
+
+Directed by Manu Chatterjee. Provenance is now built into every format: page metadata and Schema.org identifiers, PDF information and XMP metadata (`tools/pdfmeta.mjs`), EPUB Dublin Core with a persistent `urn:uuid` publication id, metadata inside every figure SVG, SPDX license headers on project code, and a hashed `release-manifest.json` written with the book (`tools/manifest.mjs`). The README now states the editorial principle (every article worth reading even if the reader never becomes a customer) and what 1.0 needs. Text watermarking is not built in yet.
+
+AI assistance: Claude (Anthropic) built the provenance layers and wrote the docs for Manu's review. The 1.0 list and the layer plan came from a GPT Astra (OpenAI) review Manu shared.
+
+### Home page experiments, Labs page, reader-goal paths - 2026-12-19
+
+Directed by Manu Chatterjee. A second outside review, by GPT Astra (OpenAI), read the site as an executive, an engineering director and a prospective client. These changes come from the parts we agreed with.
+
+* **Home page** - a "Try it yourself" band right under the hero with three two-minute labs (the RAG travel policy, ELIZA, the decision guide), a line saying the labs need no install, account or API key, and hero buttons for trying an experiment, reading, and choosing an approach.
+* **Reading paths** - five paths by reader goal (ten minutes, evaluating an investment, understanding the technology, running AI in production, building), with times worked out from the articles' word counts.
+* **Labs page** - new `labs.html`, every lab grouped by part with the experiments inside it and a note on what runs in the browser. "Labs" is in the top nav, and "Index" is now "Resources".
+* **Staircase** - the figure caption and the decision guide now say the steps are not a maturity scale.
+* **Cleanups** - the authorship page has real text in place of its placeholders, the bios start with capitals, the repeated byline under each article header is gone on the site, and Article 17 marks "the more common failure" as experience.
+
+AI assistance: Claude (Anthropic) made the changes for Manu's review.
+
 ### Review fixes from the Codex editorial review, analytics hook - 2026-12-19
 
 Directed by Manu Chatterjee, who chose which review findings to act on. Codex (OpenAI) wrote the editorial review these fixes come from (December 18), covering the reading map, the book build and overstated wording.
