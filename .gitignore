@@ -10,3 +10,4 @@ public/
 *.key
 *.key.pub
 downloads/
+tmp/

@@ -617,7 +617,7 @@ box.addEventListener('input',function(){var q=box.value.trim().toLowerCase();var
   const contents = series.parts.map((p) => `<li><strong>Part ${p.n}. ${esc(p.title)}</strong><ol start="${p.articles[0]}">` +
     p.articles.map((n) => articleBy(n)).map((a) => `<li><a href="articles/${a.folder}/index.html">${esc(a.title)}</a></li>`).join('') + '</ol></li>').join('');
   const cover = fs.existsSync(path.join(ROOT, 'assets/img/book/cover.png')) ? `<img class="lf-book-cover" src="assets/img/book/cover.png" width="400" height="600" alt="Cover of ${esc(series.seriesTitle)}, by ${esc(series.author)}">` : '';
-  const bodyHtml = hero({ kicker: 'The book', title, dek: 'Every article in one place, to read offline, print or share.', byline: false, tokens: false }) +
+  const bodyHtml = hero({ kicker: 'The book', title, dek: 'Understand AI from its beginnings through modern agents, in plain language, with worked examples and an interactive lab for every chapter.', byline: false, tokens: false }) +
     `\n<main class="lf-main"><div class="lf-book">${cover}<div class="lf-book-text lf-prose">
 <p>The book collects every article in the series, in reading order, with the figures shown as still images and a Concepts and Terms appendix at the back. The interactive labs stay on this site, and each chapter ends with the address of its lab.</p>
 <p class="lf-book-btns"><a class="lf-btn" href="downloads/how-modern-ai-works.pdf" download>Download the PDF</a> <a class="lf-btn lf-btn-light" href="downloads/how-modern-ai-works.epub" download>Download the EPUB</a></p>
