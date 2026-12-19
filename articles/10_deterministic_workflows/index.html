@@ -15,21 +15,44 @@
 <meta name="description" content="State machines and DAGs, as used in Temporal, AWS Step Functions, Airflow and n8n, with LLM calls as steps. The path is fixed in code. The model fills in steps, it does not choose them. A worked insurance claim example, durable execution, and where thresholds go wrong.">
 <meta name="keywords" content="AI workflow, LLM pipeline, DAG, state machine, Temporal, AWS Step Functions, n8n, Airflow, durable execution, human in the loop, confidence threshold, structured output">
 <meta name="author" content="Manu Chatterjee">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://manu-lf.github.io/how-modern-ai-works/articles/10_deterministic_workflows/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Deterministic Workflows: LLM Calls as Steps in a Pipeline | How Modern AI Works">
 <meta property="og:description" content="State machines and DAGs, as used in Temporal, AWS Step Functions, Airflow and n8n, with LLM calls as steps. The path is fixed in code. The model fills in steps, it does not choose them. A worked insurance claim example, durable execution, and where thresholds go wrong.">
 <meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://manu-lf.github.io/how-modern-ai-works/articles/10_deterministic_workflows/">
+<meta property="og:image" content="https://manu-lf.github.io/how-modern-ai-works/assets/img/og/10_deterministic_workflows.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Article 10: Deterministic Workflows">
+<meta property="article:author" content="Manu Chatterjee">
+<meta property="article:published_time" content="2026-11-26">
+<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:section" content="Systems That Decide">
+<meta property="article:tag" content="AI workflow">
+<meta property="article:tag" content="LLM pipeline">
+<meta property="article:tag" content="DAG">
+<meta property="article:tag" content="state machine">
+<meta property="article:tag" content="Temporal">
+<meta property="article:tag" content="AWS Step Functions">
+<meta property="article:tag" content="n8n">
+<meta property="article:tag" content="Airflow">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Deterministic Workflows: LLM Calls as Steps in a Pipeline | How Modern AI Works">
 <meta name="twitter:description" content="State machines and DAGs, as used in Temporal, AWS Step Functions, Airflow and n8n, with LLM calls as steps. The path is fixed in code. The model fills in steps, it does not choose them. A worked insurance claim example, durable execution, and where thresholds go wrong.">
+<meta name="twitter:image" content="https://manu-lf.github.io/how-modern-ai-works/assets/img/og/10_deterministic_workflows.png">
+<meta name="twitter:image:alt" content="Article 10: Deterministic Workflows">
+<link rel="alternate" type="application/rss+xml" title="How Modern AI Works" href="https://manu-lf.github.io/how-modern-ai-works/feed.xml">
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23038E43'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' fill='white' text-anchor='middle'%3ELF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../../assets/css/lf-series.css?v=3937868c">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Deterministic Workflows: LLM Calls as Steps in a Pipeline","description":"State machines and DAGs, as used in Temporal, AWS Step Functions, Airflow and n8n, with LLM calls as steps. The path is fixed in code. The model fills in steps, it does not choose them. A worked insurance claim example, durable execution, and where thresholds go wrong.","keywords":"AI workflow, LLM pipeline, DAG, state machine, Temporal, AWS Step Functions, n8n, Airflow, durable execution, human in the loop, confidence threshold, structured output","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Person","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@type":"Organization","name":"Leapfrog Technology","url":"https://www.lftechnology.com"}},"publisher":{"@type":"Organization","name":"Leapfrog Technology","url":"https://www.lftechnology.com"},"isPartOf":{"@type":"CreativeWorkSeries","name":"How Modern AI Works"},"position":10}</script>
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=996566b3">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://manu-lf.github.io/how-modern-ai-works/articles/10_deterministic_workflows/#article","headline":"Deterministic Workflows: LLM Calls as Steps in a Pipeline","alternativeHeadline":"Deterministic Workflows","description":"State machines and DAGs, as used in Temporal, AWS Step Functions, Airflow and n8n, with LLM calls as steps. The path is fixed in code. The model fills in steps, it does not choose them. A worked insurance claim example, durable execution, and where thresholds go wrong.","keywords":"AI workflow, LLM pipeline, DAG, state machine, Temporal, AWS Step Functions, n8n, Airflow, durable execution, human in the loop, confidence threshold, structured output","inLanguage":"en","datePublished":"2026-11-26","dateModified":"2026-12-18","image":{"@type":"ImageObject","url":"https://manu-lf.github.io/how-modern-ai-works/assets/img/og/10_deterministic_workflows.png","width":1200,"height":630},"author":{"@type":"Person","@id":"https://manu-lf.github.io/how-modern-ai-works/#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"https://manu-lf.github.io/how-modern-ai-works/#publisher"}},"publisher":{"@type":"Organization","@id":"https://manu-lf.github.io/how-modern-ai-works/#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"https://manu-lf.github.io/how-modern-ai-works/assets/img/lf-logo.svg"}},"isPartOf":{"@type":"CreativeWorkSeries","@id":"https://manu-lf.github.io/how-modern-ai-works/#series","name":"How Modern AI Works","url":"https://manu-lf.github.io/how-modern-ai-works/"},"position":10,"articleSection":"Systems That Decide","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"url":"https://manu-lf.github.io/how-modern-ai-works/articles/10_deterministic_workflows/","mainEntityOfPage":"https://manu-lf.github.io/how-modern-ai-works/articles/10_deterministic_workflows/","audience":{"@type":"Audience","audienceType":"Business leaders and technical teams"},"hasPart":{"@type":"LearningResource","name":"Interactive lab for Article 10","url":"https://manu-lf.github.io/how-modern-ai-works/articles/10_deterministic_workflows/lab.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":"https://manu-lf.github.io/how-modern-ai-works/"},{"@type":"ListItem","position":2,"name":"Article 10: Deterministic Workflows","item":"https://manu-lf.github.io/how-modern-ai-works/articles/10_deterministic_workflows/"}]}]}</script>
 </head>
 <body>
 <header class="lf-header">

@@ -206,6 +206,11 @@
   "contactUrl": "https://www.lftechnology.com/contact",
   "home": {
     "dek": "A plain-language guide to the AI behind chatbots, assistants and agents. See what really happens when AI answers a question, reads your documents or takes an action, and try each idea yourself, right in your browser.",
+    "lede": [
+      "This is a series of articles about how modern AI works, written for people who use it, buy it or make decisions about it. It starts with the basics, the early ideas behind computing and language, and goes from there to large language models, tools and agents, and finally to running AI safely inside a business.",
+      "Each article is written for a general business reader, with everyday words and a short summary up front if you are pressed for time. Each one also has an interactive lab for those who want to see the mechanics, with diagrams, working code and charts you can change. The labs run in your browser, so there is nothing to install and nothing to sign in to.",
+      "The articles build on each other, so starting with Article 1 is the easiest way in, though each one stands on its own if you already know the earlier material. When a term is unfamiliar, hover over it for a short definition, or look it up in the [Concepts and Terms](terms.html) dictionary at any time."
+    ],
     "outcomes": [
       {
         "title": "Understand it",

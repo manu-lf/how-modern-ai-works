@@ -39,6 +39,15 @@ const LF = require(path.join(ROOT, 'assets/js/lf-components.js'))(bw);
 const GLOSSARY = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/glossary.json'), 'utf8'));
 const series = JSON.parse(fs.readFileSync(path.join(ROOT, 'series.json'), 'utf8'));
 const siteUrl = (process.env.SITE_URL || series.siteUrl || '').replace(/\/$/, '');
+// SEO helpers. Absolute URLs need siteUrl; without it, links stay relative.
+const abs = (rel) => (siteUrl ? `${siteUrl}/${rel}` : rel);
+const fileDate = (rel) => { try { return fs.statSync(path.join(ROOT, rel)).mtime.toISOString().slice(0, 10); } catch { return new Date().toISOString().slice(0, 10); } };
+const PERSON = { '@type': 'Person', '@id': abs('#author'), name: series.author, jobTitle: series.authorTitle, worksFor: { '@id': abs('#publisher') } };
+const ORG = { '@type': 'Organization', '@id': abs('#publisher'), name: series.publisher, url: series.publisherUrl, logo: { '@type': 'ImageObject', url: abs('assets/img/lf-logo.svg') } };
+const SERIES_REF = { '@type': 'CreativeWorkSeries', '@id': abs('#series'), name: series.seriesTitle, url: abs('') };
+const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
+const ogImage = (name) => (fs.existsSync(path.join(ROOT, 'assets/img/og', name)) ? `assets/img/og/${name}` : 'assets/img/og/home.png');
+const SITEMAP = [];
 
 // ---------------------------------------------------------------- helpers
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -215,9 +224,19 @@ const provenance = `<!--
   Text and figures: ${series.licenses?.content || 'CC BY 4.0'}. Code: ${series.licenses?.code || 'Apache-2.0'}. See LICENSE, LICENSE-CONTENT.md and NOTICE.
   The Leapfrog name and logo are trademarks of ${series.publisher} and are not covered by either license.
 -->`;
-function page({ title, description, keywords = [], canonicalPath, depth, bodyHtml, jsonLd, ogType = 'article', active = '', extraScripts = '' }) {
+function page({ title, description, keywords = [], canonicalPath, depth, bodyHtml, jsonLd, ogType = 'article', active = '', extraScripts = '', image = 'assets/img/og/home.png', imageAlt = '', published = '', modified = '', section = '', lastmod = '' }) {
   const up = depth ? '../'.repeat(depth) : './';
   const canonical = siteUrl ? `${siteUrl}/${canonicalPath}` : '';
+  SITEMAP.push({ loc: canonicalPath, lastmod: lastmod || modified || new Date().toISOString().slice(0, 10) });
+  const img = siteUrl ? `${siteUrl}/${image}` : up + image;
+  const alt = imageAlt || title;
+  const articleMeta = ogType === 'article' ? [
+    `<meta property="article:author" content="${esc(series.author)}">`,
+    published ? `<meta property="article:published_time" content="${esc(published)}">` : '',
+    modified ? `<meta property="article:modified_time" content="${esc(modified)}">` : '',
+    section ? `<meta property="article:section" content="${esc(section)}">` : '',
+    ...(Array.isArray(keywords) ? keywords : []).slice(0, 8).map((k) => `<meta property="article:tag" content="${esc(k)}">`)
+  ].filter(Boolean).join('\n') + '\n' : '';
   const kw = Array.isArray(keywords) ? keywords.join(', ') : keywords;
   return `<!DOCTYPE html>
 ${provenance}
@@ -228,15 +247,23 @@ ${provenance}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${kw ? `<meta name="keywords" content="${esc(kw)}">\n` : ''}<meta name="author" content="${esc(series.author)}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#111111">
 ${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n` : ''}<meta property="og:type" content="${ogType}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:site_name" content="${esc(series.seriesTitle)} | ${esc(series.publisher)}">
-${canonical ? `<meta property="og:url" content="${esc(canonical)}">\n` : ''}<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="en_US">
+${canonical ? `<meta property="og:url" content="${esc(canonical)}">\n` : ''}<meta property="og:image" content="${esc(img)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(alt)}">
+${articleMeta}<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${esc(img)}">
+<meta name="twitter:image:alt" content="${esc(alt)}">
+${siteUrl ? `<link rel="alternate" type="application/rss+xml" title="${esc(series.seriesTitle)}" href="${siteUrl}/feed.xml">\n` : ''}
 ${ICON_FILE ? `<link rel="icon" href="${up}${ICON_FILE}">` : `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23038E43'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' fill='white' text-anchor='middle'%3ELF%3C/text%3E%3C/svg%3E">`}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -305,15 +332,23 @@ for (const a of series.articles.filter((x) => x.folder)) {
   const hasLab = fs.existsSync(path.join(ROOT, dir, 'lab.md'));
   const title = meta.title || a.title;
   const description = meta.description || a.summary;
-  const jsonLd = {
-    '@context': 'https://schema.org', '@type': 'TechArticle',
-    headline: title, description, keywords: (meta.keywords || []).join(', '),
-    datePublished: meta.date, dateModified: meta.date,
-    author: { '@type': 'Person', name: series.author, jobTitle: series.authorTitle, worksFor: { '@type': 'Organization', name: series.publisher, url: series.publisherUrl } },
-    publisher: { '@type': 'Organization', name: series.publisher, url: series.publisherUrl },
-    isPartOf: { '@type': 'CreativeWorkSeries', name: series.seriesTitle }, position: a.n,
-    ...(siteUrl ? { mainEntityOfPage: `${siteUrl}/${dir}/` } : {})
-  };
+  const modified = fileDate(path.join(dir, 'article.md'));
+  const image = ogImage(`${a.folder}.png`);
+  const jsonLd = { '@context': 'https://schema.org', '@graph': [
+    {
+      '@type': 'TechArticle', '@id': abs(`${dir}/#article`), headline: title, alternativeHeadline: a.title, description,
+      keywords: (meta.keywords || []).join(', '), inLanguage: 'en', datePublished: meta.date, dateModified: modified,
+      image: { '@type': 'ImageObject', url: abs(image), width: 1200, height: 630 },
+      author: PERSON, publisher: ORG, isPartOf: SERIES_REF, position: a.n, articleSection: part.title,
+      license: LICENSE_URL, isAccessibleForFree: true, url: abs(`${dir}/`), mainEntityOfPage: abs(`${dir}/`),
+      audience: { '@type': 'Audience', audienceType: 'Business leaders and technical teams' },
+      ...(hasLab ? { hasPart: { '@type': 'LearningResource', name: `Interactive lab for Article ${a.n}`, url: abs(`${dir}/lab.html`) } } : {})
+    },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: series.seriesTitle, item: abs('') },
+      { '@type': 'ListItem', position: 2, name: `Article ${a.n}: ${a.title}`, item: abs(`${dir}/`) }
+    ] }
+  ] };
   // Article and lab as two tabs of one page.
   const tabs = (on) => hasLab ? `\n<nav class="lf-tabs" aria-label="Article ${a.n} views"><div class="lf-tabs-inner">` +
     `<a href="index.html"${on === 'text' ? ' class="is-on" aria-current="page"' : ''}>Article ${a.n} (text)</a>` +
@@ -328,7 +363,7 @@ for (const a of series.articles.filter((x) => x.folder)) {
     kicker: `Part ${part.n} &middot; ${esc(part.title)} &middot; Article ${a.n}${meta.status === 'preview' ? ' &middot; Preview' : meta.status === 'outline' ? ' &middot; Outline' : ''}`,
     title, dek: description, actions
   }) + tabs('text') + `\n<main class="lf-main"><article class="lf-prose">\n${proseHtml}\n</article>\n${nextCard}\n</main>`;
-  write(path.join(dir, 'index.html'), page({ title: `${title} | ${series.seriesTitle}`, description, keywords: meta.keywords, canonicalPath: `${dir}/`, depth: 2, bodyHtml, jsonLd }));
+  write(path.join(dir, 'index.html'), page({ title: `${title} | ${series.seriesTitle}`, description, keywords: meta.keywords, canonicalPath: `${dir}/`, depth: 2, bodyHtml, jsonLd, image, imageAlt: `Article ${a.n}: ${a.title}`, published: meta.date, modified, section: part.title }));
 
   if (hasLab) {
     const lab = readDoc(path.join(ROOT, dir, 'lab.md'));
@@ -343,7 +378,20 @@ for (const a of series.articles.filter((x) => x.folder)) {
     const labJs = textJs + ['lab_data.js', 'lab.js'].filter((f) => fs.existsSync(path.join(ROOT, dir, f))).map((f) => `<script src="${f}"></script>\n`).join('');
     write(path.join(dir, 'lab.html'), page({
       title: `${lab.meta.title} | ${series.seriesTitle}`, description: lab.meta.description, keywords: lab.meta.keywords,
-      canonicalPath: `${dir}/lab.html`, depth: 2, bodyHtml: labHtml, ogType: 'website', extraScripts: labJs
+      canonicalPath: `${dir}/lab.html`, depth: 2, bodyHtml: labHtml, ogType: 'website', extraScripts: labJs,
+      image, imageAlt: `Interactive lab for Article ${a.n}: ${a.title}`, lastmod: fileDate(path.join(dir, 'lab.md')),
+      jsonLd: { '@context': 'https://schema.org', '@graph': [
+        { '@type': 'LearningResource', name: lab.meta.title, description: lab.meta.description, url: abs(`${dir}/lab.html`),
+          learningResourceType: 'Interactive lab', interactivityType: 'active', inLanguage: 'en', isAccessibleForFree: true,
+          license: 'https://www.apache.org/licenses/LICENSE-2.0', author: PERSON, publisher: ORG,
+          isPartOf: { '@type': 'TechArticle', '@id': abs(`${dir}/#article`), headline: a.title, url: abs(`${dir}/`) },
+          image: abs(image), keywords: (lab.meta.keywords || []).join(', ') },
+        { '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: series.seriesTitle, item: abs('') },
+          { '@type': 'ListItem', position: 2, name: `Article ${a.n}: ${a.title}`, item: abs(`${dir}/`) },
+          { '@type': 'ListItem', position: 3, name: 'Lab', item: abs(`${dir}/lab.html`) }
+        ] }
+      ] }
     }));
   }
 }
@@ -362,9 +410,13 @@ for (const a of series.articles.filter((x) => x.folder)) {
   const href = (a) => `articles/${a.folder}/index.html`;
   const labCount = live.filter(hasLab).length;
 
-  const stats = T('section', { class: 'lf-home-stats', 'aria-label': 'The series at a glance' }, T('div', { class: 'lf-home-stats-inner' }, [
-    [String(live.length), 'articles'], [String(labCount), 'interactive labs'], [String(series.parts.length), 'parts, from basics to production'], ['0', 'installs or sign-ins needed']
-  ].map(([n, l]) => T('div', { class: 'lf-home-stat' }, [T('b', {}, n), T('span', {}, l)]))));
+  // The lede: a fuller welcome under the hero, before the sections below it.
+  const linkify = (txt) => txt.split(/(\[[^\]]+\]\([^)]+\))/).map((bit) => {
+    const m = bit.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    return m ? T('a', { href: m[2] }, m[1]) : bit;
+  });
+  const lede = T('section', { class: 'lf-home-lede', 'aria-label': 'About the series' }, T('div', { class: 'lf-home-inner lf-home-lede-inner' },
+    (H.lede || []).map((para) => T('p', {}, linkify(para)))));
 
   const outcomes = T('section', { class: 'lf-home-band' }, T('div', { class: 'lf-home-inner' }, [
     T('p', { class: 'lf-home-eyebrow' }, 'What you will get'),
@@ -442,21 +494,22 @@ for (const a of series.articles.filter((x) => x.folder)) {
     ])
   ]));
 
-  const jsonLd = {
-    '@context': 'https://schema.org', '@type': 'CreativeWorkSeries', name: series.seriesTitle, description: series.seriesSubtitle,
-    author: { '@type': 'Person', name: series.author, jobTitle: series.authorTitle },
-    publisher: { '@type': 'Organization', name: series.publisher, url: series.publisherUrl },
-    hasPart: live.map((a) => ({ '@type': 'TechArticle', headline: a.title, position: a.n }))
-  };
+  const jsonLd = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebSite', '@id': abs('#website'), name: series.seriesTitle, url: abs(''), inLanguage: 'en', publisher: { '@id': abs('#publisher') } },
+    ORG, PERSON,
+    { ...SERIES_REF, description: series.seriesSubtitle, inLanguage: 'en', author: { '@id': abs('#author') }, publisher: { '@id': abs('#publisher') },
+      image: abs('assets/img/og/home.png'), license: LICENSE_URL, isAccessibleForFree: true,
+      hasPart: live.map((a) => ({ '@type': 'TechArticle', '@id': abs(`articles/${a.folder}/#article`), headline: a.title, position: a.n, url: abs(`articles/${a.folder}/`) })) }
+  ] };
   const bodyHtml = hero({
     kicker: 'A Leapfrog series', title: series.seriesTitle, dek: H.dek,
     actions: `<a class="lf-btn" href="${href(live[0])}">Start with Article 1</a><a class="lf-btn lf-btn-ghost" href="#paths">Pick a reading path</a><a class="lf-btn lf-btn-ghost" href="terms.html">Concepts and terms</a>`
-  }) + '\n<main class="lf-home">\n' + [stats, outcomes, paths, series_, features, about, cta].map((x) => bw.html(x)).join('\n') + '\n</main>';
+  }) + '\n<main class="lf-home">\n' + [lede, outcomes, paths, series_, features, about, cta].map((x) => bw.html(x)).join('\n') + '\n</main>';
   write('index.html', page({
     title: `${series.seriesTitle}: ${series.seriesSubtitle} | ${series.publisher}`,
     description: 'A plain-language series by Leapfrog Technology on how modern AI works: language models, context, your own documents, tool use, agents, security and governance, with an interactive lab for every article.',
     keywords: ['how AI works', 'LLM', 'large language models', 'AI agents', 'tool calling', 'MCP', 'A2A', 'RAG', 'agentic workflows', 'AI governance'],
-    canonicalPath: '', depth: 0, bodyHtml, jsonLd, ogType: 'website', active: 'series'
+    canonicalPath: '', depth: 0, bodyHtml, jsonLd, ogType: 'website', active: 'series', imageAlt: `${series.seriesTitle}, a Leapfrog series by ${series.author}`
   }));
 }
 
@@ -465,7 +518,7 @@ for (const a of series.articles.filter((x) => x.folder)) {
   const { meta, body } = readDoc(path.join(ROOT, 'resources_index.md'));
   const bodyHtml = hero({ kicker: 'Reference', title: meta.title, dek: meta.description, byline: false, tokens: false }) +
     `\n<main class="lf-main"><article class="lf-prose">\n${mdToHtml(body.trimStart().replace(/^#\s+.*\n+/, ''), false)}\n</article></main>`;
-  write('resources.html', page({ title: `${meta.title} | ${series.seriesTitle}`, description: meta.description, canonicalPath: 'resources.html', depth: 0, bodyHtml, ogType: 'website', active: 'index' }));
+  write('resources.html', page({ title: `${meta.title} | ${series.seriesTitle}`, description: meta.description, canonicalPath: 'resources.html', depth: 0, bodyHtml, ogType: 'website', active: 'index', lastmod: fileDate('resources_index.md') }));
 }
 
 // ---------------------------------------------------------------- concepts and terms page
@@ -516,7 +569,12 @@ for (const a of series.articles.filter((x) => x.folder)) {
 box.addEventListener('input',function(){var q=box.value.trim().toLowerCase();var shown=0;items.forEach(function(el){var on=!q||el.getAttribute('data-term').indexOf(q)>=0;el.hidden=!on;if(on)shown++;});groups.forEach(function(g){g.hidden=!g.querySelector('.lf-gl-entry:not([hidden])');});count.textContent=shown+(shown===1?' term':' terms');});})();
 </script>\n`;
   const bodyHtml = hero({ kicker: 'Reference', title: 'Concepts and Terms', dek: 'Plain-language definitions for every term used in the series, with the article that introduces each one.', byline: false, tokens: false }) + '\n' + bw.html(main);
-  write('terms.html', page({ title: `Concepts and Terms | ${series.seriesTitle}`, description: 'Plain-language definitions for the terms used in How Modern AI Works, with the article that introduces each one.', canonicalPath: 'terms.html', depth: 0, bodyHtml, ogType: 'website', active: 'terms', extraScripts: filterJs }));
+  write('terms.html', page({ title: `Concepts and Terms | ${series.seriesTitle}`, description: 'Plain-language definitions for the terms used in How Modern AI Works, with the article that introduces each one.', canonicalPath: 'terms.html', depth: 0, bodyHtml, ogType: 'website', active: 'terms', extraScripts: filterJs,
+    image: ogImage('terms.png'), imageAlt: 'Concepts and Terms, the dictionary for How Modern AI Works', lastmod: fileDate('assets/data/glossary.json'),
+    jsonLd: { '@context': 'https://schema.org', '@type': 'DefinedTermSet', '@id': abs('terms.html#terms'), name: `Concepts and Terms: ${series.seriesTitle}`,
+      url: abs('terms.html'), inLanguage: 'en', publisher: ORG, author: PERSON, isPartOf: SERIES_REF,
+      hasDefinedTerm: entries.map(([k, v]) => ({ '@type': 'DefinedTerm', name: k, description: v.def, url: abs(`terms.html#${termId(k)}`),
+        ...(articleBy(v.article) && articleBy(v.article).folder ? { subjectOf: abs(`articles/${articleBy(v.article).folder}/`) } : {}) })) } }));
 }
 
 // ---------------------------------------------------------------- how this series was authored
@@ -524,16 +582,20 @@ box.addEventListener('input',function(){var q=box.value.trim().toLowerCase();var
   const { meta, body } = readDoc(path.join(ROOT, 'authored.md'));
   const bodyHtml = hero({ kicker: 'About the series', title: meta.title, dek: meta.description, byline: false, tokens: false }) +
     `\n<main class="lf-main"><article class="lf-prose">\n${mdToHtml(body.trimStart().replace(/^#\s+.*\n+/, ''), false)}\n</article></main>`;
-  write('authored.html', page({ title: `${meta.title} | ${series.seriesTitle}`, description: meta.description, canonicalPath: 'authored.html', depth: 0, bodyHtml, ogType: 'website' }));
+  write('authored.html', page({ title: `${meta.title} | ${series.seriesTitle}`, description: meta.description, canonicalPath: 'authored.html', depth: 0, bodyHtml, ogType: 'website', lastmod: fileDate('authored.md') }));
 }
 
 // ---------------------------------------------------------------- sitemap + robots
 if (siteUrl) {
-  const urls = [''].concat('terms.html', 'resources.html', 'authored.html', series.articles.filter((a) => a.folder).flatMap((a) => [`articles/${a.folder}/`, `articles/${a.folder}/lab.html`]));
-  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${siteUrl}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+  // Every page the build wrote, with the date its source last changed.
+  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${SITEMAP.map((u) => `  <url><loc>${esc(abs(u.loc))}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`);
   write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`);
+  // A simple RSS feed of the articles, newest change first.
+  const items = series.articles.filter((a) => a.folder).map((a) => ({ a, d: fileDate(path.join('articles', a.folder, 'article.md')) }))
+    .sort((x, y) => (x.d < y.d ? 1 : x.d > y.d ? -1 : y.a.n - x.a.n));
+  write('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n<title>${esc(series.seriesTitle)}</title><link>${siteUrl}/</link><description>${esc(series.seriesSubtitle)}</description><language>en</language>\n<atom:link href="${siteUrl}/feed.xml" rel="self" type="application/rss+xml"/>\n${items.map(({ a, d }) => `<item><title>${esc(`Article ${a.n}: ${a.title}`)}</title><link>${siteUrl}/articles/${a.folder}/</link><guid>${siteUrl}/articles/${a.folder}/</guid><description>${esc(a.summary)}</description><pubDate>${new Date(d + 'T12:00:00Z').toUTCString()}</pubDate></item>`).join('\n')}\n</channel></rss>\n`);
 } else {
-  console.log('note: siteUrl is empty in series.json, so canonical links and sitemap.xml are skipped.');
+  console.log('note: siteUrl is empty in series.json, so canonical links, absolute share images, sitemap.xml, robots.txt and feed.xml are skipped.');
 }
 
 console.log('built:\n  ' + written.join('\n  '));

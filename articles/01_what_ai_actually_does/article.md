@@ -17,9 +17,15 @@ next: "Conversations and Context"
 
 *Article 1 of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.*
 
-Computing has always been about making it easier to hand work to machines. Language models have moved that line further than anything before them, and they are also easy to misread, partly because they sound so much like us.
+This is the first in a series of articles, each with an interactive lab, about how modern AI works. Over the series we go from the basics of programming to large language models, and from there to tools, agents and AI running in real businesses.
 
-This article starts with where AI came from, then walks through how an early chatbot actually produced its replies and how a modern language model does it differently. It ends with what a single request to a model looks like as it travels from an app to the model and back. Words with a dotted underline have a short definition when you hover over them, and the shaded boxes are optional detail you can open if you are curious.
+Each article is written for a general business audience, so no technical background is needed. For technical readers, each article also comes with a hands-on lab that shows the key ideas with diagrams, interactive code and charts. You can read the article on its own, try the lab on its own, or do both.
+
+To keep the vocabulary straight there is an interactive dictionary of terms, [Concepts and Terms](../../terms.html), which you can refer to at any time. In the articles, a word with a dotted underline has a short definition when you hover over it or tap it, and the shaded boxes are optional detail you can open if you are curious.
+
+Before we get to the latest in AI and language models, it helps to walk through a brief history of how we got here. Computing has always been about making it easier to hand work to machines, and language models have moved that line further than anything before them. They are also easy to misread, partly because they sound so much like us. Seeing what came before makes it clearer what is actually different about them.
+
+This article starts with that history, from the early math of probability and information to the first chatbots and the rise of machine learning. It then walks through how an early chatbot produced its replies and how a modern language model does it differently, and ends with what a single request to a model looks like as it travels from an app to the model and back.
 
 **The short version:**
 
