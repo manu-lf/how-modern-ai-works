@@ -88,7 +88,15 @@ The site's real home will be a page on lftechnology.com. GitHub Pages is a previ
 
 The private Leapfrog demo deploy (Docker image, login, Lilypad) lives in a separate private repository and builds from a copy of this one. Nothing in this repository depends on it.
 
-## Analytics
+## Keeping private material out
+
+Working notes, review drafts and background material live outside this repository, in the parent folder or in `tmp/`, and `.gitignore` covers them. Run `npm run check-repo` before committing: it lists anything private that git would pick up (tmp, notes, background files, Claude settings, keys, office documents, CVs) and anything that looks like a secret, and fails if it finds one. The publish workflow runs the same check on the repository and again on the exact files it is about to put online.
+
+## Review feedback
+
+Opening any page with `?feedback=true` adds a feedback button to the header for that browser (a cookie keeps it on; `?feedback=false` or the switch on `feedback.html` turns it off). The button captures the visible screen and opens a small panel for a comment. Notes stay in the browser, and `feedback.html` lists them and downloads, emails or clears them. Readers never see the button, and nothing is sent anywhere. Set `"feedback": { "email": "..." }` in `series.json` to fill in the email address.
+
+## Analytics## Analytics
 
 Every page loads `assets/js/lf-analytics.js`, a small cookieless hook. It records page views, first use of each lab, Concepts and Terms explainers opened, book downloads, outbound links and pages read 75 percent of the way down. Where the events go is set in `series.json` under `analytics`:
 

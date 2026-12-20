@@ -34,7 +34,7 @@ For most of computing history, getting information out of a paper document took 
 
 A multimodal model reads the image directly and answers a question about it. "What is the total on this invoice?" works even on a layout it has never seen. Several steps become one request, which is a big part of why document processing is one of the most common business uses of AI.
 
-> **Aside: From the author**
+> **Aside: From the field**
 >
 > I worked on handwriting recognition at Palm and HP, where getting a single character right on a small screen was a research problem. Watching a general model read a crumpled receipt photographed at an angle, with no special training, is one of the changes in this field that still surprises me.
 

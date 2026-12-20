@@ -8,6 +8,18 @@ Each entry says what changed, who directed it, and which AI tools helped.
 
 Manu Chatterjee directed an editorial review. Codex (OpenAI) reviewed the articles, labs, glossary, mini-site, and book builds and recommended edits to the reading order, first-use definitions, author anecdotes, and publishing.
 
+### Home page copy, private-material guard - 2026-12-19
+
+Directed by Manu Chatterjee. The home page has a new lede, a "See it before you read about it" lead-in to the experiments, a shorter introduction, and six reading paths, including new "Practical AI and security" and "Agents and AI coworkers" paths. The "What you will get" band was removed. A new check, `tools/checkrepo.mjs` (`npm run check-repo`), fails if private material or a secret would be committed or published, and the publish workflow now runs it twice.
+
+AI assistance: Claude (Anthropic) drafted the copy from Manu's notes for his approval and wrote the check.
+
+### Review feedback tool - 2026-12-19
+
+Directed by Manu Chatterjee. With `?feedback=true`, every page gets a feedback button that captures the visible screen and saves a note (time, site version, full URL, scroll position, nearest heading, selected text, comment, screenshot) in the browser. A new, unlisted `feedback.html` lists the notes, downloads the latest or all as JSON or Markdown, emails them and clears them, and turns the button on or off. The screenshot uses html2canvas-pro 2.6.6 (MIT), vendored in `assets/vendor/` with its license.
+
+AI assistance: Claude (Anthropic) built the tool and checked the library's provenance for Manu's review.
+
 ### Provenance metadata, release manifest, 1.0 checklist - 2026-12-19
 
 Directed by Manu Chatterjee. Provenance is now built into every format: page metadata and Schema.org identifiers, PDF information and XMP metadata (`tools/pdfmeta.mjs`), EPUB Dublin Core with a persistent `urn:uuid` publication id, metadata inside every figure SVG, SPDX license headers on project code, and a hashed `release-manifest.json` written with the book (`tools/manifest.mjs`). The README now states the editorial principle (every article worth reading even if the reader never becomes a customer) and what 1.0 needs. Text watermarking is not built in yet.

@@ -210,12 +210,10 @@
   "repoNote": "Repo will live under the manu-lf GitHub identity. Leapfrog work only.",
   "contactUrl": "https://www.lftechnology.com/contact",
   "home": {
-    "dek": "A plain-language guide to the AI behind chatbots, assistants and agents. See what really happens when AI answers a question, reads your documents or takes an action, and try each idea yourself, right in your browser.",
+    "dek": "A plain-language guide to how modern AI works. We start with how a language model reads and answers, then work up through chatbots, assistants, agents and AI coworkers, with some history and practical notes along the way.",
     "lede": [
-      "This is a series of articles about how modern AI works, written for people who use it, buy it or make decisions about it. It starts with the basics, the early ideas behind computing and language, and goes from there to large language models, tools and agents, and finally to running AI safely inside a business.",
-      "Each article is written for a general business reader, with everyday words and a short summary up front if you are pressed for time. Each one also has an interactive lab for those who want to see the mechanics, with diagrams, working code and charts you can change. The labs run in your browser, so there is nothing to install and nothing to sign in to.",
-      "The articles build on each other, so starting with Article 1 is the easiest way in, though each one stands on its own if you already know the earlier material. When a term is unfamiliar, hover over it for a short definition, or look it up in the [Concepts and Terms](terms.html) dictionary at any time.",
-      "If you would rather read offline, the articles are also collected as [a book](book.html), as a PDF for print or an EPUB for e-readers. The labs stay on this site."
+      "This series is for people who use AI, buy it or make decisions about it, and for the engineers who build it. Each article explains one idea in everyday words, with a short version at the top if you are pressed for time and diagrams that move instead of walls of text.",
+      "Read in order and each article builds on the last, or jump straight to whatever you are curious about. Unfamiliar terms show a definition when you hover over them, and the whole series is also available as [a book](book.html)."
     ],
     "outcomes": [
       {
@@ -268,14 +266,28 @@
         ]
       },
       {
-        "id": "production",
-        "title": "I'm responsible for AI in production",
-        "text": "Checking results, security and permissions, model upgrades, and knowing what your AI did.",
+        "id": "security",
+        "title": "Practical AI and security",
+        "text": "I want to use AI at work without regretting it. What AI can reach, how to limit it, how to check its work, and how to see what it did.",
         "articles": [
+          "tool-calling",
+          "mcp",
+          "skills-and-plugins",
           "did-it-do-what-i-asked",
           "security-permissions-policy",
-          "model-upgrades-ai-devops",
-          "governance-observability",
+          "governance-observability"
+        ]
+      },
+      {
+        "id": "agents",
+        "title": "Agents and AI coworkers",
+        "text": "I keep hearing about agents. What an agent is, how agents use tools and talk to each other, bots and AI coworkers, and when you need one at all.",
+        "articles": [
+          "tool-calling",
+          "agentic-workflows",
+          "agentic-coding-tools",
+          "a2a",
+          "bots",
           "decision-guide"
         ]
       },
@@ -328,9 +340,13 @@
         "href": "articles/decision-guide/lab.html",
         "time": "2 min"
       }
-    ]
+    ],
+    "tryitLead": "Most explanations of AI are either sales pitches or homework. We would rather show you. Every idea here comes with diagrams that move and a small experiment you can poke at, so you can watch what the machine is doing instead of taking anyone's word for it. Pick one, it takes a couple of minutes."
   },
   "_order": "Reading order is the order of \"articles\" below. Numbers and Roman part numbers are worked out by tools/series.mjs at build time, so to reorder, move entries here and rebuild.",
+  "feedback": {
+    "email": "manuchatterjee+feedback@lftechnology.com"
+  },
   "analytics": {
     "_note": "Where page events go. provider: none (nothing sent), plausible (Plausible Events API; domain is the site name registered there, endpoint only if self-hosted) or endpoint (JSON POST to your own log drain). See assets/js/lf-analytics.js.",
     "provider": "none",

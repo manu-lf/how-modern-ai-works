@@ -12,3 +12,17 @@ public/
 downloads/
 tmp/
 release-manifest.json
+
+# Private material that must never be committed or published (tools/checkrepo.mjs checks this)
+about_manu/
+notes/
+planning/
+_to_delete/
+_superseded*/
+*.pptx
+*.docx
+*CV*.pdf
+*.pem
+*.p12
+id_rsa*
+id_ed25519*

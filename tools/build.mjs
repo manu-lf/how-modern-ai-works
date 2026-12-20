@@ -39,6 +39,9 @@ const bwMod = require(path.join(ROOT, 'assets/js/bitwrench.umd.min.js'));
 const bw = bwMod.default || bwMod;
 const series = loadSeries();
 // Version shown in the footer; bump it in package.json.
+// Review feedback (assets/js/lf-feedback.js): off unless a page is opened with ?feedback=true.
+// series.json "feedback": { "email": "..." } fills in the To line of the email button.
+const FEEDBACK_EMAIL = (series.feedback && series.feedback.email) || '';
 // Analytics settings for every page (series.json "analytics", read by assets/js/lf-analytics.js).
 const ANALYTICS = (({ _note, ...a }) => a)(series.analytics || { provider: 'none' });
 const SITE_VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
@@ -242,10 +245,10 @@ const provenance = `<!--
   Text and figures: ${series.licenses?.content || 'CC BY 4.0'}. Code: ${series.licenses?.code || 'Apache-2.0'}. See LICENSE, LICENSE-CONTENT.md and NOTICE.
   The Leapfrog name and logo are trademarks of ${series.publisher} and are not covered by either license.
 -->`;
-function page({ title, description, keywords = [], canonicalPath, depth, bodyHtml, jsonLd, ogType = 'article', active = '', extraScripts = '', image = 'assets/img/og/home.png', imageAlt = '', ogTitle = '', ogDescription = '', published = '', modified = '', section = '', lastmod = '' }) {
+function page({ title, description, keywords = [], canonicalPath, depth, bodyHtml, jsonLd, ogType = 'article', active = '', extraScripts = '', image = 'assets/img/og/home.png', imageAlt = '', ogTitle = '', ogDescription = '', published = '', modified = '', section = '', lastmod = '', noindex = false }) {
   const up = depth ? '../'.repeat(depth) : './';
   const canonical = siteUrl ? `${siteUrl}/${canonicalPath}` : '';
-  SITEMAP.push({ loc: canonicalPath, lastmod: lastmod || modified || dayOf(new Date()) });
+  if (!noindex) SITEMAP.push({ loc: canonicalPath, lastmod: lastmod || modified || dayOf(new Date()) });
   const img = siteUrl ? `${siteUrl}/${image}` : up + image;
   const alt = imageAlt || title;
   const articleMeta = ogType === 'article' ? [
@@ -266,7 +269,8 @@ ${provenance}
 <meta name="description" content="${esc(clip(description, 160))}">
 <meta name="lf-analytics" content="${esc(JSON.stringify(ANALYTICS))}">
 ${kw ? `<meta name="keywords" content="${esc(kw)}">\n` : ''}<meta name="author" content="${esc(series.author)}">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="robots" content="${noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'}">
+<meta name="lf-version" content="${esc(SITE_VERSION)}">${FEEDBACK_EMAIL ? `\n<meta name="lf-feedback-email" content="${esc(FEEDBACK_EMAIL)}">` : ''}
 <meta name="theme-color" content="#111111">
 ${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n` : ''}<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
 <meta name="dcterms.rightsHolder" content="${esc(series.publisher)}">
@@ -325,6 +329,7 @@ ${bodyHtml}
 <script src="${up}assets/js/lf-components.js?v=${ver('assets/js/lf-components.js')}"></script>
 <script src="${up}assets/js/lf-site.js?v=${ver('assets/js/lf-site.js')}"></script>
 <script src="${up}assets/js/lf-analytics.js?v=${ver('assets/js/lf-analytics.js')}" defer></script>
+<script src="${up}assets/js/lf-feedback.js?v=${ver('assets/js/lf-feedback.js')}" defer></script>
 ${extraScripts}</body>
 </html>
 `;
@@ -456,11 +461,12 @@ for (const a of series.articles.filter((x) => x.folder)) {
 
   const tryit = T('section', { class: 'lf-home-band lf-home-try', id: 'try' }, T('div', { class: 'lf-home-inner' }, [
     T('p', { class: 'lf-home-eyebrow' }, 'Try it yourself'),
-    T('h2', { class: 'lf-home-h2' }, 'Start with a two-minute experiment'),
-    T('p', { class: 'lf-home-facts' }, `${live.length} articles, ${labCount} interactive labs, free to read online or as a book. The labs run in your browser, with nothing to install and no account or API key.`),
+    T('h2', { class: 'lf-home-h2' }, 'See it before you read about it'),
+    T('p', { class: 'lf-home-facts' }, H.tryitLead || ''),
     T('div', { class: 'lf-home-grid3' }, (H.tryit || []).map((x) => T('a', { class: 'lf-try-card', href: x.href }, [
       T('h3', {}, x.title), T('p', {}, x.text), T('span', { class: 'lf-try-go' }, `Try it, ${x.time}`)
-    ])))
+    ]))),
+    T('p', { class: 'lf-home-after' }, `Behind these are ${live.length} short articles, each with its own lab for anyone who wants to look under the hood. Read them online or as a free book. Nothing to install, no account, no API key.`)
   ]));
 
   const outcomes = T('section', { class: 'lf-home-band' }, T('div', { class: 'lf-home-inner' }, [
@@ -549,8 +555,8 @@ for (const a of series.articles.filter((x) => x.folder)) {
   ] };
   const bodyHtml = hero({
     kicker: 'A Leapfrog series', title: series.seriesTitle, dek: H.dek,
-    actions: `<a class="lf-btn" href="#try">Try an experiment</a><a class="lf-btn lf-btn-ghost" href="${href(live[0])}">Start reading</a><a class="lf-btn lf-btn-ghost" href="articles/decision-guide/lab.html">Help me choose an approach</a>`
-  }) + '\n<main class="lf-home">\n' + [tryit, lede, paths, outcomes, series_, features, about, cta].map((x) => bw.html(x)).join('\n') + '\n</main>';
+    actions: `<a class="lf-btn" href="#try">Try an experiment</a><a class="lf-btn lf-btn-ghost" href="${href(live[0])}">Start reading</a><a class="lf-btn lf-btn-ghost" href="articles/decision-guide/lab.html">Do I need an agent?</a>`
+  }) + '\n<main class="lf-home">\n' + [tryit, lede, paths, series_, features, about, cta].map((x) => bw.html(x)).join('\n') + '\n</main>';
   write('index.html', page({
     title: `${series.seriesTitle}: a plain-language AI series | ${series.publisher}`, ogTitle: `${series.seriesTitle}: ${series.seriesSubtitle}`,
     description: 'How modern AI works, in plain language: language models, tools, agents, security and governance, with an interactive lab for every article.',
@@ -687,6 +693,17 @@ ${groups}</div></main>`;
     image: ogImage('home.png'), imageAlt: `${series.seriesTitle}, the book`, lastmod: fileDate('series.json'),
     jsonLd: { '@context': 'https://schema.org', '@type': 'Book', name: series.seriesTitle, alternativeHeadline: series.seriesSubtitle, url: abs('book.html'), inLanguage: 'en', author: PERSON, publisher: ORG, isPartOf: SERIES_REF,
       bookFormat: 'https://schema.org/EBook', license: LICENSE_URL, ...(fs.existsSync(path.join(ROOT, 'assets/img/book/cover.png')) ? { image: abs('assets/img/book/cover.png') } : {}) } }));
+}
+
+// ---------------------------------------------------------------- feedback (review tool)
+// A page for reviewing feedback saved in this browser by assets/js/lf-feedback.js.
+// Not linked from the site, not in the sitemap, and not indexed.
+{
+  const bodyHtml = hero({ kicker: 'Review', title: 'Feedback', dek: 'Notes saved in this browser while reading the series. Nothing here leaves your computer until you download or email it.', byline: false, tokens: false }) +
+    `\n<main class="lf-main"><div class="lf-prose lf-fb-page" id="lf-fb-page">
+<p class="lf-note">Feedback mode is off. Open any page with <code>?feedback=true</code> added to its address to turn it on.</p>
+</div></main>`;
+  write('feedback.html', page({ title: `Feedback | ${series.seriesTitle}`, description: 'Review feedback saved in this browser.', canonicalPath: 'feedback.html', depth: 0, bodyHtml, ogType: 'website', noindex: true }));
 }
 
 // ---------------------------------------------------------------- sitemap + robots

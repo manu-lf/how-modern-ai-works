@@ -123,7 +123,7 @@ The alternative was to show the machine many examples and let it work out the pa
 
 These models recognized things within categories that were set in advance, such as "this photo is a cat" or "that sound is the word seven." They needed a lot of labeled examples, and ordinary code around them decided what to do with the result.
 
-> **Aside: From the author**
+> **Aside: From the field**
 >
 > I spent much of my early career on this side of the field, on speech and handwriting recognition at Motorola, Palm and HP, and later on computer vision in factories. Progress was steady and mostly invisible until it showed up as dictation, photo tagging and face unlock.
 
