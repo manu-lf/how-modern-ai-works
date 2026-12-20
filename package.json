@@ -18,6 +18,6 @@
     "precheck": "node tools/checkrepo.mjs && node tools/audit.mjs"
   },
   "devDependencies": {
-    "bitwrench": "2.1.16"
+    "bitwrench": "2.1.17"
   }
 }
