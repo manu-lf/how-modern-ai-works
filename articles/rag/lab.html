@@ -42,7 +42,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../../assets/css/lf-series.css?v=80960425">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=e6f0569b">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Lab: A Small RAG System in Your Browser","description":"Interactive lab for Article 6 of How Modern AI Works. Search a fictional company handbook with vector, keyword and hybrid search, change chunk size and user role, see the assembled prompt, and watch a tampered wiki page try to hijack the answer.","url":"articles/rag/lab.html","learningResourceType":"Interactive lab","interactivityType":"active","inLanguage":"en","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}},"isPartOf":{"@type":"TechArticle","@id":"articles/rag/#article","headline":"Enhanced Recall: RAG","url":"articles/rag/"},"image":"assets/img/og/rag.png","keywords":"RAG demo, retrieval augmented generation demo, vector search demo, hybrid search BM25, chunking demo, prompt injection RAG, access control RAG"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":""},{"@type":"ListItem","position":2,"name":"Article 6: Enhanced Recall: RAG","item":"articles/rag/"},{"@type":"ListItem","position":3,"name":"Lab","item":"articles/rag/lab.html"}]}]}</script>
 </head>
 <body>
@@ -58,7 +58,7 @@
       <a href="../../terms.html">Terms</a>
       <a href="../../resources.html">Resources</a>
       <a href="../../book.html">Book</a>
-      <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
+      <a class="lf-nav-ext" href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
     </nav>
   </div>
   <div class="lf-progress" aria-hidden="true"></div>
@@ -78,21 +78,17 @@
 <p>This lab goes with <a href="index.html">Article 6: Enhanced Recall</a>. <span tabindex="0" aria-describedby="lf-tip-167" class="lf-term">RAG<span role="tooltip" id="lf-tip-167" class="lf-tip">Short for retrieval-augmented generation. Searching your own documents for passages that fit a question and adding them to the prompt before the model answers.</span></span>, <span tabindex="0" aria-describedby="lf-tip-161" class="lf-term">retrieval-augmented generation<span role="tooltip" id="lf-tip-161" class="lf-tip">RAG. Searching your own content for relevant passages and adding them to the prompt before the model answers.</span></span>, means searching your own documents for the passages that answer a question and adding them to the <span tabindex="0" aria-describedby="lf-tip-163" class="lf-term">prompt<span role="tooltip" id="lf-tip-163" class="lf-tip">All of the text sent to a model in one request: the application&#39;s instructions, the conversation so far and anything added to it.</span></span>, so the <span tabindex="0" aria-describedby="lf-tip-165" class="lf-term">model<span role="tooltip" id="lf-tip-165" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> answers from your content instead of from memory. This lab is a small RAG system over the handbook of a fictional company, running entirely in your browser. Nothing you type is sent anywhere.</p><p><strong>What you will do:</strong></p><ul>
 <li><strong>Ask the handbook a question</strong> - and see which passages were found, the prompt that was built, and the answer.</li>
 <li><strong>Change how it searches</strong> - and watch the same question go right or wrong.</li>
-</ul><h2 id="how-this-lab-works">How this lab works</h2>
-<p>The handbook has eleven short documents, including a 2023 travel policy and a 2025 memo that changes it, salary bands only HR may see, and a team wiki page that someone has tampered with.</p><ul>
+</ul><h2 id="how-this-lab-works">How this lab works</h2><p>The handbook has eleven short documents, including a 2023 travel policy and a 2025 memo that changes it, salary bands only HR may see, and a team wiki page that someone has tampered with.</p><ul>
 <li><strong>Vector search</strong> - searches by meaning. To run in a browser it uses small, older word <span tabindex="0" aria-describedby="lf-tip-162" class="lf-term">embeddings<span role="tooltip" id="lf-tip-162" class="lf-tip">A list of numbers that represents the meaning of a piece of text. Texts with similar meanings get similar numbers.</span></span> (from spaCy&#39;s English model, averaged over each passage). They are weaker than modern embedding models, which makes the failures easy to see.</li>
 <li><strong>Keyword search</strong> - searches by matching words, using <span tabindex="0" aria-describedby="lf-tip-166" class="lf-term">BM25<span role="tooltip" id="lf-tip-166" class="lf-tip">A classic keyword ranking formula used by search engines. It scores passages by matching words, weighted by how rare they are.</span></span>, the classic search engine formula, worked out live on this page.</li>
 <li><strong>Hybrid</strong> - combines both result lists, giving credit to passages that rank high in either (a method called reciprocal rank fusion). This is what most real systems do.</li>
 <li><strong>Answers</strong> - example answers written for the sample questions, matched to what was actually found. Questions you type yourself show the search results and the prompt, without an answer.</li>
-</ul><h2 id="ask-the-handbook">Ask the handbook</h2>
-<p>Pick a sample question or type your own. Then change the settings and watch the results, the prompt and the answer change.</p><div class="lf-lab" id="lab-rag" data-lab="rag"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><h2 id="things-to-try">Things to try</h2>
-<p>Each of these shows one point from the article.</p><ul>
+</ul><h2 id="ask-the-handbook">Ask the handbook</h2><p>Pick a sample question or type your own. Then change the settings and watch the results, the prompt and the answer change.</p><div class="lf-lab" id="lab-rag" data-lab="rag"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><h2 id="things-to-try">Things to try</h2><p>Each of these shows one point from the article.</p><ul>
 <li><strong>Wrong <span tabindex="0" aria-describedby="lf-tip-164" class="lf-term">chunk<span role="tooltip" id="lf-tip-164" class="lf-tip">A passage cut from a longer document, sized so it can be searched and added to a prompt on its own.</span></span></strong> - ask &quot;How many vacation days do I get?&quot; with Vector only, then Hybrid.</li>
 <li><strong>Stale documents</strong> - ask about business class to London with 4 passages sent, then with 2. With 2, the 2025 memo drops out and the answer comes from the 2023 policy, with a citation.</li>
 <li><strong>Access control</strong> - ask for the senior engineer salary range as an Employee, then as HR.</li>
 <li><strong>Poisoned content</strong> - ask about the client dinner limit with the team wiki included, then excluded.</li>
 </ul>
-</p>
 </article></main>
 <footer class="lf-footer">
   <div class="lf-footer-inner">
@@ -106,7 +102,7 @@
 <script src="../../assets/js/lf-series-data.js?v=1e32b8fe"></script>
 <script src="../../assets/js/lf-figures.js?v=d96731ae"></script>
 <script src="../../assets/js/lf-components.js?v=e96555fe"></script>
-<script src="../../assets/js/lf-site.js?v=b42acddb"></script>
+<script src="../../assets/js/lf-site.js?v=3b92127b"></script>
 <script src="../../assets/js/lf-analytics.js?v=fa84b8e6" defer></script>
 <script src="../../assets/js/lf-feedback.js?v=60c7024f" defer></script>
 <script src="lab_data.js"></script>

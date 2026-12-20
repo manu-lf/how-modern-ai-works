@@ -42,7 +42,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../../assets/css/lf-series.css?v=80960425">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=e6f0569b">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Lab: The Tool Loop","description":"Interactive lab for Article 8 of How Modern AI Works. Step through a tool call message by message, validate arguments against a JSON Schema, require approval, and inject a failure to watch the model recover.","url":"articles/tool-calling/lab.html","learningResourceType":"Interactive lab","interactivityType":"active","inLanguage":"en","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}},"isPartOf":{"@type":"TechArticle","@id":"articles/tool-calling/#article","headline":"Tool Calling","url":"articles/tool-calling/"},"image":"assets/img/og/tool-calling.png","keywords":"tool calling demo, function calling example, tool_calls JSON, JSON Schema validation, human approval AI"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":""},{"@type":"ListItem","position":2,"name":"Article 8: Tool Calling","item":"articles/tool-calling/"},{"@type":"ListItem","position":3,"name":"Lab","item":"articles/tool-calling/lab.html"}]}]}</script>
 </head>
 <body>
@@ -58,7 +58,7 @@
       <a href="../../terms.html">Terms</a>
       <a href="../../resources.html">Resources</a>
       <a href="../../book.html">Book</a>
-      <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
+      <a class="lf-nav-ext" href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
     </nav>
   </div>
   <div class="lf-progress" aria-hidden="true"></div>
@@ -78,8 +78,7 @@
 <p>This lab goes with <a href="index.html">Article 8: Tool Calling</a>. It shows the idea the whole article rests on, which is that the <span tabindex="0" aria-describedby="lf-tip-214" class="lf-term">model<span role="tooltip" id="lf-tip-214" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> never runs anything itself. It asks for a <span tabindex="0" aria-describedby="lf-tip-215" class="lf-term">tool<span role="tooltip" id="lf-tip-215" class="lf-tip">A piece of your software that an AI model is allowed to ask for help, such as an order lookup or a calendar check. The model asks; your software does the work.</span></span> by name, and the application decides whether to run it, runs it, and sends the result back.</p><p><strong>What you will do:</strong></p><ul>
 <li><strong>Follow one question message by message</strong> - who sends what to whom, and where the application gets to say no.</li>
 <li><strong>Try to break the <span tabindex="0" aria-describedby="lf-tip-213" class="lf-term">arguments<span role="tooltip" id="lf-tip-213" class="lf-tip">The details you hand a function so it can do its job. For an order lookup, the argument is the order number.</span></span></strong> - send the tool bad input and watch the <span tabindex="0" aria-describedby="lf-tip-211" class="lf-term">schema<span role="tooltip" id="lf-tip-211" class="lf-tip">A written description of the shape some data must have, such as which fields it has and what kind of value goes in each.</span></span> check stop it.</li>
-</ul><p>The model replies are written for this lab, in the same shape a real <span tabindex="0" aria-describedby="lf-tip-216" class="lf-term">API<span role="tooltip" id="lf-tip-216" class="lf-tip">Application programming interface. A defined way for one program to ask another to do something, usually over the web.</span></span> returns. The validator, the approval gate and the order lookup are real code running on this page. Nothing is sent anywhere.</p><h2 id="1-one-question-every-message">1. One question, every message</h2>
-<p>There are four columns: the person, the application, the model and the order system. Each arrow is one message. Notice that the model and the order system never talk to each other directly.</p><p>To use it:</p><ol>
+</ul><p>The model replies are written for this lab, in the same shape a real <span tabindex="0" aria-describedby="lf-tip-216" class="lf-term">API<span role="tooltip" id="lf-tip-216" class="lf-tip">Application programming interface. A defined way for one program to ask another to do something, usually over the web.</span></span> returns. The validator, the approval gate and the order lookup are real code running on this page. Nothing is sent anywhere.</p><h2 id="1-one-question-every-message">1. One question, every message</h2><p>There are four columns: the person, the application, the model and the order system. Each arrow is one message. Notice that the model and the order system never talk to each other directly.</p><p>To use it:</p><ol>
 <li><strong>Pick a question</strong> - start with &quot;Where is order 4417?&quot;.</li>
 <li><strong>Press Next message</strong> - one arrow at a time. Click &quot;Show...&quot; on any arrow to see the exact <span tabindex="0" aria-describedby="lf-tip-217" class="lf-term">JSON<span role="tooltip" id="lf-tip-217" class="lf-tip">JavaScript Object Notation. A plain-text format for structured data, made of names, values, lists and nested objects.</span></span>.</li>
 <li><strong>Press Start over</strong> - and try another question or switch on a setting.</li>
@@ -88,8 +87,7 @@
 <li><strong>&quot;What is your return policy?&quot;</strong> - no tool is needed, so the model just answers. Having tools does not mean using them.</li>
 <li><strong>&quot;Refund order 4417&quot; with approval on</strong> - the run stops and waits for a person. Press Deny and see how the model explains it. Then switch approval off and notice that money moves with nobody checking.</li>
 <li><strong>&quot;Order system fails the first time&quot;</strong> - the error goes back to the model as an ordinary result, and it tries again. The application, not the model, caps the retries.</li>
-</ul><p>Count the requests to the model in the stats. One question with one tool is already two model calls.</p><h2 id="2-check-the-arguments">2. Check the arguments</h2>
-<p>When the model asks for a tool, it writes the arguments as text. That text can be wrong, incomplete or, if someone has slipped instructions into the conversation, hostile. So the application checks it against the tool&#39;s schema before anything runs.</p><p>To use it, pick a tool, edit the JSON on the left, and watch the three checks on the right update as you type.</p><div class="lf-lab" id="lab-validate" data-lab="validate"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
+</ul><p>Count the requests to the model in the stats. One question with one tool is already two model calls.</p><h2 id="2-check-the-arguments">2. Check the arguments</h2><p>When the model asks for a tool, it writes the arguments as text. That text can be wrong, incomplete or, if someone has slipped instructions into the conversation, hostile. So the application checks it against the tool&#39;s schema before anything runs.</p><p>To use it, pick a tool, edit the JSON on the left, and watch the three checks on the right update as you type.</p><div class="lf-lab" id="lab-validate" data-lab="validate"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
 <li><strong>A hostile value</strong> - set <code>&quot;order_id&quot;: &quot;4417; DROP TABLE orders&quot;</code>, a classic attempt to slip a database command into a form field. The format check fails, so the tool never runs.</li>
 <li><strong>A missing field</strong> - delete <code>order_id</code> entirely.</li>
 <li><strong>A refund that is too large</strong> - pick <code>issue_refund</code> and raise the amount above 500, the most the schema allows.</li>
@@ -108,7 +106,7 @@
 <script src="../../assets/js/lf-series-data.js?v=1e32b8fe"></script>
 <script src="../../assets/js/lf-figures.js?v=d96731ae"></script>
 <script src="../../assets/js/lf-components.js?v=e96555fe"></script>
-<script src="../../assets/js/lf-site.js?v=b42acddb"></script>
+<script src="../../assets/js/lf-site.js?v=3b92127b"></script>
 <script src="../../assets/js/lf-analytics.js?v=fa84b8e6" defer></script>
 <script src="../../assets/js/lf-feedback.js?v=60c7024f" defer></script>
 <script src="lab.js"></script>

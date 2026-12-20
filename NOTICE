@@ -19,6 +19,6 @@ Technology. They are not covered by either license.
 
 Third-party code keeps its own license:
   bitwrench.js (assets/js/bitwrench.umd.min.js), BSD-2-Clause, see assets/js/bitwrench.LICENSE.txt
-  quikdown (tools/quikdown.mjs), BSD-2-Clause, header in the file
+  quikdown 1.3.8 (tools/quikdown.mjs), BSD-2-Clause, header in the file
   html2canvas-pro 2.6.6 (assets/vendor/html2canvas-pro.js), MIT, see assets/vendor/html2canvas-pro.LICENSE.txt,
     loaded only by the review feedback tool

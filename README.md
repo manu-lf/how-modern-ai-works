@@ -96,6 +96,15 @@ The private Leapfrog demo deploy (Docker image, login, Lilypad) lives in a separ
 
 Working notes, review drafts and background material live outside this repository, in the parent folder or in `tmp/`, and `.gitignore` covers them. Run `npm run check-repo` before committing: it lists anything private that git would pick up (tmp, notes, background files, Claude settings, keys, office documents, CVs) and anything that looks like a secret, and fails if it finds one. The publish workflow runs the same check on the repository and again on the exact files it is about to put online.
 
+## Dependencies
+
+Every third-party dependency is pinned to an exact version, and checked for provenance (publisher, source repository, release history) before it is added or upgraded.
+
+* **Vendored in the repo** - bitwrench 2.1.16 (`assets/js/bitwrench.umd.min.js`), quikdown 1.3.8 (`tools/quikdown.mjs`, with its npm integrity hash in the header) and html2canvas-pro 2.6.6 (`assets/vendor/`). The build needs no npm install.
+* **npm** - bitwrench 2.1.16 exactly, only for `bwcli serve`. `.npmrc` sets `save-exact`, and `package-lock.json` records integrity hashes.
+* **CI** - GitHub Actions are pinned to commit SHAs, Node to 20.20.2, and pandoc to 3.1.12.1, downloaded from its release page and checked against its SHA-256.
+* **Security checks** - CodeQL code scanning, GitHub secret scanning with push protection, Dependabot alerts and security updates, and a quiet Dependabot config (monthly, one grouped pull request per ecosystem). Dependabot cannot see the vendored files or pandoc, so those are upgraded by hand. See [SECURITY.md](SECURITY.md).
+
 ## Before each check-in
 
 Run `npm run precheck`. It runs the private-material check, which fails if something private would be committed, and then an editorial audit, which is advisory and never blocks. The audit asks two questions of every article and writes the details to `tmp/audit-report.md`:

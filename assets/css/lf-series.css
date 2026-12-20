@@ -65,7 +65,7 @@ img, svg { max-width: 100%; }
 }
 .lf-brand-name { font-family: var(--lf-font-display); font-weight: 700; letter-spacing: .01em; }
 .lf-brand-series { color: var(--lf-ivory); font-size: .9rem; border-left: 1px solid var(--lf-mahogany); padding-left: .75rem; }
-.lf-nav { margin-left: auto; display: flex; gap: 1.1rem; font-size: .92rem; }
+.lf-nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; font-size: .92rem; }
 .lf-nav a { color: var(--lf-ivory); text-decoration: none; }
 .lf-nav a:hover, .lf-nav a[aria-current="page"] { color: var(--lf-green-30); }
 .lf-progress { position: absolute; left: 0; bottom: -3px; height: 3px; width: 0; background: var(--lf-sun); }
@@ -147,8 +147,9 @@ img, svg { max-width: 100%; }
 
 .lf-prose code {
   font-family: var(--lf-font-mono); font-size: .88em; background: #F3F5F4; border: 1px solid #E6EAE8;
-  padding: .08em .35em; border-radius: 4px;
+  padding: .08em .35em; border-radius: 4px; overflow-wrap: anywhere;
 }
+.lf-prose pre code { overflow-wrap: normal; }
 .lf-prose pre {
   background: var(--lf-abyss); color: #EDEDED; border-radius: 12px; padding: 1.1rem 1.2rem; overflow-x: auto;
   font-size: .86rem; line-height: 1.6; margin: 1.3rem 0; border-left: 4px solid var(--lf-green); position: relative;
@@ -277,12 +278,23 @@ img, svg { max-width: 100%; }
 .lf-card-status.is-draft { background: var(--lf-green-10); color: #035A2B; }
 .lf-card.is-planned { background: #FCFCFB; }
 
+@media (max-width: 900px) { .lf-brand-series { display: none; } }
 @media (max-width: 640px) {
   .lf-brand-series { display: none; }
+  .lf-header-inner { gap: .5rem 1rem; padding: .55rem 0; }
+  .lf-nav { margin-left: 0; width: 100%; gap: .3rem .9rem; font-size: .88rem; }
+  .lf-nav .lf-nav-ext { display: none; }
   .lf-hero { padding-top: 3rem; }
   .lf-prose h2 { font-size: 1.55rem; }
   .lf-fig { padding: .7rem; border-radius: 12px; }
+  /* Figures are drawn about 960 units wide; squeezed onto a phone their labels
+     become unreadable. Keep them at a legible size and let the reader swipe. */
+  .lf-fig-body { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .lf-fig-body > .lf-svg { min-width: 680px; }
+  .lf-fig figcaption { display: block; }
+  .lf-fig figcaption::before { content: "Swipe sideways to see the whole figure, or turn your phone."; display: block; font-size: .78rem; color: var(--lf-green); margin-bottom: .3rem; }
 }
+@media print { .lf-fig-body > .lf-svg { min-width: 0; } .lf-fig figcaption::before { content: none; } }
 @media print {
   .lf-header, .lf-hero-tokens, .lf-replay, .lf-footer { display: none; }
   .lf-hero { background: none; color: var(--lf-abyss); padding: 0; }
@@ -400,14 +412,14 @@ img, svg { max-width: 100%; }
 .lf-term:focus-visible { background: var(--lf-green-10); border-radius: 3px; }
 .lf-tip {
   position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translate(-50%, 4px);
-  width: max-content; max-width: 19rem; z-index: 30;
+  width: max-content; max-width: min(19rem, calc(100vw - 2rem)); z-index: 30;
   background: var(--lf-abyss); color: var(--lf-white); font-size: .84rem; font-weight: 400; font-style: normal; line-height: 1.45;
   padding: .55rem .75rem; border-radius: 10px; box-shadow: 0 10px 24px rgba(17,17,17,.25);
-  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s ease, transform .15s ease;
+  display: none; opacity: 0; visibility: hidden; pointer-events: none;
   text-align: left; white-space: normal;
 }
 .lf-tip::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--lf-abyss); }
-.lf-term:hover .lf-tip, .lf-term:focus .lf-tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.lf-term:hover .lf-tip, .lf-term:focus .lf-tip { display: block; opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 .lf-leaders .lf-term { border-bottom-color: var(--lf-green-50); }
 
 /* ---------- Opt-in sidebars (LF.aside) ---------- */
@@ -804,5 +816,6 @@ button.lf-tok:disabled { cursor: default; }
 .lf-ways th, .lf-ways td { padding: .55rem .8rem; border-bottom: 1px solid var(--lf-ivory); text-align: center; vertical-align: top; }
 .lf-ways thead th { font-family: var(--lf-font-display); font-size: 1.05rem; border-bottom: 2px solid var(--lf-green); }
 .lf-ways tbody th { text-align: left; font-weight: 600; width: 34%; }
+@media (max-width: 480px) { .lf-ways { font-size: .85rem; } .lf-ways th, .lf-ways td { padding: .45rem .35rem; } .lf-ways thead th { font-size: .92rem; } .lf-ways tbody th { width: 40%; } }
 .lf-ways-yes { color: var(--lf-green); font-weight: 700; font-size: 1.1rem; }
 .lf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

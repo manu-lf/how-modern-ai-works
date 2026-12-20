@@ -1,0 +1,12 @@
+name: How Modern AI Works CodeQL config
+
+# Third-party code is vendored at exact versions and reviewed before upgrades,
+# and built output is generated from the sources that are scanned.
+paths-ignore:
+  - assets/js/bitwrench.umd.min.js
+  - assets/vendor
+  - tools/quikdown.mjs
+  - node_modules
+  - exports
+  - downloads
+  - _site

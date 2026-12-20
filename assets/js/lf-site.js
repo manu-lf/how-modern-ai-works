@@ -64,4 +64,18 @@
     });
     bw.mount(tok, { t: 'div', c: kids });
   }
+
+  // Keep hover definitions on screen. A tooltip centred over a word near the edge
+  // of a phone screen would otherwise run off the side.
+  function placeTip(e) {
+    var t = e.target.closest && e.target.closest('.lf-term');
+    var tip = t && t.querySelector('.lf-tip');
+    if (!tip) return;
+    tip.style.marginLeft = '0px';
+    var r = tip.getBoundingClientRect(), pad = 8, vw = document.documentElement.clientWidth;
+    var shift = r.left < pad ? pad - r.left : (r.right > vw - pad ? (vw - pad) - r.right : 0);
+    if (shift) tip.style.marginLeft = shift + 'px';
+  }
+  document.addEventListener('mouseover', placeTip);
+  document.addEventListener('focusin', placeTip);
 })();

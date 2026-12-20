@@ -312,7 +312,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
       <a href="${up}terms.html"${active === 'terms' ? ' aria-current="page"' : ''}>Terms</a>
       <a href="${up}resources.html"${active === 'index' ? ' aria-current="page"' : ''}>Resources</a>
       <a href="${up}book.html"${active === 'book' ? ' aria-current="page"' : ''}>Book</a>
-      <a href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
+      <a class="lf-nav-ext" href="https://www.lftechnology.com" rel="noopener">lftechnology.com</a>
     </nav>
   </div>
   <div class="lf-progress" aria-hidden="true"></div>

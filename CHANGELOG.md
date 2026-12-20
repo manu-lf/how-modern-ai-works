@@ -8,6 +8,24 @@ Each entry says what changed, who directed it, and which AI tools helped.
 
 Manu Chatterjee directed an editorial review. Codex (OpenAI) reviewed the articles, labs, glossary, mini-site, and book builds and recommended edits to the reading order, first-use definitions, author anecdotes, and publishing.
 
+### Code scanning, secret scanning and Dependabot - 2026-12-20
+
+Directed by Manu Chatterjee. A CodeQL workflow (`.github/workflows/codeql.yml`, actions pinned by commit SHA) scans the JavaScript, the Python examples and the workflows on each push and pull request and monthly, skipping vendored files. A quiet Dependabot config covers npm and GitHub Actions monthly, with one grouped pull request per ecosystem and exact versions kept exact. On the repository, Dependabot alerts, Dependabot security updates and private vulnerability reporting were turned on; secret scanning and push protection were already on. A short SECURITY.md says how to report a problem.
+
+AI assistance: Claude (Anthropic) set these up for Manu's review.
+
+### quikdown 1.3.8 and exact pinning - 2026-12-20
+
+Directed by Manu Chatterjee. The vendored quikdown moved from 1.2.0 to 1.3.8, checked against its npm integrity hash; it fixes a missing paragraph tag after headings and stray closing tags at the end of some articles. The multi-paragraph blockquote problem remains in 1.3.8, so the build keeps its workaround, and it was reported upstream. Every dependency is now pinned to an exact version: bitwrench 2.1.16 in package.json with `save-exact` in `.npmrc`, GitHub Actions by commit SHA, Node 20.20.2, and pandoc 3.1.12.1 checked against its SHA-256 in CI.
+
+AI assistance: Claude (Anthropic) made the upgrade and the pinning for Manu's review, and filed the upstream issues at Manu's request.
+
+### Phone and tablet layout fixes - 2026-12-20
+
+Directed by Manu Chatterjee. Every page was checked at 360, 414, 768, 1024 and 1280 pixels wide. On phones the header links now wrap onto their own line, without the lftechnology.com link, which stays in the footer; on tablets the series name leaves the header so it fits on one line. Hover definitions no longer push the page sideways and stay on screen near the edges. The home page comparison table fits a phone, long inline code names wrap, and figures keep their labels legible on phones (about 9 pixels at the smallest, instead of 4) by scrolling sideways, with a short hint under each.
+
+AI assistance: Claude (Anthropic) found and fixed these for Manu's review.
+
 ### North star file - 2026-12-20
 
 Directed by Manu Chatterjee. A new `NORTHSTAR.md` holds the series' four pillars (purpose, narrative, reader continuity, voice), its readers and what each way of reading delivers, a one-line job for every article, what the series is not, rules for timeless and dated content, and a decision log. The README links to it and the editorial audit reads its pillars from it.
