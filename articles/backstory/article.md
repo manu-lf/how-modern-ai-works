@@ -23,7 +23,7 @@ To keep the vocabulary straight there is a dictionary of terms, [Concepts and Te
 
 Before we get to the latest in AI and language models, it helps to walk through a brief history of how we got here. Computing has always been about making it easier to hand work to machines, and language models have moved that line further than anything before them. They are also easy to misread, partly because they sound so much like us. Seeing what came before makes it clearer what is actually different about them.
 
-This article starts with that history, from the early math of probability and information to the first chatbots and the rise of machine learning. It then walks through how an early chatbot produced its replies and how a modern language model does it differently, and ends with what a single request to a model looks like as it travels from an app to the model and back.
+The first part of this article gives the big picture: the long arc, the two moments that brought language models into the mainstream, and what a model cannot do on its own. The rest goes under the hood, from the early math of probability and information to the first chatbots and the rise of machine learning, how an early chatbot produced its replies and how a modern language model does it differently, and what a single request to a model looks like as it travels from an app to the model and back.
 
 **The short version:**
 
@@ -46,6 +46,44 @@ AI did not start in 2022. Each step below reduced the effort it takes to get a m
 * **Language models (2017 on)** - software that follows instructions written in ordinary language.
 
 The last step is the one that is different in kind. Before it, a person had to turn a goal into exact instructions. Now you can describe the goal and the system works out many of the steps itself.
+
+## 2017 and 2022
+
+Two moments brought language models into the mainstream.
+
+In 2017 a team at Google published a paper called "Attention Is All You Need," which introduced the transformer. A transformer is a kind of neural network that is very good at working out how each word in a passage relates to the others, and it made it practical to train very large models on enormous amounts of text. Every major language model today is built on that design, and Article {{n:transformers}} explains how it works.
+
+In November 2022 OpenAI released ChatGPT. The underlying model was not new, but the interface was. Anyone could type a request and get back a draft, an analysis, a plan or some code, and it reached an estimated hundred million users in about two months.
+
+The bigger change is in who does the work. I used this table in my talk at the Nepal AI conference earlier this year.
+
+<!-- figure: delegation -->
+
+| | Before the internet | Search era | AI era | Next |
+|---|---|---|---|---|
+| **Sets the goal** | People | People | People | People, increasingly with machines |
+| **Gathers information and plans** | People | People, with search | Machines, with people reviewing | Machines |
+| **Does the work** | People | People | Machines, with oversight | Machines |
+| **Scales with** | Headcount | Headcount, faster | Delegation | Delegation and trust |
+
+Search made knowledge easier to reach. AI starts to take on the work itself, which is why so much of this series is about control, checking and governance.
+
+## What a model cannot do on its own
+
+A model by itself is good for drafting and explaining, and it runs into the same limits quickly. Each of those limits is the subject of a later article.
+
+<!-- figure: ladder -->
+
+* **Read and relate words** - Article {{n:transformers}} covers transformers and attention, the design inside every modern language model.
+* **Know your business** - Articles {{n:conversations-and-context}} and {{n:rag}} put your own content in front of the model, first by hand and then by searching your documents.
+* **See or hear** - Article {{n:multimodal}} covers images, scanned documents and audio.
+* **Take action** - Articles {{n:tool-calling}} to {{n:skills-and-plugins}} cover tools, MCP and skills.
+* **Work with other systems and agents** - Articles {{n:bots}} and {{n:a2a}} cover bots and agents that talk to other agents.
+* **Run a multi-step process reliably** - Articles {{n:deterministic-workflows}} and {{n:agentic-workflows}} cover workflows and agents.
+* **Help with your own work, and check it** - Articles {{n:agentic-coding-tools}} to {{n:did-it-do-what-i-asked}} cover coding tools, testing and verification.
+* **Run safely in production** - Articles {{n:security-permissions-policy}} to {{n:governance-observability}} cover security, model upgrades and governance.
+
+<!-- essentials-end -->
 
 ## Before ELIZA, chains of letters and words
 
@@ -127,27 +165,6 @@ These models recognized things within categories that were set in advance, such 
 >
 > I spent much of my early career on this side of the field, on speech and handwriting recognition at Motorola, Palm and HP, and later on computer vision in factories. Progress was steady and mostly invisible until it showed up as dictation, photo tagging and face unlock.
 
-## 2017 and 2022
-
-Two moments brought language models into the mainstream.
-
-In 2017 a team at Google published a paper called "Attention Is All You Need," which introduced the transformer. A transformer is a kind of neural network that is very good at working out how each word in a passage relates to the others, and it made it practical to train very large models on enormous amounts of text. Every major language model today is built on that design, and Article {{n:transformers}} explains how it works.
-
-In November 2022 OpenAI released ChatGPT. The underlying model was not new, but the interface was. Anyone could type a request and get back a draft, an analysis, a plan or some code, and it reached an estimated hundred million users in about two months.
-
-The bigger change is in who does the work. I used this table in my talk at the Nepal AI conference earlier this year.
-
-<!-- figure: delegation -->
-
-| | Before the internet | Search era | AI era | Next |
-|---|---|---|---|---|
-| **Sets the goal** | People | People | People | People, increasingly with machines |
-| **Gathers information and plans** | People | People, with search | Machines, with people reviewing | Machines |
-| **Does the work** | People | People | Machines, with oversight | Machines |
-| **Scales with** | Headcount | Headcount, faster | Delegation | Delegation and trust |
-
-Search made knowledge easier to reach. AI starts to take on the work itself, which is why so much of this series is about control, checking and governance.
-
 ## What a language model does, step by step
 
 A large language model, or LLM, is a very large neural network trained on huge amounts of text to do one thing, predict what text comes next. It writes by making that prediction, adding the result, and predicting again. Here is that loop one step at a time.
@@ -185,8 +202,6 @@ A few practical consequences come straight out of the loop.
 * **The model keeps nothing between requests** - each request starts from nothing. If a chat app seems to remember you, the app kept the earlier conversation and sent it again. Article {{n:conversations-and-context}} shows how.
 
 ## One request, step by step
-
-*This section is hands-on. If you are reading for the big picture, skip to "What a model cannot do on its own."*
 
 When you use ChatGPT, Claude or Copilot, you are not talking to the model directly. An application sits in between, the app or website your company or the provider built. It takes what you type, sends it to the model through an API (a defined way for one program to ask another to do something), and shows you the answer. Here is one question making that round trip.
 
@@ -276,21 +291,6 @@ The parts worth looking at:
 > Anthropic's Messages API puts the system prompt in its own field and splits content into typed blocks. Google's Gemini API calls the assistant role `model`. The idea is the same, and the lab lets you switch between formats.
 
 If there is one thing to keep from this section, it is that **the messages array is the only way in.** Everything the model knows about your company, your customer or this conversation is either in that list of messages or in what it learned in training. Much of this series is about how software fills that list and what it does with the answer.
-
-## What a model cannot do on its own
-
-A model by itself is good for drafting and explaining, and it runs into the same limits quickly. Each of those limits is the subject of a later article.
-
-<!-- figure: ladder -->
-
-* **Read and relate words** - Article {{n:transformers}} covers transformers and attention, the design inside every modern language model.
-* **Know your business** - Articles {{n:conversations-and-context}} and {{n:rag}} put your own content in front of the model, first by hand and then by searching your documents.
-* **See or hear** - Article {{n:multimodal}} covers images, scanned documents and audio.
-* **Take action** - Articles {{n:tool-calling}} to {{n:skills-and-plugins}} cover tools, MCP and skills.
-* **Work with other systems and agents** - Articles {{n:bots}} and {{n:a2a}} cover bots and agents that talk to other agents.
-* **Run a multi-step process reliably** - Articles {{n:deterministic-workflows}} and {{n:agentic-workflows}} cover workflows and agents.
-* **Help with your own work, and check it** - Articles {{n:agentic-coding-tools}} to {{n:did-it-do-what-i-asked}} cover coding tools, testing and verification.
-* **Run safely in production** - Articles {{n:security-permissions-policy}} to {{n:governance-observability}} cover security, model upgrades and governance.
 
 ## Questions to think about
 

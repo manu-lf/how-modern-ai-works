@@ -8,6 +8,12 @@ Each entry says what changed, who directed it, and which AI tools helped.
 
 Manu Chatterjee directed an editorial review. Codex (OpenAI) reviewed the articles, labs, glossary, mini-site, and book builds and recommended edits to the reading order, first-use definitions, author anecdotes, and publishing.
 
+### Home page intro and comparison table, skim split trial - 2026-12-19
+
+Directed by Manu Chatterjee. The home page now opens with what the collection is, three ways to read it (skim, go deep, hands-on) and a comparison table, followed by the experiments. As a trial, Articles 1 and 2 are reordered so the main ideas and key diagrams come first, followed by a quiet divider ("That's the essentials. The rest is how it works under the hood.", marked `<!-- essentials-end -->` in the Markdown) and the depth below. The text was reordered, not rewritten. Feedback emails now have a searchable subject prefix.
+
+AI assistance: Claude (Anthropic) drafted the copy and reordered the two articles for Manu's review.
+
 ### Home page copy, private-material guard - 2026-12-19
 
 Directed by Manu Chatterjee. The home page has a new lede, a "See it before you read about it" lead-in to the experiments, a shorter introduction, and six reading paths, including new "Practical AI and security" and "Agents and AI coworkers" paths. The "What you will get" band was removed. A new check, `tools/checkrepo.mjs` (`npm run check-repo`), fails if private material or a secret would be committed or published, and the publish workflow now runs it twice.

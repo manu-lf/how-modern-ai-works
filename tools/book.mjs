@@ -184,6 +184,7 @@ body { font-size: 10.5pt; }
 .bk-byline { font-size: 9.5pt; color: #555; margin: 0 0 .25in; padding-bottom: .12in; border-bottom: 1px solid #ddd; }
 .bk-prose { max-width: none; padding: 0; }
 .bk-prose h2 { break-after: avoid; }
+.bk-prose .lf-essentials-end { margin: 18pt 0; padding: 6pt 0; border-top: .5pt solid #bbb; border-bottom: .5pt solid #bbb; text-align: center; font-style: italic; color: #555; }
 .bk-prose figure, .bk-prose pre, .bk-prose table, .bk-prose aside, .bk-prose details { break-inside: avoid; }
 .bk-prose figure .lf-fig-replay, .bk-prose button { display: none !important; }
 .bk-prose .lf-term { border-bottom: 0; cursor: auto; }

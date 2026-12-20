@@ -136,7 +136,9 @@
   function mailto(recs) {
     var body = toMarkdown(recs);
     if (body.length > 1800) body = body.slice(0, 1800) + '\n\n[Cut short for email. The rest is in the feedback download.]';
-    var subject = SERIES + ' feedback' + (recs.length === 1 ? ': ' + (recs[0].heading || recs[0].title) : ' (' + recs.length + ' notes)');
+    // A fixed, searchable prefix, then what the note is about and the site version.
+    var about = recs.length === 1 ? (recs[0].heading || recs[0].title) : recs.length + ' notes';
+    var subject = '[' + SERIES + ' feedback] ' + about + (VERSION ? ' (v' + VERSION + ')' : '');
     location.href = 'mailto:' + encodeURIComponent(EMAIL) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
   function exportJson(recs) {

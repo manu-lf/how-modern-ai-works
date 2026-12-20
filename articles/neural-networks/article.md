@@ -17,7 +17,7 @@ status: draft
 
 Article {{n:backstory}} described two ways to build an intelligent program. One writes the knowledge down as rules, and the other shows the machine examples and lets it find the pattern. This article follows the second one, from a single artificial neuron in 1958 to the 2012 result that started the deep learning era.
 
-This is the most technical of the history articles, and it is optional. If you skip it, the one thing to take with you is that a neural network learns by adjusting a very large number of internal numbers, a little at a time, until its answers match the examples. Article {{n:transformers}} builds on that.
+This is the most technical of the history articles. The first part covers what a neuron does and what that means in practice, and the rest goes through how networks learned to learn, from layers and backpropagation to the twenty slow years and the 2012 result. If you read only the first part, the one thing to take with you is that a neural network learns by adjusting a very large number of internal numbers, a little at a time, until its answers match the examples. Article {{n:transformers}} builds on that.
 
 **The short version:**
 
@@ -36,6 +36,25 @@ In 1958 Frank Rosenblatt, a psychologist at Cornell, described the perceptron, a
 The important part was that the weights were learned. Each time the perceptron got an example wrong, it moved its weights a little toward the right answer. Nobody wrote a rule. After enough examples, the weights encoded the pattern.
 
 Take a simple business example. A neuron deciding whether to flag an invoice for review might take the amount, the days since the supplier was added and the number of edits to the invoice. Each input gets a weight, a large positive weight on the amount and a small one on the edits, say. The neuron adds them up and flags the invoice if the total is over its threshold. Training is finding weights that flag the invoices people actually flagged.
+
+## What this means in practice
+
+Most of this happens out of sight, and a few points carry over directly to how organizations use AI today.
+
+* **A model is its training data** - a network learns whatever patterns are in its examples, including mistakes and biases. If your flagged invoices were flagged inconsistently, the model learns the inconsistency.
+* **Labeled data is the expensive part** - for a custom model, collecting and checking examples usually costs more than the training.
+* **The numbers are not readable** - the knowledge is spread across millions of weights. You can test what a network does, but you cannot read why the way you can read a rule.
+* **Training is costly, using is cheap** - training takes large amounts of computing, while running a trained model on one input is fast. This split shapes how AI is bought and sold.
+
+## What can go wrong
+
+Neural networks have well-known failure patterns, and all of them still apply to language models.
+
+* **Overfitting** - a network can memorize its training examples instead of learning the pattern, and then do poorly on new cases. The standard check is to test on examples it never saw.
+* **Shortcuts** - a network can latch onto a clue that happens to work in the training data, such as a hospital's logo on X-rays from sicker patients, instead of the real signal.
+* **Confident on unfamiliar inputs** - a network gives an answer for anything, including inputs unlike anything it was trained on, with no built-in way to say it does not know.
+
+<!-- essentials-end -->
 
 ## Why one layer was not enough
 
@@ -88,23 +107,6 @@ In 2012 Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton entered the ImageNet
 <!-- figure: nntimeline -->
 
 Within a few years deep learning was behind photo search, speech recognition on phones, face unlock and much of machine translation. The three ingredients, an algorithm that can learn its own features, large amounts of data and hardware that can do the arithmetic, are the same three that produced the transformer in Article {{n:transformers}}.
-
-## What this means in practice
-
-Most of this happens out of sight, and a few points carry over directly to how organizations use AI today.
-
-* **A model is its training data** - a network learns whatever patterns are in its examples, including mistakes and biases. If your flagged invoices were flagged inconsistently, the model learns the inconsistency.
-* **Labeled data is the expensive part** - for a custom model, collecting and checking examples usually costs more than the training.
-* **The numbers are not readable** - the knowledge is spread across millions of weights. You can test what a network does, but you cannot read why the way you can read a rule.
-* **Training is costly, using is cheap** - training takes large amounts of computing, while running a trained model on one input is fast. This split shapes how AI is bought and sold.
-
-## What can go wrong
-
-Neural networks have well-known failure patterns, and all of them still apply to language models.
-
-* **Overfitting** - a network can memorize its training examples instead of learning the pattern, and then do poorly on new cases. The standard check is to test on examples it never saw.
-* **Shortcuts** - a network can latch onto a clue that happens to work in the training data, such as a hospital's logo on X-rays from sicker patients, instead of the real signal.
-* **Confident on unfamiliar inputs** - a network gives an answer for anything, including inputs unlike anything it was trained on, with no built-in way to say it does not know.
 
 ## Questions to think about
 

@@ -341,7 +341,108 @@
         "time": "2 min"
       }
     ],
-    "tryitLead": "Most explanations of AI are either sales pitches or homework. We would rather show you. Every idea here comes with diagrams that move and a small experiment you can poke at, so you can watch what the machine is doing instead of taking anyone's word for it. Pick one, it takes a couple of minutes."
+    "tryitLead": "Or start with one of these. Each takes a couple of minutes.",
+    "start": {
+      "title": "A working knowledge of modern AI",
+      "text": [
+        "This is a collection of interactive essays that builds a working knowledge of modern AI, one idea at a time. It starts with where AI came from and how language models work, then moves through chatbots, agents and bots, and finishes with what it takes to run AI safely inside a business. Each essay has an optional lab.",
+        "Unfamiliar terms show a definition when you hover over them, and the whole series is also available as [a book](book.html)."
+      ],
+      "waysLead": "There are a few ways to read it:",
+      "ways": [
+        {
+          "title": "Skim",
+          "text": "read the top of each essay for the main ideas and the key diagrams."
+        },
+        {
+          "title": "Go deep",
+          "text": "read each essay in full, down to the foundations of its topic."
+        },
+        {
+          "title": "Hands-on",
+          "text": "read it all and do the labs, with the real messages and working code."
+        }
+      ],
+      "columns": [
+        "Skim",
+        "Go deep",
+        "Hands-on"
+      ],
+      "rows": [
+        {
+          "label": "Best for",
+          "cells": [
+            "A general understanding",
+            "Knowing how it really works",
+            "Building with AI"
+          ]
+        },
+        {
+          "label": "The short version of each essay",
+          "cells": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "label": "Diagrams that move",
+          "cells": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "label": "The full essays",
+          "cells": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "label": "The real messages between the pieces",
+          "cells": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "label": "Interactive labs",
+          "cells": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "label": "Working code to keep",
+          "cells": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "label": "Time",
+          "cells": [
+            "About an hour",
+            "About four hours",
+            "A few evenings"
+          ]
+        },
+        {
+          "label": "Start with",
+          "cells": [
+            "[The decision guide](articles/decision-guide/index.html)",
+            "[Article 1](articles/backstory/index.html)",
+            "[Article 1 and its lab](articles/backstory/lab.html)"
+          ]
+        }
+      ]
+    }
   },
   "_order": "Reading order is the order of \"articles\" below. Numbers and Roman part numbers are worked out by tools/series.mjs at build time, so to reorder, move entries here and rebuild.",
   "feedback": {
@@ -352,5 +453,6 @@
     "provider": "none",
     "domain": "",
     "endpoint": ""
-  }
+  },
+  "essentialsEnd": "That's the essentials. The rest is how it works under the hood."
 }

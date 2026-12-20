@@ -792,3 +792,17 @@ button.lf-tok:disabled { cursor: default; }
 .lf-fb-switch input { width: 1.1rem; height: 1.1rem; accent-color: var(--lf-green); }
 .lf-fb-hint { color: var(--lf-mahogany); font-size: .85rem; }
 .lf-home-after { max-width: 46rem; margin: 1.4rem 0 0; color: var(--lf-obsidian); }
+/* The end of an article's skimmable top (<!-- essentials-end --> in the Markdown) */
+.lf-essentials-end { margin: 2.6rem 0 2.2rem; padding: .9rem 0; border-top: 1px solid var(--lf-ivory); border-bottom: 1px solid var(--lf-ivory); text-align: center; }
+.lf-essentials-end p { margin: 0; color: var(--lf-mahogany); font-style: italic; }
+/* Home: what the collection is and the ways to read it */
+.lf-home-start-text { max-width: 46rem; }
+.lf-home-ways { max-width: 46rem; margin: .4rem 0 1.6rem; padding-left: 1.2rem; }
+.lf-home-ways li { margin: .25rem 0; }
+.lf-ways-wrap { overflow-x: auto; }
+.lf-ways { width: 100%; max-width: 52rem; border-collapse: collapse; font-size: .95rem; }
+.lf-ways th, .lf-ways td { padding: .55rem .8rem; border-bottom: 1px solid var(--lf-ivory); text-align: center; vertical-align: top; }
+.lf-ways thead th { font-family: var(--lf-font-display); font-size: 1.05rem; border-bottom: 2px solid var(--lf-green); }
+.lf-ways tbody th { text-align: left; font-weight: 600; width: 34%; }
+.lf-ways-yes { color: var(--lf-green); font-weight: 700; font-size: 1.1rem; }
+.lf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

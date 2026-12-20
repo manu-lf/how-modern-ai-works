@@ -212,7 +212,9 @@ function mdToHtml(md, terms, noterms) {
   md = extractAsides(md, asides);
   const pre = md.replace(/^<!--[ \t]*figure:[ \t]*([\w-]+)[ \t]*-->[ \t]*$/gm, '\n@@FIG:$1@@\n');
   const pre2 = pre.replace(/^<!--[ \t]*lab:[ \t]*([\w-]+)[ \t]*-->[ \t]*$/gm, '\n@@LAB:$1@@\n');
-  let html = quikdown(pre2, { fence_plugin: fence });
+  // Where the skimmable top of an article ends (series.json "essentialsEnd" is the wording).
+  const pre3 = pre2.replace(/^<!--[ \t]*essentials-end[ \t]*-->[ \t]*$/gm, '\n@@ESSENTIALS@@\n');
+  let html = quikdown(pre3, { fence_plugin: fence });
   html = html.replace(/ class="quikdown-[\w-]+"/g, '');
   html = html.replace(/<p>@@FIG:([\w-]+)@@\s*<\/p>/g, (_, n) => figureHtml(n));
   html = html.replace(/<p>@@LAB:([\w-]+)@@\s*<\/p>/g, (_, n) =>
@@ -222,6 +224,7 @@ function mdToHtml(md, terms, noterms) {
   html = html.replace(/(<\/figure>)\s*(<table>[\s\S]*?<\/table>)/g,
     (_, f, t) => `${f}<details class="lf-table-alt"><summary>Show this figure as a table</summary>${t}</details>`);
   html = html.replace(/<p>@@ASIDE:(\d+)@@\s*<\/p>/g, (_, n) => asides[Number(n)]);
+  html = html.replace(/<p>@@ESSENTIALS@@\s*<\/p>/g, () => `<div class="lf-essentials-end" role="note"><p>${esc(series.essentialsEnd || "That's the essentials. The rest is how it works under the hood.")}</p></div>`);
   html = html.replace(/lfurl(\d+)x/g, (_, n) => urls[Number(n)]);
   if (terms !== false) html = addTerms(html, terms, noterms);
   // Heading anchors.
@@ -459,6 +462,20 @@ for (const a of series.articles.filter((x) => x.folder)) {
   const lede = T('section', { class: 'lf-home-intro', 'aria-label': 'About the series' }, T('div', { class: 'lf-home-inner lf-home-intro-inner' },
     (H.lede || []).map((para) => T('p', {}, linkify(para)))));
 
+  // What the collection is and the ways to read it (series.json home.start).
+  const S = H.start || {};
+  const cell = (c) => c === true ? T('span', { class: 'lf-ways-yes', 'aria-label': 'Included' }, '\u2713') : c === false ? T('span', { class: 'lf-ways-no', 'aria-label': 'Not included' }, '') : linkify(String(c));
+  const start = T('section', { class: 'lf-home-band lf-home-start', id: 'start' }, T('div', { class: 'lf-home-inner' }, [
+    T('h2', { class: 'lf-home-h2' }, S.title || ''),
+    ...(S.text || []).map((t) => T('p', { class: 'lf-home-start-text' }, linkify(t))),
+    S.waysLead ? T('p', { class: 'lf-home-start-text' }, S.waysLead) : '',
+    T('ul', { class: 'lf-home-ways' }, (S.ways || []).map((w) => T('li', {}, [T('strong', {}, w.title), ' - ' + w.text]))),
+    T('div', { class: 'lf-ways-wrap' }, T('table', { class: 'lf-ways' }, [
+      T('thead', {}, T('tr', {}, [T('th', { scope: 'col' }, T('span', { class: 'lf-sr' }, 'Feature')), ...(S.columns || []).map((c) => T('th', { scope: 'col' }, c))])),
+      T('tbody', {}, (S.rows || []).map((r) => T('tr', {}, [T('th', { scope: 'row' }, r.label), ...r.cells.map((c) => T('td', {}, cell(c)))])))
+    ]))
+  ]));
+
   const tryit = T('section', { class: 'lf-home-band lf-home-try', id: 'try' }, T('div', { class: 'lf-home-inner' }, [
     T('p', { class: 'lf-home-eyebrow' }, 'Try it yourself'),
     T('h2', { class: 'lf-home-h2' }, 'See it before you read about it'),
@@ -556,7 +573,7 @@ for (const a of series.articles.filter((x) => x.folder)) {
   const bodyHtml = hero({
     kicker: 'A Leapfrog series', title: series.seriesTitle, dek: H.dek,
     actions: `<a class="lf-btn" href="#try">Try an experiment</a><a class="lf-btn lf-btn-ghost" href="${href(live[0])}">Start reading</a><a class="lf-btn lf-btn-ghost" href="articles/decision-guide/lab.html">Do I need an agent?</a>`
-  }) + '\n<main class="lf-home">\n' + [tryit, lede, paths, series_, features, about, cta].map((x) => bw.html(x)).join('\n') + '\n</main>';
+  }) + '\n<main class="lf-home">\n' + [start, tryit, paths, series_, features, about, cta].map((x) => bw.html(x)).join('\n') + '\n</main>';
   write('index.html', page({
     title: `${series.seriesTitle}: a plain-language AI series | ${series.publisher}`, ogTitle: `${series.seriesTitle}: ${series.seriesSubtitle}`,
     description: 'How modern AI works, in plain language: language models, tools, agents, security and governance, with an interactive lab for every article.',

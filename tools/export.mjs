@@ -108,6 +108,8 @@ for (const a of articles) {
     const img = png ? `![${cap.replace(/[[\]]/g, '')}](figures/${name}.png)\n\n` : '';
     return `${img}*Figure: ${cap}*`;
   });
+  // The end of the skimmable top of an article.
+  md = md.replace(/^<!--[ \t]*essentials-end[ \t]*-->[ \t]*$/gm, `*${series.essentialsEnd || "That's the essentials. The rest is how it works under the hood."}*`);
   // Lab links: a plain URL, or the text with a note.
   md = md.replace(/\[([^\]]+)\]\(lab\.html\)/g, (_, text) => labUrl ? `[${text}](${labUrl})` : text);
   // Links to other articles on the site.
