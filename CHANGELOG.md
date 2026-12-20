@@ -8,6 +8,12 @@ Each entry says what changed, who directed it, and which AI tools helped.
 
 Manu Chatterjee directed an editorial review. Codex (OpenAI) reviewed the articles, labs, glossary, mini-site, and book builds and recommended edits to the reading order, first-use definitions, author anecdotes, and publishing.
 
+### Essentials edition of the book - 2026-12-20
+
+Directed by Manu Chatterjee. `tools/book.mjs` now also prints an essentials edition, `how-modern-ai-works-essentials.pdf`, with only the opening of each article (above the essentials divider, or above the first section where an article has no divider yet). The book page offers it as a third download, and the book check and release manifest include it. This is a reading test while the content changes, not a finished edition.
+
+AI assistance: Claude (Anthropic) changed the build for Manu's review.
+
 ### Home page intro and comparison table, skim split trial - 2026-12-19
 
 Directed by Manu Chatterjee. The home page now opens with what the collection is, three ways to read it (skim, go deep, hands-on) and a comparison table, followed by the experiments. As a trial, Articles 1 and 2 are reordered so the main ideas and key diagrams come first, followed by a quiet divider ("That's the essentials. The rest is how it works under the hood.", marked `<!-- essentials-end -->` in the Markdown) and the depth below. The text was reordered, not rewritten. Feedback emails now have a searchable subject prefix.

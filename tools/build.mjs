@@ -703,6 +703,8 @@ ${groups}</div></main>`;
     `\n<main class="lf-main"><div class="lf-book">${cover}<div class="lf-book-text lf-prose">
 <p>The book collects every article in the series, in reading order, with the figures shown as still images and a Concepts and Terms appendix at the back. The interactive labs stay on this site, and each chapter ends with the address of its lab.</p>
 <p class="lf-book-btns"><a class="lf-btn" href="downloads/how-modern-ai-works.pdf" download>Download the PDF</a> <a class="lf-btn lf-btn-light" href="downloads/how-modern-ai-works.epub" download>Download the EPUB</a></p>
+<p>For a quicker read, the essentials edition holds only the opening of each article: the main ideas and the key diagrams, without the detail.</p>
+<p class="lf-book-btns"><a class="lf-btn lf-btn-light" href="downloads/how-modern-ai-works-essentials.pdf" download>Download the essentials PDF</a></p>
 <p class="lf-note">The PDF is sized for US Letter paper. The EPUB works in Apple Books, Google Play Books, Kobo and most other e-readers.</p>
 <h2>Contents</h2><ol class="lf-book-toc">${contents}<li><strong>Appendix</strong> Concepts and Terms</li></ol>
 </div></div></main>`;

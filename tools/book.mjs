@@ -41,6 +41,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'exports');
 const BOOK_DIR = path.join(OUT, 'book');
 const NAME = 'how-modern-ai-works';
+// The essentials edition: only the top of each article, above the "essentials" divider
+// (<!-- essentials-end --> in the Markdown), or above the first section where there is none yet.
+const SKIM_NAME = 'how-modern-ai-works-essentials';
+let SKIM = false;
 const series = loadSeries();
 const GLOSSARY = series.glossary;
 
@@ -89,6 +93,11 @@ function chapter(a) {
   const title = (html.match(/<h1>([\s\S]*?)<\/h1>/) || [])[1] || esc(a.title);
   const dek = (html.match(/<p class="lf-dek">([\s\S]*?)<\/p>/) || [])[1] || '';
   let body = (html.match(/<article class="lf-prose">([\s\S]*?)<\/article>/) || [])[1] || '';
+  if (SKIM) {
+    const cut = body.indexOf('<div class="lf-essentials-end"');
+    const at = cut >= 0 ? cut : body.search(/<h2[ >]/);
+    if (at > 0) body = body.slice(0, at) + `<p class="bk-skim-more">${esc(series.essentialsEnd || '')} The full article is in the complete edition and on the series website.</p>`;
+  }
   body = body
     .replace(/<p><em>Article \d+ of [^<]*<\/em><\/p>/, '')                             // byline, shown in the chapter head
     .replace(/<span role="tooltip"[^>]*class="lf-tip">[\s\S]*?<\/span>/g, '')         // hover definitions
@@ -184,6 +193,7 @@ body { font-size: 10.5pt; }
 .bk-byline { font-size: 9.5pt; color: #555; margin: 0 0 .25in; padding-bottom: .12in; border-bottom: 1px solid #ddd; }
 .bk-prose { max-width: none; padding: 0; }
 .bk-prose h2 { break-after: avoid; }
+.bk-skim-more { margin-top: 14pt; padding-top: 6pt; border-top: .5pt solid #bbb; font-style: italic; color: #555; }
 .bk-prose .lf-essentials-end { margin: 18pt 0; padding: 6pt 0; border-top: .5pt solid #bbb; border-bottom: .5pt solid #bbb; text-align: center; font-style: italic; color: #555; }
 .bk-prose figure, .bk-prose pre, .bk-prose table, .bk-prose aside, .bk-prose details { break-inside: avoid; }
 .bk-prose figure .lf-fig-replay, .bk-prose button { display: none !important; }
@@ -209,7 +219,7 @@ ${fs.existsSync(COVER_PRINT) ? `<section class="bk-cover-img"><img src="cover-pr
   <h2>${esc(series.seriesTitle)}</h2>
   <p class="bk-sub2">${esc(series.seriesSubtitle)}</p>
   <p>By ${esc(series.author)}, ${esc(series.authorTitle)}.<br>Published by ${esc(series.publisher)}, <a href="${esc(series.publisherUrl)}">${esc(series.publisherUrl.replace(/^https?:\/\//, ''))}</a>.</p>
-  <p class="bk-ver">Version ${esc(VERSION)}, ${esc(EDITION_DATE)}.</p>
+  <p class="bk-ver">${SKIM ? 'The essentials edition: the opening of each article, for a quick read. ' : ''}Version ${esc(VERSION)}, ${esc(EDITION_DATE)}.</p>
   <h3>Copyright and licenses</h3>
   <p>${esc(series.copyright || `© ${year} ${series.publisher}`)}. All rights reserved except as granted below.</p>
   <p>The text and figures are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0), <a href="https://creativecommons.org/licenses/by/4.0/">creativecommons.org/licenses/by/4.0</a>. The lab and example code is licensed under the Apache License, Version 2.0, <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>.</p>
@@ -231,30 +241,36 @@ ${glossary}
 fs.mkdirSync(BOOK_DIR, { recursive: true });
 const made = [];
 
-if (wantPdf) {
-  const htmlFile = path.join(BOOK_DIR, `${NAME}.html`);
+function makePdf(name) {
+  const htmlFile = path.join(BOOK_DIR, `${name}.html`);
   fs.writeFileSync(htmlFile, bookHtml());
-  made.push(`book/${NAME}.html`);
-  if (!CHROME) console.warn('No Chrome or Edge found, so no PDF. Set CHROME=/path/to/chrome, or print exports/book/' + NAME + '.html from a browser.');
+  made.push(`book/${name}.html`);
+  if (!CHROME) console.warn('No Chrome or Edge found, so no PDF. Set CHROME=/path/to/chrome, or print exports/book/' + name + '.html from a browser.');
   else {
     const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'lf-book-'));
-    const pdf = path.join(OUT, `${NAME}.pdf`);
+    const pdf = path.join(OUT, `${name}.pdf`);
     execFileSync(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer', `--user-data-dir=${profile}`,
       '--virtual-time-budget=15000', `--print-to-pdf=${pdf}`, `file://${htmlFile}`], { stdio: 'ignore', timeout: 180000 });
     fs.rmSync(profile, { recursive: true, force: true });
     if (fs.existsSync(pdf)) {
       // Provenance: information dictionary and XMP metadata (tools/pdfmeta.mjs).
       writePdfMeta(pdf, {
-        title: `${series.seriesTitle}: ${series.seriesSubtitle}`, author: series.author, publisher: series.publisher,
+        title: `${series.seriesTitle}: ${series.seriesSubtitle}${SKIM ? ' (the essentials edition)' : ''}`, author: series.author, publisher: series.publisher,
         subject: `${series.seriesTitle}, version ${VERSION}, edition of ${EDITION_DATE}. ${series.articles.length} articles on how modern AI works.`,
         keywords: ['how AI works', 'large language models', 'RAG', 'tool calling', 'MCP', 'AI agents', 'AI governance', series.publisher],
         creator: `${series.seriesTitle} book build`, edition: `${VERSION} (${EDITION_DATE})`, identifier: series.publicationId,
         source: BASE || series.publisherUrl, rights: `${series.copyright}. Text and figures CC BY 4.0, code Apache-2.0. The Leapfrog name and logo are not covered by either license.`,
         license: 'Text and figures: CC BY 4.0. Code: Apache-2.0.', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/'
       });
-      made.push(`${NAME}.pdf`);
+      made.push(`${name}.pdf`);
     }
   }
+}
+
+if (wantPdf) {
+  makePdf(NAME);
+  // The essentials edition, printed the same way.
+  SKIM = true; makePdf(SKIM_NAME); SKIM = false;
 }
 
 if (wantEpub) {
@@ -312,7 +328,7 @@ dt { font-weight: bold; margin-top: .6em; } dd { margin-left: 1em; }`);
 // Copies for the website, so the home page can link to them (downloads/ is gitignored and built in CI).
 const DL = path.join(ROOT, 'downloads');
 fs.mkdirSync(DL, { recursive: true });
-for (const f of [`${NAME}.pdf`, `${NAME}.epub`]) if (made.includes(f)) fs.copyFileSync(path.join(OUT, f), path.join(DL, f));
+for (const f of [`${NAME}.pdf`, `${SKIM_NAME}.pdf`, `${NAME}.epub`]) if (made.includes(f)) fs.copyFileSync(path.join(OUT, f), path.join(DL, f));
 // The release manifest, now that the downloads exist (tools/manifest.mjs).
 writeManifest(series, { base: BASE, version: VERSION, date: EDITION_DATE });
 

@@ -40,7 +40,7 @@ export function writeManifest(series, { base = '', version, date } = {}) {
     revised: changed(`articles/${a.folder}/article.md`),
     sources: [file(`articles/${a.folder}/article.md`), file(`articles/${a.folder}/lab.md`), file(`articles/${a.folder}/lab.js`)].filter(Boolean)
   }));
-  const downloads = ['downloads/how-modern-ai-works.pdf', 'downloads/how-modern-ai-works.epub'].map(file).filter(Boolean)
+  const downloads = ['downloads/how-modern-ai-works.pdf', 'downloads/how-modern-ai-works-essentials.pdf', 'downloads/how-modern-ai-works.epub'].map(file).filter(Boolean)
     .map((f) => ({ ...f, url: url(f.path) }));
   const manifest = {
     title: series.seriesTitle, subtitle: series.seriesSubtitle, identifier: series.publicationId,

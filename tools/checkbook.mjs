@@ -20,13 +20,13 @@ const NAME = 'how-modern-ai-works';
 const series = loadSeries();
 const problems = [];
 
-for (const ext of ['pdf', 'epub']) {
-  const f = path.join(dir, `${NAME}.${ext}`);
+for (const file of [`${NAME}.pdf`, `${NAME}-essentials.pdf`, `${NAME}.epub`]) {
+  const f = path.join(dir, file);
   if (!fs.existsSync(f)) problems.push(`missing ${path.relative(ROOT, f)}`);
   else if (fs.statSync(f).size < 50000) problems.push(`${path.relative(ROOT, f)} is suspiciously small`);
 }
 const pdf = path.join(dir, `${NAME}.pdf`);
-if (fs.existsSync(pdf) && !fs.readFileSync(pdf).subarray(0, 5).toString().startsWith('%PDF')) problems.push('the PDF is not a PDF');
+for (const p of [pdf, path.join(dir, `${NAME}-essentials.pdf`)]) if (fs.existsSync(p) && !fs.readFileSync(p).subarray(0, 5).toString().startsWith('%PDF')) problems.push(`${path.basename(p)} is not a PDF`);
 
 const epub = path.join(dir, `${NAME}.epub`);
 if (fs.existsSync(epub)) {
@@ -66,4 +66,4 @@ if (problems.length) {
   for (const p of problems) console.error('  ' + p);
   process.exit(1);
 }
-console.log(`book check: ${path.relative(ROOT, dir)}/ PDF and EPUB present, EPUB links, images and chapters OK`);
+console.log(`book check: ${path.relative(ROOT, dir)}/ both PDFs and the EPUB present, EPUB links, images and chapters OK`);
