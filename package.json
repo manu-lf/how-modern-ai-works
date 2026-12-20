@@ -13,7 +13,9 @@
     "serve": "bwcli serve . --port 6573 --listen 6574 --bind 127.0.0.1",
     "book": "node tools/book.mjs",
     "check-book": "node tools/checkbook.mjs",
-    "check-repo": "node tools/checkrepo.mjs"
+    "check-repo": "node tools/checkrepo.mjs",
+    "audit": "node tools/audit.mjs",
+    "precheck": "node tools/checkrepo.mjs && node tools/audit.mjs"
   },
   "devDependencies": {
     "bitwrench": "^2.1.16"

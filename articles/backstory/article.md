@@ -51,7 +51,7 @@ The last step is the one that is different in kind. Before it, a person had to t
 
 Two moments brought language models into the mainstream.
 
-In 2017 a team at Google published a paper called "Attention Is All You Need," which introduced the transformer. A transformer is a kind of neural network that is very good at working out how each word in a passage relates to the others, and it made it practical to train very large models on enormous amounts of text. Every major language model today is built on that design, and Article {{n:transformers}} explains how it works.
+In 2017 a team at Google published a paper called "Attention Is All You Need," which introduced the transformer. A transformer is a kind of neural network that is very good at working out how each word in a passage relates to the others, and it made it practical to train very large models on enormous amounts of text. Nearly every major language model today is built on that design, though some newer models mix it with other approaches, and Article {{n:transformers}} explains how it works.
 
 In November 2022 OpenAI released ChatGPT. The underlying model was not new, but the interface was. Anyone could type a request and get back a draft, an analysis, a plan or some code, and it reached an estimated hundred million users in about two months.
 
@@ -181,7 +181,7 @@ A large language model, or LLM, is a very large neural network trained on huge a
 
 For "The client meeting has been moved to", the model might put 22 percent on ` Thursday`, 15 percent on ` next` and 11 percent on ` tomorrow`, and spread the rest over thousands of other tokens. These numbers are made up for illustration, but the shape is typical, a few likely options and a long tail of unlikely ones.
 
-**Step 3. One token is picked.** A setting called temperature decides how adventurous the pick is. Near zero, the model almost always takes the top choice, which gives steady, repeatable output. At higher values it sometimes picks less likely tokens, which reads as more creative and also wanders more.
+**Step 3. One token is picked.** A setting called temperature decides how adventurous the pick is. Near zero, the model almost always takes the top choice, which makes the output much steadier. Even at zero, the same request can occasionally come back worded differently, so do not rely on it being identical every time. At higher values it sometimes picks less likely tokens, which reads as more creative and also wanders more.
 
 **Step 4. The token is added, and the loop runs again.** The new token joins the text, and the model scores the next one. A paragraph is a few hundred trips around this loop.
 
@@ -290,7 +290,7 @@ The parts worth looking at:
 >
 > Anthropic's Messages API puts the system prompt in its own field and splits content into typed blocks. Google's Gemini API calls the assistant role `model`. The idea is the same, and the lab lets you switch between formats.
 
-If there is one thing to keep from this section, it is that **the messages array is the only way in.** Everything the model knows about your company, your customer or this conversation is either in that list of messages or in what it learned in training. Much of this series is about how software fills that list and what it does with the answer.
+If there is one thing to keep from this section, it is that **what the application sends is the only way in.** In this example that is the messages array. Real APIs can also carry tool descriptions, images and files, or a reference to an earlier response, but the principle holds. Everything the model knows about your company, your customer or this conversation is either in what the application sends or in what it learned in training. Much of this series is about how software fills that list and what it does with the answer.
 
 ## Questions to think about
 

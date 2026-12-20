@@ -68,7 +68,7 @@ A decision tree is a flowchart learned from data. It asks the question that best
 
 A single tree tends to memorize its training data. Two ideas fixed that.
 
-* **Random forests** - Breiman showed in 2001 that a vote among hundreds of trees, each trained on a random sample of the data, was far more accurate than any one of them.
+* **Random forests** - Breiman showed in 2001 that a vote among hundreds of trees, each trained on a random sample of the data and looking at a random subset of the inputs at each split, was usually much more accurate and more stable than any one of them.
 * **Boosting** - Yoav Freund and Robert Schapire's AdaBoost (1997) trained many small models in sequence, each one focusing on the examples the last ones got wrong. Paul Viola and Michael Jones used boosting in 2001 to detect faces in real time, which is how cameras put boxes around faces. Jerome Friedman's gradient boosting (2001), and later fast versions such as XGBoost (2016), became the standard for data in rows and columns.
 
 <!-- figure: classicml -->

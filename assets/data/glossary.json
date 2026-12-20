@@ -16,7 +16,7 @@
   "messages array": {"match": "\\bmessages array\\b", "def": "The list of role and content pairs an application sends to a chat model. It is the model's only input.", "article": "backstory"},
   "neural network": {"match": "\\bneural networks?\\b", "def": "Software made of layers of simple math that learns patterns by adjusting its internal numbers to fit many examples, instead of following hand-written rules.", "article": "backstory"},
   "system prompt": {"match": "\\bsystem prompts?\\b", "def": "Instructions written by the application, placed before the user's message. The user usually never sees them.", "article": "backstory"},
-  "temperature": {"match": "\\btemperature\\b", "def": "A setting that controls how adventurous token picking is. Near zero means steady and repeatable, higher means more varied.", "article": "backstory"},
+  "temperature": {"match": "\\btemperature\\b", "def": "A setting that controls how adventurous token picking is. Near zero means steady (though not always identical), higher means more varied.", "article": "backstory"},
   "token": {"match": "\\btokens?\\b", "def": "The unit of text a model reads and writes, often a short word or part of a longer one. About three quarters of an English word on average.", "article": "backstory"},
   "attention": {"match": "\\battention\\b(?! is all)", "def": "The step inside a transformer where each token works out how much every other token matters to it, and takes a weighted blend of them.", "article": "transformers"},
   "backpropagation": {"match": "\\bbackpropagation\\b", "def": "The standard method for training a neural network. It works out how much each internal number contributed to an error, and adjusts them all a little.", "article": "transformers"},

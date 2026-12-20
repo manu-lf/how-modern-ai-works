@@ -41,10 +41,10 @@ Take a simple business example. A neuron deciding whether to flag an invoice for
 
 Most of this happens out of sight, and a few points carry over directly to how organizations use AI today.
 
-* **A model is its training data** - a network learns whatever patterns are in its examples, including mistakes and biases. If your flagged invoices were flagged inconsistently, the model learns the inconsistency.
+* **A model reflects its training data** - along with its design and how it was trained, a network learns whatever patterns are in its examples, including mistakes and biases. If your flagged invoices were flagged inconsistently, the model learns the inconsistency.
 * **Labeled data is the expensive part** - for a custom model, collecting and checking examples usually costs more than the training.
 * **The numbers are not readable** - the knowledge is spread across millions of weights. You can test what a network does, but you cannot read why the way you can read a rule.
-* **Training is costly, using is cheap** - training takes large amounts of computing, while running a trained model on one input is fast. This split shapes how AI is bought and sold.
+* **Training is costly, each use is cheap** - training takes large amounts of computing, while running a trained model on one input is fast. Across millions of uses, though, running a model can cost more than training it did. This split shapes how AI is bought and sold.
 
 ## What can go wrong
 

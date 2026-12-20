@@ -35,7 +35,7 @@ Training gives a model patterns from the text it was trained on, up to a cutoff 
 There are three ways to close that gap.
 
 * **Paste it in** - fine for one document, and it was Article {{n:conversations-and-context}}.
-* **Train the model further on it** - this is called fine-tuning. It is slow, expensive and hard to keep up to date, and the model still cannot tell you where an answer came from. Fine-tuning is useful for teaching a style or a format, and a poor way to store facts.
+* **Train the model further on it** - this is called fine-tuning. Lighter methods have made it cheaper than it was, but it still takes work to repeat every time the documents change, and the model still cannot tell you where an answer came from. Fine-tuning is useful for teaching a style or a format, and a poor way to store facts.
 * **Look it up at question time** - search the documents when the question arrives and send only what is relevant. This is RAG, and it is how most company assistants work.
 
 ## RAG in two phases

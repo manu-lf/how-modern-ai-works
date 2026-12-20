@@ -43,6 +43,10 @@ Edit any markdown, lab script, figure or CSS file and refresh the browser. `PORT
 
 Every article must be worth reading even if the reader never becomes a Leapfrog customer. The series explains the technology and answers the questions readers actually have. It does not sell Leapfrog services, gate the book or labs behind a form, or turn examples into success stories. The trust it earns comes from the teaching.
 
+## North star
+
+The series' purpose, readers, chapter spine, non-goals, rules for dated content and decision log are in [NORTHSTAR.md](NORTHSTAR.md). Read it before rewriting, adding, splitting or combining an article.
+
 ## What 1.0 needs
 
 The end-of-year release is a first edition, coherent and technically sound, with the understanding that a living publication keeps changing. Before tagging 1.0:
@@ -91,6 +95,13 @@ The private Leapfrog demo deploy (Docker image, login, Lilypad) lives in a separ
 ## Keeping private material out
 
 Working notes, review drafts and background material live outside this repository, in the parent folder or in `tmp/`, and `.gitignore` covers them. Run `npm run check-repo` before committing: it lists anything private that git would pick up (tmp, notes, background files, Claude settings, keys, office documents, CVs) and anything that looks like a secret, and fails if it finds one. The publish workflow runs the same check on the repository and again on the exact files it is about to put online.
+
+## Before each check-in
+
+Run `npm run precheck`. It runs the private-material check, which fails if something private would be committed, and then an editorial audit, which is advisory and never blocks. The audit asks two questions of every article and writes the details to `tmp/audit-report.md`:
+
+* **Outcome** - does the article say who it is for and what a reader can decide or do afterwards (`audience:` and `outcome:` in its front matter, checked against the readers in NORTHSTAR.md), and does it carry the author's own point of view ("From the field" asides)?
+* **Timeless or dated** - are model names, prices, sizes and time-relative words like "currently" either avoided or dated with "as of"?
 
 ## Review feedback
 

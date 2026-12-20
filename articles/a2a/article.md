@@ -37,7 +37,7 @@ The two protocols do different jobs, and an agent often uses both. A travel-book
 
 * **MCP** - the caller is in charge. It picks a function, sends arguments and gets a result, and the server makes no decisions of its own.
 * **A2A** - the remote agent is in charge of its part. It decides how to do the work, can ask questions, can take minutes or hours, and returns files or data.
-* **Private by design** - the caller does not see the other agent's instructions, tools or reasoning, only messages and results. That protects each side's work and lets each change how it works inside without breaking the other.
+* **Each side keeps its workings to itself** - the caller does not see the other agent's instructions, tools or reasoning, only messages and results. That lets each change how it works inside without breaking the other. It is a boundary, not a guarantee of privacy: who may call an agent, and what data it may share, depend on how each side sets it up.
 
 One way to tell them apart is to ask how you would describe the work. If it fits as one function with fixed inputs, it is a tool and MCP fits. If you would describe it to a colleague as a job, with "let me know if you have questions," it is a task and A2A fits.
 

@@ -25,7 +25,7 @@ The transformer did not come from chatbots. It came from machine translation, a 
 * **Context is the hard part** - the right translation of a word often depends on words far away in the sentence, or in earlier sentences.
 * **Attention weighs words against each other** - for each word, the model works out how much each word it is allowed to see should count, and blends them together. When writing, that means only the words so far.
 * **The transformer is attention, stacked** - "Attention Is All You Need" (Vaswani and colleagues, 2017) dropped the older word-by-word reading and used attention throughout, which also made training much faster.
-* **More context, deeper learning** - with long context and many layers trained on huge amounts of text, models started to represent meaning and facts, not just translations.
+* **More context, deeper learning** - with longer context, many layers, huge amounts of text and better training methods, models started to represent meaning and facts, not just translations.
 
 If you are short on time, this box plus "Why translation is hard" and "How attention works" cover the essentials.
 
@@ -67,7 +67,7 @@ Attention also gave something useful to people looking at the system. You could 
 
 Attention answers one question for every word in a passage: which other words should I pay attention to, and how much? The transformer asks that question for every word at once.
 
-**Step 1. Every token becomes a list of numbers.** Each token is turned into an embedding, a long list of numbers that represents its meaning, learned during training. Words with similar meanings end up with similar numbers (Article {{n:rag}} uses the same idea for search).
+**Step 1. Every token becomes a list of numbers.** Each token is turned into an embedding, a long list of numbers learned during training. It starts as a rough sketch of the token on its own, and the layers that follow refine it using the words around it. Words with similar meanings end up with similar numbers (Article {{n:rag}} uses the same idea for search).
 
 **Step 2. Each word asks a question.** From its embedding, each word makes three smaller lists of numbers. The first is a query, roughly "what am I looking for?" The second is a key, roughly "what do I offer?" The third is a value, the information it will pass along if chosen.
 
@@ -83,7 +83,7 @@ That is one attention step. A transformer adds three more ideas on top of it.
 
 * **Many heads** - each layer runs several attention steps side by side, called heads. One head might track which noun a pronoun refers to, another which adjective goes with which noun, another the verb and its subject. Nobody assigns these jobs. They come out of training.
 * **Many layers** - the output of one layer becomes the input of the next, often dozens of layers deep. Early layers tend to pick up grammar and nearby words, and later layers pick up more abstract relationships.
-* **Position** - attention by itself does not know word order, so the model adds information about each token's position to its embedding. That is how it can tell "dog bites man" from "man bites dog."
+* **Position** - attention by itself does not know word order, so the model also takes in each token's position. The original design added position information to each embedding, and many newer models build it into the attention step instead. That is how it can tell "dog bites man" from "man bites dog."
 
 > **Aside: The arithmetic, for the curious**
 >

@@ -2,7 +2,7 @@
 title: "MCP: The Model Context Protocol"
 short_title: "MCP"
 slug: mcp
-description: "MCP is a special case of tool calling. It standardizes how an AI application finds and runs tools that live in other programs, so a connector written once works in many applications. Host, client and server, the messages in the 2026-07-28 revision, and what connected tools cost."
+description: "MCP is mostly used as a form of tool calling. It standardizes how an AI application finds and runs tools that live in other programs, so a connector written once works in many applications. Host, client and server, the messages in the 2026-07-28 revision, and what connected tools cost."
 keywords: [MCP, Model Context Protocol, MCP server, MCP client, server/discover, tools/list, tools/call, JSON-RPC, stdio, Streamable HTTP, tool poisoning, MCP 2026-07-28]
 terms: [MCP, protocol, JSON-RPC, tool call, context window, OAuth, tool poisoning]
 author: Manu Chatterjee
@@ -17,7 +17,7 @@ status: draft
 
 In Article {{n:tool-calling}} the tools lived inside the application. The application described each tool to the model, the model wrote a request to use one, and the application ran the function itself. That works, but every application has to build each tool on its own. A company with a chat assistant, a coding tool and an internal agent that all need the calendar ends up writing the calendar connection three times.
 
-MCP, the Model Context Protocol, is a special case of tool calling where the tools live in a separate program instead. A protocol is simply an agreed set of rules for how two programs talk to each other. MCP sets out how an AI application can ask another program which tools it offers, and then ask it to run one. So a calendar or database connector written once as an MCP server can be used by any application that supports the same version of MCP, much the way a USB keyboard works with any computer.
+MCP, the Model Context Protocol, is mostly used as a form of tool calling where the tools live in a separate program. It also lets that program offer data to read and prompt templates to pick from, which come up below. A protocol is simply an agreed set of rules for how two programs talk to each other. MCP sets out how an AI application can ask another program which tools it offers, and then ask it to run one. So a calendar or database connector written once as an MCP server can be used by any application that supports the same version of MCP, much the way a USB keyboard works with any computer.
 
 The model's side of this does not change at all. It still sees tool descriptions and writes tool calls, exactly as in Article {{n:tool-calling}}. What changes is that the application passes the call on to another program instead of running it itself.
 

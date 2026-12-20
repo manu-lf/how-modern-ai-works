@@ -22,7 +22,7 @@ Observability means recording what a system did in enough detail to understand i
 **The short version:**
 
 * **Trace every request** - keep one record, a trace, from the person's question to the final answer, with a timed entry for each model call and tool call along the way.
-* **Use the standard** - OpenTelemetry and its naming rules for AI, so any monitoring tool can read your traces.
+* **Use the standard** - OpenTelemetry and its naming rules for AI, so most monitoring tools can read your traces, keeping in mind that the AI rules are still settling.
 * **Record content with care** - prompts often contain personal data, which is why recording them is off by default.
 * **Name owners and approvals** - every AI system has an owner, a risk level and a sign-off that matches it.
 * **Close the loop** - every incident should end with a trace you can find, a fix, and a new eval case.
@@ -42,7 +42,7 @@ Observability for AI uses the same building blocks as for any system made of man
 
 ## OpenTelemetry for AI
 
-OpenTelemetry is the open standard for traces, measurements and logs, supported by every major monitoring vendor and cloud. Its "semantic conventions" for generative AI are agreed names for model and agent steps, so a span from any provider or framework looks the same in any tool. Here are the main ones.
+OpenTelemetry is the open standard for traces, measurements and logs, supported by every major monitoring vendor and cloud. Its "semantic conventions" for generative AI are agreed names for model and agent steps, so that a span from one provider or framework can be read by any tool that follows the same version. They are still being settled, so support varies between tools and releases. Here are the main ones.
 
 * **Span names** - `chat gpt-4o-2024-08-06` for a model call, `execute_tool lookup_policy` for a tool, `invoke_agent claims-agent` for an agent run, `tools/call lookup_policy` for an MCP request.
 * **Model attributes** - `gen_ai.operation.name`, `gen_ai.provider.name`, `gen_ai.request.model`, `gen_ai.response.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, `gen_ai.response.finish_reasons`.

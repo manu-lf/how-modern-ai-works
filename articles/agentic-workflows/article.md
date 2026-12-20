@@ -70,7 +70,7 @@ Researchers describe each round as thought, action and observation, after a 2022
 
 The lab's agent works the handwritten claim, CLM-1003, with six tools: `read_document`, `lookup_policy`, `ask_claimant`, `search_incidents`, `draft_note` and `route_claim`. Here is the run, round by round, with the input tokens each request carries.
 
-| Round | The model's thought | Tool call | Input tokens |
+| Round | What the model decided (illustrative) | Tool call | Input tokens |
 |---|---|---|---|
 | 1 | Read the claim document first. | `read_document {"id":"CLM-1003"}` | 1,320 |
 | 2 | The date is missing. Look up the policy. | `lookup_policy {"policy":"RENT-0912"}` | 2,020 |

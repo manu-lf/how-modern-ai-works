@@ -8,6 +8,24 @@ Each entry says what changed, who directed it, and which AI tools helped.
 
 Manu Chatterjee directed an editorial review. Codex (OpenAI) reviewed the articles, labs, glossary, mini-site, and book builds and recommended edits to the reading order, first-use definitions, author anecdotes, and publishing.
 
+### North star file - 2026-12-20
+
+Directed by Manu Chatterjee. A new `NORTHSTAR.md` holds the series' four pillars (purpose, narrative, reader continuity, voice), its readers and what each way of reading delivers, a one-line job for every article, what the series is not, rules for timeless and dated content, and a decision log. The README links to it and the editorial audit reads its pillars from it.
+
+AI assistance: Claude (Anthropic) drafted it for Manu's review.
+
+### Accuracy qualifiers from the GPT Astra review - 2026-12-20
+
+Directed by Manu Chatterjee. Thirteen statements were qualified after the GPT Astra (OpenAI) review of December 20: transformers as nearly universal rather than universal (1), temperature zero as steadier but not guaranteed identical (1, glossary, explainer), what the application sends as the only way in, with the messages array as one example (1, figure), a model reflecting its training data along with its design and training (2), inference costs adding up at scale (2), random forests' random feature selection (3), embeddings refined by context (4), newer ways of encoding position (4), more than context length behind what models learned (4), caching and trimming in the cost of context (5), cheaper fine-tuning methods (6), MCP's data and prompt templates alongside tools (9), A2A as a boundary rather than a privacy guarantee (12), the agent table labelled as illustrative decisions (14), and the OpenTelemetry AI conventions as still settling (20).
+
+AI assistance: Claude (Anthropic) made the edits for Manu's review. GPT Astra (OpenAI) identified them.
+
+### Editorial audit before each check-in - 2026-12-20
+
+Directed by Manu Chatterjee. A new advisory report, `tools/audit.mjs` (`npm run audit`, or `npm run precheck` together with the private-material check), checks each article for a stated audience and outcome, the author's own asides, and dated facts without an "as of" date. It never blocks a commit.
+
+AI assistance: Claude (Anthropic) wrote the audit for Manu's review.
+
 ### Essentials edition of the book - 2026-12-20
 
 Directed by Manu Chatterjee. `tools/book.mjs` now also prints an essentials edition, `how-modern-ai-works-essentials.pdf`, with only the opening of each article (above the essentials divider, or above the first section where an article has no divider yet). The book page offers it as a third download, and the book check and release manifest include it. This is a reading test while the content changes, not a finished edition.

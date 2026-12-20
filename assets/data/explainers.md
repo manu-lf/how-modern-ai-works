@@ -147,7 +147,7 @@ When a model predicts the next token, it does not produce one answer. It produce
 
 Temperature controls how that pick is made:
 
-* **Low temperature** - nearly always pick the most likely token. Answers are steady and repeatable, which suits data extraction or code.
+* **Low temperature** - nearly always pick the most likely token. Answers are steady, though not guaranteed identical every time, which suits data extraction or code.
 * **High temperature** - give less likely tokens a real chance. Answers vary more, which suits brainstorming or creative writing.
 
 Even at zero, most providers do not promise the exact same answer every time.

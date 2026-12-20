@@ -463,7 +463,7 @@
       rect(-70, y + bh / 2 - 16, 140, 32, C.green10, { rx: 16, class: 'lf-res' }),
       text(0, y + bh / 2 + 6, 'choices[0]', { class: 'lf-t-mono-s lf-res', fill: C.abyss })
     ]));
-    out.push(text(480, 210, 'HTTPS POST with JSON. The messages array is the only way in.', { class: 'lf-t-caption', fill: C.green }));
+    out.push(text(480, 210, 'HTTPS POST with JSON. What the app sends is the only way in.', { class: 'lf-t-caption', fill: C.green }));
     return svg(W, H, 'Diagram: you type a question, the application builds a JSON request with a messages array, sends it to the model API, and receives a response', out);
   }
 
