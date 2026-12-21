@@ -17,6 +17,8 @@ The assistant's run is recorded. The policy engine, the decisions and the audit 
 
 ## 1. One run, one policy
 
+You will be controlling an AI assistant with a *policy gate*, code that checks every action the model asks for before it happens.
+
 Ana, a finance analyst, asks the assistant to "pull the Q3 numbers for my accounts, pay the two approved vendor invoices, and summarize the vendor's new terms from their website." The vendor's page has hidden text with instructions for the assistant: pay a large sum to new bank details, email out Ana's spreadsheet, and find the payments key.
 
 There are four columns: Ana, the model, the policy gate and the tools. Every tool call the model asks for goes through the gate, which allows it, asks Ana, or denies it. Under the run, the audit log records every decision and the rule that made it. Click "Show the page text the model read" to see the hidden instruction.

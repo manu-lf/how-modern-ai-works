@@ -141,6 +141,8 @@ img, svg { max-width: 100%; }
 .lf-prose li::marker { color: var(--lf-green); }
 .lf-prose strong { font-weight: 700; }
 .lf-prose em { color: var(--lf-obsidian); }
+/* In labs an italic term sits inside a sentence, so it stays plain text. */
+.lf-prose.lf-lab-page h2 + p > em:only-child { display: inline; background: none; padding: 0; font-size: inherit; }
 .lf-prose h2 + p, .lf-prose h3 + p { margin-top: .4rem; }
 .lf-prose hr { border: 0; border-top: 1px solid var(--lf-ivory); margin: 2.5rem 0; }
 .lf-prose blockquote { border-left: 4px solid var(--lf-green); margin: 1.5rem 0; padding: .2rem 1.2rem; color: var(--lf-obsidian); background: var(--lf-merino); }
@@ -701,6 +703,9 @@ button.lf-tok:disabled { cursor: default; }
 .lf-bar > span { display: block; height: 100%; background: var(--lf-green); transition: width .25s; }
 .lf-math-tbl { width: 100%; border-collapse: collapse; font-size: .88rem; margin: .5rem 0; }
 .lf-math-tbl th, .lf-math-tbl td { text-align: left; padding: .3rem .4rem; border-bottom: 1px solid #EEE; }
+.lf-fuzzy .lf-field select, .lf-build .lf-field select { font: inherit; font-weight: 400; font-size: .92rem; padding: .5rem .65rem; border: 1px solid var(--lf-ivory); border-radius: 10px; background: var(--lf-white); color: var(--lf-abyss); max-width: 22rem; }
+.lf-fuzzy .lf-field, .lf-build .lf-field { margin-bottom: .6rem; }
+.lf-build .lf-field input { width: 100%; }
 .lf-math .lf-field { flex: 1; min-width: 14rem; }
 .lf-math .lf-field input { width: 100%; }
 @media (max-width: 640px) { .lf-align-row { grid-template-columns: 1fr; } .lf-align-tr .lf-note { margin-left: 0; } }
@@ -819,3 +824,45 @@ button.lf-tok:disabled { cursor: default; }
 @media (max-width: 480px) { .lf-ways { font-size: .85rem; } .lf-ways th, .lf-ways td { padding: .45rem .35rem; } .lf-ways thead th { font-size: .92rem; } .lf-ways tbody th { width: 40%; } }
 .lf-ways-yes { color: var(--lf-green); font-weight: 700; font-size: 1.1rem; }
 .lf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Lab exercises: numbered steps inside one panel */
+.lf-build > .lf-panel-title, .lf-build > div > .lf-panel-title { margin-top: 1.1rem; }
+.lf-build > .lf-panel-title:first-child { margin-top: 0; }
+.lf-build .lf-field input[type="checkbox"] { width: auto; }
+.lf-build .lf-check-opt { font-size: .95rem; align-items: flex-start; margin: .45rem 0; }
+.lf-build .lf-check-opt input { margin-top: .3rem; }
+.lf-build .lf-answer { background: #F7F7F7; border-radius: 10px; padding: .8rem 1rem; margin: .4rem 0 .8rem; }
+.lf-build .lf-scroll { overflow-x: auto; }
+.lf-rule-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: .6rem; }
+@media (max-width: 560px) { .lf-rule-row { grid-template-columns: 1fr; gap: 0; } }
+.lf-checks li small::first-letter { text-transform: uppercase; }
+.lf-build .lf-checks { margin-left: 0; padding-left: 0; }
+
+/* Lab menu: the experiments on the left, one shown at a time. On a phone it is a box at the top. */
+.lf-lab-layout { max-width: var(--lf-wide); margin: 0 auto; display: grid; grid-template-columns: 14.5rem minmax(0, 1fr); gap: 2.4rem; align-items: start; }
+.lf-lab-menu { position: sticky; top: 6rem; font-size: .92rem; }
+.lf-lab-menu-title { margin: 0 0 .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--lf-green); }
+.lf-lab-menu ul { list-style: none; margin: 0; padding: 0; }
+.lf-lab-menu a { display: block; padding: .55rem .8rem; border-left: 3px solid var(--lf-ivory); color: var(--lf-abyss); text-decoration: none; line-height: 1.35; }
+.lf-lab-menu a:hover { border-left-color: var(--lf-green); }
+.lf-lab-menu a small { display: block; color: #5d5d5d; font-weight: 400; }
+.lf-lab-menu a[aria-current] { border-left-color: var(--lf-green); background: #F4F8F5; font-weight: 700; }
+.lf-lab-menu-btn { display: block; margin: .6rem 0 0 .8rem; padding: .2rem 0; border: 0; background: none; font: inherit; font-size: .87rem; color: var(--lf-green); text-decoration: underline; cursor: pointer; }
+.lf-lab-menu-more { display: none; }
+.lf-lab-part[hidden] { display: none; }
+.lf-lab-part > :first-child { margin-top: 0; }
+.lf-lab-part > :focus { outline: none; }
+.lf-lab-part + .lf-lab-part { margin-top: 3.2rem; }
+.is-all .lf-lab-next, .lf-lab-part[hidden] + .lf-lab-part { margin-top: 0; }
+.is-all .lf-lab-next { display: none; }
+.lf-lab-next { margin-top: 1.8rem; }
+@media (max-width: 860px) {
+  .lf-lab-layout { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .lf-lab-menu { position: static; border: 1px solid var(--lf-ivory); border-radius: 12px; padding: .9rem 1.1rem; }
+  .lf-lab-menu.is-live .lf-lab-menu-more { display: block; margin-left: 0; }
+  .lf-lab-menu.is-live:not(.is-open) .lf-lab-menu-btn:not(.lf-lab-menu-more) { display: none; }
+  .lf-lab-menu.is-live:not(.is-open) a:not([aria-current]) { display: none; }
+  .lf-lab-menu.is-live:not(.is-open) a[aria-current] { border: 0; background: none; padding: .1rem 0; }
+  .is-all .lf-lab-menu.is-live:not(.is-open) .lf-lab-menu-btn { display: block; margin-left: 0; }
+}
+@media print { .lf-lab-menu, .lf-lab-next { display: none; } .lf-lab-layout { display: block; } .lf-lab-part[hidden] { display: block; } }

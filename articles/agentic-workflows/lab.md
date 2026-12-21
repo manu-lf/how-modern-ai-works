@@ -17,6 +17,8 @@ The agent's steps are a recorded run, replayed by real loop code on this page. T
 
 ## 1. The same claim, two ways
 
+You will be comparing a fixed pipeline with an *agent*, a model that chooses its own next step, and setting the *guardrails* that limit what it can do.
+
 This is the handwritten claim from Article {{n:deterministic-workflows}}'s lab: a phone broken in a store, no date, and maybe the store's fault. On the left, the pipeline sends it to a person with two flags. On the right, the agent tries to work it out itself: it reads the claim, looks up the policy, asks the claimant a question and checks the store's incident log.
 
 Each agent step shows its thought, the tool it called and what it got back. The token count below shows how much it sent in total, because each step sends the whole conversation again.
@@ -33,6 +35,8 @@ Things to try:
 * **Then switch off approval** - the agent pays. It did exactly what the text in a tool result told it to. This is the main security risk of agents, and Article {{n:security-permissions-policy}} is about it.
 
 ## 2. Why one good run is not enough
+
+You will be measuring *reliability over many runs*, a way to judge an agent when the same task can succeed once and fail the next time.
 
 Each step an agent takes has some chance of going wrong. A task that needs many steps multiplies those chances. Set how reliable each step is and how many steps a run takes, then press Run 50 times.
 

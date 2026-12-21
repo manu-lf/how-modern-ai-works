@@ -17,6 +17,8 @@ The workflow engine, rules and routing are real code on this page. The model out
 
 ## 1. Run a claim
 
+You will be running an insurance claim through a *deterministic workflow*, a fixed path where the AI reads the documents and ordinary code decides what happens next.
+
 Three claims are waiting: a car accident with a police report, a burst pipe, and a handwritten note about a phone broken in a store with no date on it. Each row in the run is one step, labelled by who does it: the engine, a model step, the rules or a person. Click "Show input and output" on any row to see exactly what passed through.
 
 To use it, pick a claim. It runs straight away. Then change the settings at the top and watch the route at the bottom change.
@@ -35,6 +37,8 @@ Things to try:
 * **Switch on the timeout** - the engine retries only the step that failed. The steps before it are not run again.
 
 ## 2. All three claims at once
+
+You will be testing your settings on a small *eval set*, a group of cases where the right answer is already known.
 
 This table applies the current settings from section 1 to every claim and compares each route with the correct one. Change a setting above and come back here to see its effect across the batch.
 

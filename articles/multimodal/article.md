@@ -175,7 +175,7 @@ These questions apply the article to your own work.
 
 ## Try it yourself
 
-The [lab](lab.html) runs in your browser. Look inside a multimodal request with the sample invoice or an image of your own (it never leaves your browser), compare token estimates and provider formats, and walk through an invoice extraction where validation catches a misread digit.
+The [lab](lab.html) runs in your browser. You can shrink an invoice, or an image of your own that never leaves your browser, until it is cheap to send and still readable, and see the request in three providers' formats. Then you choose the checks that catch misread invoices without stopping the good ones.
 
 The `code/` folder has `describe_image.py`, which builds an image request for any file and shows what goes on the wire, and `extract_invoice.py`, which extracts the sample invoice with a schema and runs the arithmetic checks. Both use example responses by default and make real calls with `--live`.
 

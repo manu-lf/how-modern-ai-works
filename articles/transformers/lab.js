@@ -2,9 +2,9 @@
 // Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
  * lab.js  (How Transformers Work lab)
- *   #lab-align   one sentence lined up with its translations, click a word to see where it went
- *   #lab-attend  where a word looks: attention weights for chosen words in two sentence pairs
- *   #lab-math    the attention arithmetic with a query you set, scores, softmax and the blend
+ *   #lab-align   put a Spanish sentence together, then see where words go in other languages
+ *   #lab-attend  try simple rules for what "it" means, then see where attention looks
+ *   #lab-math    set a query so that "it" means the right word, with the real attention arithmetic
  *
  * Built with bitwrench.js and the shared series components (assets/js/lf-components.js).
  * The attention weights in #lab-attend are illustrative, in the shape real attention heads
@@ -15,6 +15,8 @@
   var bw = window.bw;
   if (!bw || !window.LFComponents) return;
   var LF = window.LFComponents(bw);
+
+  var title = LF.title, button = LF.button, goalList = LF.goalList, firstHint = LF.firstHint, noteBox = LF.noteBox;
 
   function onLab(name, fn) { var el = document.getElementById('lab-' + name); if (el) fn(el); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
@@ -53,8 +55,28 @@
       ] }
   ];
 
+  // Tiles for the Spanish sentence. The answer is La mesa roja está en la cocina.
+  var TILES = ['el', 'la', 'la', 'rojo', 'roja', 'mesa', 'está', 'en', 'cocina'];
+  var WORD_FOR_WORD = [0, 3, 5, 6, 7, 1, 8], RIGHT = [1, 5, 4, 6, 7, 2, 8];
+  function kind(w) { return w === 'el' || w === 'la' ? 'the' : w === 'rojo' || w === 'roja' ? 'red' : w; }
   onLab('align', function (el) {
-    var st = { s: 0, w: -1 };
+    var st = { s: 0, w: -1, pick: WORD_FOR_WORD.slice(), tested: false, note: '' };
+    function goals() {
+      var got = st.pick.map(function (i) { return TILES[i]; }), want = RIGHT.map(function (i) { return TILES[i]; });
+      var order = got.map(kind).join(' ') === want.map(kind).join(' ');
+      var mesa = got.indexOf('mesa'), red = got.indexOf('roja') >= 0 && got.indexOf('rojo') < 0, the = got.indexOf('el') < 0 && got.indexOf('la') >= 0;
+      return [
+        { ok: order, name: 'The words are in Spanish order', got: got.length !== 7 ? 'the sentence needs seven words, and yours has ' + got.length + '.' : order ? 'every word is where a Spanish speaker expects it.' : 'something is out of place.', hint: 'In Spanish a color comes after the thing it describes, so "red table" becomes "table red".' },
+        { ok: mesa >= 0 && red && the, name: 'The words agree with each other', got: mesa < 0 ? 'the table is missing.' : red && the ? '"la" and "roja" both match "mesa".' : (the ? '' : '"el" is the masculine "the". ') + (red ? '' : got.indexOf('rojo') >= 0 ? '"rojo" is the masculine "red". ' : '"red" is missing. ') + '"Mesa" is feminine.', hint: '"Mesa" and "cocina" are feminine words. They need "la" for "the", and a table that is red is "roja".' }
+      ];
+    }
+    function drawBuild() {
+      var q = function (c) { return el.querySelector(c); };
+      q('.lf-al-mine').innerHTML = st.pick.length ? st.pick.map(function (t, i) { return '<button type="button" class="lf-tok is-src" data-out="' + i + '">' + TILES[t] + '</button>'; }).join('') : '<span class="lf-muted">Click words below to add them here.</span>';
+      q('.lf-al-tiles').innerHTML = TILES.map(function (t, i) { return st.pick.indexOf(i) >= 0 ? '' : '<button type="button" class="lf-tok" data-in="' + i + '">' + t + '</button>'; }).join('') || '<span class="lf-muted">All used.</span>';
+      q('.lf-al-note').innerHTML = st.note;
+      q('.lf-al-result').innerHTML = st.tested ? goalList(goals(), 'La mesa roja está en la cocina.') : '<p>Not checked yet. Press Check my sentence.</p>';
+    }
     function render() {
       var S = SENTS[st.s];
       var enRow = S.en.map(function (w, i) {
@@ -71,7 +93,20 @@
       el.querySelector('.lf-align-en').innerHTML = '<span class="lf-label">English</span><div class="lf-toks">' + enRow + '</div>';
       el.querySelector('.lf-align-tr').innerHTML = rows;
     }
-    bw.mount(el, { t: 'div', a: { class: 'lf-panel lf-align' }, c: [
+    bw.mount(el, { t: 'div', a: { class: 'lf-panel lf-align lf-build' }, c: [
+      title('Translate: The red table is in the kitchen'),
+      { t: 'p', c: 'Your sentence, which starts as a word-for-word swap. Click a word to take it out.' },
+      { t: 'div', a: { class: 'lf-toks lf-al-mine lf-answer' }, c: '' },
+      { t: 'p', c: 'Words you can use. "El" and "la" both mean "the", and "rojo" and "roja" both mean "red". A clicked word goes on the end.' },
+      { t: 'div', a: { class: 'lf-toks lf-al-tiles' }, c: '' },
+      { t: 'div', a: { class: 'lf-row lf-controls', style: 'margin-top:.8rem' }, c: [
+        button('Check my sentence', function () { st.tested = true; st.note = ''; drawBuild(); }, true),
+        button('Clear the sentence', function () { st.pick = []; st.tested = false; st.note = ''; drawBuild(); }),
+        button('Give me a hint', function () { st.tested = true; st.note = noteBox('Hint', firstHint(goals())); drawBuild(); }),
+        button('Show the solution', function () { st.pick = RIGHT.slice(); st.tested = true; st.note = noteBox('The solution', '&quot;mesa&quot; decides the words around it. It is feminine, so it takes &quot;la&quot; and &quot;roja&quot;, and the color goes after it. You have to look at the table before you can translate &quot;the&quot;.'); drawBuild(); })] },
+      { t: 'div', a: { class: 'lf-al-note', 'aria-live': 'polite' }, c: '' },
+      { t: 'div', a: { class: 'lf-al-result', 'aria-live': 'polite' }, c: '' },
+      title('Look inside: the same thing in other languages'),
       { t: 'div', a: { class: 'lf-row' }, c: [
         { t: 'span', a: { class: 'lf-label' }, c: 'Sentence' },
         LF.chips(SENTS.map(function (s) { return s.en.join(' '); }), function (it, i) { st.s = i; st.w = -1; render(); }, { active: 0, toggle: true })
@@ -81,11 +116,16 @@
       { t: 'div', a: { class: 'lf-align-tr' }, c: '' }
     ] });
     el.addEventListener('click', function (e) {
+      var out = e.target.closest('[data-out]'), add = e.target.closest('[data-in]');
+      if (out || add) {
+        if (out) st.pick.splice(+out.getAttribute('data-out'), 1); else st.pick.push(+add.getAttribute('data-in'));
+        st.tested = false; st.note = ''; drawBuild(); return;
+      }
       var b = e.target.closest('.lf-align-en .lf-tok');
       if (!b) return;
       var i = +b.getAttribute('data-i'); st.w = st.w === i ? -1 : i; render();
     });
-    render();
+    render(); drawBuild();
   });
 
   // ====================================================================
@@ -112,8 +152,26 @@
     ] }
   ];
 
+  // Four sentences where "it" could mean either of two things. Same words, except the last one.
+  var ITS = [[0, 0, 'animal', 'street'], [0, 1, 'animal', 'street'], [1, 0, 'trophy', 'suitcase'], [1, 1, 'trophy', 'suitcase']]
+    .map(function (x) { var sn = PAIRS[x[0]].s[x[1]]; return { sn: sn, first: x[2], last: x[3], it: sn.w.indexOf('it') }; });
+  ITS[0].is = 'animal'; ITS[1].is = 'street'; ITS[2].is = 'trophy'; ITS[3].is = 'suitcase';
+  function looksAt(x) { var a = x.sn.att[x.it]; return a[x.sn.w.indexOf(x.first)] > a[x.sn.w.indexOf(x.last)] ? x.first : x.last; }
+  var ITRULES = [
+    { label: 'The first thing mentioned', f: function (x) { return x.first; }, say: 'Fixed rules look at position, and the position is the same in both versions of each sentence. Try another rule.' },
+    { label: 'The closest thing before it', f: function (x) { return x.last; }, say: 'It gets the other two right this time. The only word that differs is the last one, and neither rule ever looks at it.' },
+    { label: 'Attention', f: looksAt, say: 'Attention weighs every word in the sentence, including the last one, so "tired" points to the animal and "wide" points to the street.' }
+  ];
   onLab('attend', function (el) {
-    var st = { p: 0, s: 0, q: 7 };
+    var st = { p: 0, s: 0, q: 7, rule: -1 };
+    function drawRule() {
+      var R = ITRULES[st.rule], host = el.querySelector('.lf-it-result');
+      if (!R) { host.innerHTML = '<p>Pick a rule to test it on all four sentences.</p>'; return; }
+      var n = ITS.filter(function (x) { return R.f(x) === x.is; }).length;
+      host.innerHTML = '<p><strong>' + n + ' of 4 right.</strong> ' + R.say + '</p><ul class="lf-checks">' + ITS.map(function (x) {
+        var g = R.f(x), ok = g === x.is;
+        return '<li class="' + (ok ? 'is-pass' : 'is-fail') + '">' + esc(x.sn.w.join(' ')) + '.<small>The rule says "it" is the ' + g + (ok ? '.' : ', and it is the ' + x.is + '.') + '</small></li>'; }).join('') + '</ul>';
+    }
     function first(sn) { return +Object.keys(sn.att)[0]; }
     function render() {
       var sn = PAIRS[st.p].s[st.s];
@@ -124,7 +182,7 @@
         var v = i === st.q ? 0 : a[i];
         var bg = i === st.q ? '' : ' style="background:rgba(3,142,67,' + Math.min(1, v / 60).toFixed(2) + ');color:' + (v > 35 ? '#fff' : 'inherit') + '"';
         return '<span class="lf-attn-cell"><button type="button" class="' + cls + '" data-i="' + i + '"' + bg + (sn.att[i] ? '' : ' disabled') + '>' + esc(w) + '</button>' +
-          '<span class="lf-attn-pct">' + (i === st.q ? 'query' : v + '%') + '</span></span>';
+          '<span class="lf-attn-pct">' + (i === st.q ? 'clicked' : v + '%') + '</span></span>';
       }).join('');
       var ranked = a.map(function (v, i) { return [v, i]; }).filter(function (x) { return x[1] !== st.q; }).sort(function (x, y) { return y[0] - x[0]; }).slice(0, 4);
       var bars = ranked.map(function (x) {
@@ -133,14 +191,18 @@
       el.querySelector('.lf-attn-toks').innerHTML = toks;
       el.querySelector('.lf-attn-bars').innerHTML = '<div class="lf-panel-title">Where "' + esc(sn.w[st.q]) + '" looks most</div>' + bars;
     }
-    var root = bw.mount(el, { t: 'div', a: { class: 'lf-panel lf-attend' }, c: [
+    var root = bw.mount(el, { t: 'div', a: { class: 'lf-panel lf-attend lf-build' }, c: [
+      title('Step 1. Pick a rule for what "it" means'),
+      LF.chips(ITRULES.map(function (x) { return x.label; }), function (it, i) { st.rule = i; drawRule(); }, { toggle: true }),
+      { t: 'div', a: { class: 'lf-it-result', 'aria-live': 'polite', style: 'margin-top:.8rem' }, c: '' },
+      title('Step 2. See where attention looks'),
       { t: 'div', a: { class: 'lf-row' }, c: [
         { t: 'span', a: { class: 'lf-label' }, c: 'Example' },
         LF.chips(PAIRS.map(function (p) { return p.label; }), function (it, i) { st.p = i; st.s = 0; st.q = -1; renderVariant(); render(); }, { active: 0, toggle: true })
       ] },
       { t: 'div', a: { class: 'lf-row lf-attn-variant' }, c: '' },
       { t: 'div', a: { class: 'lf-attn-toks' }, c: '' },
-      { t: 'p', a: { class: 'lf-note' }, c: 'Click a word with a dark outline to make it the query. Each other word is shaded by how much the query attends to it.' },
+      { t: 'p', a: { class: 'lf-note' }, c: 'Click an outlined word. The darker another word is, the more attention the clicked word pays to it.' },
       { t: 'div', a: { class: 'lf-attn-bars' }, c: '' }
     ] });
     function renderVariant() {
@@ -157,7 +219,7 @@
       if (!b || b.disabled) return;
       st.q = +b.getAttribute('data-i'); render();
     });
-    renderVariant(); render();
+    renderVariant(); render(); drawRule();
     return root;
   });
 
@@ -173,38 +235,57 @@
   ];
 
   onLab('math', function (el) {
-    var st = { q: [1.5, 0.5] };
-    function f(n) { return (Math.round(n * 100) / 100).toFixed(2); }
-    function compute() {
-      var d = 2, scores = KEYS.map(function (k) { return (st.q[0] * k.k[0] + st.q[1] * k.k[1]) / Math.sqrt(d); });
-      var mx = Math.max.apply(null, scores), ex = scores.map(function (s) { return Math.exp(s - mx); });
-      var sum = ex.reduce(function (a, b) { return a + b; }, 0), wts = ex.map(function (e) { return e / sum; });
-      var out = [0, 1].map(function (j) { return KEYS.reduce(function (a, k, i) { return a + wts[i] * k.v[j]; }, 0); });
-      var rows = KEYS.map(function (k, i) {
-        return '<tr><td>' + k.w + '</td><td class="lf-mono">[' + f(k.k[0]) + ', ' + f(k.k[1]) + ']</td><td class="lf-mono">' + f(scores[i]) + '</td>' +
-          '<td><span class="lf-bar"><span style="width:' + (wts[i] * 100).toFixed(1) + '%"></span></span></td><td class="lf-mono">' + (wts[i] * 100).toFixed(0) + '%</td></tr>';
-      }).join('');
-      el.querySelector('.lf-math-tbl tbody').innerHTML = rows;
-      el.querySelector('.lf-math-q').textContent = 'query for "it" = [' + f(st.q[0]) + ', ' + f(st.q[1]) + ']';
-      el.querySelector('.lf-math-out').innerHTML = 'New value for "it" = [' + f(out[0]) + ', ' + f(out[1]) + ']. The first number tracks "animal", the second tracks "street". ' +
-        (out[0] > out[1] + 0.2 ? 'Right now "it" mostly means the animal.' : out[1] > out[0] + 0.2 ? 'Right now "it" mostly means the street.' : 'Right now "it" is split between the two.');
+    // The reader sets the query for "it". One goal at a time: the animal, then the street.
+    var AIMS = [
+      { word: 'animal', other: 'street', sol: [3, 0], hint: '"Animal" has a key with a large first number. A query that is also large in the first number will match it. Keep the second number low.', why: 'a query that is high in the first number and zero in the second. It lines up with the key for "animal", so that word scores highest.' },
+      { word: 'street', other: 'animal', sol: [0, 3], hint: '"Street" has a key with a large second number. Raise the second slider and lower the first.', why: 'the opposite query, zero in the first number and high in the second. The keys and the arithmetic did not change, only what "it" was looking for.' }
+    ];
+    var st = { q: [0, 0], aim: 0, note: '' };
+    var $ = function (q) { return el.querySelector(q); };
+    function f(n) { return (Math.round(n * 100) / 100).toFixed(1); }
+    function goals(w) {
+      var A = AIMS[st.aim], i = KEYS.findIndex(function (k) { return k.w === A.word; });
+      return [{ ok: w[i] >= 0.7, name: 'Give "' + A.word + '" at least 70% of the attention', got: 'it has ' + Math.round(w[i] * 100) + '%.', hint: A.hint }];
     }
+    function compute() {
+      var scores = KEYS.map(function (k) { return (st.q[0] * k.k[0] + st.q[1] * k.k[1]) / Math.sqrt(2); });
+      var mx = Math.max.apply(null, scores), ex = scores.map(function (s) { return Math.exp(s - mx); });
+      var sum = ex.reduce(function (a, b) { return a + b; }, 0), w = ex.map(function (e) { return e / sum; });
+      var out = [0, 1].map(function (j) { return KEYS.reduce(function (a, k, i) { return a + w[i] * k.v[j]; }, 0); });
+      $('.lf-math-tbl tbody').innerHTML = KEYS.map(function (k, i) {
+        return '<tr><td>' + k.w + '</td><td class="lf-mono">' + f(k.k[0]) + ' and ' + f(k.k[1]) + '</td><td class="lf-mono">' + f(scores[i]) + '</td>' +
+          '<td><span class="lf-bar"><span style="width:' + (w[i] * 100).toFixed(1) + '%"></span></span></td><td class="lf-mono">' + (w[i] * 100).toFixed(0) + '%</td></tr>'; }).join('');
+      $('.lf-math-q0').textContent = f(st.q[0]); $('.lf-math-q1').textContent = f(st.q[1]);
+      $('.lf-math-note').innerHTML = st.note;
+      $('.lf-math-goal').innerHTML = goalList(goals(w), st.aim === 0 ? 'Now pick the street and do it again.' : '');
+      $('.lf-math-out').innerHTML = '"It" becomes a blend of the four words in those proportions. It is now <strong>' + Math.round(out[0] * 100) + '% animal-like</strong> and <strong>' + Math.round(out[1] * 100) + '% street-like</strong>.';
+      return w;
+    }
+    function put(q) { st.q = q.slice(); $('.lf-math-s0').value = q[0]; $('.lf-math-s1').value = q[1]; }
     function slider(i, label) {
       return { t: 'label', a: { class: 'lf-field' }, c: [
-        { t: 'span', c: label },
-        { t: 'input', a: { type: 'range', min: -2, max: 3, step: 0.1, value: st.q[i], oninput: function (e) { st.q[i] = +e.target.value; compute(); } } }
+        { t: 'span', c: [label + ' ', { t: 'strong', a: { class: 'lf-math-q' + i }, c: '' }] },
+        { t: 'input', a: { type: 'range', class: 'lf-math-s' + i, min: -1, max: 3, step: 0.1, value: st.q[i], oninput: function (e) { st.q[i] = +e.target.value; st.note = ''; compute(); } } }
       ] };
     }
-    bw.mount(el, { t: 'div', a: { class: 'lf-panel lf-math' }, c: [
-      { t: 'p', a: { class: 'lf-note' }, c: 'Each word has a key (what it offers) and a value (what it passes on). Move the query for "it" and watch the scores, the softmax weights and the blended value change.' },
-      { t: 'div', a: { class: 'lf-row' }, c: [slider(0, 'Query, first number (animal-like)'), slider(1, 'Query, second number (street-like)')] },
-      { t: 'p', a: { class: 'lf-mono lf-math-q' }, c: '' },
-      { t: 'table', a: { class: 'lf-math-tbl' }, c: [
-        { t: 'thead', c: { t: 'tr', c: [
-          { t: 'th', c: 'Word' }, { t: 'th', c: 'Key' }, { t: 'th', c: 'Score (q·k / √2)' }, { t: 'th', c: 'Weight after softmax' }, { t: 'th', c: '' }] } },
+    bw.mount(el, { t: 'div', a: { class: 'lf-panel lf-math lf-build' }, c: [
+      title('Step 1. Pick what "it" should mean'),
+      LF.chips(['The animal', 'The street'], function (it, i) { st.aim = i; st.note = ''; compute(); }, { active: 0, toggle: true }),
+      title('Step 2. Set what "it" is looking for'),
+      { t: 'div', a: { class: 'lf-two' }, c: [slider(0, 'First number:'), slider(1, 'Second number:')] },
+      { t: 'div', a: { class: 'lf-row lf-controls' }, c: [
+        button('Give me a hint', function () { st.note = noteBox('Hint', firstHint(goals(compute()))); compute(); }),
+        button('Show a solution', function () { put(AIMS[st.aim].sol); st.note = noteBox('One solution', AIMS[st.aim].why); compute(); }),
+        button('Start over', function () { put([0, 0]); st.note = ''; compute(); })] },
+      { t: 'div', a: { class: 'lf-math-note', 'aria-live': 'polite' }, c: '' },
+      { t: 'div', a: { class: 'lf-math-goal', 'aria-live': 'polite' }, c: '' },
+      title('The arithmetic'),
+      { t: 'div', a: { class: 'lf-scroll' }, c: { t: 'table', a: { class: 'lf-math-tbl' }, c: [
+        { t: 'thead', c: { t: 'tr', c: [{ t: 'th', c: 'Word' }, { t: 'th', c: 'Its key' }, { t: 'th', c: 'Match' }, { t: 'th', c: 'Attention' }, { t: 'th', c: '' }] } },
         { t: 'tbody', c: '' }
-      ] },
-      { t: 'p', a: { class: 'lf-math-out' }, c: '' }
+      ] } },
+      { t: 'p', a: { class: 'lf-math-out' }, c: '' },
+      { t: 'p', a: { class: 'lf-note' }, c: 'Match = (first × first + second × second) ÷ √2. A step called softmax then turns the four matches into percentages that add up to 100.' }
     ] });
     compute();
   });

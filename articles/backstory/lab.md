@@ -1,68 +1,109 @@
 ---
-title: "Lab: Chains, Rules, Prediction and the Wire"
-description: "Interactive lab for Article {{n}} of How Modern AI Works. Build Shannon's chains of letters and words, talk to a small ELIZA, watch a tiny prediction model pick the next word, and step through one LLM request and response on the wire."
+title: "Lab: Four Ways to Make a Computer Talk"
+description: "Interactive lab for Article {{n}} of How Modern AI Works. Build Shannon's chains of letters and words, write rules for a small ELIZA, tune a tiny prediction model, and choose what goes into a request to a language model."
 article_text: true
 keywords: [Shannon approximations to English, Markov chain demo, ELIZA demo, next token prediction demo, temperature demo, LLM API request example, chat completions JSON, interactive AI lab]
 ---
 
-# Lab: Chains, Rules, Prediction and the Wire
+# Lab: Four Ways to Make a Computer Talk
 
-This lab goes with [Article {{n}}: Introduction and Backstory of Modern AI](index.html). It starts with Claude Shannon's chains of letters and words from 1948, then shows how chatbots worked before modern AI, what "predicting the next word" really means, and what a request to a model looks like as it travels. Everything runs in your browser. Nothing is sent anywhere and there is nothing to sign in to.
+This lab goes with [Article {{n}}: Introduction and Backstory of Modern AI](index.html). It has four short experiments, from 1948 to today. Each one takes about three minutes, and you can do them in any order.
 
 **What you will do:**
 
-* **Build Shannon's chains of letters and words** - and watch word-like groupings appear as the chain looks further back.
-* **Talk to a rule-based chatbot from 1966** - and see exactly which rule produced each reply.
-* **Watch a tiny model guess the next word** - and change how adventurous its guesses are.
-* **Follow one request to a model and back** - step by step.
-* **Build your own request** - and see the JSON an application would send.
+* **Make text that looks like English** - by counting letters and words, as Claude Shannon did in 1948.
+* **Write rules for a chatbot** - the way ELIZA worked in 1966.
+* **Tune a tiny language model** - so its writing varies without falling apart.
+* **Decide what to tell a modern model** - so it can answer a customer's question.
 
-## 1. Chains of letters and words
+The last three have a hint and a worked solution if you get stuck. Everything runs in your browser. Nothing is sent anywhere.
 
-In 1948 Claude Shannon showed that you can make text that looks more and more like English just by counting what tends to follow what. This version does the counting from the text of Article {{n}}, or from any text you paste in. Pick a rung, press Generate again a few times, then move up a rung.
+## 1. Make English without knowing any
+
+You will be generating text with a *Markov chain*, a method that picks each next letter or word by counting what usually follows the ones before it.
+
+**The problem:** in 1948 nobody could teach a machine English. Claude Shannon asked how close counting alone could get, and how far back it has to look.
+
+**What you control:**
+
+* **How far it looks back** - from not at all, up to three letters or two words.
+* **What it learns from** - Article {{n}}, or text you paste in.
+
+**What to do:**
+
+1. **Press the buttons from left to right**, starting at Random letters.
+2. **Watch "Real words"** and see when it starts to climb.
+3. **At the last button**, look at "Copied from the text".
 
 <!-- lab: shannon -->
 
-Things to try:
+**What it showed:** looking further back makes better English, until it starts copying. A modern language model also predicts what comes next, but it looks back over thousands of words and has learned from far more text.
 
-* **Go up the letter rungs in order** - random letters have no word shapes, two letters before gives pronounceable groupings, and three letters before gives many real words.
-* **Switch to words** - by frequency the words are real but the order is random. With the word before, short runs read like English.
-* **Paste your own text** - an email thread or a report works. A few pages give better chains than a few lines, because there is more to count.
+## 2. Write rules for a chatbot
 
-Nothing here knows what a word means. A modern language model works on the same principle, predicting what comes next from what came before, but it looks back over thousands of tokens and has learned from far more text.
+You will be building a *rule-based chatbot*, a program that replies by looking for words a person chose in advance.
 
-## 2. Rules versus prediction
+**The problem:** in 1966 a program called ELIZA held conversations without understanding a word. It spotted a phrase and sent back a prepared line. The hard part is choosing the phrase, because the same word can appear in a complaint and a compliment.
 
-ELIZA (1966) answered by matching patterns in what you typed. This version has ten rules. Type something, or pick one of the suggestions, and the rules table lights up to show which rule produced the reply and what it captured from your text.
+**What you control:**
+
+* **The phrase** - what each of your three rules looks for.
+* **The reply** - what ELIZA says when it finds it.
+
+**What to do:**
+
+1. **Press "Test my rules"** and read the replies. Three make no sense.
+2. **Change the phrases** until both goals are met.
+3. **Talk to it yourself.** Try "The server is down."
 
 <!-- lab: eliza -->
 
-I note how quickly it starts to feel like a conversation, even when you can see exactly how each reply was made. That is the ELIZA effect at work.
+**What it showed:** you can fix the rules for the messages you have seen, and then someone says it another way. That is why rule-based chatbots stalled.
 
-## 3. The guessing machine
+## 3. Tune a tiny language model
 
-This is a very small prediction model. It learned from a few paragraphs of ordinary business writing by counting which word tends to follow which. Pick a starting phrase, look at the probabilities for the next word, and adjust the temperature to see how it changes the picks.
+You will be running a very small *language model*, a program that writes by predicting the next word, and setting its *temperature*, which controls how adventurous its choices are.
+
+**The problem:** a model that always takes the likeliest word writes the same sentence every time. One that picks too freely writes nonsense.
+
+**What you control:**
+
+* **The opening words** - what it has to continue.
+* **The temperature** - from 0, always the top word, to 2, where almost anything goes.
+
+**What to do:**
+
+1. **Press "Pick next word" a few times** and watch it choose.
+2. **Press "Write some endings"** with the temperature at 0.
+3. **Raise the temperature** until both goals are met. Then try 2.
 
 <!-- lab: predict -->
 
-Things to try:
+**What it showed:** the model never plans a sentence. It picks a word, adds it and starts again. Large models do the same with far more to learn from. This one learned from about a page.
 
-* **Generate 15 words twice from the same start** - the text differs, because the model samples from the probabilities instead of always taking the top word.
-* **Set temperature to 0** - it always takes the most likely word, and the text gets repetitive fast.
-* **Push temperature toward 2** - unlikely words get picked, and the text drifts into nonsense.
+## 4. Tell the model what it needs to know
 
-A real language model works on sub-word tokens instead of whole words, learns from trillions of tokens instead of a few hundred words, and looks at the whole context instead of the last two words. The loop is the same: score the candidates, pick one, append it, repeat.
+You will be putting together a *request*, the message an application sends to a language model. It is the only thing the model sees.
 
-## 4. On the wire
+**The problem:** a customer asks an online store, "Can I still return the headphones I bought?" The model has never heard of this store and cannot see the order. Somebody has to tell it, and every word costs money.
 
-This is the request and response from the article, one step at a time. Use Next to move through it and watch where the data is at each step.
+**What you control:**
 
-<!-- lab: wire -->
+* **What goes in** - four things the application could send with the question.
 
-## 5. Build your own request
+**What to do:**
 
-Change the system prompt, the question or the settings, and the request body updates as you type. The token estimate uses the rule of thumb of about four characters per token. Real counts depend on the model's tokenizer.
+1. **Press "Send the request"** with nothing ticked.
+2. **Tick what the model needs** and send it again, until all four goals are met.
+
+The answers were written for this lab.
 
 <!-- lab: builder -->
 
-Article {{n:conversations-and-context}} builds on this. When a conversation continues, the application sends the whole history again, and the messages array (and the bill) grows with every turn.
+**What it showed:** much of the work in a good AI application is deciding what to tell the model. Article {{n:conversations-and-context}} picks this up, as the conversation gets longer.
+
+### Follow one request there and back
+
+If you would like to see how a request travels, this shows the example from the article one step at a time. Press Next and watch where the message is.
+
+<!-- lab: wire -->

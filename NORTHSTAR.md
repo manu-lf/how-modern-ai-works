@@ -25,9 +25,13 @@ On the home page these tracks are called Skim, Go deep and Hands-on.
 
 There is no registration and nothing to set up: no installs, accounts, API keys or configuration. Readers can skip around and go to any article they choose. The series reads best in order, but an article should also make sense to someone who lands on it directly, with links back to anything it relies on.
 
-Three rules shape the labs:
+The labs are for curious readers, not for engineers on a course. Seven rules shape them:
 
-* **Problem first** - every experiment opens with a problem the reader can recognize, says what makes it hard, and then shows how the technique solves it. The reader should see the obvious approach fail before the better one works. A lab is a guided path from problem to technique to solution, not a set of controls to play with.
+* **Lead the reader in** - every experiment opens by saying what the reader will be doing, naming the method and saying what it is for in plain words.
+* **Problem first** - every experiment then sets out a problem the reader can recognize, says what makes it hard, and then shows how the technique solves it. The reader should see the obvious approach fail before the better one works. A lab is a guided path from problem to technique to solution, not a set of controls to play with.
+* **Build it, test it, see a solution** - where the idea allows it, the reader sets up the inputs and rules, tests them against clear goals, and can ask for a hint or a worked solution. A simulator that only responds to a slider is not enough.
+* **Clear and quick** - every experiment lists what the reader controls and gives two or three numbered steps. It takes about three minutes, in plain words, with anything more technical kept to an optional look inside.
+* **Short** - at most four experiments in a lab, and about 150 words of text in each, not counting the controls. A menu lists the experiments, and the page shows one at a time. Extras are marked optional.
 * **Something to discover** - every lab lets the reader find at least one idea for themselves by changing something and seeing what happens.
 * **Simulated means labelled** - a prepared or simulated model response is marked as such, so a reader never mistakes it for a live model.
 

@@ -4,11 +4,11 @@
  * lab.js  (Introduction and Backstory of Modern AI lab)
  * Four small interactive examples, each mounted into a placeholder that the
  * static page already contains:
- *   #lab-shannon  Shannon's letter and word chains, learned from the article
- *   #lab-eliza    ELIZA-style rules, with the rule that fired highlighted
- *   #lab-predict  a tiny word-level prediction model with temperature
+ *   #lab-shannon  Shannon's letter and word chains, scored for real words and for copying
+ *   #lab-eliza    write your own ELIZA rules, test them, then talk to the result
+ *   #lab-predict  a tiny word-level prediction model: find a temperature that varies without rambling
+ *   #lab-builder  choose what goes into a request and see how a prepared answer changes
  *   #lab-wire     one request and response, step by step
- *   #lab-builder  edit a request and see the JSON update
  *
  * Built with bitwrench.js and the shared series components in
  * assets/js/lf-components.js (chatLog, barChart, codeBlock, stepper, ...).
@@ -21,6 +21,8 @@
   var bw = window.bw;
   if (!bw || !window.LFComponents) return;
   var LF = window.LFComponents(bw);
+
+  var title = LF.title, button = LF.button, goalList = LF.goalList, firstHint = LF.firstHint, noteBox = LF.noteBox;
 
   function onLab(name, fn) {
     var el = document.getElementById('lab-' + name);
@@ -86,24 +88,54 @@
 
   onLab('shannon', function (el) {
     var article = window.LF_ARTICLE_TEXT || '';
-    var st = { rung: 3, source: article ? 'article' : 'paste', pasted: '' };
+    var st = { rung: 0, source: article ? 'article' : 'paste', pasted: '' };
     var root;
     function corpus() { return st.source === 'article' ? article : st.pasted; }
     function fmt(n) { return n.toLocaleString('en-US'); }
+    // Score a longer sample, so the numbers are steady: how many "words" are real words from
+    // the text, and how much of the output is a run of five words copied straight from it.
+    function score(rung, text) {
+      var src = wordsOf(lettersOf(text)), known = {}, runs = {}, real = 0, all = 0, copied = 0, n = 0;
+      src.forEach(function (w, i) { known[w] = 1; if (i >= 4) runs[src.slice(i - 4, i + 1).join(' ')] = 1; });
+      var out = wordsOf(lettersOf(chainGenerate(text, rung, rung.unit === 'letter' ? 6000 : 1200).text));
+      out.forEach(function (w, i) {
+        if (w.length > 1) { all++; if (known[w]) real++; }
+        if (i >= 4) { n++; if (runs[out.slice(i - 4, i + 1).join(' ')]) copied++; }
+      });
+      el.querySelector('.lf-chain-score').innerHTML = [['Real words', all ? real / all : 0], ['Copied from the text', n ? copied / n : 0]].map(function (x) {
+        var p = Math.round(x[1] * 100);
+        return '<div class="lf-bar-row"><span class="lf-bar-lbl">' + x[0] + '</span><span class="lf-bar"><span style="width:' + p + '%"></span></span><span class="lf-bar-val">' + p + '%</span></div>'; }).join('');
+    }
     function run() {
       var rung = RUNGS[st.rung], text = corpus();
       if (rung.k >= 0 && wordsOf(text).length < 30) {
         root.bw.setOut('Paste at least a paragraph or two of text first. The more text, the better the chains.');
         root.bw.setInfo('');
+        el.querySelector('.lf-chain-score').innerHTML = '';
         return;
       }
       var r = chainGenerate(text, rung, rung.unit === 'letter' ? 240 : 40);
       root.bw.setOut(r.text);
+      score(rung, text);
       root.bw.setInfo(rung.note + (r.size ? ' Learned from ' + fmt(r.size) + ' ' + rung.unit + 's of text, with ' + fmt(r.contexts) + ' different contexts counted.' : ''));
     }
     var sources = article ? ['This article', 'Paste your own text'] : ['Paste your own text'];
     root = place(el, {
-      t: 'div', a: { class: 'lf-panel lf-shannon' }, c: [
+      t: 'div', a: { class: 'lf-panel lf-shannon lf-build' }, c: [
+        title('How far should it look back?'),
+        { t: 'div', a: { class: 'lf-row' }, c: [
+          { t: 'span', a: { class: 'lf-label' }, c: 'Choose by' },
+          LF.chips(RUNGS.map(function (r) { return r.label; }), function (it, i) { st.rung = i; run(); }, { active: st.rung, toggle: true })
+        ] },
+        { t: 'div', a: { class: 'lf-panel-title' }, c: 'Generated text' },
+        { t: 'p', a: { class: 'lf-chain-out' }, c: '' },
+        { t: 'div', a: { class: 'lf-row lf-controls' }, c: [
+          { t: 'button', a: { class: 'lf-btn', type: 'button', onclick: run }, c: 'Generate' }
+        ] },
+        { t: 'p', a: { class: 'lf-note lf-chain-info' }, c: '' },
+        title('How English-like is it?'),
+        { t: 'div', a: { class: 'lf-chain-score' }, c: '' },
+        title('Learn from different text'),
         { t: 'div', a: { class: 'lf-row' }, c: [
           { t: 'span', a: { class: 'lf-label' }, c: 'Learn from' },
           LF.chips(sources, function (it, i) {
@@ -116,17 +148,7 @@
           { t: 'span', c: 'Your text (it stays in this page)' },
           { t: 'textarea', a: { rows: 5, placeholder: 'Paste a few paragraphs of anything: an email thread, a report, a chapter of a book.',
             oninput: function (e) { st.pasted = e.target.value; } } }
-        ] },
-        { t: 'div', a: { class: 'lf-row' }, c: [
-          { t: 'span', a: { class: 'lf-label' }, c: 'Choose by' },
-          LF.chips(RUNGS.map(function (r) { return r.label; }), function (it, i) { st.rung = i; run(); }, { active: st.rung, toggle: true })
-        ] },
-        { t: 'div', a: { class: 'lf-panel-title' }, c: 'Generated text' },
-        { t: 'p', a: { class: 'lf-chain-out' }, c: '' },
-        { t: 'div', a: { class: 'lf-row lf-controls' }, c: [
-          { t: 'button', a: { class: 'lf-btn', type: 'button', onclick: run }, c: 'Generate again' }
-        ] },
-        { t: 'p', a: { class: 'lf-note lf-chain-info' }, c: '' }
+        ] }
       ],
       o: { type: 'lf-shannon', slots: { out: '.lf-chain-out', info: '.lf-chain-info' } }
     });
@@ -156,7 +178,14 @@
     { id: 10, pattern: '(anything else)', re: /.*/, replies: ['Please go on.', 'I see. Tell me more.', 'How does that make you feel?'] }
   ];
   var turnCount = 0;
+  // Rules the reader writes: [phrase to look for, reply]. They are checked before the built-in ten.
+  var MINE_START = [['server', 'How long has the server been down?'], ['budget', 'How much was the budget cut?'], ['sleep', 'What is keeping you awake?']];
+  var mine = MINE_START.map(function (r) { return r.slice(); });
   function elizaReply(input) {
+    for (var k = 0; k < mine.length; k++) {
+      var want = mine[k][0].trim().toLowerCase();
+      if (want && input.toLowerCase().indexOf(want) >= 0) return { mine: k + 1, phrase: want, capture: '', reply: mine[k][1] || '(no reply written)' };
+    }
     for (var i = 0; i < RULES.length; i++) {
       var r = RULES[i], m = r.re.exec(input);
       if (!m) continue;
@@ -195,23 +224,65 @@
     };
   }
 
+  // Each message has the kind of answer it needs. "trap" messages use the same words with no problem in them.
+  var ELIZA_TEST = [
+    { text: 'The server crashed again.', want: 1 }, { text: 'Our budget was cut.', want: 2 }, { text: "I can't sleep.", want: 3 },
+    { text: 'The server at lunch was lovely.', trap: 1 }, { text: 'Our budget is healthy this year.', trap: 1 }, { text: 'The baby can finally sleep.', trap: 1 }
+  ];
+  var ELIZA_FIX = ['crashed', 'was cut', "can't sleep"];
   onLab('eliza', function (el) {
-    var suggestions = ['I am worried about the project deadline.', 'My manager keeps changing the scope.', 'Can you help me write a proposal?', 'I feel like AI is moving too fast.', 'Our releases are always late.'];
-    var chat, rules, input;
+    var suggestions = ['The server is down.', 'I am worried about the project deadline.', 'My manager keeps changing the scope.', 'Our releases are always late.'];
+    var chat, rules, input, tested = false, note = '';
+    var $ = function (q) { return el.querySelector(q); };
+    function safe(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
     function send(text) {
       text = (text || '').trim();
       if (!text) return;
       var r = elizaReply(text);
       chat.bw.add({ who: 'you', text: text });
-      chat.bw.add({ who: 'eliza', label: 'ELIZA · rule ' + r.rule, text: r.reply });
-      rules.bw.fire(r.rule, r.capture);
+      chat.bw.add({ who: 'eliza', label: r.mine ? 'ELIZA · your rule ' + r.mine : 'ELIZA · rule ' + r.rule, text: r.reply });
+      if (r.mine) { rules.bw.fire(0, ''); rules.bw.setNote('Your rule ' + r.mine + ' matched first, because the message contains "' + r.phrase + '".'); }
+      else rules.bw.fire(r.rule, r.capture);
       input.value = '';
     }
+    function results() { return ELIZA_TEST.map(function (m) { var r = elizaReply(m.text); return { m: m, r: r, ok: m.trap ? !r.mine : r.mine === m.want }; }); }
+    function goals(res) {
+      var hit = res.filter(function (x) { return !x.m.trap && x.ok; }).length, bad = res.filter(function (x) { return x.m.trap && !x.ok; });
+      return [
+        { ok: hit === 3, name: 'Answer the three problems', got: hit + ' of 3 got the reply you wrote for them.', hint: 'One of the problems is not reaching your rule. Copy a word or two from the message into the box on the left, exactly as it is written.' },
+        { ok: !bad.length, name: 'Stay quiet when there is no problem', got: bad.length ? bad.length + ' of 3 harmless messages set off a rule. ELIZA told someone who said "' + bad[0].m.text + '" this: "' + safe(bad[0].r.reply) + '"' : 'none of the harmless messages set off your rules.',
+          hint: 'A word such as "server" says what the message mentions, not that anything is wrong. Look for the words that carry the problem, such as "crashed".' }
+      ];
+    }
+    function draw() {
+      $('.lf-el-note').innerHTML = note;
+      if (!tested) { $('.lf-el-result').innerHTML = '<p>Not tested yet. Press Test my rules.</p>'; return; }
+      var res = results();
+      $('.lf-el-result').innerHTML = goalList(goals(res), 'Now talk to it in step 3, and say the same thing another way.') + '<div class="lf-scroll"><table><thead><tr><th>Someone types</th><th>ELIZA replies</th></tr></thead><tbody>' +
+        res.map(function (x) { return '<tr><td>' + x.m.text + '</td><td>' + safe(x.r.reply) + (x.r.mine ? '' : ' <em>(a stock line)</em>') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    }
+    function setPhrases(list) { list.forEach(function (v, i) { mine[i][0] = v; $('.lf-el-p' + i).value = v; }); }
 
-    place(el, {
-      t: 'div', a: { class: 'lf-lab-grid' }, c: [
-        LF.panel('Conversation', [
+    place(el, { t: 'div', c: [
+      { t: 'div', a: { class: 'lf-panel lf-build' }, c: [
+        title('Step 1. Write three rules'),
+        mine.map(function (m, i) {
+          return { t: 'div', a: { class: 'lf-rule-row' }, c: [
+            { t: 'label', a: { class: 'lf-field' }, c: [{ t: 'span', c: 'If the message contains' }, { t: 'input', a: { type: 'text', class: 'lf-el-p' + i, value: m[0], oninput: function (e) { mine[i][0] = e.target.value; tested = false; note = ''; draw(); } } }] },
+            { t: 'label', a: { class: 'lf-field' }, c: [{ t: 'span', c: 'Reply with' }, { t: 'input', a: { type: 'text', class: 'lf-el-r' + i, value: m[1], oninput: function (e) { mine[i][1] = e.target.value; tested = false; note = ''; draw(); } } }] }] };
+        }),
+        title('Step 2. Test them on six messages'),
+        { t: 'div', a: { class: 'lf-row lf-controls' }, c: [
+          button('Test my rules', function () { tested = true; note = ''; draw(); }, true),
+          button('Give me a hint', function () { tested = true; note = noteBox('Hint', firstHint(goals(results()))); draw(); }),
+          button('Show a solution', function () { setPhrases(ELIZA_FIX); tested = true; note = noteBox('One solution', 'look for &quot;crashed&quot;, &quot;was cut&quot; and &quot;can\'t sleep&quot;. These phrases carry the problem, so the harmless messages no longer set off a rule. It works for these six messages and no others.'); draw(); }),
+          button('Start over', function () { setPhrases(MINE_START.map(function (x) { return x[0]; })); MINE_START.forEach(function (x, i) { mine[i][1] = x[1]; $('.lf-el-r' + i).value = x[1]; }); tested = false; note = ''; draw(); })] },
+        { t: 'div', a: { class: 'lf-el-note', 'aria-live': 'polite' }, c: '' },
+        { t: 'div', a: { class: 'lf-el-result', 'aria-live': 'polite' }, c: '' }
+      ] },
+      { t: 'div', a: { class: 'lf-lab-grid', style: 'margin-top:1rem' }, c: [
+        LF.panel('Step 3. Talk to it', [
           LF.chatLog([{ who: 'eliza', label: 'ELIZA', text: 'Hello. What is on your mind today?' }]),
           { t: 'div', a: { class: 'lf-chat-input' }, c: [
             { t: 'input', a: { id: 'eliza-in', type: 'text', placeholder: 'Type something and press Enter', 'aria-label': 'Message to ELIZA',
@@ -220,12 +291,13 @@
           ] },
           LF.chips(suggestions, function (s) { send(s); })
         ]),
-        LF.panel('The rules, checked in order', [rulesList(RULES)])
-      ]
-    });
+        LF.panel('The built-in rules, checked after yours', [rulesList(RULES)])
+      ] }
+    ] });
     chat = el.querySelector('.bw_is_component_lf-chat');
     rules = el.querySelector('.bw_is_component_lf-rules');
     input = el.querySelector('#eliza-in');
+    draw();
   });
 
   // ====================================================================
@@ -255,21 +327,25 @@
     if (i > 1) bump(tri, TOK[i - 2] + ' ' + TOK[i - 1], w);
   });
 
-  // Look at the last two words if we have seen them together, else the last word, else anything.
+  // Blend three counts: what followed the last two words, what followed the last word, and how
+  // common each word is overall. The longest match counts most, and every word keeps a small chance.
   function distribution(tokens, T) {
-    var n = tokens.length, counts, used;
-    var k2 = n >= 2 ? tokens[n - 2] + ' ' + tokens[n - 1] : null;
-    if (k2 && tri[k2]) { counts = tri[k2]; used = { level: 'last two words', ctx: k2 }; }
-    else if (n >= 1 && bi[tokens[n - 1]]) { counts = bi[tokens[n - 1]]; used = { level: 'last word only', ctx: tokens[n - 1] }; }
-    else { counts = uni; used = { level: 'no match, so overall word frequency', ctx: '' }; }
-    var words = Object.keys(counts);
-    var weights = words.map(function (w) { return T <= 0 ? counts[w] : Math.pow(counts[w], 1 / T); });
+    var n = tokens.length, last = n ? tokens[n - 1] : null, k2 = n >= 2 ? tokens[n - 2] + ' ' + last : null;
+    var parts = [[uni, 0.03]], used = { level: 'no match, so overall word frequency', ctx: '' };
+    if (last && bi[last]) { parts.push([bi[last], 0.12]); used = { level: 'the last word', ctx: last }; }
+    if (k2 && tri[k2]) { parts.push([tri[k2], 0.85]); used = { level: 'the last two words', ctx: k2 }; }
+    var share = parts.reduce(function (a, p) { return a + p[1]; }, 0), base = {};
+    parts.forEach(function (p) {
+      var sum = 0, w; for (w in p[0]) sum += p[0][w];
+      for (w in p[0]) base[w] = (base[w] || 0) + p[1] / share * p[0][w] / sum;
+    });
+    var words = Object.keys(base), weights;
     if (T <= 0) { // greedy: all weight on the top word
-      var best = weights.indexOf(Math.max.apply(null, weights));
-      weights = weights.map(function (_, i) { return i === best ? 1 : 0; });
-    }
+      var top = words.reduce(function (a, w) { return base[w] > base[a] ? w : a; }, words[0]);
+      weights = words.map(function (w) { return w === top ? 1 : 0; });
+    } else weights = words.map(function (w) { return Math.pow(base[w], 1 / T); });
     var total = weights.reduce(function (a, b) { return a + b; }, 0);
-    var items = words.map(function (w, i) { return { w: w, p: weights[i] / total, raw: counts[w] }; })
+    var items = words.map(function (w, i) { return { w: w, p: weights[i] / total, raw: base[w] }; })
       .sort(function (a, b) { return b.p - a.p; });
     return { items: items, used: used };
   }
@@ -313,9 +389,10 @@
     };
   }
 
+  var PREDICT_T = 0.8, PREDICT_KINDS = 20, PREDICT_ODD = 0.1;
   onLab('predict', function (el) {
     var starts = ['Our team will', 'The client meeting', 'The project is', 'The launch'];
-    var st = { tokens: tokenize(starts[0]), T: 0.7, timer: null };
+    var st = { tokens: tokenize(starts[0]), T: 0, timer: null, start: starts[0], tested: false, note: '' };
     var strip, bars, root;
 
     function tempLabel(T) {
@@ -329,6 +406,33 @@
         return { label: it.w, value: it.p, text: (it.p * 100).toFixed(it.p < 0.1 ? 1 : 0) + '%' };
       });
     }
+    // Write 200 short endings at this temperature. Show five, and measure all of them:
+    // how often they differ, and how often a word was picked that the model itself rated unlikely.
+    function trial() {
+      var seen = {}, texts = [], odd = 0, picks = 0;
+      for (var k = 0; k < 200; k++) {
+        var t = tokenize(st.start);
+        for (var i = 0; i < 10; i++) {
+          var items = distribution(t, st.T).items, w = sample(items);
+          picks++; if (items.filter(function (x) { return x.w === w; })[0].raw < 0.03) odd++;
+          t.push(w); if (w === '.') break;
+        }
+        var s = detok(t); if (!seen[s]) { seen[s] = 1; texts.push(s); } if (k < 5) seen['#' + k] = s;
+      }
+      return { kinds: texts.length, odd: odd / picks, show: [0, 1, 2, 3, 4].map(function (k) { return seen['#' + k]; }) };
+    }
+    function goals(r) {
+      return [
+        { ok: r.kinds >= PREDICT_KINDS, name: 'Do not write the same thing every time', got: r.kinds === 1 ? 'all 200 endings were identical.' : 'there were ' + r.kinds + ' different endings in 200 tries.', hint: 'It nearly always takes the top word, so it keeps writing the same sentence. Raise the temperature.' },
+        { ok: r.odd <= PREDICT_ODD, name: 'Do not drift into odd choices', got: Math.round(r.odd * 100) + '% of the words picked were long shots, words the model gave less than a 3% chance.', hint: 'It is picking too many words the model rated as unlikely. Lower the temperature.' }
+      ];
+    }
+    function showTest() {
+      el.querySelector('.lf-pr-note').innerHTML = st.note;
+      el.querySelector('.lf-pr-result').innerHTML = st.tested ? goalList(goals(st.result), 'It varies, and it stays close to what it learned.') + '<div class="lf-panel-title">Five of its endings</div><ul>' + st.result.show.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '<p>Not tested yet at this temperature. Press Write some endings.</p>';
+    }
+    function setT(v) { st.T = v; el.querySelector('#temp-range').value = v; }
+    function test() { st.tested = true; st.result = trial(); }
     // Refresh only the parts that depend on the current text and temperature.
     function show(fresh) {
       var d = distribution(st.tokens, st.T);
@@ -337,6 +441,7 @@
       root.bw.setContext('(looking at ' + d.used.level + (d.used.ctx ? ': "' + d.used.ctx + '"' : '') + ')');
       root.bw.setMore(d.items.length > 8 ? '+ ' + (d.items.length - 8) + ' more candidates with smaller probabilities' : '');
       root.bw.setTemp(tempLabel(st.T));
+      showTest();
       root.bw.setAuto(st.timer ? 'Stop' : 'Generate 15 words');
     }
     function step() {
@@ -351,31 +456,38 @@
       st.timer = setInterval(function () { if (++n > 14) { stop(); show(); return; } step(); }, 750);
       show();
     }
-    function restart(s) { stop(); st.tokens = tokenize(s); show(); }
+    function restart(s) { stop(); st.start = s; st.tested = false; st.note = ''; st.tokens = tokenize(s); show(); }
 
     root = place(el, {
-      t: 'div', a: { class: 'lf-panel lf-predict' }, c: [
+      t: 'div', a: { class: 'lf-panel lf-predict lf-build' }, c: [
+        title('Step 1. Watch it pick one word at a time'),
         { t: 'div', a: { class: 'lf-row' }, c: [
           { t: 'span', a: { class: 'lf-label' }, c: 'Start with' },
-          LF.chips(starts, function (s) { restart(s); })
+          LF.chips(starts, function (s) { restart(s); }, { active: 0, toggle: true })
         ] },
-        { t: 'div', a: { class: 'lf-panel-title' }, c: 'Text so far, as tokens' },
         tokenStrip(st.tokens),
-        { t: 'div', a: { class: 'lf-panel-title' }, c: ['Next-word probabilities ', { t: 'span', a: { class: 'lf-muted lf-ctx' }, c: '' }] },
+        { t: 'p', c: ['Its options for the next word ', { t: 'span', a: { class: 'lf-muted lf-ctx' }, c: '' }] },
         LF.barChart([]),
         { t: 'p', a: { class: 'lf-muted lf-more' }, c: '' },
         { t: 'div', a: { class: 'lf-row lf-controls' }, c: [
           { t: 'button', a: { class: 'lf-btn', type: 'button', onclick: function () { stop(); step(); } }, c: 'Pick next word' },
           { t: 'button', a: { class: 'lf-btn lf-btn-light lf-auto', type: 'button', onclick: function () { if (st.timer) { stop(); show(); } else auto(); } }, c: 'Generate 15 words' },
-          { t: 'button', a: { class: 'lf-btn lf-btn-light', type: 'button', onclick: function () { restart(starts[0]); } }, c: 'Reset' },
-          { t: 'label', a: { class: 'lf-temp' }, c: [
-            'Temperature ',
-            { t: 'input', a: { id: 'temp-range', type: 'range', min: 0, max: 2, step: 0.1, value: st.T, 'aria-label': 'Temperature',
-              oninput: function (e) { st.T = parseFloat(e.target.value); show(); } } },
-            { t: 'strong', a: { class: 'lf-temp-val' }, c: '' }
-          ] }
+          button('Clear the text', function () { stop(); st.tokens = tokenize(st.start); show(); })
         ] },
-        { t: 'p', a: { class: 'lf-note' }, c: 'This toy learned from ' + TOK.length + ' words of text. Try temperature 0 and press Pick a few times: you get the same word every time. Push it toward 2 and the less likely words start to show up.' }
+        title('Step 2. Set the temperature'),
+        { t: 'label', a: { class: 'lf-field' }, c: [
+          { t: 'span', c: ['Temperature ', { t: 'strong', a: { class: 'lf-temp-val' }, c: '' }] },
+          { t: 'input', a: { id: 'temp-range', type: 'range', min: 0, max: 2, step: 0.1, value: st.T, 'aria-label': 'Temperature',
+            oninput: function (e) { st.T = parseFloat(e.target.value); st.tested = false; st.note = ''; show(); } } }
+        ] },
+        title('Step 3. Test it'),
+        { t: 'div', a: { class: 'lf-row lf-controls' }, c: [
+          button('Write some endings', function () { test(); st.note = ''; show(); }, true),
+          button('Give me a hint', function () { test(); st.note = noteBox('Hint', firstHint(goals(st.result))); show(); }),
+          button('Show a solution', function () { setT(PREDICT_T); test(); st.note = noteBox('One solution', 'a temperature of ' + PREDICT_T + '. The likely words still win most of the time, and the less likely ones get a turn now and then. The best setting depends on the job, and lower is usual when the wording has to be predictable.'); show(); }),
+          button('Start over', function () { setT(0); st.tested = false; st.note = ''; show(); })] },
+        { t: 'div', a: { class: 'lf-pr-note', 'aria-live': 'polite' }, c: '' },
+        { t: 'div', a: { class: 'lf-pr-result', 'aria-live': 'polite' }, c: '' }
       ],
       o: { type: 'lf-predict', slots: { context: '.lf-ctx', more: '.lf-more', temp: '.lf-temp-val', auto: '.lf-auto' } }
     });
@@ -508,61 +620,68 @@
   });
 
   // ====================================================================
-  // 4. Build your own request
+  // 4. What the model is told. The reader chooses what goes into the request.
+  // The answers are written for this lab. They follow from what was included.
   // ====================================================================
+  var PARTS = [
+    { key: 'rules', label: 'How to answer', about: 'be friendly, two sentences at most', tokens: 25, text: "You help customers of Harbor Lane, an online store. Be friendly and answer in two sentences at most." },
+    { key: 'policy', label: 'The returns policy', about: 'one short paragraph', tokens: 45, text: 'Returns policy: items can be returned within 30 days of delivery. Headphones must be unopened.' },
+    { key: 'order', label: "This customer's order", about: 'what they bought and when it arrived', tokens: 35, text: 'Order 5521: wireless headphones, delivered December 4.' },
+    { key: 'book', label: 'The whole staff handbook', about: '60 pages, and the returns policy is in there somewhere', tokens: 30000, text: 'Staff handbook: (60 pages, about 30,000 tokens, including the returns policy)' }
+  ];
+  var ASK = 'Can I still return the headphones I bought?', ASK_TOKENS = 15;
   onLab('builder', function (el) {
-    var st = { fmt: 'openai', system: SYS, user: USER, temperature: 0.3, max_tokens: 200 };
-    var FORMATS = {
-      openai: { label: 'OpenAI format', model: 'gpt-4o-mini', head: 'POST /v1/chat/completions\nAuthorization: Bearer sk-...',
-        marks: ['"role": "system"'], note: 'Everything the model will know about this request is in this body.' },
-      anthropic: { label: 'Anthropic format', model: 'claude-haiku-5-5', head: 'POST /v1/messages\nx-api-key: sk-ant-...\nanthropic-version: 2023-06-01',
-        marks: ['"system"'], note: 'Notice the system prompt has moved out of the messages array into its own field. The idea is the same.' }
-    };
-    var keys = Object.keys(FORMATS);
+    var on = {}, fmt = 'openai', sent = false, note = '', json;
+    var $ = function (q) { return el.querySelector(q); };
+    var FORMATS = { openai: 'OpenAI format', anthropic: 'Anthropic format' }, keys = Object.keys(FORMATS);
+    function system() { return PARTS.filter(function (p) { return on[p.key]; }).map(function (p) { return p.text; }).join('\n'); }
     function body() {
-      if (st.fmt === 'anthropic') {
-        // Anthropic puts the system prompt in its own field, outside messages.
-        return { model: FORMATS.anthropic.model, max_tokens: st.max_tokens, system: st.system,
-          messages: [{ role: 'user', content: st.user }], temperature: st.temperature };
-      }
-      return { model: FORMATS.openai.model,
-        messages: [{ role: 'system', content: st.system }, { role: 'user', content: st.user }],
-        temperature: st.temperature, max_tokens: st.max_tokens };
+      var sys = system(), user = { role: 'user', content: ASK };
+      if (fmt === 'anthropic') return sys ? { model: 'claude-haiku-5-5', max_tokens: 200, system: sys, messages: [user] } : { model: 'claude-haiku-5-5', max_tokens: 200, messages: [user] };
+      return { model: 'gpt-4o-mini', max_tokens: 200, messages: sys ? [{ role: 'system', content: sys }, user] : [user] };
     }
-    function estimate() { return Math.ceil((st.system.length + st.user.length) / 4) + 8; }
-
-    var out, head, json;
-    function update() {
-      var f = FORMATS[st.fmt];
-      head.bw.setCode(f.head);
-      json.bw.setCode(JSON.stringify(body(), null, 2), f.marks);
-      out.bw.setTokens('(about ' + estimate() + ' input tokens)');
-      out.bw.setNote(f.note);
+    function tokens() { return ASK_TOKENS + PARTS.reduce(function (a, p) { return a + (on[p.key] ? p.tokens : 0); }, 0); }
+    function answer() {
+      var policy = on.policy || on.book, a = policy && on.order ? 'Yes. Your headphones arrived on December 4, so you can return them until January 3, as long as the box is unopened.'
+        : policy ? 'You can return headphones within 30 days of delivery if the box is unopened. When did yours arrive?'
+        : on.order ? 'Your headphones were delivered on December 4. Whether you can return them depends on the store\'s returns policy, which I do not have.'
+        : 'That depends on where you bought them. Many stores accept returns within a few weeks, so check your receipt or the store\'s website.';
+      return on.rules ? a : a + ' In general, it helps to keep the original packaging, any accessories and your proof of purchase. Some stores also charge a restocking fee, and refunds can take several days to appear. If the item is faulty, different rules may apply. Let me know if you would like help writing a return request.';
     }
-    function field(label, input) { return { t: 'label', a: { class: 'lf-field' }, c: [{ t: 'span', c: label }, input] }; }
-
-    place(el, {
-      t: 'div', a: { class: 'lf-lab-grid' }, c: [
-        LF.panel(null, [
-          LF.chips(keys.map(function (k) { return FORMATS[k].label; }), function (_, i) { st.fmt = keys[i]; update(); }, { active: 0, toggle: true }),
-          field('System prompt (written by the application)', { t: 'textarea', a: { rows: 3, oninput: function (e) { st.system = e.target.value; update(); } }, c: st.system }),
-          field('User message (what the person typed)', { t: 'textarea', a: { rows: 2, oninput: function (e) { st.user = e.target.value; update(); } }, c: st.user }),
-          { t: 'div', a: { class: 'lf-row' }, c: [
-            field('Temperature', { t: 'input', a: { type: 'number', min: 0, max: 2, step: 0.1, value: st.temperature, oninput: function (e) { st.temperature = parseFloat(e.target.value) || 0; update(); } } }),
-            field('Max tokens', { t: 'input', a: { type: 'number', min: 1, max: 4000, step: 50, value: st.max_tokens, oninput: function (e) { st.max_tokens = parseInt(e.target.value, 10) || 1; update(); } } })
-          ] }
-        ]),
-        { t: 'div', a: { class: 'lf-panel lf-builder-out' }, c: [
-          { t: 'div', a: { class: 'lf-panel-title' }, c: ['Request ', { t: 'span', a: { class: 'lf-muted lf-tokens-est' }, c: '' }] },
-          LF.codeBlock('', { lang: 'http' }),
-          LF.codeBlock('', { lang: 'json' }),
-          { t: 'p', a: { class: 'lf-muted lf-builder-note' }, c: '' }
-        ], o: { type: 'lf-builder-out', slots: { tokens: '.lf-tokens-est', note: '.lf-builder-note' } } }
-      ]
-    });
-    out = el.querySelector('.bw_is_component_lf-builder-out');
-    var codes = out.querySelectorAll('.bw_is_component_lf-code');
-    head = codes[0]; json = codes[1];
-    update();
+    function goals() {
+      return [
+        { ok: !!(on.policy || on.book), name: "Use the store's own policy", got: on.policy || on.book ? 'the answer follows the 30 day rule.' : 'the model was never told the policy, so it spoke in general terms.', hint: 'The model does not know this store. Include something that tells it the returns policy.' },
+        { ok: !!on.order, name: "Know this customer's order", got: on.order ? 'it knows when the headphones arrived.' : 'it cannot see what was bought or when it arrived.', hint: 'The model cannot look anything up. The application has to find the order and put it in the request.' },
+        { ok: !!on.rules, name: 'Keep it short', got: on.rules ? 'the answer is one or two sentences.' : 'nobody asked for a short answer, so it ran on.', hint: 'Say how you want the answer. Include the instructions on how to answer.' },
+        { ok: tokens() < 1000, name: 'Keep the request under 1,000 tokens', got: 'this request is about ' + tokens().toLocaleString('en-US') + ' tokens.', hint: 'The handbook does the job, but you pay for all 60 pages on every question. Leave it out and send only the paragraph that matters.' }
+      ];
+    }
+    function draw() {
+      PARTS.forEach(function (p) { $('.lf-rq-' + p.key).checked = !!on[p.key]; });
+      $('.lf-rq-note').innerHTML = note;
+      $('.lf-rq-result').innerHTML = !sent ? '<p>Not sent yet. Press Send the request.</p>' : '<div class="lf-panel-title">The answer (written for this lab)</div><p class="lf-answer">' + answer() + '</p>' + goalList(goals(), 'The model did not get smarter. It was told what it needed to know.');
+      json.bw.setCode(JSON.stringify(body(), null, 2), [fmt === 'openai' ? '"role": "system"' : '"system"']);
+    }
+    place(el, { t: 'div', a: { class: 'lf-panel lf-build' }, c: [
+      title('The customer asks'),
+      { t: 'p', a: { class: 'lf-answer' }, c: ASK },
+      title('Step 1. Choose what else goes in the request'),
+      PARTS.map(function (p) {
+        return { t: 'label', a: { class: 'lf-check-opt' }, c: [{ t: 'input', a: { type: 'checkbox', class: 'lf-rq-' + p.key, onchange: function (e) { on[p.key] = e.target.checked; sent = false; note = ''; draw(); } } },
+          { t: 'span', c: [{ t: 'strong', c: p.label }, ' - ' + p.about] }] }; }),
+      title('Step 2. Send it'),
+      { t: 'div', a: { class: 'lf-row lf-controls' }, c: [
+        button('Send the request', function () { sent = true; note = ''; draw(); }, true),
+        button('Give me a hint', function () { sent = true; note = noteBox('Hint', firstHint(goals())); draw(); }),
+        button('Show a solution', function () { on = { rules: true, policy: true, order: true }; sent = true; note = noteBox('One solution', 'the instructions, the policy paragraph and the order, without the handbook. That is about 120 tokens, and it is everything this question needs.'); draw(); }),
+        button('Start over', function () { on = {}; sent = false; note = ''; draw(); })] },
+      { t: 'div', a: { class: 'lf-rq-note', 'aria-live': 'polite' }, c: '' },
+      { t: 'div', a: { class: 'lf-rq-result', 'aria-live': 'polite' }, c: '' },
+      title('Look inside: the request itself'),
+      LF.chips(keys.map(function (k) { return FORMATS[k]; }), function (_, i) { fmt = keys[i]; draw(); }, { active: 0, toggle: true }),
+      LF.codeBlock('', { lang: 'json' })
+    ] });
+    json = el.querySelector('.bw_is_component_lf-code');
+    draw();
   });
 })();

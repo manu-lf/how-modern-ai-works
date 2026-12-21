@@ -17,6 +17,8 @@ The access filter and the timing math are real code on this page. The bot's answ
 
 ## 1. Same question, different people
 
+You will be testing an HR bot's *access control*, the rules that decide which documents each person may see.
+
 This is a mock Slack channel, #ask-hr. Two people use it: Priya, an HR manager, and Sam, a software engineer. The bot searches four documents, and each has an access rule. Everyone can read the leave policy. Only HR can read salary bands. Each vacation balance can only be read by the person it belongs to.
 
 To use it, pick who is asking and a question, then press Ask in #ask-hr. The panel "Behind the last reply" shows what the bot received from Slack, what it searched for, and what it posted back.
@@ -32,6 +34,8 @@ Things to try:
 That last one is the most common bot mistake the article describes. The fix is to search as the person who asked.
 
 ## 2. The voice latency budget
+
+You will be building a *latency budget*, a plan for where every fraction of a second goes between a caller finishing and the bot starting to speak.
 
 On a phone call, the caller waits through every stage: noticing they stopped talking, turning speech into text, the model's first words, turning text back into speech, and the network in both directions. Each slider is one of those stages.
 

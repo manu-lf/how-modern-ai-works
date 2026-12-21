@@ -118,7 +118,7 @@ These apply the article to your own work.
 
 ## Try it yourself
 
-The [lab](lab.html) has two parts. You can set the weights of a single neuron by hand and see why it can solve some patterns and never solve exclusive or. Then you can train a small network with a hidden layer, watch backpropagation move its weights step by step, and see it learn shapes no single line can separate.
+The [lab](lab.html) has two parts. In the first you set up a single neuron by hand to make three office decisions, and find that one of them cannot be done. In the second you train a small network with a hidden layer, watch it learn shapes no single line can separate, and test it on points it has never seen.
 
 ## Next
 

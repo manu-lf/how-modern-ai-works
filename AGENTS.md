@@ -36,7 +36,7 @@ The voice is plain and understated, a friendly guide rather than a pitch. The fu
 
 * **Format** - a short paragraph after every heading, bullets with a bold topic, no em-dashes and almost no horizontal rules.
 * **Terms** - introduce a concept or acronym properly once, where the series first uses it, and keep its entry in `assets/data/glossary.json`.
-* **Labs** - every experiment goes from a problem, to what makes it hard, to the technique that solves it. See the Labs section of REVIEWING.md.
+* **Labs** - every experiment goes from a problem, to what makes it hard, to the technique that solves it, lists what the reader controls and what to do, and takes about three minutes. Keep it to about 150 words, with at most four experiments in a lab. In `lab.md`, each `## 1. Title` becomes a line in the lab's menu, and each `### Title` becomes an optional extra. Shared pieces for goals, hints and solutions are in `assets/js/lf-components.js`. See the Labs section of REVIEWING.md.
 * **Facts** - check them against a source, and give model names, prices and limits an "as of" date.
 * **Stories** - "From the field" asides are the author's own experience. Never invent one or add details to one.
 

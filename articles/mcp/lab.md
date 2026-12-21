@@ -18,6 +18,8 @@ A small calendar MCP server runs on this page. Its JSON-RPC handling is real: ev
 
 ## 1. Connect, list, call
 
+You will be connecting an AI application to a calendar using *MCP*, a standard way to plug in tools so that each connection is built only once.
+
 There are four columns: the person, the host application (with its MCP client), the model and the MCP server. MCP messages travel between the host and the server. Ordinary tool calls, exactly like Article {{n:tool-calling}}, travel between the host and the model.
 
 Press the three numbered buttons in order:
@@ -38,6 +40,8 @@ What to notice:
 
 ## 2. Talk to the server yourself
 
+You will be sending messages straight to an MCP server in *JSON-RPC*, the simple request and reply format that MCP is built on.
+
 The left panel holds a JSON-RPC request, the message format MCP uses. Edit it, or pick one of the examples above it, then press Send to the server. The reply appears on the right.
 
 <!-- lab: rpc -->
@@ -51,6 +55,8 @@ Things to try:
 * **Tool error** - the call works at the protocol level, but the tool reports a problem in its result. The model gets to read that and react.
 
 ## 3. What connected tools cost
+
+You will be working out how much of the *context window*, the space a model has for everything in a request, is taken up by connected tools.
 
 Every tool from every connected server is described in every request to the model, whether or not it is used. Move the sliders to set how many servers are connected, how many tools each has and how long each description is.
 

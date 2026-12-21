@@ -17,6 +17,8 @@ The eval results were recorded for the lab. The gate logic and the rollout math 
 
 ## 1. The release gate
 
+You will be deciding whether a change is safe to ship using an *eval gate*, a set of known cases that a new model or prompt has to pass first.
+
 The feature reads customer support emails and pulls out the order numbers and refund amounts. Its eval set has twelve sample cases, from a polite refund request to an email in Spanish and one with a prompt injection in the body. Some are marked critical, which means a mistake there is not acceptable.
 
 To use it, pick a candidate change, then set the gate's rules:
@@ -37,6 +39,8 @@ Things to try:
 * **"Provider updated the alias we use"** - the general model name now points at a newer version. Nobody on your side changed anything, and results still moved. This is why the article recommends pinning model versions.
 
 ## 2. Canary rollout
+
+You will be releasing a change with a *canary rollout*, a method that gives it to a small share of users first and pulls it back if errors rise.
 
 Suppose a candidate passed the gate. Candidate A does once you switch off the critical-case check, which means a person has reviewed that regression and accepted it. Now roll it out in stages: first in shadow, where it runs on real traffic but nobody sees its answers, then to 1 percent of users, 10, 50 and everyone.
 

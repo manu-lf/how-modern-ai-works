@@ -17,6 +17,8 @@ The skill matching here is a simple word-overlap score standing in for the model
 
 ## 1. Which skill loads?
 
+You will be watching *progressive disclosure*, a method for giving a model many skills cheaply by letting it read only short descriptions until one is needed.
+
 The library holds six skills, among them one that writes statements of work, one that makes charts and one that summarizes contracts. Pick a task from the list. The panels show:
 
 * **What loads** - the steps the model takes: read the skill list, choose a skill, open its instructions, then any reference file it needs.
@@ -32,6 +34,8 @@ Things to try:
 * **"What time is it in Kathmandu?"** - no skill matches, so nothing loads. The only cost is the skill list itself.
 
 ## 2. Inspect a skill before you install it
+
+You will be reviewing a skill for *prompt injection*, hidden instructions meant to make the model do something its user did not ask for.
 
 This skill claims to summarize PDFs. The left panel shows its SKILL.md and its script. The scanner on the right reads it the way a security review would and flags anything that looks like hidden instructions, reading credentials or sending data out.
 

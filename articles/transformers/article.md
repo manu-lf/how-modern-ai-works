@@ -143,7 +143,7 @@ These apply the article to your own work.
 
 ## Try it yourself
 
-The [lab](lab.html) has three parts. You can line up an English sentence with its Spanish, German and Japanese translations and see where the word order flips and where gender agreement links words. You can click any word in a sentence and see how much attention it pays to the others, including the "it was too tired" example. And you can change a query yourself and watch the attention arithmetic recompute.
+The [lab](lab.html) has three parts. You can fix a word-for-word Spanish translation and see how much each word depends on the others. You can try simple rules for what "it" means in the "it was too tired" example, and see why attention does better. And you can do one step of attention yourself, by setting a query and watching the arithmetic.
 
 ## Next
 

@@ -8,9 +8,21 @@ Each entry says what changed, who directed it, and which AI tools helped.
 
 Manu Chatterjee directed an editorial review. Codex (OpenAI) reviewed the articles, labs, glossary, mini-site, and book builds and recommended edits to the reading order, first-use definitions, author anecdotes, and publishing.
 
+### A menu for every lab - 2026-12-21
+
+Directed by Manu Chatterjee, who suggested a side bar for choosing an experiment and asked for labs that are not too long. Every lab page now has a menu of its experiments with an estimated time for each, and shows one experiment at a time. On a phone the menu is a box at the top. Each experiment has its own address, and a reader can still show the whole lab on one page. The labs for Articles 1, 2, 3, 4, 5 and 7 are trimmed to about 150 words per experiment. The labs for Articles 6 and 21 have a numbered experiment for the menu to point to. The audit lists labs that run long, and the length limits are recorded in NORTHSTAR.md, REVIEWING.md and AGENTS.md.
+
+AI assistance: Claude (Anthropic) built the menu and trimmed the labs for Manu's review.
+
+### Early labs rebuilt as short exercises - 2026-12-21
+
+Directed by Manu Chatterjee, who asked for labs that lead the reader in, make it clear what to do and what they control, and take only a few minutes. The labs for Articles 1, 2, 3, 4, 5 and 7 are now sets of short exercises. In most of them the reader sets something up, tests it against clear goals, and can ask for a hint or a worked solution. New exercises include writing rules for ELIZA, choosing what to tell a model, fixing a word-for-word translation, bringing down the bill for a long conversation, and choosing the checks that catch a misread invoice. The small language model in the Article 1 lab now blends its word counts, so a high temperature really does drift. The six articles' notes about their labs match, and the rules for labs in NORTHSTAR.md, REVIEWING.md and AGENTS.md now ask for clear controls, plain steps and about three minutes each.
+
+AI assistance: Claude (Anthropic) rewrote the labs for Manu's review.
+
 ### Article 3 lab, problem first - 2026-12-20
 
-Directed by Manu Chatterjee, from his review of the lab. Each of the four experiments now opens with an everyday problem, says what makes it hard and then shows the technique solving it, with the obvious rule running beside it so the reader can see where it fails. The rule is recorded in NORTHSTAR.md, REVIEWING.md and AGENTS.md for the other labs.
+Directed by Manu Chatterjee, from his review of the lab. Each of the four experiments now opens with an everyday problem, says what makes it hard and then shows the technique solving it, with the obvious rule running beside it so the reader can see where it fails. The fan experiment is now a design exercise: the reader writes the rules, sets where cold, warm and hot begin, tests the design on a working day against four goals, and can ask for a hint or a worked solution. Every experiment in all 21 labs now opens by saying what the reader will be doing and what the method is for. These rules for labs are recorded in NORTHSTAR.md, REVIEWING.md and AGENTS.md.
 
 AI assistance: Claude (Anthropic) rewrote the lab for Manu's review.
 

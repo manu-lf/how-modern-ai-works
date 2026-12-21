@@ -388,6 +388,20 @@
       ] };
     }
 
+    // ------------------------------------------------------------ exercises
+    // The pieces every lab exercise shares: a small heading, buttons, a list of goals
+    // that were met or not, and a hint or solution note.
+    // A goal is { ok, name, got, hint }. "got" says what happened, "hint" says what to try.
+    function title(t) { return { t: 'div', a: { class: 'lf-panel-title' }, c: t }; }
+    function button(label, onClick, main) { return { t: 'button', a: { class: 'lf-btn' + (main ? '' : ' lf-btn-light'), type: 'button', onclick: onClick }, c: label }; }
+    function goalList(goals, done) {
+      var n = goals.filter(function (g) { return g.ok; }).length, all = n === goals.length;
+      return '<p><strong>' + (all ? (n === 1 ? 'Goal met.' : n === 2 ? 'Both goals met.' : 'All ' + n + ' goals met.') : n + ' of ' + goals.length + (goals.length === 1 ? ' goal met.' : ' goals met.')) + '</strong>' + (all && done ? ' ' + done : '') + '</p><ul class="lf-checks">' +
+        goals.map(function (g) { return '<li class="' + (g.ok ? 'is-pass' : 'is-fail') + '"><strong>' + (g.ok ? 'Met' : 'Not met') + ': ' + g.name + '</strong><small>' + g.got + '</small></li>'; }).join('') + '</ul>';
+    }
+    function firstHint(goals) { var f = goals.filter(function (g) { return !g.ok; })[0]; return f ? f.hint : 'Nothing to fix. All the goals are met.'; }
+    function noteBox(kind, t) { return t ? '<p class="lf-note"><strong>' + kind + ':</strong> ' + t + '</p>' : ''; }
+
     // Find the component element of a given o.type inside a host.
     function find(host, type) { return host.querySelector('.bw_is_component_' + type); }
     function findAll(host, type) { return Array.prototype.slice.call(host.querySelectorAll('.bw_is_component_' + type)); }
@@ -397,7 +411,8 @@
       term: term, aside: aside, panel: panel, chips: chips, codeBlock: codeBlock,
       chatLog: chatLog, barChart: barChart, tokenMeter: tokenMeter, stepper: stepper,
       legend: legend, checkList: checkList, rangeField: rangeField, find: find, findAll: findAll,
-      timeline: timeline, table: table, badge: badge, stats: stats, toggle: toggle, select: select
+      timeline: timeline, table: table, badge: badge, stats: stats, toggle: toggle, select: select,
+      title: title, button: button, goalList: goalList, firstHint: firstHint, noteBox: noteBox
     };
   }
 

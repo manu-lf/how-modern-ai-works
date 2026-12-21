@@ -17,6 +17,8 @@ The model replies are written for this lab, in the same shape a real API returns
 
 ## 1. One question, every message
 
+You will be following a question through *tool calling*, the way a model asks an application to look something up or do something for it.
+
 There are four columns: the person, the application, the model and the order system. Each arrow is one message. Notice that the model and the order system never talk to each other directly.
 
 To use it:
@@ -37,6 +39,8 @@ Things to try:
 Count the requests to the model in the stats. One question with one tool is already two model calls.
 
 ## 2. Check the arguments
+
+You will be trying to get bad input past a *schema check*, plain code that compares what the model asked for with the format a tool expects.
 
 When the model asks for a tool, it writes the arguments as text. That text can be wrong, incomplete or, if someone has slipped instructions into the conversation, hostile. So the application checks it against the tool's schema before anything runs.
 

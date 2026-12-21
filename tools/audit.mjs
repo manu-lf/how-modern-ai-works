@@ -7,7 +7,7 @@
 //   node tools/audit.mjs            all articles
 //   node tools/audit.mjs rag mcp    only these slugs
 //
-// Three checks, from the review cycle:
+// Four checks, from the review cycle:
 //
 // 1. Outcome - who is this for, and why should they care? Each article should
 //    say, in its front matter, who it is for (audience:) and what a reader can
@@ -24,6 +24,9 @@
 //    (assets/data/glossary.json), the report lists terms used in an article before
 //    the one that introduces them, and later sentences that look like a second
 //    definition. Both are pattern matches, so expect some false alarms.
+//
+// 4. Lab length - a lab has at most four experiments, each with about 150 words of text.
+//    The report lists experiments over 180 words. Optional extras are not counted.
 //
 // The audit reads its pillars from NORTHSTAR.md, which says who the readers are and
 // what each should get.
@@ -64,7 +67,7 @@ const lines = [], summary = [];
 const push = (s = '') => lines.push(s);
 push(`# Editorial audit, ${new Date().toLocaleDateString('en-CA', { timeZone: process.env.LF_TZ || 'America/Los_Angeles' })}`);
 push('');
-push('Advisory only. Nothing here blocks a commit. Three checks: does each article say who it is for and what the reader gets from it, are dated facts dated, and are terms introduced once, where they are first used?');
+push('Advisory only. Nothing here blocks a commit. Four checks: does each article say who it is for and what the reader gets from it, are dated facts dated, are terms introduced once, where they are first used, and are the labs short?');
 push('');
 const ns = path.join(ROOT, 'NORTHSTAR.md');
 if (fs.existsSync(ns)) {
@@ -139,6 +142,26 @@ for (const a of articles) {
   push('');
 }
 
+// Lab length.
+const long = [], crowded = [];
+for (const a of articles) {
+  const file = path.join(ROOT, 'articles', a.folder, 'lab.md');
+  if (!fs.existsSync(file)) continue;
+  const parts = fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '').split(/^(?=###? )/m).filter((p) => /^## \d/.test(p));
+  if (parts.length > 4) crowded.push(`* **Article ${a.n}** - ${parts.length} experiments`);
+  for (const p of parts) {
+    const n = p.replace(/^.*\n/, '').trim().split(/\s+/).length;
+    if (n > 180) long.push(`* **Article ${a.n}, ${p.match(/^## (.*)/)[1]}** - ${n} words`);
+  }
+}
+push('## Labs that run long');
+push('');
+push('A lab has at most four experiments, each with about 150 words of text. These are over 180 words, or have too many experiments.');
+push('');
+for (const l of [...crowded, ...long]) push(l);
+if (!long.length && !crowded.length) push('None.');
+push('');
+
 fs.mkdirSync(path.join(ROOT, 'tmp'), { recursive: true });
 const out = path.join(ROOT, 'tmp', 'audit-report.md');
 fs.writeFileSync(out, lines.join('\n') + '\n');
@@ -148,4 +171,5 @@ const noField = summary.filter((s) => !s.field_).length;
 const dated = summary.reduce((t, s) => t + s.flagged, 0);
 console.log(`audit (advisory): ${summary.length} articles. ${noOutcome} without a stated audience and outcome, ${noField} without a "From the field" aside, ${dated} dated-looking lines without an "as of" date.`);
 console.log(`terms: ${summary.reduce((t, s) => t + s.early, 0)} used before the article that introduces them, ${summary.reduce((t, s) => t + s.again, 0)} possibly defined again later.`);
+console.log(`labs: ${long.length} experiments over 180 words, ${crowded.length} labs with more than four experiments.`);
 console.log(`details: ${path.relative(ROOT, out)}`);

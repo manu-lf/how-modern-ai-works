@@ -1,39 +1,83 @@
 ---
-title: "Lab: Context, Cost and Structure"
-description: "Interactive lab for Article {{n}} of How Modern AI Works. Step through four turns of a conversation and watch the messages array and token bill grow, estimate the cost of a long conversation, and compare free text, JSON by request and schema-enforced output."
+title: "Lab: What to Send, What It Costs"
+description: "Interactive lab for Article {{n}} of How Modern AI Works. Choose what to send again so a model can finish a job, bring down the bill for a long conversation, and get an answer in a format software can use."
 keywords: [context replay demo, LLM token cost calculator, conversation history tokens, structured output demo, JSON Schema validation, prompt caching]
 ---
 
-# Lab: Context, Cost and Structure
+# Lab: What to Send, What It Costs
 
-This lab goes with [Article {{n}}: Conversations and Context](index.html). A model remembers nothing between requests. To hold a conversation, the application sends the whole history every time, which is why long chats get slow and expensive. Everything runs in your browser. The model answers are examples written for this lab, in the same shape a real API returns.
+This lab goes with [Article {{n}}: Conversations and Context](index.html). It has three experiments, about three minutes each, on the practical side of talking to a model: what to send it, what that costs, and how to get back something software can use.
 
 **What you will do:**
 
-* **Step through a four-turn conversation** - and see how much is sent again on every turn.
-* **Estimate the cost of a long conversation** - with and without a pasted document and caching.
-* **Get structured data out of a model** - three ways, checked by a real validator.
+* **Help a forgetful model finish a job** - by choosing what to send it again.
+* **Bring down the bill** - for a long conversation about a contract.
+* **Turn meeting notes into tickets** - and see why asking nicely is not enough.
 
-## 1. Watch the array grow
+If you get stuck, the first two have a hint and a worked solution. Everything runs in your browser. The model's answers were written for this lab, in the form a real one returns.
 
-These are the four turns from the article. Step through them. The highlighted lines are new on each turn, and everything else is being sent again.
+## 1. Help a forgetful model finish a job
+
+You will be choosing the *context* for a request, everything the model gets to read before it answers.
+
+**The problem:** a project manager has been chatting about a statement of work. The fourth message says "Rewrite it using our company template." The model has no idea what "it" is, because it remembers nothing between messages. The application has to send back whatever matters, and every word costs money.
+
+**What you control:**
+
+* **What goes along with the message** - four earlier parts of the chat, and a template.
+
+**What to do:**
+
+1. **Press "Send the request"** with nothing ticked.
+2. **Tick what the model needs** and send it again, until all four goals are met.
+
+<!-- lab: remember -->
+
+**What it showed:** the memory in a chat is something the application does. Many tools send everything again, which works until the conversation gets long.
+
+### See what sending everything looks like
+
+If you are curious, this steps through the same four messages when the application sends the whole history each time. Press Next and watch the request grow.
 
 <!-- lab: turns -->
 
-Watch the size of each request. Every one is bigger than the one before, even when the new question is only a few words.
+## 2. Bring down the bill
 
-## 2. What a long conversation costs
+You will be cutting the cost of a long conversation using *prompt caching*, where the provider charges less for text it has already processed.
 
-Set the size of a typical turn, how many turns there are, and whether a document is pasted at the start. The bars show how big each request is. The totals show what the whole conversation sends.
+**The problem:** someone pastes in a long contract and asks thirty questions. The contract is sent again every time. Sending less of it, or forgetting older messages, makes the answers worse.
+
+**What you control:**
+
+* **The contract** - all of it, a summary, or none.
+* **Earlier messages** - all, or only the last five turns.
+* **Caching** - on or off.
+
+**What to do:**
+
+1. **Change the settings** until all three goals are met.
+2. **With caching on, pick "Only the last five turns"** and look closely at the bill.
 
 <!-- lab: cost -->
 
-The cache figure assumes cached tokens are billed at 10 percent of the normal price, which is in the range providers charge. Check your provider's current pricing before using these numbers for a budget.
+**What it showed:** text that stays the same from one request to the next is cheap to send again. The sliders let you try a conversation of your own.
 
-## 3. Getting structure out
+## 3. Turn meeting notes into tickets
 
-The application wants action items from some meeting notes, so it can create tickets. Pick how it asks. The validator on the right is real: it runs on the answer text the same way application code would.
+You will be getting *structured output* from a model, an answer in a fixed format that other software can use directly.
+
+**The problem:** you want each action item from a meeting to become a ticket. A model finds them easily, but it writes for people, and the ticket system needs exactly the right fields every time.
+
+**What you control:**
+
+* **How you ask** - just ask, describe the format, or have the provider enforce it.
+* **The rescue** - a tick box that tries to clean up the answer.
+
+**What to do:**
+
+1. **Pick each way of asking** and see whether tickets are created.
+2. **On "Describe the format", tick the rescue box** and see what still goes wrong.
 
 <!-- lab: structure -->
 
-The third answer passes because the provider enforced the schema. Notice the validator still checks one thing the schema cannot: whether the dates are real dates.
+**What it showed:** describing a format works most of the time, which is not enough for software. Enforcing it fixes the format, not the facts, so the dates are still checked.

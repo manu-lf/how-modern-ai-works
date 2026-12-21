@@ -303,7 +303,7 @@ These questions apply the article to your own work.
 
 ## Try it yourself
 
-The [lab](lab.html) runs in your browser with nothing to install. You can build Shannon's letter and word chains, talk to ELIZA with its rules visible, drive a tiny prediction model and change its temperature, walk through the request above step by step, and build your own request in two providers' formats.
+The [lab](lab.html) runs in your browser with nothing to install. It has four short experiments. You can build Shannon's letter and word chains, write rules for a small ELIZA and find out where they break, tune a tiny prediction model, and decide what a model needs to be told before it can answer a customer. You can also walk through the request above step by step.
 
 The `code/` folder has `first_call.py`, which builds the same request, prints it, and sends it if you provide an API key.
 

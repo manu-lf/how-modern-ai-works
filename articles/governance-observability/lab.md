@@ -17,6 +17,8 @@ The trace is recorded from a run like Article {{n:agentic-workflows}}'s agent. T
 
 ## 1. The waterfall
 
+You will be investigating a failure using a *trace*, a timed record of every step an AI system took to answer one request.
+
 Each bar is a span. Its position shows when it started, and its length shows how long it took. Indented bars ran inside the bar above them: the whole request at the top, then model calls and tool calls, then calls to other servers and agents inside those tools.
 
 To use it:

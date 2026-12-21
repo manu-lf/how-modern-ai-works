@@ -25,8 +25,8 @@
 <meta name="dcterms.rightsHolder" content="Leapfrog Technology">
 <meta name="dcterms.isPartOf" content="How Modern AI Works, version 0.1.0, urn:uuid:47d84ad1-4e4d-442f-9f8d-a83d661e0b59">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lab: Images, Tokens and an Invoice">
-<meta property="og:description" content="Interactive lab for Article 7 of How Modern AI Works. Look inside a multimodal request with a sample invoice or your own image, compare token estimates and provider formats, and walk through an invoice extraction where validation catches a misread digit.">
+<meta property="og:title" content="Lab: Reading an Invoice">
+<meta property="og:description" content="Interactive lab for Article 7 of How Modern AI Works. Shrink an invoice until it is cheap to send and still readable, see the request in three providers' formats, and choose the checks that catch misread invoices.">
 <meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="../../assets/img/og/multimodal.png">
@@ -34,8 +34,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Interactive lab for Article 7: Seeing and Hearing">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lab: Images, Tokens and an Invoice">
-<meta name="twitter:description" content="Interactive lab for Article 7 of How Modern AI Works. Look inside a multimodal request with a sample invoice or your own image, compare token estimates and provider formats, and walk through an…">
+<meta name="twitter:title" content="Lab: Reading an Invoice">
+<meta name="twitter:description" content="Interactive lab for Article 7 of How Modern AI Works. Shrink an invoice until it is cheap to send and still readable, see the request in three providers' formats, and choose the checks that catch…">
 <meta name="twitter:image" content="../../assets/img/og/multimodal.png">
 <meta name="twitter:image:alt" content="Interactive lab for Article 7: Seeing and Hearing">
 
@@ -43,8 +43,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../../assets/css/lf-series.css?v=e6f0569b">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Lab: Images, Tokens and an Invoice","description":"Interactive lab for Article 7 of How Modern AI Works. Look inside a multimodal request with a sample invoice or your own image, compare token estimates and provider formats, and walk through an invoice extraction where validation catches a misread digit.","url":"articles/multimodal/lab.html","learningResourceType":"Interactive lab","interactivityType":"active","inLanguage":"en","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}},"isPartOf":{"@type":"TechArticle","@id":"articles/multimodal/#article","headline":"Seeing and Hearing","url":"articles/multimodal/"},"image":"assets/img/og/multimodal.png","keywords":"multimodal API demo, image tokens calculator, base64 image request, GPT-4o image tokens, Claude image tokens, invoice extraction demo, document AI validation"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":""},{"@type":"ListItem","position":2,"name":"Article 7: Seeing and Hearing","item":"articles/multimodal/"},{"@type":"ListItem","position":3,"name":"Lab","item":"articles/multimodal/lab.html"}]}]}</script>
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=2d125040">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Lab: Reading an Invoice","description":"Interactive lab for Article 7 of How Modern AI Works. Shrink an invoice until it is cheap to send and still readable, see the request in three providers' formats, and choose the checks that catch misread invoices.","url":"articles/multimodal/lab.html","learningResourceType":"Interactive lab","interactivityType":"active","inLanguage":"en","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}},"isPartOf":{"@type":"TechArticle","@id":"articles/multimodal/#article","headline":"Seeing and Hearing","url":"articles/multimodal/"},"image":"assets/img/og/multimodal.png","keywords":"multimodal API demo, image tokens calculator, base64 image request, GPT-4o image tokens, Claude image tokens, invoice extraction demo, document AI validation"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":""},{"@type":"ListItem","position":2,"name":"Article 7: Seeing and Hearing","item":"articles/multimodal/"},{"@type":"ListItem","position":3,"name":"Lab","item":"articles/multimodal/lab.html"}]}]}</script>
 </head>
 <body>
 <header class="lf-header">
@@ -68,20 +68,43 @@
   <div class="lf-hero-tokens" aria-hidden="true"></div>
   <div class="lf-hero-inner">
     <span class="lf-kicker">Interactive lab &middot; Article 7</span>
-    <h1>Lab: Images, Tokens and an Invoice</h1>
-    <p class="lf-dek">Interactive lab for Article 7 of How Modern AI Works. Look inside a multimodal request with a sample invoice or your own image, compare token estimates and provider formats, and walk through an invoice extraction where validation catches a misread digit.</p>
+    <h1>Lab: Reading an Invoice</h1>
+    <p class="lf-dek">Interactive lab for Article 7 of How Modern AI Works. Shrink an invoice until it is cheap to send and still readable, see the request in three providers' formats, and choose the checks that catch misread invoices.</p>
     
     <div class="lf-hero-actions"><a class="lf-btn" href="index.html">Read the article</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
   </div>
 </section>
 <nav class="lf-tabs" aria-label="Article 7 views"><div class="lf-tabs-inner"><a href="index.html">Article 7 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 7 (lab)</a></div></nav>
-<main class="lf-main"><article class="lf-prose lf-lab-page">
-<p>This lab goes with <a href="index.html">Article 7: Seeing and Hearing</a>. Current <span tabindex="0" aria-describedby="lf-tip-187" class="lf-term">models<span role="tooltip" id="lf-tip-187" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> read images, scans and PDFs directly. To the application, an image is just another part of the message, sent as text-encoded data and billed in <span tabindex="0" aria-describedby="lf-tip-186" class="lf-term">tokens<span role="tooltip" id="lf-tip-186" class="lf-tip">The unit of text a model reads and writes, often a short word or part of a longer one. About three quarters of an English word on average.</span></span> like everything else. Everything runs in your browser. If you choose an image of your own, it is read locally and never uploaded. The invoice and its vendor are fictional.</p><p><strong>What you will do:</strong></p><ul>
-<li><strong>Look inside a request that contains an image</strong> - its size, its token cost and its format for three providers.</li>
-<li><strong>Check an invoice the model read</strong> - and catch the digit it got wrong.</li>
-</ul><h2 id="1-look-inside-a-multimodal-request">1. Look inside a multimodal request</h2><p>Use the sample invoice or pick an image from your computer. The lab shows what the application would send: the size, the <span tabindex="0" aria-describedby="lf-tip-188" class="lf-term">base64<span role="tooltip" id="lf-tip-188" class="lf-tip">A way to write binary data, like an image, as plain text characters so it can travel inside JSON.</span></span> text, an estimate of the tokens, and the request in each provider&#39;s format.</p><div class="lf-lab" id="lab-inspect" data-lab="inspect"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>The token estimates use each provider&#39;s published formula for images at the time of writing. GPT-4o cuts the image into 512 pixel tiles, and Claude divides width times height by 750. Newer models may count differently, so check the token counts reported back on real requests.</p><h2 id="2-invoice-to-structured-data">2. Invoice to structured data</h2><p>This is an example of the fields a model read from the sample invoice, in the fixed shape a <span tabindex="0" aria-describedby="lf-tip-185" class="lf-term">structured output<span role="tooltip" id="lf-tip-185" class="lf-tip">A mode where the provider forces the answer to match a schema you supply, so software can read it reliably.</span></span> request returns (Article 5). One digit was misread. Run the checks, find it on the image, and send it to review.</p><div class="lf-lab" id="lab-extract" data-lab="extract"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Every check here is a few lines of ordinary code. The model does the reading, and plain code decides whether to trust what it read.
-</p>
-</article></main>
+<main class="lf-main"><div class="lf-lab-layout">
+<nav class="lf-lab-menu" aria-label="Experiments in this lab"><p class="lf-lab-menu-title">In this lab</p><ul><li><a href="#overview">Overview</a></li><li><a href="#1-how-big-a-picture-do-you-need">1. How big a picture do you need?<small>about 3 minutes</small></a></li><li><a href="#2-catch-the-misread-invoices">2. Catch the misread invoices<small>about 3 minutes</small></a></li><li><a href="#look-at-one-of-them-up-close">Look at one of them up close<small>optional</small></a></li></ul></nav>
+<div class="lf-lab-parts">
+<section class="lf-prose lf-lab-page lf-lab-part" id="overview" data-part="overview">
+<p>This lab goes with <a href="index.html">Article 7: Seeing and Hearing</a>. It has two experiments about one everyday job, getting the numbers off an invoice. Each takes about three minutes.</p><p><strong>What you will do:</strong></p><ul>
+<li><strong>Choose how big a picture to send</strong> - clear enough to read, and cheap enough to send thousands of them.</li>
+<li><strong>Catch the invoices a <span tabindex="0" aria-describedby="lf-tip-181" class="lf-term">model<span role="tooltip" id="lf-tip-181" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> misread</strong> - without stopping the good ones.</li>
+</ul><p>Both have a hint and a worked solution. Everything runs in your browser, and the invoices and their vendor are fictional.</p>
+</section>
+<section class="lf-prose lf-lab-page lf-lab-part" data-part="1-how-big-a-picture-do-you-need">
+<h2 id="1-how-big-a-picture-do-you-need">1. How big a picture do you need?</h2><p>You will be preparing a <em><span tabindex="0" aria-describedby="lf-tip-180" class="lf-term">multimodal<span role="tooltip" id="lf-tip-180" class="lf-tip">Able to take more than one kind of input, such as text, images, documents and audio, in the same request.</span></span></em> request, one that carries a picture as well as text, and choosing how much detail to send.</p><p><strong>The problem:</strong> you want a model to read thousands of invoices. A large, sharp image costs more. Shrink it and it gets cheaper, until the prices blur and the model misreads them.</p><p><strong>What you control:</strong></p><ul>
+<li><strong>The size of the picture</strong> - from full size to a tenth. The page really does shrink it.</li>
+</ul><p><strong>What to do:</strong></p><ol>
+<li><strong>Press &quot;Test this size&quot;</strong> at full size.</li>
+<li><strong>Move the slider down</strong>, watch the close-up, and test until both goals are met.</li>
+<li><strong>Try a picture of your own</strong>, such as a photo of a receipt.</li>
+</ol><div class="lf-lab" id="lab-inspect" data-lab="inspect"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p><strong>What it showed:</strong> a picture costs money by size. Your own eyes are a fair first test. If you can&#39;t read the close-up, a model will probably struggle too.</p>
+</section>
+<section class="lf-prose lf-lab-page lf-lab-part" data-part="2-catch-the-misread-invoices">
+<h2 id="2-catch-the-misread-invoices">2. Catch the misread invoices</h2><p>You will be setting up <em>validation</em>, plain checks that test whether the numbers a model read make sense.</p><p><strong>The problem:</strong> the model now and then gets a digit wrong, and the wrong invoices look just as tidy as the right ones. Checking each by hand defeats the purpose. Asking the model if it is sure does not help much, because it can be wrong and sound certain.</p><p><strong>What you control:</strong></p><ul>
+<li><strong>The checks</strong> - six to turn on or off. An invoice that fails one goes to a person.</li>
+</ul><p><strong>What to do:</strong></p><ol>
+<li><strong>Press &quot;Test on seven invoices&quot;</strong> with only the first check on.</li>
+<li><strong>Turn on the checks you think will help</strong>, until both goals are met.</li>
+</ol><div class="lf-lab" id="lab-checks" data-lab="checks"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p><strong>What it showed:</strong> you caught every mistake with arithmetic, a calendar and a list of purchase orders. The model reads, and ordinary code decides when to ask a person.</p>
+</section>
+<section class="lf-prose lf-lab-page lf-lab-part" data-part="look-at-one-of-them-up-close">
+<h3 id="look-at-one-of-them-up-close">Look at one of them up close</h3><p>This is Invoice 2 from the list, as the person checking it would see it. Click a box on the invoice to see what the model read there, then send the wrong line to review.</p><div class="lf-lab" id="lab-extract" data-lab="extract"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div>
+</section>
+</div></div></main>
 <footer class="lf-footer">
   <div class="lf-footer-inner">
     <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
@@ -93,10 +116,10 @@
 <script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
 <script src="../../assets/js/lf-series-data.js?v=1e32b8fe"></script>
 <script src="../../assets/js/lf-figures.js?v=d96731ae"></script>
-<script src="../../assets/js/lf-components.js?v=e96555fe"></script>
-<script src="../../assets/js/lf-site.js?v=3b92127b"></script>
+<script src="../../assets/js/lf-components.js?v=a91f3c0a"></script>
+<script src="../../assets/js/lf-site.js?v=bfdd197c"></script>
 <script src="../../assets/js/lf-analytics.js?v=fa84b8e6" defer></script>
-<script src="../../assets/js/lf-feedback.js?v=93178c36" defer></script>
+<script src="../../assets/js/lf-feedback.js?v=0f728a41" defer></script>
 <script src="lab_data.js"></script>
 <script src="lab.js"></script>
 </body>

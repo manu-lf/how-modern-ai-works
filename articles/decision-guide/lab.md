@@ -6,23 +6,24 @@ keywords: [AI architecture decision tree, choose RAG or agent, AI pattern select
 
 # Lab: Which Pattern Fits?
 
-This lab goes with [Article {{n}}: Summary and Decision Guide](index.html). The series covered many ways to build with AI, from a well-written prompt to a team of agents. The most common mistake is reaching for a more complex pattern than the problem needs. This lab asks a few plain questions about what you are building and points to the simplest pattern that usually works.
+This lab goes with [Article {{n}}: Summary and Decision Guide](index.html). The series covers many ways to build with AI, from a well-written prompt to a team of agents. The most common mistake is reaching for a more complex one than the problem needs.
 
-To use it, answer each question by clicking an option. It takes two to four questions. You can go back at any point, or start over to try a different project.
+**What you will do:**
 
-At the end you get:
+* **Find the simplest pattern for a project** - by answering two to four plain questions.
 
-* **A recommended pattern** - and why it fits.
-* **What to start with** - the first concrete step.
-* **What to watch for** - the risk that pattern is known for.
-* **Links to the articles** - that cover it in depth.
+At the end you get a recommended pattern, a first step, the risk to watch for and links to the articles that cover it.
+
+## 1. Find the simplest pattern that works
+
+You will be choosing an approach for a project using a *decision tree*, a short series of questions where each answer narrows the options.
+
+**What to do:**
+
+1. **Answer for a project you are working on**, and compare the result with what is being built. You can go back at any point.
+2. **Start over and choose "Take actions in other systems"**, with steps that vary a lot and mistakes that are easy to undo. You get an agent with guardrails. Go back and say a wrong action cannot be undone, and it becomes a workflow with a person's approval.
+3. **Try "Answer questions" using your company's documents.** Many documents that change often lead to retrieval. With one or two, you are told to paste them in instead.
 
 <!-- lab: tree -->
-
-Things to try:
-
-* **A project you are actually working on** - and compare the answer with what is being built.
-* **"Take actions in other systems," with steps that vary a lot and mistakes that are easy to undo** - you get an agent with guardrails. Go back and say a wrong action cannot be undone, and the recommendation changes to a workflow with a person's approval.
-* **"Answer questions" using your company's documents** - with many documents that change often, you get retrieval. With one or two documents per task, you are told to paste them in instead.
 
 Treat the recommendation as a starting point. If you find you need the next pattern up, the article explains what it adds and what it costs.

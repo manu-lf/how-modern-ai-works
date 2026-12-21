@@ -204,6 +204,24 @@ function plainText(md) {
     .replace(/^\s*(?:[-*]|\d+\.)\s+/gm, '').replace(/\s+/g, ' ').trim();
 }
 
+// Split a lab page at its headings and list the parts in a menu. Each "## 1. ..." is an
+// experiment, and each "### ..." is an optional extra. Without JavaScript the whole lab
+// shows and the menu is plain links; lf-site.js shows one part at a time.
+// The minutes are an estimate: reading at 200 words a minute, plus two minutes to try it.
+const labWords = (html) => html.replace(/<span role="tooltip"[^>]*>[\s\S]*?<\/span>/g, '').replace(/<div class="lf-lab"[\s\S]*?<\/div>/g, '').replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length;
+function labSections(html) {
+  const parts = html.split(/(?=<h[23] id=)/).map((h) => h.trim()).filter(Boolean);
+  const secs = parts.map((h) => {
+    const m = h.match(/^<(h[23]) id="([^"]+)">([\s\S]*?)<\/\1>/);
+    if (!m) return { id: 'overview', name: 'Overview', html: h };
+    const name = m[3].replace(/<span role="tooltip"[^>]*>[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, '').trim();
+    return { id: m[2], name, note: m[1] === 'h3' ? 'optional' : `about ${Math.round(labWords(h) / 200 + 2)} minutes`, html: h };
+  });
+  const nav = secs.map((s) => `<li><a href="#${s.id}">${s.name}${s.note ? `<small>${s.note}</small>` : ''}</a></li>`).join('');
+  return `<div class="lf-lab-layout">\n<nav class="lf-lab-menu" aria-label="Experiments in this lab"><p class="lf-lab-menu-title">In this lab</p><ul>${nav}</ul></nav>\n<div class="lf-lab-parts">\n` +
+    secs.map((s) => `<section class="lf-prose lf-lab-page lf-lab-part"${s.id === 'overview' ? ' id="overview"' : ''} data-part="${s.id}">\n${s.html}\n</section>`).join('\n') + '\n</div></div>';
+}
+
 function mdToHtml(md, terms, noterms) {
   const asides = [];
   // Protect link targets: quikdown would turn the underscores in
@@ -409,7 +427,7 @@ for (const a of series.articles.filter((x) => x.folder)) {
     const labHtml = hero({
       kicker: `Interactive lab &middot; Article ${a.n}`, title: lab.meta.title, dek: lab.meta.description, byline: false,
       actions: `<a class="lf-btn" href="index.html">Read the article</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a>`
-    }) + tabs('lab') + `\n<main class="lf-main"><article class="lf-prose lf-lab-page">\n${mdToHtml(labBody, [], lab.meta.noterms)}\n</article></main>`;
+    }) + tabs('lab') + `\n<main class="lf-main">${labSections(mdToHtml(labBody, [], lab.meta.noterms))}</main>`;
     // lab_data.js (optional) holds precomputed data the lab needs, and loads first.
     // article_text: true in the lab's front matter gives the lab the article's prose as window.LF_ARTICLE_TEXT.
     const textJs = lab.meta.article_text === 'true' ? `<script>window.LF_ARTICLE_TEXT = ${JSON.stringify(plainText(trimmed)).replace(/</g, '\\u003c')};</script>\n` : '';

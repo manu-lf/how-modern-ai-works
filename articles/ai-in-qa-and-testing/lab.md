@@ -17,6 +17,8 @@ The tests and mutants run for real in your browser. The tests are the kind a mod
 
 ## 1. The function and its tests
 
+You will be checking a set of AI-written tests using *mutation testing*, a method that plants small bugs in the code on purpose to see whether the tests notice.
+
 The function works out a shipping fee from the order total, the country and whether express shipping was chosen. Six generated tests sit beside it, and all six pass on the real code.
 
 To use it:

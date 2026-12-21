@@ -43,7 +43,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../../assets/css/lf-series.css?v=e6f0569b">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=2d125040">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Lab: Four Problems That Simple Rules Get Wrong","description":"Interactive lab for The Quiet Decades article in How Modern AI Works. Four everyday problems where the obvious rule fails, and the method that solves each: fuzzy logic for a fan, a hidden Markov model for a noisy sensor, naive Bayes for spam, and three classifiers for card fraud.","url":"articles/quiet-decades/lab.html","learningResourceType":"Interactive lab","interactivityType":"active","inLanguage":"en","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}},"isPartOf":{"@type":"TechArticle","@id":"articles/quiet-decades/#article","headline":"The Quiet Decades","url":"articles/quiet-decades/"},"image":"assets/img/og/quiet-decades.png","keywords":"fuzzy logic demo, hidden Markov model demo, Viterbi algorithm, naive Bayes spam filter demo, decision tree demo, support vector machine demo, k nearest neighbors, classical machine learning lab"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":""},{"@type":"ListItem","position":2,"name":"Article 3: The Quiet Decades","item":"articles/quiet-decades/"},{"@type":"ListItem","position":3,"name":"Lab","item":"articles/quiet-decades/lab.html"}]}]}</script>
 </head>
 <body>
@@ -75,48 +75,58 @@
   </div>
 </section>
 <nav class="lf-tabs" aria-label="Article 3 views"><div class="lf-tabs-inner"><a href="index.html">Article 3 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 3 (lab)</a></div></nav>
-<main class="lf-main"><article class="lf-prose lf-lab-page">
-<p>This lab goes with <a href="index.html">Article 3: The Quiet Decades</a>. It has four everyday problems, and in each one the obvious rule fails in a way you can see. Then you try the method people came up with instead. Everything runs in your browser, on examples written for this lab.</p><p><strong>What you will do:</strong></p><ul>
-<li><strong>Stop a fan from switching back and forth</strong> - with <span tabindex="0" aria-describedby="lf-tip-92" class="lf-term">fuzzy logic<span role="tooltip" id="lf-tip-92" class="lf-tip">Logic where things can be partly true, such as a room being 70 percent hot. Introduced by Lotfi Zadeh in 1965 and widely used in control systems.</span></span>.</li>
-<li><strong>Tell a broken machine from a noisy sensor</strong> - with a <span tabindex="0" aria-describedby="lf-tip-90" class="lf-term">hidden Markov model<span role="tooltip" id="lf-tip-90" class="lf-tip">A model of states you cannot see, such as the words someone meant, from signals you can, such as the sound. The core of speech recognition for about thirty years.</span></span>, the method behind about thirty years of speech recognition.</li>
-<li><strong>Catch spam without blocking your colleagues</strong> - with a <span tabindex="0" aria-describedby="lf-tip-93" class="lf-term">naive Bayes<span role="tooltip" id="lf-tip-93" class="lf-tip">A simple classifier that multiplies word or feature probabilities together, assuming they are independent. The method behind early spam filters.</span></span> filter that learns from examples.</li>
-<li><strong>Spot a fraudulent card payment</strong> - with three methods that learn where to draw the line.</li>
-</ul><h2 id="1-a-fan-that-keeps-changing-its-mind">1. A fan that keeps changing its mind</h2><p>You are designing a fan for an office. It should be off when the room is cold, at medium when it is warm and on high when it is hot.</p><ul>
-<li><strong>The problem</strong> - the obvious design has fixed limits: medium from 20 degrees, high from 28. When the room sits near 28, a small drift up or down flips the fan between medium and high, again and again. People notice the noise, and constant switching is hard on the motor.</li>
-<li><strong>What makes it hard</strong> - there is no exact temperature where warm becomes hot. Wherever you put the limit, some room will sit right on it, and 27.9 and 28.1 degrees get very different treatment even though nobody could feel the difference.</li>
-<li><strong>The idea</strong> - let a temperature be partly warm and partly hot at the same time. Every rule then has a say, in proportion to how true it is, and the fan speed is a blend. This is fuzzy logic.</li>
-</ul><p>To see it work:</p><ol>
-<li><strong>Start at 28 degrees</strong> - the dashed line is the plain fan, jumping between two speeds. The green line is the fuzzy fan in the same room.</li>
-<li><strong>Move the temperature to 24</strong> - the plain fan is fine here, well away from its limits. The trouble is only at the edges.</li>
-<li><strong>Move it to 20</strong> - the same trouble appears at the other limit.</li>
-<li><strong>Go back to 28 and look at the rules</strong> - &quot;warm&quot; and &quot;hot&quot; are each partly true, so the speed lands between medium and high.</li>
-</ol><div class="lf-lab" id="lab-fuzzy" data-lab="fuzzy"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>The fuzzy fan has the same three rules as the plain one. The only change is that a rule can be partly true, and that was enough to remove the jumps. The same approach, with more inputs and more rules, went into washing machines, rice cookers and the controller for the Sendai subway.</p><h2 id="2-is-the-machine-broken-or-is-it-a-bad-reading">2. Is the machine broken, or is it a bad reading?</h2><p>You look after a machine on a factory floor. It is idle, running or faulty, but nobody can see which. All you get is one vibration reading a minute: low, medium or high.</p><ul>
-<li><strong>The problem</strong> - you want to call maintenance when the machine is faulty, and only then. The obvious rule is to treat every high reading as a fault.</li>
-<li><strong>What makes it hard</strong> - the readings are noisy. A healthy machine sometimes reads high and a faulty one sometimes reads medium, so a single reading cannot settle it. The true state is hidden.</li>
-<li><strong>The idea</strong> - look at the whole sequence instead of one reading at a time. Machines tend to stay in the state they are in, so one high reading in a quiet hour is probably noise, while a run of them is probably a fault. A hidden Markov <span tabindex="0" aria-describedby="lf-tip-94" class="lf-term">model<span role="tooltip" id="lf-tip-94" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> puts numbers on both of those, how states follow each other and what each state tends to read, and finds the most likely story behind all the readings.</li>
-</ul><p>To see it work:</p><ol>
-<li><strong>Start with &quot;One noisy reading&quot;</strong> - one high reading appears while the machine is idle. Compare what each method makes of it.</li>
-<li><strong>Pick &quot;A fault developing&quot;</strong> - now the high readings keep coming, with a medium one mixed in. See which method treats it as one fault, and which keeps changing its mind.</li>
-<li><strong>Click the readings to change them</strong> - start from the first example again and add high readings next to the noisy one. How many does it take before the model believes them?</li>
-</ol><div class="lf-lab" id="lab-hmm" data-lab="hmm"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>The model saw the same readings as the simple rule. What it added was knowledge of how machines behave over time. Speech recognition worked the same way for decades: the hidden states were the sounds a person meant, and the readings were the audio.</p><h2 id="3-spam-that-looks-like-email-and-email-that-looks-like-spam">3. Spam that looks like email, and email that looks like spam</h2><p>You run the company&#39;s email. Spam is getting through, and people are complaining.</p><ul>
-<li><strong>The problem</strong> - the obvious fix is a list of blocked words, here &quot;free&quot;, &quot;prize&quot;, &quot;click&quot; and &quot;loans&quot;. It blocks a colleague who asks if you are free on Thursday, and misses any spam that avoids those four words.</li>
-<li><strong>What makes it hard</strong> - almost no word is proof on its own. It depends on the words around it, and spammers change their wording as soon as a list catches them. Someone would be updating that list forever.</li>
-<li><strong>The idea</strong> - learn from examples instead of writing rules. Count how often each word appears in spam and in ordinary email, then let every word in a new message push the score one way or the other. This is a naive Bayes filter. When it is wrong, you give it the right answer and the counts change.</li>
-</ul><p>To see it work:</p><ol>
-<li><strong>Start with &quot;A colleague&quot;</strong> - the list blocks it because of &quot;free&quot;. Look at the word scores to see what outweighs that word in the learned filter.</li>
-<li><strong>Pick &quot;Spam, reworded&quot;</strong> - it has none of the blocked words. See which method catches it.</li>
-<li><strong>Pick &quot;A new kind of spam&quot;</strong> - this one fools both, because it borrows the words of ordinary business email. Press Mark as spam and watch the scores change.</li>
-</ol><div class="lf-lab" id="lab-bayes" data-lab="bayes"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Nobody wrote a rule about &quot;review&quot; or &quot;reward&quot;. The filter worked those out from eight messages, and one correction was enough to change its answer. Real filters do the same with far more messages. The third example also shows the limit: a filter only knows what its examples have shown it.</p><h2 id="4-where-do-you-draw-the-line">4. Where do you draw the line?</h2><p>You work for a bank, and each card payment has to be approved or blocked. You have fourteen past payments, and you know which ones turned out to be fraud. For each you have two measurements: the amount, and how usual the payment is for that customer.</p><ul>
-<li><strong>The problem</strong> - the obvious rule is a fixed limit, blocking everything over a certain amount. It blocks good customers making a large but ordinary purchase, and lets through small frauds.</li>
-<li><strong>What makes it hard</strong> - neither measurement is enough alone, so the boundary has to use both. It also has to work for payments nobody has seen yet, so it should not be thrown off by one strange example.</li>
-<li><strong>The idea</strong> - let a method find the boundary from the past payments. There are several ways to do that, and they make different mistakes.</li>
-</ul><p>To see it work:</p><ol>
-<li><strong>Start with &quot;Fixed limit&quot;</strong> - find the payments on the wrong side of it.</li>
-<li><strong>Try the other three methods</strong> - each one uses both measurements, and divides the chart in its own way.</li>
-<li><strong>Press &quot;Add one odd payment&quot;</strong> - this is a genuine payment that looks just like fraud. Go through the methods again and see which ones redraw their boundary around it.</li>
-</ol><div class="lf-lab" id="lab-classic" data-lab="classic"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>A method that bends to fit every odd example can score well on past payments and still do badly on new ones, which is called overfitting. <span tabindex="0" aria-describedby="lf-tip-91" class="lf-term">Random forests<span role="tooltip" id="lf-tip-91" class="lf-tip">A vote among hundreds of decision trees, each trained on a random sample of the data. Accurate and widely used on business data.</span></span>, described in the article, are one answer: they take a vote among many trees so that no single odd example matters much.</p><p>All of these methods also needed a person to choose the two measurements. Those are called <span tabindex="0" aria-describedby="lf-tip-89" class="lf-term">features<span role="tooltip" id="lf-tip-89" class="lf-tip">A measurement chosen to feed a model, such as a word count or a transaction amount. Before deep learning, people designed most features by hand.</span></span>, and choosing them well was most of the work in this era. The next article is about the design that learned its own.
+<main class="lf-main"><div class="lf-lab-layout">
+<nav class="lf-lab-menu" aria-label="Experiments in this lab"><p class="lf-lab-menu-title">In this lab</p><ul><li><a href="#overview">Overview</a></li><li><a href="#1-a-fan-that-keeps-changing-its-mind">1. A fan that keeps changing its mind<small>about 3 minutes</small></a></li><li><a href="#2-is-the-machine-broken-or-is-it-a-bad-reading">2. Is the machine broken, or is it a bad reading?<small>about 3 minutes</small></a></li><li><a href="#3-spam-that-looks-like-email-and-email-that-looks-like-spam">3. Spam that looks like email, and email that looks like spam<small>about 3 minutes</small></a></li><li><a href="#4-where-do-you-draw-the-line">4. Where do you draw the line?<small>about 3 minutes</small></a></li></ul></nav>
+<div class="lf-lab-parts">
+<section class="lf-prose lf-lab-page lf-lab-part" id="overview" data-part="overview">
+<p>This lab goes with <a href="index.html">Article 3: The Quiet Decades</a>. It has four everyday problems where the obvious rule fails. In each one you set something up, test it, and fix it with a method from the article. Each takes about three minutes, and you can do them in any order.</p><p><strong>What you will do:</strong></p><ul>
+<li><strong>Design a fan controller</strong> - with <span tabindex="0" aria-describedby="lf-tip-87" class="lf-term">fuzzy logic<span role="tooltip" id="lf-tip-87" class="lf-tip">Logic where things can be partly true, such as a room being 70 percent hot. Introduced by Lotfi Zadeh in 1965 and widely used in control systems.</span></span>.</li>
+<li><strong>Tell a broken machine from a noisy sensor</strong> - with a <span tabindex="0" aria-describedby="lf-tip-85" class="lf-term">hidden Markov model<span role="tooltip" id="lf-tip-85" class="lf-tip">A model of states you cannot see, such as the words someone meant, from signals you can, such as the sound. The core of speech recognition for about thirty years.</span></span>.</li>
+<li><strong>Train a spam filter</strong> - with <span tabindex="0" aria-describedby="lf-tip-88" class="lf-term">naive Bayes<span role="tooltip" id="lf-tip-88" class="lf-tip">A simple classifier that multiplies word or feature probabilities together, assuming they are independent. The method behind early spam filters.</span></span>.</li>
+<li><strong>Spot fraudulent card payments</strong> - with a line you draw yourself, then with three methods that learn their own.</li>
+</ul><p>If you get stuck, every experiment has a hint and a worked solution. Everything runs in your browser, on examples written for this lab.</p>
+</section>
+<section class="lf-prose lf-lab-page lf-lab-part" data-part="1-a-fan-that-keeps-changing-its-mind">
+<h2 id="1-a-fan-that-keeps-changing-its-mind">1. A fan that keeps changing its mind</h2><p>You will be designing a fan controller using <em>fuzzy logic</em>, a method for keeping control systems steady with rules that can be partly true.</p><p><strong>The problem:</strong> a fan should be off when the room is cold, gentle when warm and strong when hot. With fixed limits, a room near a limit makes it flip between speeds all day. Fuzzy logic lets a room be partly warm and partly hot, so the rules share the decision.</p><p><strong>What you control:</strong></p><ul>
+<li><strong>The rules</strong> - a fan speed for cold, warm and hot.</li>
+<li><strong>What the words mean</strong> - where each begins, and how gradually.</li>
+</ul><p><strong>What to do:</strong></p><ol>
+<li><strong>Pick a speed for each rule</strong> and press &quot;Test my design&quot;.</li>
+<li><strong>Move the &quot;How gradually&quot; sliders</strong> until all four goals are met.</li>
+</ol><div class="lf-lab" id="lab-fuzzy" data-lab="fuzzy"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p><strong>What it showed:</strong> you probably fixed the fan without changing its rules. The same method went into washing machines, rice cookers and the Sendai subway.</p>
+</section>
+<section class="lf-prose lf-lab-page lf-lab-part" data-part="2-is-the-machine-broken-or-is-it-a-bad-reading">
+<h2 id="2-is-the-machine-broken-or-is-it-a-bad-reading">2. Is the machine broken, or is it a bad reading?</h2><p>You will be telling a faulty machine from a noisy sensor using a <em>hidden Markov <span tabindex="0" aria-describedby="lf-tip-90" class="lf-term">model<span role="tooltip" id="lf-tip-90" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span></em>, a method for working out what is really going on from unreliable signals.</p><p><strong>The problem:</strong> all you get is one vibration reading a minute. Treat every high reading as a fault and you call maintenance for nothing. Ignore them and you miss real faults. This method looks at the whole sequence.</p><p><strong>What you control:</strong></p><ul>
+<li><strong>How steady machines are</strong> - the chance of being in the same state a minute later.</li>
+<li><strong>How far to trust the sensor</strong> - how often a reading is right.</li>
+</ul><p><strong>What to do:</strong></p><ol>
+<li><strong>Press &quot;Test my model&quot;</strong> without changing anything.</li>
+<li><strong>Raise the first slider</strong> until all three goals are met.</li>
+<li><strong>Push it to 99 percent</strong> and see what it refuses to believe.</li>
+</ol><div class="lf-lab" id="lab-hmm" data-lab="hmm"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p><strong>What it showed:</strong> the readings never changed. The model did better because it knew how machines behave over time. Speech recognition worked this way for about thirty years.</p>
+</section>
+<section class="lf-prose lf-lab-page lf-lab-part" data-part="3-spam-that-looks-like-email-and-email-that-looks-like-spam">
+<h2 id="3-spam-that-looks-like-email-and-email-that-looks-like-spam">3. Spam that looks like email, and email that looks like spam</h2><p>You will be <span tabindex="0" aria-describedby="lf-tip-89" class="lf-term">training<span role="tooltip" id="lf-tip-89" class="lf-tip">The process of building a model by showing it a very large number of examples and adjusting it, step by step, until its predictions get good.</span></span> a spam filter using <em>naive Bayes</em>, a method that learns from examples how strongly each word suggests spam.</p><p><strong>The problem:</strong> a list of blocked words stops a colleague who asks if you are free on Thursday, and spammers simply choose other words. A learned filter lets every word count for or against a message.</p><p><strong>What you control:</strong></p><ul>
+<li><strong>The word list</strong> - any words you like.</li>
+<li><strong>The training examples</strong> - eight messages to label as spam or real mail.</li>
+</ul><p><strong>What to do:</strong></p><ol>
+<li><strong>Press &quot;Test on new mail&quot;</strong> to see how the word list does.</li>
+<li><strong>Label a few examples</strong> of each kind and test again.</li>
+<li><strong>Label one wrongly</strong> and see what the filter learns.</li>
+</ol><div class="lf-lab" id="lab-bayes" data-lab="bayes"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p><strong>What it showed:</strong> nobody told the filter which words matter. It worked that out from your examples, including your mistakes.</p>
+</section>
+<section class="lf-prose lf-lab-page lf-lab-part" data-part="4-where-do-you-draw-the-line">
+<h2 id="4-where-do-you-draw-the-line">4. Where do you draw the line?</h2><p>You will be separating genuine card payments from fraud using <em>classifiers</em>, methods that learn from past examples where to draw the line between two groups.</p><p><strong>The problem:</strong> a bank knows the amount of each payment and how usual it is for that customer. A fixed limit blocks good customers and misses small frauds. A better line uses both, and has to work on payments nobody has seen.</p><p><strong>What you control:</strong></p><ul>
+<li><strong>Your line</strong> - its height at each end. Payments above it are approved.</li>
+<li><strong>The method</strong> - yours, a fixed limit, or three that learn.</li>
+</ul><p><strong>What to do:</strong></p><ol>
+<li><strong>Move the sliders</strong> to separate green from white, then test.</li>
+<li><strong>Click through the other methods</strong> and compare scores.</li>
+<li><strong>Press &quot;Add one odd payment&quot;</strong> and pick <span tabindex="0" aria-describedby="lf-tip-86" class="lf-term">Decision tree<span role="tooltip" id="lf-tip-86" class="lf-tip">A flowchart of yes or no questions learned from data, ending in an answer at each branch.</span></span>.</li>
+</ol><div class="lf-lab" id="lab-classic" data-lab="classic"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p><strong>What it showed:</strong> the tree bent itself around the odd payment and did worse on new ones than the margin line. That is called overfitting.
 </p>
-</article></main>
+</section>
+</div></div></main>
 <footer class="lf-footer">
   <div class="lf-footer-inner">
     <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
@@ -128,10 +138,10 @@
 <script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
 <script src="../../assets/js/lf-series-data.js?v=1e32b8fe"></script>
 <script src="../../assets/js/lf-figures.js?v=d96731ae"></script>
-<script src="../../assets/js/lf-components.js?v=e96555fe"></script>
-<script src="../../assets/js/lf-site.js?v=3b92127b"></script>
+<script src="../../assets/js/lf-components.js?v=a91f3c0a"></script>
+<script src="../../assets/js/lf-site.js?v=bfdd197c"></script>
 <script src="../../assets/js/lf-analytics.js?v=fa84b8e6" defer></script>
-<script src="../../assets/js/lf-feedback.js?v=93178c36" defer></script>
+<script src="../../assets/js/lf-feedback.js?v=0f728a41" defer></script>
 <script src="lab.js"></script>
 </body>
 </html>

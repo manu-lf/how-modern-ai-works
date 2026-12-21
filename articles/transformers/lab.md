@@ -1,39 +1,78 @@
 ---
 title: "Lab: Translation, Attention and the Arithmetic"
-description: "Interactive lab for Article {{n}} of How Modern AI Works. Line up a sentence with its Spanish, German, Japanese, Turkish and Hawaiian translations, see where each word looks with attention, and set a query yourself to watch the attention arithmetic recompute."
+description: "Interactive lab for Article {{n}} of How Modern AI Works. Put a Spanish sentence together and see why word-for-word translation fails, compare simple rules with attention for working out what a pronoun refers to, and set a query yourself with the real arithmetic."
 keywords: [attention demo, transformer lab, self-attention visualization, word alignment translation, query key value, softmax demo]
 ---
 
 # Lab: Translation, Attention and the Arithmetic
 
-This lab goes with [Article {{n}}: How Transformers Work](index.html). It starts with why translation needs context, then shows where a word looks when a model reads a sentence, and ends with the small piece of arithmetic that does it. Everything runs in your browser.
+This lab goes with [Article {{n}}: How Transformers Work](index.html). It has three experiments about one question: how does a machine know which words belong together? Each takes about three minutes. The third has a little arithmetic in it, and you can skip it without losing the thread.
 
 **What you will do:**
 
-* **Line up sentences across languages** - and see where word order flips and where gender links words together.
-* **Pick a word and see where it looks** - including the "it was too tired" example and a word with two meanings.
-* **Set a query yourself** - and watch the scores, the softmax weights and the blended result change.
+* **Translate one sentence** - and find out why swapping words one by one fails.
+* **Work out what "it" means** - first with simple rules, then with attention.
+* **Do one step of attention yourself** - with two sliders and real numbers.
 
-## 1. Where the words go
+There is a hint or a worked answer in each one. Everything runs in your browser.
 
-Pick a sentence and click an English word. The matching words light up in each translation, and the note under each one says what changed.
+## 1. Translate one sentence
+
+You will be fixing a *word-for-word translation*, the obvious method, to see what a translator really has to handle.
+
+**The problem:** swap each word of "The red table is in the kitchen" for a Spanish one and you get "el rojo mesa está en la cocina". Spanish puts the color after the table, and "the" and "red" change to match it.
+
+**What you control:**
+
+* **Your sentence** - click a word to take it out, or one below to add it to the end.
+
+**What to do:**
+
+1. **Press "Check my sentence"** to see what is wrong.
+2. **Clear it and build a better one**, until both goals are met. You don't need to know Spanish.
+3. **Click an English word** further down to see where it lands in other languages.
 
 <!-- lab: align -->
 
-Notice how often one English word becomes two, or two become one, and how often a word moves to the other end of the sentence. A word-for-word swap gets none of these right.
+**What it showed:** you could not choose the first word until you had looked at the third. A translator has to see the whole sentence at once.
 
-## 2. Where a word looks
+## 2. What does "it" mean?
 
-Pick an example and a version, then click one of the outlined words to make it the query. The shading shows how much attention it pays to each of the others.
+You will be comparing simple rules with *attention*, the method a transformer uses to work out which other words matter for the one it is reading.
+
+**The problem:** "The animal didn't cross the street because it was too tired." Here "it" is the animal. Change the last word to "wide" and "it" becomes the street. A rule about word position cannot tell the difference.
+
+**What you control:**
+
+* **The rule** - two simple ones, and attention.
+* **The word you click** - to see where it looks.
+
+**What to do:**
+
+1. **Pick each rule** and see how many sentences it gets right.
+2. **Switch between "too tired" and "too wide"** in step 2 and watch "it".
+
+The attention figures were written for this lab, in the shape real models show.
 
 <!-- lab: attend -->
 
-These weights are illustrative, written for this lab in the shape that real attention heads show. A real model has many heads in many layers, and each one looks for something different.
+**What it showed:** attention lets each word look at every other word. A real model does this many times over.
 
-## 3. The arithmetic
+## 3. Do one step of attention
 
-This is one attention step with tiny two-number vectors, so every number fits on screen. The arithmetic is real. Move the two sliders to change the query for "it".
+You will be setting a *query*, the numbers that describe what a word is looking for, so that "it" finds the right word.
+
+**The problem:** a computer has only numbers. Each word carries a *key*, a few numbers that say what it offers, and the key that best matches the query gets the most attention. You have to find a query that works.
+
+**What you control:**
+
+* **Two numbers** - the query for "it". Real models use far more.
+
+**What to do:**
+
+1. **Move the sliders** until "animal" has at least 70 percent of the attention.
+2. **Pick "The street"** and do it again.
 
 <!-- lab: math -->
 
-Try pushing the second number up. The weight moves from "animal" to "street", and the blended value for "it" follows. A real model does exactly this with vectors of a few thousand numbers, for every token, in every head and every layer.
+**What it showed:** that small table is the heart of a transformer. It compares, turns the matches into percentages, and blends. In a real model the queries come from training, not from sliders.

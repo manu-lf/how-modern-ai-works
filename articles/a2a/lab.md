@@ -17,6 +17,8 @@ The two agents are simulated on this page. The messages follow the A2A 1.0 speci
 
 ## 1. Hand off a task
 
+You will be handing a job from one AI agent to another using *A2A*, a protocol that lets agents run by different companies exchange tasks.
+
 A person asks their travel agent to set up a one-hour meeting with Dana, Lee and Pat next week. The travel agent cannot see company calendars, but the company's calendar agent can. So the travel agent delegates.
 
 There are three columns: the person, the travel agent and the calendar agent. Press the step button (it starts as "Fetch the agent card" and changes with each step) to move the handoff forward. Click "Show..." on any message to see its JSON. The Task state box shows where the task is right now.
@@ -33,6 +35,8 @@ What to notice:
 Run it again and press Cancel the task when the question appears. A task can end without a result, and both sides know it.
 
 ## 2. Check an agent card
+
+You will be checking an *agent card*, the description an agent publishes about who runs it, what it can do and how to sign in to it.
 
 Every A2A agent publishes a card at a well-known address: who runs it, where to reach it, what it can do and how to authenticate. Before sending work to an agent, read its card. The checks on the right are the questions a careful team would ask.
 

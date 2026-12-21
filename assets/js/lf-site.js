@@ -4,7 +4,8 @@
  * lf-site.js
  * Small progressive enhancements for article pages. The page is complete
  * without this file. With it, figures animate when they scroll into view,
- * get a replay button, and the header shows reading progress.
+ * get a replay button, the header shows reading progress, and a lab shows
+ * one experiment at a time.
  */
 (function () {
   'use strict';
@@ -53,6 +54,51 @@
     list.forEach(function (el) { io.observe(el); });
   } else {
     list.forEach(play);
+  }
+
+  // Lab pages: show one experiment at a time, chosen from the menu. The address keeps the
+  // choice (lab.html#2-write-rules...), so links and the Back button work.
+  var menu = document.querySelector('.lf-lab-menu');
+  if (menu && bw) {
+    var layout = menu.parentNode, parts = Array.prototype.slice.call(layout.querySelectorAll('.lf-lab-part'));
+    var links = Array.prototype.slice.call(menu.querySelectorAll('li a')), one = true, cur = 0;
+    var open = function (on) { menu.classList.toggle('is-open', on); more.setAttribute('aria-expanded', String(on)); more.textContent = on ? 'Close the list' : 'Choose another experiment'; };
+    var draw = function () {
+      parts.forEach(function (p, i) { p.hidden = one && i !== cur; });
+      links.forEach(function (a, i) { if (one && i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      layout.classList.toggle('is-all', !one);
+      all.textContent = one ? 'Show all on one page' : 'Show one at a time';
+    };
+    var top = function (el) {
+      var head = document.querySelector('.lf-header'), y = el.getBoundingClientRect().top + window.scrollY - (head ? head.offsetHeight : 0) - 24;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+    };
+    // Show part i and move there. Focus follows, so keyboard and screen reader users land on it too.
+    var go = function (i, push) {
+      cur = i; open(false); draw();
+      if (push) history.pushState(null, '', '#' + parts[i].getAttribute('data-part'));
+      var h = parts[i].querySelector('h2, h3') || parts[i];
+      h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
+      top(one ? layout : parts[i]);
+    };
+    var fromHash = function () {
+      var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
+      for (var i = 0; i < parts.length; i++) if (el && parts[i].contains(el)) return i;
+      return -1;
+    };
+    var add = function (host, taco) { bw.append(host, taco); return host.lastElementChild; };
+    var all = add(menu, { t: 'button', a: { type: 'button', class: 'lf-lab-menu-btn', onclick: function () { one = !one; draw(); open(false); top(one ? layout : parts[cur]); } }, c: '' });
+    var more = add(menu, { t: 'button', a: { type: 'button', class: 'lf-lab-menu-btn lf-lab-menu-more', onclick: function () { open(!menu.classList.contains('is-open')); } }, c: '' });
+    links.forEach(function (a, i) { a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(i, true); }); });
+    parts.forEach(function (p, i) {
+      if (i === parts.length - 1) return;
+      var name = links[i + 1].firstChild.textContent;
+      add(p, { t: 'div', a: { class: 'lf-lab-next' }, c: { t: 'button', a: { type: 'button', class: 'lf-btn', onclick: function () { go(i + 1, true); } }, c: (i ? 'Next: ' : 'Start: ') + name } });
+    });
+    menu.classList.add('is-live');
+    var start = fromHash(); cur = Math.max(0, start); open(false); draw();
+    if (start > 0) window.addEventListener('load', function () { top(layout); });
+    window.addEventListener('popstate', function () { var i = fromHash(); go(Math.max(0, i), false); });
   }
 
   // Decorative floating tokens in the hero.

@@ -44,13 +44,18 @@ Side notes and the author's own stories are a large part of what makes the serie
 
 A lab should lead the reader from a problem to a technique to a solution. It is more than a demo. For each experiment, ask "what is the problem, and what am I doing here?" The answer should be on the page before the first control.
 
+* **The way in** - one or two sentences that say what the reader will be doing, name the method and say in plain words what it is for. For example: "You will be designing a fan controller using fuzzy logic, a method for keeping control systems steady with rules that can be partly true."
 * **The problem** - a situation the reader can recognize, and what goes wrong with the obvious approach.
 * **What makes it hard** - why the obvious approach cannot simply be adjusted until it works.
 * **The idea** - how the technique gets around that, in plain words.
-* **Steps** - what to try, in order, and what to look for each time. The reader should see the obvious approach fail and the technique succeed.
+* **What you control** - a short list of the things the reader can change, in plain words, before the first control appears.
+* **What to do** - two or three numbered steps, in order, and what to look for each time. The reader should see the obvious approach fail and the technique succeed.
+* **Something to build** - where the idea allows it, the reader sets it up rather than watching it run: choose the inputs, write the rules, then test the result against clear goals. A wrong answer says what failed.
+* **Help when stuck** - a hint that points at the next thing to fix, and a solution that fills in a working answer and says why it works.
+* **A few minutes** - an experiment should take about three minutes. We are explaining an idea to a curious reader, not teaching a course for engineers. Anything more technical goes in an optional look inside. Keep the text to about 150 words an experiment, and a lab to four experiments at most.
 * **What it showed** - a short close that says what the reader just saw, where it is used and where it stops working.
 
-The lab for The Quiet Decades is the example to compare against. Flag any experiment that only says to move a control and watch.
+The fan experiment in the lab for The Quiet Decades is the example to compare against. Flag any experiment that only says to move a control and watch.
 
 ## Checklist for each article
 
@@ -65,7 +70,7 @@ These are the questions to ask of every article. A short answer to each is enoug
 7. **Dated facts** - do model names, prices and limits carry an "as of" date?
 8. **Voice** - does anything sound boastful, salesy or like a lecture?
 9. **Relatability** - is there a story or example that makes it real, and where would another help?
-10. **Lab** - does each experiment start with a problem, say what makes it hard and show the technique solving it? Did it work on your device? Are simulated responses labelled?
+10. **Lab** - does each experiment start with a problem, say what makes it hard and show the technique solving it? Is it clear what to do and what you can change? Did it take about three minutes? Did it work on your device? Are simulated responses labelled?
 11. **Flow** - does it connect to the articles before and after it?
 
 ## How to send feedback

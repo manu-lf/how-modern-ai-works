@@ -17,6 +17,8 @@ The answers and judge scores were written for the lab. The rubric checks and the
 
 ## 1. Five vague requests
 
+You will be handling *ambiguous requests*, ones that leave out something important, in three different ways and comparing the results.
+
 Each request is the kind people type every day, such as "Make this email shorter" or "Find a time for the team to meet." Each is missing something: the audience, a constraint, the scope.
 
 To use it:
@@ -33,6 +35,8 @@ Things to try:
 * **"Write a script to clean up old files"** - this is the one where a wrong guess cannot be undone. That is when asking first is worth it.
 
 ## 2. Score a batch
+
+You will be grading AI answers with a *rubric*, a checklist that code can apply, and with an *LLM judge*, a second model asked to score the first one's work.
 
 Six summaries of the same incident report, all answering this request: "Summarize this incident for the executive team in at most three bullets. Include the customer impact and the cause." A person has labelled each one good or bad.
 

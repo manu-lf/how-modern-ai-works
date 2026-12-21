@@ -17,6 +17,8 @@ The session is a recorded run, trimmed. The permission matcher is real code on t
 
 ## 1. Replay a session
 
+You will be watching a *coding agent*, an AI tool that reads files, edits code and runs commands on a developer's machine, as it fixes a failing test.
+
 The developer types one line: "The discount test is failing. Fix it." Press Next tool call to watch the agent work, or Show all to see the whole session. Each call shows the agent's reason for making it and the decision the policy in section 2 made about it.
 
 <!-- lab: session -->
@@ -29,6 +31,8 @@ What to notice:
 * **It offers to push** - pushing is set to ask, so the developer decides.
 
 ## 2. Edit the policy
+
+You will be writing a *permission policy*, the rules that decide what a coding agent may do alone, what it must ask about and what it may never do.
 
 The policy is a JSON settings file with three lists of rules: allow, ask and deny. Rules look like `Tool(pattern)`, for example `Bash(pytest *)` for any pytest command. Deny wins over ask, ask wins over allow, and anything that matches nothing is asked.
 

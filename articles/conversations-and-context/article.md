@@ -123,7 +123,7 @@ This is why long conversations get expensive. If every turn adds about 300 token
 >
 > If each turn adds *t* tokens, turn *n* sends about *n × t*. The total over *N* turns is *t × N × (N + 1) / 2*. With *t* = 300 and *N* = 30 that is 300 × 30 × 31 / 2 = 139,500 tokens of input, for a conversation whose last request was only 9,000.
 
-The [lab](lab.html) has a calculator for this, with a pasted document and a context window you can change.
+In the [lab](lab.html) you can try to bring down the bill for a conversation like this one.
 
 ## When the window fills
 
@@ -243,7 +243,7 @@ These questions apply the article to your own work.
 
 ## Try it yourself
 
-The [lab](lab.html) runs in your browser. You can step through the four turns and watch the list of messages and the token meter grow, try the cost calculator with your own numbers, and compare plain answers, JSON by request and schema-enforced output, with a checker that runs on each one.
+The [lab](lab.html) runs in your browser. You can choose what to send again so the model can finish the statement of work, step through the four turns and watch the request grow, bring down the bill for a long conversation about a contract, and turn meeting notes into tickets, with a checker that runs on each answer.
 
 The `code/` folder has three short Python scripts: `multi_turn.py` runs a conversation and prints the token growth, `paste_context.py` pastes a file into a request with tags and a size check, and `structured_output.py` asks for a schema and validates the answer. Each uses an example response by default and makes a real call with `--live`.
 

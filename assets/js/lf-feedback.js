@@ -82,7 +82,8 @@
   }
   function nearestHeading() {
     var hs = document.querySelectorAll('main h1, main h2, main h3, .lf-hero h1'), best = '';
-    for (var i = 0; i < hs.length; i++) if (hs[i].getBoundingClientRect().top <= 140) best = hs[i].textContent.trim();
+    // Skip headings inside a lab experiment that is not showing.
+    for (var i = 0; i < hs.length; i++) if (hs[i].getClientRects().length && hs[i].getBoundingClientRect().top <= 140) best = hs[i].textContent.trim();
     return best || (hs[0] ? hs[0].textContent.trim() : document.title);
   }
   var loading = null;

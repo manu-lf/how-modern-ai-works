@@ -43,7 +43,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../../assets/css/lf-series.css?v=e6f0569b">
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=2d125040">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Lab: Which Pattern Fits?","description":"Interactive lab for Article 21 of How Modern AI Works. A short decision tree: answer a few questions about what you are building and get a recommended AI pattern, a starting point, the risks to watch, and links to the articles that cover it.","url":"articles/decision-guide/lab.html","learningResourceType":"Interactive lab","interactivityType":"active","inLanguage":"en","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}},"isPartOf":{"@type":"TechArticle","@id":"articles/decision-guide/#article","headline":"Summary and Decision Guide","url":"articles/decision-guide/"},"image":"assets/img/og/decision-guide.png","keywords":"AI architecture decision tree, choose RAG or agent, AI pattern selector, AI design guide"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":""},{"@type":"ListItem","position":2,"name":"Article 21: Summary and Decision Guide","item":"articles/decision-guide/"},{"@type":"ListItem","position":3,"name":"Lab","item":"articles/decision-guide/lab.html"}]}]}</script>
 </head>
 <body>
@@ -75,19 +75,23 @@
   </div>
 </section>
 <nav class="lf-tabs" aria-label="Article 21 views"><div class="lf-tabs-inner"><a href="index.html">Article 21 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 21 (lab)</a></div></nav>
-<main class="lf-main"><article class="lf-prose lf-lab-page">
-<p>This lab goes with <a href="index.html">Article 21: Summary and Decision Guide</a>. The series covered many ways to build with AI, from a well-written <span tabindex="0" aria-describedby="lf-tip-569" class="lf-term">prompt<span role="tooltip" id="lf-tip-569" class="lf-tip">All of the text sent to a model in one request: the application&#39;s instructions, the conversation so far and anything added to it.</span></span> to a team of <span tabindex="0" aria-describedby="lf-tip-570" class="lf-term">agents<span role="tooltip" id="lf-tip-570" class="lf-tip">An AI system given a goal rather than a single instruction. It decides the next step, uses tools to carry it out, and repeats until the job is done or it is stopped.</span></span>. The most common mistake is reaching for a more complex pattern than the problem needs. This lab asks a few plain questions about what you are building and points to the simplest pattern that usually works.</p><p>To use it, answer each question by clicking an option. It takes two to four questions. You can go back at any point, or start over to try a different project.</p><p>At the end you get:</p><ul>
-<li><strong>A recommended pattern</strong> - and why it fits.</li>
-<li><strong>What to start with</strong> - the first concrete step.</li>
-<li><strong>What to watch for</strong> - the risk that pattern is known for.</li>
-<li><strong>Links to the articles</strong> - that cover it in depth.</li>
-</ul><div class="lf-lab" id="lab-tree" data-lab="tree"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
-<li><strong>A project you are actually working on</strong> - and compare the answer with what is being built.</li>
-<li><strong>&quot;Take actions in other systems,&quot; with steps that vary a lot and mistakes that are easy to undo</strong> - you get an agent with guardrails. Go back and say a wrong action cannot be undone, and the recommendation changes to a workflow with a person&#39;s approval.</li>
-<li><strong>&quot;Answer questions&quot; using your company&#39;s documents</strong> - with many documents that change often, you get retrieval. With one or two documents per task, you are told to paste them in instead.</li>
-</ul><p>Treat the recommendation as a starting point. If you find you need the next pattern up, the article explains what it adds and what it costs.
+<main class="lf-main"><div class="lf-lab-layout">
+<nav class="lf-lab-menu" aria-label="Experiments in this lab"><p class="lf-lab-menu-title">In this lab</p><ul><li><a href="#overview">Overview</a></li><li><a href="#1-find-the-simplest-pattern-that-works">1. Find the simplest pattern that works<small>about 3 minutes</small></a></li></ul></nav>
+<div class="lf-lab-parts">
+<section class="lf-prose lf-lab-page lf-lab-part" id="overview" data-part="overview">
+<p>This lab goes with <a href="index.html">Article 21: Summary and Decision Guide</a>. The series covers many ways to build with AI, from a well-written <span tabindex="0" aria-describedby="lf-tip-566" class="lf-term">prompt<span role="tooltip" id="lf-tip-566" class="lf-tip">All of the text sent to a model in one request: the application&#39;s instructions, the conversation so far and anything added to it.</span></span> to a team of <span tabindex="0" aria-describedby="lf-tip-567" class="lf-term">agents<span role="tooltip" id="lf-tip-567" class="lf-tip">An AI system given a goal rather than a single instruction. It decides the next step, uses tools to carry it out, and repeats until the job is done or it is stopped.</span></span>. The most common mistake is reaching for a more complex one than the problem needs.</p><p><strong>What you will do:</strong></p><ul>
+<li><strong>Find the simplest pattern for a project</strong> - by answering two to four plain questions.</li>
+</ul><p>At the end you get a recommended pattern, a first step, the risk to watch for and links to the articles that cover it.</p>
+</section>
+<section class="lf-prose lf-lab-page lf-lab-part" data-part="1-find-the-simplest-pattern-that-works">
+<h2 id="1-find-the-simplest-pattern-that-works">1. Find the simplest pattern that works</h2><p>You will be choosing an approach for a project using a <em><span tabindex="0" aria-describedby="lf-tip-565" class="lf-term">decision tree<span role="tooltip" id="lf-tip-565" class="lf-tip">A flowchart of yes or no questions learned from data, ending in an answer at each branch.</span></span></em>, a short series of questions where each answer narrows the options.</p><p><strong>What to do:</strong></p><ol>
+<li><strong>Answer for a project you are working on</strong>, and compare the result with what is being built. You can go back at any point.</li>
+<li><strong>Start over and choose &quot;Take actions in other systems&quot;</strong>, with steps that vary a lot and mistakes that are easy to undo. You get an agent with guardrails. Go back and say a wrong action cannot be undone, and it becomes a workflow with a person&#39;s approval.</li>
+<li><strong>Try &quot;Answer questions&quot; using your company&#39;s documents.</strong> Many documents that change often lead to retrieval. With one or two, you are told to paste them in instead.</li>
+</ol><div class="lf-lab" id="lab-tree" data-lab="tree"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Treat the recommendation as a starting point. If you find you need the next pattern up, the article explains what it adds and what it costs.
 </p>
-</article></main>
+</section>
+</div></div></main>
 <footer class="lf-footer">
   <div class="lf-footer-inner">
     <div><strong>How Modern AI Works</strong> by Manu Chatterjee, VP of AI, Leapfrog Technology.<br>&copy; 2026 Leapfrog Technology &middot; <a href="https://www.lftechnology.com">lftechnology.com</a> &middot; <a href="https://www.lftechnology.com/contact">Contact</a></div>
@@ -99,10 +103,10 @@
 <script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
 <script src="../../assets/js/lf-series-data.js?v=1e32b8fe"></script>
 <script src="../../assets/js/lf-figures.js?v=d96731ae"></script>
-<script src="../../assets/js/lf-components.js?v=e96555fe"></script>
-<script src="../../assets/js/lf-site.js?v=3b92127b"></script>
+<script src="../../assets/js/lf-components.js?v=a91f3c0a"></script>
+<script src="../../assets/js/lf-site.js?v=bfdd197c"></script>
 <script src="../../assets/js/lf-analytics.js?v=fa84b8e6" defer></script>
-<script src="../../assets/js/lf-feedback.js?v=93178c36" defer></script>
+<script src="../../assets/js/lf-feedback.js?v=0f728a41" defer></script>
 <script src="lab.js"></script>
 </body>
 </html>
