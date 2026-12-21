@@ -8,6 +8,18 @@ Each entry says what changed, who directed it, and which AI tools helped.
 
 Manu Chatterjee directed an editorial review. Codex (OpenAI) reviewed the articles, labs, glossary, mini-site, and book builds and recommended edits to the reading order, first-use definitions, author anecdotes, and publishing.
 
+### Article 1 title, AGENTS.md and llms.txt - 2026-12-20
+
+Directed by Manu Chatterjee. Article 1 is now titled "Introduction and Backstory of Modern AI", without the second half. Its web address is unchanged. A new `AGENTS.md` tells AI tools how to work on this repository, and the build now writes an `llms.txt` that describes the site and its articles for other language models.
+
+AI assistance: Claude (Anthropic) made the changes for Manu's review.
+
+### Book footer and copyright page - 2026-12-20
+
+Directed by Manu Chatterjee. Every page of both PDFs after the cover now carries a footer with the series title, lftechnology.com and the page number. The copyright page sets out the notice, version and date, sharing terms and where to find the latest version. The site footer and the book no longer name the open-source libraries used in the build. Those stay in the build documentation, NOTICE and the page about how the series was authored.
+
+AI assistance: Claude (Anthropic) made the changes for Manu's review.
+
 ### Feedback button on by default - 2026-12-20
 
 Directed by Manu Chatterjee. The feedback button now shows for every reader, set by `feedback.default` in `series.json`. Anyone can turn it off for their own browser on `feedback.html`, and no cookie is set until they do. Notes still stay in the reader's browser until they email or download them.

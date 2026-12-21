@@ -159,7 +159,7 @@ function bookHtml() {
 *, *::before, *::after { animation: none !important; transition: none !important; }
 .lf-pop, .lf-grow, .lf-rise, .lf-next { opacity: 1 !important; transform: none !important; }
 .lf-draw { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
-@page { size: Letter; margin: 0.8in 0.85in 0.9in; @bottom-center { content: counter(page); font: 9pt Inter, Arial, sans-serif; color: #666; } }
+@page { size: Letter; margin: 0.8in 0.85in 0.9in; @bottom-center { content: "${series.seriesTitle.replace(/["\\]/g, '')} \\00b7  ${series.publisherUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} \\00b7  page " counter(page); font: 8.5pt Inter, Arial, sans-serif; color: #666; } }
 @page :first { margin: 0; @bottom-center { content: none; } }
 html, body { background: #fff; }
 body { font-size: 10.5pt; }
@@ -220,15 +220,16 @@ ${fs.existsSync(COVER_PRINT) ? `<section class="bk-cover-img"><img src="cover-pr
   <p class="bk-sub2">${esc(series.seriesSubtitle)}</p>
   <p>By ${esc(series.author)}, ${esc(series.authorTitle)}.<br>Published by ${esc(series.publisher)}, <a href="${esc(series.publisherUrl)}">${esc(series.publisherUrl.replace(/^https?:\/\//, ''))}</a>.</p>
   <p class="bk-ver">${SKIM ? 'The essentials edition: the opening of each article, for a quick read. ' : ''}Version ${esc(VERSION)}, ${esc(EDITION_DATE)}.</p>
-  <h3>Copyright and licenses</h3>
+  <h3>Copyright</h3>
   <p>${esc(series.copyright || `© ${year} ${series.publisher}`)}. All rights reserved except as granted below.</p>
-  <p>The text and figures are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0), <a href="https://creativecommons.org/licenses/by/4.0/">creativecommons.org/licenses/by/4.0</a>. The lab and example code is licensed under the Apache License, Version 2.0, <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>.</p>
+  <h3>Sharing and reuse</h3>
+  <p>You may share and adapt the text and figures, including commercially, under the Creative Commons Attribution 4.0 International License (CC BY 4.0), <a href="https://creativecommons.org/licenses/by/4.0/">creativecommons.org/licenses/by/4.0</a>. The lab and example code may be reused under the Apache License, Version 2.0, <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a>.</p>
+  <p>Please credit it as: <em>${esc(series.seriesTitle)}</em> by ${esc(series.author)}, ${esc(series.copyright || `© ${year} ${series.publisher}`)}, licensed under CC BY 4.0${BASE ? `, ${esc(BASE.replace(/^https?:\/\//, ''))}` : ''}. Say whether you made changes.</p>
   <p>Leapfrog, Leapfrog Technology and the Leapfrog logo are trademarks of Leapfrog Technology and are not covered by either license. Other product names mentioned in this book are the property of their owners and are used only to identify those products.</p>
-  <h3>Attribution</h3>
-  <p>If you reuse or adapt this material, please credit it as: <em>${esc(series.seriesTitle)}</em> by ${esc(series.author)}, ${esc(series.publisher)}, licensed under CC BY 4.0${BASE ? `, ${esc(BASE.replace(/^https?:\/\//, ''))}` : ''}. Say whether you made changes.</p>
+  <h3>Latest version</h3>
+  <p>${BASE ? `The series is updated from time to time. The latest version, and an interactive lab for each article, are at <a href="${BASE}/">${esc(BASE.replace(/^https?:\/\//, ''))}</a>.` : 'The series is updated from time to time. The latest version, and an interactive lab for each article, are on the series website.'} This edition holds the articles only, with figures shown as still images.</p>
   <h3>About this edition</h3>
-  <p>Each article has an interactive lab on the series website${BASE ? `, <a href="${BASE}/">${esc(BASE.replace(/^https?:\/\//, ''))}</a>` : ''}. This edition holds the articles only, with figures shown as still images.</p>
-  <p>AI tools helped with drafting, editing and building the series: ${esc((series.aiContributors || []).join(', '))}. The author directed and reviewed the work. The site is built with bitwrench.js and quikdown, both BSD-2-Clause.</p>
+  <p>AI tools helped with drafting, editing and building the series: ${esc((series.aiContributors || []).join(', '))}. The author directed and reviewed the work.</p>
   <p>This book describes products and practices as of its date. AI changes quickly, so check current documentation before relying on any detail, and nothing here is legal advice.</p>
 </section>
 <nav class="bk-toc"><h1>Contents</h1><ol>${toc}<li class="bk-toc-part"><span>Appendix</span><ol><li><a href="#glossary"><span>Concepts and Terms</span></a></li></ol></li></ol></nav>

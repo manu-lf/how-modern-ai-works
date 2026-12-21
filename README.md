@@ -20,6 +20,8 @@ Article numbers are never typed by hand. In Markdown, write `Article {{n:rag}}` 
 * **tools/book.mjs** - `npm run book` builds the whole series as a PDF (with Chrome or Edge) and an EPUB (with pandoc) in `exports/`, for print and e-readers.
 * **tools/og-images.mjs** - makes the social share images in `assets/img/og/` with a local Chrome or Edge. Run it by hand when titles or summaries change.
 * **index.html, resources.html** - generated pages.
+* **AGENTS.md** - notes for AI tools that work on this repository.
+* **llms.txt** - a summary of the site and its articles for language models that read or cite it. Generated from `series.json` by the build.
 
 ## Building
 

@@ -1,0 +1,71 @@
+# How Modern AI Works
+
+> A series of 21 articles, each with an interactive lab, on how modern AI works, with historical perspective and real-world feedback, for business and technical audiences. Written by Manu Chatterjee, VP of AI, Leapfrog Technology, and published by Leapfrog Technology.
+
+The articles build on each other in order, and each can also be read on its own. The labs run in the browser and make no live model calls. Any model responses they show are simulated or prepared in advance. There is no registration.
+
+The text and figures are licensed under CC BY 4.0 and the code under Apache-2.0. Please credit "How Modern AI Works" by Manu Chatterjee, © 2026 Leapfrog Technology, and link to the article you used. AI changes quickly, so check the date and version of a page before relying on product details.
+
+## Part I: How We Got Here
+
+From Shannon and ELIZA through neural networks, the classic machine learning methods and the transformer: how modern AI came to be.
+
+- [Article 1: Introduction and Backstory of Modern AI](articles/backstory/index.html): From the first chatbots to today's language models: what one actually does when it answers you. [Lab](articles/backstory/lab.html)
+- [Article 2: Neural Networks and Deep Learning](articles/neural-networks/index.html): How machines learned from examples instead of rules, from the perceptron to the 2012 moment when graphics chips made deep learning work. Skippable for a first read. [Lab](articles/neural-networks/lab.html)
+- [Article 3: The Quiet Decades](articles/quiet-decades/index.html): Fuzzy logic, hidden Markov models, support vector machines and random forests: very good, still widely used, and not the breakthrough. [Lab](articles/quiet-decades/lab.html)
+- [Article 4: How Transformers Work](articles/transformers/index.html): Why translation is more than swapping words, how attention works, and how longer context turned translation systems into models that seem to know things. [Lab](articles/transformers/lab.html)
+
+## Part II: Foundations
+
+How a language model "remembers" a conversation, how it uses your documents, and how it reads images and sound.
+
+- [Article 5: Conversations and Context](articles/conversations-and-context/index.html): Why chat apps seem to remember you, what they actually re-read each time, and what that costs. [Lab](articles/conversations-and-context/lab.html)
+- [Article 6: Enhanced Recall: RAG](articles/rag/index.html): How AI answers from your own company documents instead of only what it learned in training. [Lab](articles/rag/lab.html)
+- [Article 7: Seeing and Hearing](articles/multimodal/index.html): How the same models read pictures, scanned forms and audio alongside text. [Lab](articles/multimodal/lab.html)
+
+## Part III: Doing Things
+
+How AI goes beyond talking: asking other software to look things up and take actions, safely and in a standard way.
+
+- [Article 8: Tool Calling](articles/tool-calling/index.html): How AI asks your software to look something up or do something, and why your code stays in charge. [Lab](articles/tool-calling/lab.html)
+- [Article 9: MCP](articles/mcp/index.html): A common plug for connecting AI to company systems, so each connection is built once. [Lab](articles/mcp/lab.html)
+- [Article 10: Skills and Plugins](articles/skills-and-plugins/index.html): Packaging know-how and abilities so an AI assistant can pick them up when needed, and the risks. [Lab](articles/skills-and-plugins/lab.html)
+- [Article 11: Bots](articles/bots/index.html): Chat, voice and messaging bots: the same engine wearing different front ends. [Lab](articles/bots/lab.html)
+- [Article 12: A2A](articles/a2a/index.html): What changes when an AI agent hands work to another AI agent. [Lab](articles/a2a/lab.html)
+
+## Part IV: Systems That Decide
+
+Putting AI inside a business process, from fixed step-by-step flows to agents that choose their own next step.
+
+- [Article 13: Deterministic Workflows](articles/deterministic-workflows/index.html): Fixed, step-by-step business processes with AI doing one or more of the steps. [Lab](articles/deterministic-workflows/lab.html)
+- [Article 14: Agentic Workflows](articles/agentic-workflows/index.html): Letting AI choose the next step itself, within limits you set. [Lab](articles/agentic-workflows/lab.html)
+
+## Part V: AI for Your Own Work
+
+Using AI in your own day-to-day work, writing code, testing it and checking the result is what you asked for.
+
+- [Article 15: Agentic Coding Tools](articles/agentic-coding-tools/index.html): How AI coding assistants like Claude Code work, what they can touch, and how to steer them. [Lab](articles/agentic-coding-tools/lab.html)
+- [Article 16: AI in QA and Testing](articles/ai-in-qa-and-testing/index.html): Using AI to write tests, review code and find bugs, and where it still falls short. [Lab](articles/ai-in-qa-and-testing/lab.html)
+- [Article 17: Did It Do What I Asked?](articles/did-it-do-what-i-asked/index.html): Making sure the AI did what you meant, not just what you said. [Lab](articles/did-it-do-what-i-asked/lab.html)
+
+## Part VI: Putting AI Into Production
+
+Running AI for real: security, upgrades, cost, oversight, and a guide to choosing the right approach.
+
+- [Article 18: Security, Permissions and Policy](articles/security-permissions-policy/index.html): Deciding what AI is allowed to see and do, and enforcing those rules outside the AI itself. [Lab](articles/security-permissions-policy/lab.html)
+- [Article 19: Model Upgrades and AI DevOps](articles/model-upgrades-ai-devops/index.html): Changing to a newer model without breaking things: testing, rollout and cost. [Lab](articles/model-upgrades-ai-devops/lab.html)
+- [Article 20: Governance and Observability](articles/governance-observability/index.html): Keeping records of what AI did and why, and the standards that help. [Lab](articles/governance-observability/lab.html)
+- [Article 21: Summary and Decision Guide](articles/decision-guide/index.html): What to use when, in one place, and where to draw the lines of trust. [Lab](articles/decision-guide/lab.html)
+
+## Reference
+
+- [Concepts and Terms](terms.html): plain definitions of the terms used in the series
+- [Resources](resources.html): sources and further material
+- [Labs](labs.html): every lab in one place
+- [How this series was authored](authored.html): how it was written and which AI tools helped
+
+## Optional
+
+- [Full book, PDF](downloads/how-modern-ai-works.pdf): all the articles in one file
+- [Essentials edition, PDF](downloads/how-modern-ai-works-essentials.pdf): a shorter read
+- [Full book, EPUB](downloads/how-modern-ai-works.epub): for e-readers

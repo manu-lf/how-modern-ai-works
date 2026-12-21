@@ -1,5 +1,5 @@
 ---
-title: "Introduction and Backstory of Modern AI: From Shannon and ELIZA to Language Models"
+title: "Introduction and Backstory of Modern AI"
 short_title: "Introduction and Backstory of Modern AI"
 slug: backstory
 description: "How we got from human computers and rule-based chatbots to large language models, how ELIZA and a modern model each produce a reply, and what one request to a model looks like as it travels."
@@ -11,7 +11,7 @@ date: 2026-11-25
 status: draft
 ---
 
-# Introduction and Backstory of Modern AI: From Shannon and ELIZA to Language Models
+# Introduction and Backstory of Modern AI
 
 *Article {{n}} of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.*
 

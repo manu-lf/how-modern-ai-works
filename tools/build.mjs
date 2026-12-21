@@ -12,7 +12,7 @@
  * Inputs:  series.json, about.md, resources_index.md,
  *          articles/<slug>/article.md (order and numbers come from series.json, see tools/series.mjs)
  * Outputs: index.html, terms.html, resources.html, articles/<slug>/index.html,
- *          sitemap.xml and robots.txt (only when siteUrl is set)
+ *          llms.txt, and sitemap.xml and robots.txt (only when siteUrl is set)
  *
  * No npm install needed. bitwrench and quikdown are vendored.
  */
@@ -324,7 +324,7 @@ ${bodyHtml}
   <div class="lf-footer-inner">
     <div><strong>${esc(series.seriesTitle)}</strong> by ${esc(series.author)}, ${esc(series.authorTitle)}.<br>&copy; ${new Date().getFullYear()} ${esc(series.publisher)} &middot; <a href="${esc(series.publisherUrl)}">lftechnology.com</a>${series.contactUrl ? ` &middot; <a href="${esc(series.contactUrl)}">Contact</a>` : ''}</div>
     <div>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>. The Leapfrog name and logo are not covered by either license. <a href="${up}terms.html">Concepts and terms</a> &middot; <a href="${up}authored.html">How this series was authored</a>.</div>
-    <div>Interactive pages built with <a href="https://www.npmjs.com/package/bitwrench">bitwrench.js</a>. Figures animate when JavaScript is on, and all content is readable without it.</div>
+    <div>Figures animate when JavaScript is on, and all content is readable without it.</div>
     <div class="lf-footer-ver">Version ${esc(SITE_VERSION)}</div>
   </div>
 </footer>
@@ -725,6 +725,32 @@ ${groups}</div></main>`;
 <p class="lf-note">This page needs JavaScript to list your saved notes.</p>
 </div></main>`;
   write('feedback.html', page({ title: `Feedback | ${series.seriesTitle}`, description: 'Review feedback saved in this browser.', canonicalPath: 'feedback.html', depth: 0, bodyHtml, ogType: 'website', noindex: true }));
+}
+
+// ---------------------------------------------------------------- llms.txt
+// A plain summary of the site for language models (llmstxt.org), built from series.json.
+// Links are full addresses when the site's address is known, and relative otherwise.
+{
+  const at = (p) => (siteUrl ? `${siteUrl}/${p}` : p);
+  const L = [`# ${series.seriesTitle}`, '',
+    `> A series of ${series.articles.length} articles, each with an interactive lab, on how modern AI works, with historical perspective and real-world feedback, for business and technical audiences. Written by ${series.author}, ${series.authorTitle}, and published by ${series.publisher}.`, '',
+    'The articles build on each other in order, and each can also be read on its own. The labs run in the browser and make no live model calls. Any model responses they show are simulated or prepared in advance. There is no registration.', '',
+    `The text and figures are licensed under CC BY 4.0 and the code under Apache-2.0. Please credit "${series.seriesTitle}" by ${series.author}, ${series.copyright}, and link to the article you used. AI changes quickly, so check the date and version of a page before relying on product details.`, ''];
+  for (const p of series.parts) {
+    L.push(`## Part ${p.n}: ${p.title}`, '', p.summary, '');
+    for (const a of series.articles.filter((x) => x.folder && x.part === p.n)) L.push(`- [Article ${a.n}: ${a.title}](${at(`articles/${a.folder}/index.html`)}): ${a.summary} [Lab](${at(`articles/${a.folder}/lab.html`)})`);
+    L.push('');
+  }
+  L.push('## Reference', '',
+    `- [Concepts and Terms](${at('terms.html')}): plain definitions of the terms used in the series`,
+    `- [Resources](${at('resources.html')}): sources and further material`,
+    `- [Labs](${at('labs.html')}): every lab in one place`,
+    `- [How this series was authored](${at('authored.html')}): how it was written and which AI tools helped`, '',
+    '## Optional', '',
+    `- [Full book, PDF](${at('downloads/how-modern-ai-works.pdf')}): all the articles in one file`,
+    `- [Essentials edition, PDF](${at('downloads/how-modern-ai-works-essentials.pdf')}): a shorter read`,
+    `- [Full book, EPUB](${at('downloads/how-modern-ai-works.epub')}): for e-readers`, '');
+  write('llms.txt', L.join('\n'));
 }
 
 // ---------------------------------------------------------------- sitemap + robots
