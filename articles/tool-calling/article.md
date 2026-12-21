@@ -230,7 +230,7 @@ Tools fail for ordinary reasons, such as wrong arguments, a system that is slow 
 * **Not allowed** - say so plainly. "Refund not approved" gives the model what it needs to tell the person something true.
 * **Limits** - cap how many times each tool can be retried and how many tool requests one question can make. Without a cap, one confused loop can run up a large bill.
 
-The lab has a failure switch that makes the order system time out once, so you can watch the retry.
+The step-by-step view in the lab has a failure switch that makes the order system time out once, so you can watch the retry.
 
 ## Tracing a tool call
 
@@ -261,7 +261,7 @@ These questions apply the article to your own organization.
 
 ## Try it yourself
 
-The [lab](lab.html) walks through the loop one message at a time for three questions: one tool, two tools side by side, and a refund that needs sign-off. You can turn sign-off on, make the order system fail, and edit the model's request to watch the check reject it.
+The [lab](lab.html) is set in an online store. Decide which tools run by themselves and which need a person, then write the check that stops four bad refund requests and lets three real ones through. You can also step through the messages one at a time, with sign-off and a failing order system to switch on.
 
 The `code/` folder has `tool_loop.py`, which runs the same loop. It works without an account by replaying recorded replies, and makes real calls when you add `--live`.
 

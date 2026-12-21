@@ -1,51 +1,64 @@
 ---
-title: "Lab: One Bot, Two People, and a Phone Line"
-description: "Interactive lab for Article {{n}} of How Modern AI Works. Two people with different access ask a Slack bot the same questions, with and without per-user permissions, and a voice bot's latency budget you can tune stage by stage."
+title: "Lab: One Bot, Two People and a Phone Line"
+description: "Interactive lab for Article {{n}} of How Modern AI Works. Set up an HR bot so each person sees only what they should, then fit a phone bot's reply into one second without interrupting anyone."
 keywords: [Slack bot demo, AI bot permissions, per-user access RAG, voice bot latency, speech to text latency, barge-in]
 ---
 
-# Lab: One Bot, Two People, and a Phone Line
+# Lab: One Bot, Two People and a Phone Line
 
-This lab goes with [Article {{n}}: Bots](index.html). A bot is the same model and tool loop from earlier articles, placed where people already work: a chat channel, a website or a phone line. Two things change when you do that. Many people share one bot, so it has to know who is asking. And on the phone, every second of delay is heard.
+This lab goes with [Article {{n}}: Bots](index.html). A bot is an AI assistant placed where people already work, such as a chat channel or a phone line. This lab has two experiments, and each takes about three minutes.
 
 **What you will do:**
 
-* **Ask an HR bot the same questions as two different people** - and see what happens when the bot uses one shared account instead of each person's access.
-* **Build a time budget for a voice bot** - stage by stage, against what callers notice.
+* **Set up an HR bot** - so two people can ask the same question and each get the right answer.
+* **Set up a phone bot** - that answers quickly without talking over people.
 
-The access filter and the timing math are real code on this page. The bot's answers are written for the lab. Nothing is sent anywhere.
+Both have a hint and a worked solution. The access rules and the timing are worked out live, and the bot's answers were written for the lab.
 
 ## 1. Same question, different people
 
-You will be testing an HR bot's *access control*, the rules that decide which documents each person may see.
+You will be setting *access control* for a bot, the rules that decide what it may look up for each person.
 
-This is a mock Slack channel, #ask-hr. Two people use it: Priya, an HR manager, and Sam, a software engineer. The bot searches four documents, and each has an access rule. Everyone can read the leave policy. Only HR can read salary bands. Each vacation balance can only be read by the person it belongs to.
+**The problem:** Priya is an HR manager and Sam is an engineer. Both ask the HR bot about salaries and vacation. The quick way to build a bot is to give it one account that can open everything, and then anyone who can message it can open everything too.
 
-To use it, pick who is asking and a question, then press Ask in #ask-hr. The panel "Behind the last reply" shows what the bot received from Slack, what it searched for, and what it posted back.
+**What you control:**
+
+* **Whose access the bot uses** - its own, or that of the person asking.
+* **Who may open what** - the salary bands and the vacation records.
+
+**What to do:**
+
+1. **Press "Ask eight questions"** and see what Sam learns.
+2. **Fix the rules for the records** first, and test again.
+3. **Change whose access it uses**, until both goals are met.
+
+<!-- lab: access -->
+
+**What it showed:** the rules made no difference while the bot had its own key to every door. A bot should search as the person who asked.
+
+## 2. A phone bot that doesn't interrupt
+
+You will be working to a *latency budget*, a plan for where each fraction of a second goes between a caller finishing and the bot starting to speak.
+
+**The problem:** on the phone, a long silence feels broken. The bot has to notice you have stopped, write down your words, think, and speak. But people pause in the middle of a sentence, and a bot that jumps in too soon cuts them off.
+
+**What you control:**
+
+* **The silence** - how long it waits before deciding you have finished.
+* **Three steps after that** - when each one starts, and which model answers.
+
+**What to do:**
+
+1. **Press "Take ten calls"** and look at the bar.
+2. **Shorten the wait**, and see who gets cut off.
+3. **Find the time somewhere else**, until both goals are met.
+
+<!-- lab: phone -->
+
+**What it showed:** the time is mostly saved by letting steps overlap. The figures are typical ones, not measurements of any product, so time your own from end to end.
+
+### See the messages behind a reply
+
+Pick a person and a question, and ask it in the channel. The panel on the right shows what the bot received, what it searched for and what it posted back.
 
 <!-- lab: slack -->
-
-Things to try:
-
-* **Sam asks for the senior engineer salary band** - the bot cannot find it, because Sam cannot see it.
-* **Sam asks how many vacation days Priya has** - same result. Then ask "How many vacation days do I have left?" as each person.
-* **Switch on the shared service account** - and ask Sam's questions again. The bot now searches with access to everything, and answers in a shared channel.
-
-That last one is the most common bot mistake the article describes. The fix is to search as the person who asked.
-
-## 2. The voice latency budget
-
-You will be building a *latency budget*, a plan for where every fraction of a second goes between a caller finishing and the bot starting to speak.
-
-On a phone call, the caller waits through every stage: noticing they stopped talking, turning speech into text, the model's first words, turning text back into speech, and the network in both directions. Each slider is one of those stages.
-
-Move the sliders and watch the total time to first sound against the bands below it.
-
-<!-- lab: voice -->
-
-Things to try:
-
-* **Shorten the end-of-speech wait** - it is often the biggest single cost. Too short, though, and the bot interrupts people who pause to think.
-* **Switch on a speech-to-speech model** - the transcription and voice stages fold into the model, and the total drops.
-
-The ranges are typical published figures, not measurements of any one product. Measure your own stack end to end.

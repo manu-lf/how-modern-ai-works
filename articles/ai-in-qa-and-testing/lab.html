@@ -26,7 +26,7 @@
 <meta name="dcterms.isPartOf" content="How Modern AI Works, version 0.1.0, urn:uuid:47d84ad1-4e4d-442f-9f8d-a83d661e0b59">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lab: Do the Tests Catch Anything?">
-<meta property="og:description" content="Interactive lab for Article 16 of How Modern AI Works. Run real mutation testing in the browser on a pricing function and a set of AI-generated tests, find the test that checks nothing, and add a test that kills the surviving mutants.">
+<meta property="og:description" content="Interactive lab for Article 16 of How Modern AI Works. Six AI-written tests all pass. Write two more that catch the bugs they miss, using real mutation testing in your browser.">
 <meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="../../assets/img/og/ai-in-qa-and-testing.png">
@@ -35,7 +35,7 @@
 <meta property="og:image:alt" content="Interactive lab for Article 16: AI in QA and Testing">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lab: Do the Tests Catch Anything?">
-<meta name="twitter:description" content="Interactive lab for Article 16 of How Modern AI Works. Run real mutation testing in the browser on a pricing function and a set of AI-generated tests, find the test that checks nothing, and add a…">
+<meta name="twitter:description" content="Interactive lab for Article 16 of How Modern AI Works. Six AI-written tests all pass. Write two more that catch the bugs they miss, using real mutation testing in your browser.">
 <meta name="twitter:image" content="../../assets/img/og/ai-in-qa-and-testing.png">
 <meta name="twitter:image:alt" content="Interactive lab for Article 16: AI in QA and Testing">
 
@@ -43,8 +43,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../../assets/css/lf-series.css?v=2d125040">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Lab: Do the Tests Catch Anything?","description":"Interactive lab for Article 16 of How Modern AI Works. Run real mutation testing in the browser on a pricing function and a set of AI-generated tests, find the test that checks nothing, and add a test that kills the surviving mutants.","url":"articles/ai-in-qa-and-testing/lab.html","learningResourceType":"Interactive lab","interactivityType":"active","inLanguage":"en","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}},"isPartOf":{"@type":"TechArticle","@id":"articles/ai-in-qa-and-testing/#article","headline":"AI in QA and Testing","url":"articles/ai-in-qa-and-testing/"},"image":"assets/img/og/ai-in-qa-and-testing.png","keywords":"mutation testing demo, AI generated tests, tautological test, mutation score, test quality"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":""},{"@type":"ListItem","position":2,"name":"Article 16: AI in QA and Testing","item":"articles/ai-in-qa-and-testing/"},{"@type":"ListItem","position":3,"name":"Lab","item":"articles/ai-in-qa-and-testing/lab.html"}]}]}</script>
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=2dcf9399">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Lab: Do the Tests Catch Anything?","description":"Interactive lab for Article 16 of How Modern AI Works. Six AI-written tests all pass. Write two more that catch the bugs they miss, using real mutation testing in your browser.","url":"articles/ai-in-qa-and-testing/lab.html","learningResourceType":"Interactive lab","interactivityType":"active","inLanguage":"en","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}},"isPartOf":{"@type":"TechArticle","@id":"articles/ai-in-qa-and-testing/#article","headline":"AI in QA and Testing","url":"articles/ai-in-qa-and-testing/"},"image":"assets/img/og/ai-in-qa-and-testing.png","keywords":"mutation testing demo, AI generated tests, tautological test, mutation score, test quality"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":""},{"@type":"ListItem","position":2,"name":"Article 16: AI in QA and Testing","item":"articles/ai-in-qa-and-testing/"},{"@type":"ListItem","position":3,"name":"Lab","item":"articles/ai-in-qa-and-testing/lab.html"}]}]}</script>
 </head>
 <body>
 <header class="lf-header">
@@ -69,33 +69,31 @@
   <div class="lf-hero-inner">
     <span class="lf-kicker">Interactive lab &middot; Article 16</span>
     <h1>Lab: Do the Tests Catch Anything?</h1>
-    <p class="lf-dek">Interactive lab for Article 16 of How Modern AI Works. Run real mutation testing in the browser on a pricing function and a set of AI-generated tests, find the test that checks nothing, and add a test that kills the surviving mutants.</p>
+    <p class="lf-dek">Interactive lab for Article 16 of How Modern AI Works. Six AI-written tests all pass. Write two more that catch the bugs they miss, using real mutation testing in your browser.</p>
     
     <div class="lf-hero-actions"><a class="lf-btn" href="index.html">Read the article</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
   </div>
 </section>
 <nav class="lf-tabs" aria-label="Article 16 views"><div class="lf-tabs-inner"><a href="index.html">Article 16 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 16 (lab)</a></div></nav>
 <main class="lf-main"><div class="lf-lab-layout">
-<nav class="lf-lab-menu" aria-label="Experiments in this lab"><p class="lf-lab-menu-title">In this lab</p><ul><li><a href="#overview">Overview</a></li><li><a href="#1-the-function-and-its-tests">1. The function and its tests<small>about 3 minutes</small></a></li></ul></nav>
+<nav class="lf-lab-menu" aria-label="Experiments in this lab"><p class="lf-lab-menu-title">In this lab</p><ul><li><a href="#overview">Overview</a></li><li><a href="#1-write-two-tests-that-matter">1. Write two tests that matter<small>about 3 minutes</small></a></li><li><a href="#see-every-test-and-every-bug">See every test and every bug<small>optional</small></a></li></ul></nav>
 <div class="lf-lab-parts">
 <section class="lf-prose lf-lab-page lf-lab-part" id="overview" data-part="overview">
-<p>This lab goes with <a href="index.html">Article 16: AI in QA and Testing</a>. <span tabindex="0" aria-describedby="lf-tip-411" class="lf-term">Models<span role="tooltip" id="lf-tip-411" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> write <span tabindex="0" aria-describedby="lf-tip-409" class="lf-term">unit tests<span role="tooltip" id="lf-tip-409" class="lf-tip">A small automated check that one piece of code, such as a single function, does what it should.</span></span> quickly, and the tests usually pass. What matters is whether the tests would fail if the code were wrong. <span tabindex="0" aria-describedby="lf-tip-408" class="lf-term">Mutation testing<span role="tooltip" id="lf-tip-408" class="lf-tip">Making small deliberate bugs in code to check whether the tests notice.</span></span> answers it: make small deliberate bugs, called mutants, and see whether any test notices.</p><p><strong>What you will do:</strong></p><ul>
-<li><strong>Run real mutation testing on a small <span tabindex="0" aria-describedby="lf-tip-410" class="lf-term">function<span role="tooltip" id="lf-tip-410" class="lf-tip">A small, named piece of code that does one job, like &quot;look up an order.&quot; You hand it a few details and it hands back a result.</span></span></strong> - and see which bugs the generated tests miss.</li>
-<li><strong>Add stronger tests</strong> - and watch the score climb.</li>
-</ul><p>The tests and mutants run for real in your browser. The tests are the kind a model writes when asked to &quot;write unit tests for this function.&quot; Nothing is sent anywhere.</p>
+<p>This lab goes with <a href="index.html">Article 16: AI in QA and Testing</a>. It has one experiment, about whether tests written by an AI are any good. It takes about three minutes, and you don&#39;t need to read code.</p><p><strong>What you will do:</strong></p><ul>
+<li><strong>Write two tests</strong> - that catch what six AI-written tests missed.</li>
+</ul><p>There is a hint and a worked solution. The tests and the bugs run for real in your browser.</p>
 </section>
-<section class="lf-prose lf-lab-page lf-lab-part" data-part="1-the-function-and-its-tests">
-<h2 id="1-the-function-and-its-tests">1. The function and its tests</h2><p>You will be checking a set of AI-written tests using <em>mutation testing</em>, a method that plants small bugs in the code on purpose to see whether the tests notice.</p><p>The function works out a shipping fee from the order total, the country and whether express shipping was chosen. Six generated tests sit beside it, and all six pass on the real code.</p><p>To use it:</p><ol>
-<li><strong>Press Run the mutants</strong> - each of seven mutants is one small change to the function, such as <code>&gt;=</code> becoming <code>&gt;</code>.</li>
-<li><strong>Read the table</strong> - a row per test, a column per mutant. A caught mutant means some test failed on the buggy code, which is what you want. A surviving mutant is a bug nothing would catch.</li>
-<li><strong>Click a mutant&#39;s name</strong> - in the table header, to see exactly what changed in the code.</li>
-<li><strong>Press Add</strong> - to add a suggested test, then run the mutants again.</li>
-</ol><div class="lf-lab" id="lab-mutate" data-lab="mutate"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>What to notice:</p><ul>
-<li><strong>Two tests check the shape, not the rule</strong> - &quot;returns a number&quot; and &quot;result is consistent&quot; pass whichever orders get free shipping, so they miss every bug in this exercise.</li>
-<li><strong>The survivors are at the edges</strong> - an order of exactly 50, and express shipping on a free order. Edge cases are where real bugs live.</li>
-<li><strong>The suggested tests are specific</strong> - each checks one exact value at one boundary.</li>
-</ul><p>A perfect score is rarely the aim. What you want to know is which behaviors nothing protects.
-</p>
+<section class="lf-prose lf-lab-page lf-lab-part" data-part="1-write-two-tests-that-matter">
+<h2 id="1-write-two-tests-that-matter">1. Write two tests that matter</h2><p>You will be using <em><span tabindex="0" aria-describedby="lf-tip-381" class="lf-term">mutation testing<span role="tooltip" id="lf-tip-381" class="lf-tip">Making small deliberate bugs in code to check whether the tests notice.</span></span></em>, a method that breaks working code on purpose to see whether the tests notice.</p><p><strong>The problem:</strong> an online store has code that works out shipping fees. An AI wrote six tests for it, and all six pass. That only tells you the tests agree with the code. If someone broke the code tomorrow, would any of them fail?</p><p><strong>What you control:</strong></p><ul>
+<li><strong>Two tests of your own</strong> - an order, where it is going, and what shipping should cost.</li>
+</ul><p><strong>What to do:</strong></p><ol>
+<li><strong>Press &quot;Break the code&quot;</strong> before writing anything, and see which bugs would reach customers.</li>
+<li><strong>Fill in the two tests</strong>, reading the right fee from the rule.</li>
+<li><strong>Test again</strong> until both goals are met.</li>
+</ol><div class="lf-lab" id="lab-write" data-lab="write"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p><strong>What it showed:</strong> mistakes like to hide at the edges of a rule. An AI can write a hundred tests in a minute, and someone still has to ask what none of them checked.</p>
+</section>
+<section class="lf-prose lf-lab-page lf-lab-part" data-part="see-every-test-and-every-bug">
+<h3 id="see-every-test-and-every-bug">See every test and every bug</h3><p>This is the same exercise in code. Run the mutants, which are the broken versions, and click one to see what changed. Two of the AI&#39;s tests catch nothing at all.</p><div class="lf-lab" id="lab-mutate" data-lab="mutate"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div>
 </section>
 </div></div></main>
 <footer class="lf-footer">
@@ -109,7 +107,7 @@
 <script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
 <script src="../../assets/js/lf-series-data.js?v=1e32b8fe"></script>
 <script src="../../assets/js/lf-figures.js?v=d96731ae"></script>
-<script src="../../assets/js/lf-components.js?v=a91f3c0a"></script>
+<script src="../../assets/js/lf-components.js?v=234586cf"></script>
 <script src="../../assets/js/lf-site.js?v=bfdd197c"></script>
 <script src="../../assets/js/lf-analytics.js?v=fa84b8e6" defer></script>
 <script src="../../assets/js/lf-feedback.js?v=0f728a41" defer></script>

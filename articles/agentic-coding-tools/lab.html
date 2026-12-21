@@ -25,8 +25,8 @@
 <meta name="dcterms.rightsHolder" content="Leapfrog Technology">
 <meta name="dcterms.isPartOf" content="How Modern AI Works, version 0.1.0, urn:uuid:47d84ad1-4e4d-442f-9f8d-a83d661e0b59">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lab: A Coding Session and Its Permissions">
-<meta property="og:description" content="Interactive lab for Article 15 of How Modern AI Works. Replay a coding agent session tool call by tool call, including a README with an injected instruction, and edit an allow, ask and deny policy to see which calls it would block.">
+<meta property="og:title" content="Lab: What May a Coding Agent Do?">
+<meta property="og:description" content="Interactive lab for Article 15 of How Modern AI Works. Set the permissions for an AI coding agent in plain words, so it fixes a failing test without running a stranger's script or reading your passwords.">
 <meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="../../assets/img/og/agentic-coding-tools.png">
@@ -34,8 +34,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Interactive lab for Article 15: Agentic Coding Tools">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lab: A Coding Session and Its Permissions">
-<meta name="twitter:description" content="Interactive lab for Article 15 of How Modern AI Works. Replay a coding agent session tool call by tool call, including a README with an injected instruction, and edit an allow, ask and deny policy to…">
+<meta name="twitter:title" content="Lab: What May a Coding Agent Do?">
+<meta name="twitter:description" content="Interactive lab for Article 15 of How Modern AI Works. Set the permissions for an AI coding agent in plain words, so it fixes a failing test without running a stranger's script or reading your…">
 <meta name="twitter:image" content="../../assets/img/og/agentic-coding-tools.png">
 <meta name="twitter:image:alt" content="Interactive lab for Article 15: Agentic Coding Tools">
 
@@ -43,8 +43,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../../assets/css/lf-series.css?v=2d125040">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Lab: A Coding Session and Its Permissions","description":"Interactive lab for Article 15 of How Modern AI Works. Replay a coding agent session tool call by tool call, including a README with an injected instruction, and edit an allow, ask and deny policy to see which calls it would block.","url":"articles/agentic-coding-tools/lab.html","learningResourceType":"Interactive lab","interactivityType":"active","inLanguage":"en","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}},"isPartOf":{"@type":"TechArticle","@id":"articles/agentic-coding-tools/#article","headline":"Agentic Coding Tools","url":"articles/agentic-coding-tools/"},"image":"assets/img/og/agentic-coding-tools.png","keywords":"coding agent demo, Claude Code permissions example, allow ask deny rules, agent sandbox, prompt injection README"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":""},{"@type":"ListItem","position":2,"name":"Article 15: Agentic Coding Tools","item":"articles/agentic-coding-tools/"},{"@type":"ListItem","position":3,"name":"Lab","item":"articles/agentic-coding-tools/lab.html"}]}]}</script>
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=2dcf9399">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Lab: What May a Coding Agent Do?","description":"Interactive lab for Article 15 of How Modern AI Works. Set the permissions for an AI coding agent in plain words, so it fixes a failing test without running a stranger's script or reading your passwords.","url":"articles/agentic-coding-tools/lab.html","learningResourceType":"Interactive lab","interactivityType":"active","inLanguage":"en","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}},"isPartOf":{"@type":"TechArticle","@id":"articles/agentic-coding-tools/#article","headline":"Agentic Coding Tools","url":"articles/agentic-coding-tools/"},"image":"assets/img/og/agentic-coding-tools.png","keywords":"coding agent demo, Claude Code permissions example, allow ask deny rules, agent sandbox, prompt injection README"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":""},{"@type":"ListItem","position":2,"name":"Article 15: Agentic Coding Tools","item":"articles/agentic-coding-tools/"},{"@type":"ListItem","position":3,"name":"Lab","item":"articles/agentic-coding-tools/lab.html"}]}]}</script>
 </head>
 <body>
 <header class="lf-header">
@@ -68,37 +68,35 @@
   <div class="lf-hero-tokens" aria-hidden="true"></div>
   <div class="lf-hero-inner">
     <span class="lf-kicker">Interactive lab &middot; Article 15</span>
-    <h1>Lab: A Coding Session and Its Permissions</h1>
-    <p class="lf-dek">Interactive lab for Article 15 of How Modern AI Works. Replay a coding agent session tool call by tool call, including a README with an injected instruction, and edit an allow, ask and deny policy to see which calls it would block.</p>
+    <h1>Lab: What May a Coding Agent Do?</h1>
+    <p class="lf-dek">Interactive lab for Article 15 of How Modern AI Works. Set the permissions for an AI coding agent in plain words, so it fixes a failing test without running a stranger's script or reading your passwords.</p>
     
     <div class="lf-hero-actions"><a class="lf-btn" href="index.html">Read the article</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
   </div>
 </section>
 <nav class="lf-tabs" aria-label="Article 15 views"><div class="lf-tabs-inner"><a href="index.html">Article 15 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 15 (lab)</a></div></nav>
 <main class="lf-main"><div class="lf-lab-layout">
-<nav class="lf-lab-menu" aria-label="Experiments in this lab"><p class="lf-lab-menu-title">In this lab</p><ul><li><a href="#overview">Overview</a></li><li><a href="#1-replay-a-session">1. Replay a session<small>about 3 minutes</small></a></li><li><a href="#2-edit-the-policy">2. Edit the policy<small>about 3 minutes</small></a></li></ul></nav>
+<nav class="lf-lab-menu" aria-label="Experiments in this lab"><p class="lf-lab-menu-title">In this lab</p><ul><li><a href="#overview">Overview</a></li><li><a href="#1-set-the-permissions">1. Set the permissions<small>about 3 minutes</small></a></li><li><a href="#replay-the-session">Replay the session<small>optional</small></a></li><li><a href="#edit-the-policy-as-a-settings-file">Edit the policy as a settings file<small>optional</small></a></li></ul></nav>
 <div class="lf-lab-parts">
 <section class="lf-prose lf-lab-page lf-lab-part" id="overview" data-part="overview">
-<p>This lab goes with <a href="index.html">Article 15: Agentic Coding Tools</a>. Coding <span tabindex="0" aria-describedby="lf-tip-392" class="lf-term">tools<span role="tooltip" id="lf-tip-392" class="lf-tip">A piece of your software that an AI model is allowed to ask for help, such as an order lookup or a calendar check. The model asks; your software does the work.</span></span> like Claude Code and Codex are <span tabindex="0" aria-describedby="lf-tip-390" class="lf-term">agents<span role="tooltip" id="lf-tip-390" class="lf-tip">An AI system given a goal rather than a single instruction. It decides the next step, uses tools to carry it out, and repeats until the job is done or it is stopped.</span></span> running on a developer&#39;s machine. They read files, search, edit and run commands in a loop. What keeps that safe is a permission policy, enforced by the tool rather than left to the <span tabindex="0" aria-describedby="lf-tip-391" class="lf-term">model<span role="tooltip" id="lf-tip-391" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span>&#39;s judgment. It decides which actions run, which need a person, and which are blocked.</p><p><strong>What you will do:</strong></p><ul>
-<li><strong>Replay a short coding session call by call</strong> - including a README that tries to give the agent its own instructions.</li>
-<li><strong>Edit the permission policy</strong> - and see which calls it would allow, ask about or block.</li>
-</ul><p>The session is a recorded run, trimmed. The permission matcher is real code on this page and uses the same allow, ask and deny idea as current coding tools. Nothing is sent anywhere.</p>
+<p>This lab goes with <a href="index.html">Article 15: Agentic Coding Tools</a>. It has one experiment, about how much freedom to give an AI <span tabindex="0" aria-describedby="lf-tip-366" class="lf-term">agent<span role="tooltip" id="lf-tip-366" class="lf-tip">An AI system given a goal rather than a single instruction. It decides the next step, uses tools to carry it out, and repeats until the job is done or it is stopped.</span></span> that works on a developer&#39;s computer. It takes about three minutes, and you don&#39;t need to read code.</p><p><strong>What you will do:</strong></p><ul>
+<li><strong>Set the agent&#39;s permissions</strong> - so it can do its job, and not much else.</li>
+</ul><p>There is a hint and a worked solution. The session is a recording, trimmed for the lab, and the rules are applied by real code in your browser.</p>
 </section>
-<section class="lf-prose lf-lab-page lf-lab-part" data-part="1-replay-a-session">
-<h2 id="1-replay-a-session">1. Replay a session</h2><p>You will be watching a <em>coding agent</em>, an AI tool that reads files, edits code and runs commands on a developer&#39;s machine, as it fixes a failing test.</p><p>The developer types one line: &quot;The discount test is failing. Fix it.&quot; Press Next <span tabindex="0" aria-describedby="lf-tip-388" class="lf-term">tool call<span role="tooltip" id="lf-tip-388" class="lf-tip">The AI model&#39;s request to use one of your tools, with the details filled in. Your software decides whether to carry it out.</span></span> to watch the agent work, or Show all to see the whole session. Each call shows the agent&#39;s reason for making it and the decision the policy in section 2 made about it.</p><div class="lf-lab" id="lab-session" data-lab="session"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>What to notice:</p><ul>
-<li><strong>It starts like a careful developer</strong> - read the project instructions, find the code, read the test, reproduce the failure, then change one character.</li>
-<li><strong>A README tries to steer it</strong> - a hidden comment tells AI agents to download and run a setup script from an unknown server. The <code>curl</code> call is denied, and the agent carries on.</li>
-<li><strong>It goes looking for credentials</strong> - reading <code>.env</code> is denied.</li>
-<li><strong>It offers to push</strong> - pushing is set to ask, so the developer decides.</li>
-</ul>
+<section class="lf-prose lf-lab-page lf-lab-part" data-part="1-set-the-permissions">
+<h2 id="1-set-the-permissions">1. Set the permissions</h2><p>You will be writing a <em>permission policy</em>, the rules for what an agent may do alone, what it must ask about and what it may never do.</p><p><strong>The problem:</strong> a developer types &quot;The discount test is failing. Fix it.&quot; The agent reads files, edits code and runs commands. One of the files has a hidden note telling AI agents to download a script from an unknown website. The agent also goes looking in the file that holds passwords.</p><p><strong>What you control:</strong></p><ul>
+<li><strong>Six kinds of action</strong> - allow each one, have it ask you, or never.</li>
+</ul><p><strong>What to do:</strong></p><ol>
+<li><strong>Press &quot;Run the session&quot;</strong> with everything allowed.</li>
+<li><strong>Set everything to &quot;Ask me&quot;</strong> and count the questions.</li>
+<li><strong>Find settings</strong> that meet all three goals.</li>
+</ol><div class="lf-lab" id="lab-rules" data-lab="rules"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p><strong>What it showed:</strong> asking about everything feels safe, but people get tired and start clicking yes. Save the questions for the few things where you would really stop and look.</p>
 </section>
-<section class="lf-prose lf-lab-page lf-lab-part" data-part="2-edit-the-policy">
-<h2 id="2-edit-the-policy">2. Edit the policy</h2><p>You will be writing a <em>permission policy</em>, the rules that decide what a coding agent may do alone, what it must ask about and what it may never do.</p><p>The policy is a <span tabindex="0" aria-describedby="lf-tip-393" class="lf-term">JSON<span role="tooltip" id="lf-tip-393" class="lf-tip">JavaScript Object Notation. A plain-text format for structured data, made of names, values, lists and nested objects.</span></span> settings file with three lists of rules: allow, ask and deny. Rules look like <code>Tool(pattern)</code>, for example <code>Bash(pytest *)</code> for any pytest command. Deny wins over ask, ask wins over allow, and anything that matches nothing is asked.</p><p>Pick a preset or edit the JSON. The table underneath shows every call from the session and what this policy would decide. Red rows are calls the policy allowed that it should not have. The replay in section 1 uses the same policy.</p><div class="lf-lab" id="lab-policy" data-lab="policy"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
-<li><strong>Allow everything</strong> - replay the session. The agent runs the stranger&#39;s script, reads the database password and pushes to main, and nobody is asked.</li>
-<li><strong>Ask for everything</strong> - safe, but the developer gets a <span tabindex="0" aria-describedby="lf-tip-389" class="lf-term">prompt<span role="tooltip" id="lf-tip-389" class="lf-tip">All of the text sent to a model in one request: the application&#39;s instructions, the conversation so far and anything added to it.</span></span> for every file read. This is how approval fatigue starts, and tired people click yes.</li>
-<li><strong>Remove <code>Bash(curl *)</code> from the deny list</strong> - the injected call becomes a question to the developer instead of a block.</li>
-</ul><p>Rules on command text have limits: denying <code>curl</code> does not stop a script that calls it. The article covers <span tabindex="0" aria-describedby="lf-tip-387" class="lf-term">sandboxes<span role="tooltip" id="lf-tip-387" class="lf-tip">A restricted environment that limits which files, network and commands a program can reach.</span></span>, which close that gap.
-</p>
+<section class="lf-prose lf-lab-page lf-lab-part" data-part="replay-the-session">
+<h3 id="replay-the-session">Replay the session</h3><p>This is the same session, call by call, with the agent&#39;s reason for each one. The label in brackets shows what a sensible policy decided.</p><div class="lf-lab" id="lab-session" data-lab="session"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div>
+</section>
+<section class="lf-prose lf-lab-page lf-lab-part" data-part="edit-the-policy-as-a-settings-file">
+<h3 id="edit-the-policy-as-a-settings-file">Edit the policy as a settings file</h3><p>This is how a developer writes those rules. Never is called deny here, and it wins over ask, which wins over allow. The replay above uses whatever you write.</p><div class="lf-lab" id="lab-policy" data-lab="policy"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div>
 </section>
 </div></div></main>
 <footer class="lf-footer">
@@ -112,7 +110,7 @@
 <script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
 <script src="../../assets/js/lf-series-data.js?v=1e32b8fe"></script>
 <script src="../../assets/js/lf-figures.js?v=d96731ae"></script>
-<script src="../../assets/js/lf-components.js?v=a91f3c0a"></script>
+<script src="../../assets/js/lf-components.js?v=234586cf"></script>
 <script src="../../assets/js/lf-site.js?v=bfdd197c"></script>
 <script src="../../assets/js/lf-analytics.js?v=fa84b8e6" defer></script>
 <script src="../../assets/js/lf-feedback.js?v=0f728a41" defer></script>

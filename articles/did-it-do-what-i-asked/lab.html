@@ -25,8 +25,8 @@
 <meta name="dcterms.rightsHolder" content="Leapfrog Technology">
 <meta name="dcterms.isPartOf" content="How Modern AI Works, version 0.1.0, urn:uuid:47d84ad1-4e4d-442f-9f8d-a83d661e0b59">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lab: Ambiguity, Rubrics and Judges">
-<meta property="og:description" content="Interactive lab for Article 17 of How Modern AI Works. See five vague requests answered literally, with stated assumptions and after a clarifying question, then score six outputs with a code rubric and an LLM judge and compare both against human labels.">
+<meta property="og:title" content="Lab: Fair Answers to the Wrong Question">
+<meta property="og:description" content="Interactive lab for Article 17 of How Modern AI Works. Choose how an assistant should handle five vague requests, then find a way to grade six summaries that agrees with what people thought.">
 <meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="../../assets/img/og/did-it-do-what-i-asked.png">
@@ -34,8 +34,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Interactive lab for Article 17: Did It Do What I Asked?">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lab: Ambiguity, Rubrics and Judges">
-<meta name="twitter:description" content="Interactive lab for Article 17 of How Modern AI Works. See five vague requests answered literally, with stated assumptions and after a clarifying question, then score six outputs with a code rubric…">
+<meta name="twitter:title" content="Lab: Fair Answers to the Wrong Question">
+<meta name="twitter:description" content="Interactive lab for Article 17 of How Modern AI Works. Choose how an assistant should handle five vague requests, then find a way to grade six summaries that agrees with what people thought.">
 <meta name="twitter:image" content="../../assets/img/og/did-it-do-what-i-asked.png">
 <meta name="twitter:image:alt" content="Interactive lab for Article 17: Did It Do What I Asked?">
 
@@ -43,8 +43,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../../assets/css/lf-series.css?v=2d125040">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Lab: Ambiguity, Rubrics and Judges","description":"Interactive lab for Article 17 of How Modern AI Works. See five vague requests answered literally, with stated assumptions and after a clarifying question, then score six outputs with a code rubric and an LLM judge and compare both against human labels.","url":"articles/did-it-do-what-i-asked/lab.html","learningResourceType":"Interactive lab","interactivityType":"active","inLanguage":"en","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}},"isPartOf":{"@type":"TechArticle","@id":"articles/did-it-do-what-i-asked/#article","headline":"Did It Do What I Asked?","url":"articles/did-it-do-what-i-asked/"},"image":"assets/img/og/did-it-do-what-i-asked.png","keywords":"AI ambiguity demo, clarifying questions example, rubric scoring, LLM as judge bias, eval demo"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":""},{"@type":"ListItem","position":2,"name":"Article 17: Did It Do What I Asked?","item":"articles/did-it-do-what-i-asked/"},{"@type":"ListItem","position":3,"name":"Lab","item":"articles/did-it-do-what-i-asked/lab.html"}]}]}</script>
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=2dcf9399">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Lab: Fair Answers to the Wrong Question","description":"Interactive lab for Article 17 of How Modern AI Works. Choose how an assistant should handle five vague requests, then find a way to grade six summaries that agrees with what people thought.","url":"articles/did-it-do-what-i-asked/lab.html","learningResourceType":"Interactive lab","interactivityType":"active","inLanguage":"en","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}},"isPartOf":{"@type":"TechArticle","@id":"articles/did-it-do-what-i-asked/#article","headline":"Did It Do What I Asked?","url":"articles/did-it-do-what-i-asked/"},"image":"assets/img/og/did-it-do-what-i-asked.png","keywords":"AI ambiguity demo, clarifying questions example, rubric scoring, LLM as judge bias, eval demo"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":""},{"@type":"ListItem","position":2,"name":"Article 17: Did It Do What I Asked?","item":"articles/did-it-do-what-i-asked/"},{"@type":"ListItem","position":3,"name":"Lab","item":"articles/did-it-do-what-i-asked/lab.html"}]}]}</script>
 </head>
 <body>
 <header class="lf-header">
@@ -68,38 +68,39 @@
   <div class="lf-hero-tokens" aria-hidden="true"></div>
   <div class="lf-hero-inner">
     <span class="lf-kicker">Interactive lab &middot; Article 17</span>
-    <h1>Lab: Ambiguity, Rubrics and Judges</h1>
-    <p class="lf-dek">Interactive lab for Article 17 of How Modern AI Works. See five vague requests answered literally, with stated assumptions and after a clarifying question, then score six outputs with a code rubric and an LLM judge and compare both against human labels.</p>
+    <h1>Lab: Fair Answers to the Wrong Question</h1>
+    <p class="lf-dek">Interactive lab for Article 17 of How Modern AI Works. Choose how an assistant should handle five vague requests, then find a way to grade six summaries that agrees with what people thought.</p>
     
     <div class="lf-hero-actions"><a class="lf-btn" href="index.html">Read the article</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
   </div>
 </section>
 <nav class="lf-tabs" aria-label="Article 17 views"><div class="lf-tabs-inner"><a href="index.html">Article 17 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 17 (lab)</a></div></nav>
 <main class="lf-main"><div class="lf-lab-layout">
-<nav class="lf-lab-menu" aria-label="Experiments in this lab"><p class="lf-lab-menu-title">In this lab</p><ul><li><a href="#overview">Overview</a></li><li><a href="#1-five-vague-requests">1. Five vague requests<small>about 3 minutes</small></a></li><li><a href="#2-score-a-batch">2. Score a batch<small>about 3 minutes</small></a></li></ul></nav>
+<nav class="lf-lab-menu" aria-label="Experiments in this lab"><p class="lf-lab-menu-title">In this lab</p><ul><li><a href="#overview">Overview</a></li><li><a href="#1-five-vague-requests">1. Five vague requests<small>about 3 minutes</small></a></li><li><a href="#2-find-a-fair-way-to-grade">2. Find a fair way to grade<small>about 3 minutes</small></a></li></ul></nav>
 <div class="lf-lab-parts">
 <section class="lf-prose lf-lab-page lf-lab-part" id="overview" data-part="overview">
-<p>This lab goes with <a href="index.html">Article 17: Did It Do What I Asked?</a>. Many AI failures are fair answers to a different question, because the request left something out. Once you have outputs, you also need a way to tell good from bad that is better than reading a few and feeling fine about them.</p><p><strong>What you will do:</strong></p><ul>
-<li><strong>Answer five vague requests three ways</strong> - literally, with stated assumptions, and after asking a question first.</li>
-<li><strong>Score six summaries</strong> - with a code <span tabindex="0" aria-describedby="lf-tip-426" class="lf-term">rubric<span role="tooltip" id="lf-tip-426" class="lf-tip">A written list of what a good answer must include, used to score answers the same way every time.</span></span> and an AI judge, and see how each compares with what people thought.</li>
-</ul><p>The answers and judge scores were written for the lab. The rubric checks and the agreement math are real code on this page. Nothing is sent anywhere.</p>
+<p>This lab goes with <a href="index.html">Article 17: Did It Do What I Asked?</a>. It has two experiments about getting what you wanted from an AI, and knowing when you did. Each takes about three minutes.</p><p><strong>What you will do:</strong></p><ul>
+<li><strong>Handle five vague requests</strong> - the kind people type every day.</li>
+<li><strong>Grade six summaries</strong> - in a way that agrees with the people who read them.</li>
+</ul><p>Both have a hint and a worked solution. The answers and the judge&#39;s scores were written for the lab, and the checks are real code.</p>
 </section>
 <section class="lf-prose lf-lab-page lf-lab-part" data-part="1-five-vague-requests">
-<h2 id="1-five-vague-requests">1. Five vague requests</h2><p>You will be handling <em>ambiguous requests</em>, ones that leave out something important, in three different ways and comparing the results.</p><p>Each request is the kind people type every day, such as &quot;Make this email shorter&quot; or &quot;Find a time for the team to meet.&quot; Each is missing something: the audience, a constraint, the scope.</p><p>To use it:</p><ol>
-<li><strong>Pick a request.</strong></li>
-<li><strong>Pick a strategy</strong> - take it literally, state assumptions, or ask first.</li>
-<li><strong>Press Reveal what they wanted</strong> - and see how the strategy did.</li>
-</ol><div class="lf-lab" id="lab-ambiguity" data-lab="ambiguity"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
-<li><strong>Same request, all three strategies</strong> - literal is fast and silently wrong when something was left out. Stating assumptions costs nothing and makes a miss easy to fix. Asking costs one extra turn.</li>
-<li><strong>&quot;Write a script to clean up old files&quot;</strong> - this is the one where a wrong guess cannot be undone. That is when asking first is worth it.</li>
-</ul>
+<h2 id="1-five-vague-requests">1. Five vague requests</h2><p>You will be handling <em>ambiguity</em>, where a request leaves out something that matters.</p><p><strong>The problem:</strong> &quot;Make this email shorter.&quot; How short, and what has to stay? An assistant can guess quietly, say what it guessed, or ask first. Guessing quietly goes wrong without anyone noticing. Asking about everything is tiresome.</p><p><strong>What you control:</strong></p><ul>
+<li><strong>How it handles each request</strong> - just do it, do it and say what it assumed, or ask first.</li>
+</ul><p><strong>What to do:</strong></p><ol>
+<li><strong>Press &quot;Send the answers&quot;</strong> and see how many people got what they wanted.</li>
+<li><strong>Change how it handles them</strong> until both goals are met.</li>
+</ol><div class="lf-lab" id="lab-vague" data-lab="vague"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p><strong>What it showed:</strong> saying what you assumed costs one line, and makes a wrong guess easy to fix. Asking is worth it when the mistake can&#39;t be undone. You can put both habits in your own instructions to an AI.</p>
 </section>
-<section class="lf-prose lf-lab-page lf-lab-part" data-part="2-score-a-batch">
-<h2 id="2-score-a-batch">2. Score a batch</h2><p>You will be grading AI answers with a <em>rubric</em>, a checklist that code can apply, and with an <em>LLM judge</em>, a second <span tabindex="0" aria-describedby="lf-tip-427" class="lf-term">model<span role="tooltip" id="lf-tip-427" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> asked to score the first one&#39;s work.</p><p>Six summaries of the same incident report, all answering this request: &quot;Summarize this incident for the executive team in at most three bullets. Include the customer impact and the cause.&quot; A person has labelled each one good or bad.</p><p>Two automated graders score them. The code rubric runs five plain checks, such as counting bullets and looking for jargon. The LLM judge is another model asked for a score out of 10. Click an output&#39;s letter to read it and see its rubric checks.</p><div class="lf-lab" id="lab-judge" data-lab="judge"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
-<li><strong>Look at B</strong> - the longest answer, full of jargon, and the judge&#39;s favorite. That is length bias.</li>
-<li><strong>Move &quot;Judge score counted as good&quot;</strong> - no cut-off makes the judge agree with people on all six.</li>
-<li><strong>Show the judge the outputs in reverse order</strong> - several scores move, though the outputs did not change. That is position bias.</li>
-</ul><p>Code checks do most of the work. Use a judge for the narrow questions code cannot answer, and check it against human labels before trusting it.
+<section class="lf-prose lf-lab-page lf-lab-part" data-part="2-find-a-fair-way-to-grade">
+<h2 id="2-find-a-fair-way-to-grade">2. Find a fair way to grade</h2><p>You will be building a <em><span tabindex="0" aria-describedby="lf-tip-396" class="lf-term">rubric<span role="tooltip" id="lf-tip-396" class="lf-tip">A written list of what a good answer must include, used to score answers the same way every time.</span></span></em>, a list of checks for what a good answer must have, and comparing it with an <em>LLM judge</em>, a second <span tabindex="0" aria-describedby="lf-tip-397" class="lf-term">model<span role="tooltip" id="lf-tip-397" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> that gives scores.</p><p><strong>The problem:</strong> six summaries answer the same request, &quot;Summarize this incident for the executive team in at most three bullets. Include the customer impact and the cause.&quot; People marked each one good or bad. You want to grade the next thousand without asking them.</p><p><strong>What you control:</strong></p><ul>
+<li><strong>The AI judge</strong> - on or off, and the score that counts as good.</li>
+<li><strong>Four plain checks</strong> - done by code.</li>
+</ul><p><strong>What to do:</strong></p><ol>
+<li><strong>Press &quot;Grade six summaries&quot;</strong> with only the judge.</li>
+<li><strong>Read summary B</strong>, which the judge liked best.</li>
+<li><strong>Change the grading</strong> until both goals are met.</li>
+</ol><div class="lf-lab" id="lab-grade" data-lab="grade"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p><strong>What it showed:</strong> the judge liked the longest answer, and changed some scores when the order changed. Both are known habits of AI judges. Use code for what code can check, and compare any judge with real people first.
 </p>
 </section>
 </div></div></main>
@@ -114,7 +115,7 @@
 <script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
 <script src="../../assets/js/lf-series-data.js?v=1e32b8fe"></script>
 <script src="../../assets/js/lf-figures.js?v=d96731ae"></script>
-<script src="../../assets/js/lf-components.js?v=a91f3c0a"></script>
+<script src="../../assets/js/lf-components.js?v=234586cf"></script>
 <script src="../../assets/js/lf-site.js?v=bfdd197c"></script>
 <script src="../../assets/js/lf-analytics.js?v=fa84b8e6" defer></script>
 <script src="../../assets/js/lf-feedback.js?v=0f728a41" defer></script>

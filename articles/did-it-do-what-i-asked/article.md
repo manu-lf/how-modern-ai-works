@@ -169,7 +169,7 @@ These questions apply the article to your own work.
 
 ## Try it yourself
 
-The [lab](lab.html) shows five vague requests answered three ways, literally, with stated assumptions and after a clarifying question, then reveals what the person actually wanted. The second part scores six summaries with a code rubric, a model judge and human labels, with switches for the judge's length and position biases.
+The [lab](lab.html) gives you five vague requests and asks how the assistant should handle each one, literally, with stated assumptions or with a question first. The second part has six summaries to grade, with a model judge and four plain checks, until your grading agrees with the people who read them.
 
 The `code/` folder has `clarify_or_assume.py`, which decides per request whether to ask or assume using the rule above, and `mini_eval.py`, a small eval runner with code checks and an optional judge. Both run without a key using recorded outputs.
 

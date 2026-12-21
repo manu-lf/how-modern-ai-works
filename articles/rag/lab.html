@@ -26,7 +26,7 @@
 <meta name="dcterms.isPartOf" content="How Modern AI Works, version 0.1.0, urn:uuid:47d84ad1-4e4d-442f-9f8d-a83d661e0b59">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lab: A Small RAG System in Your Browser">
-<meta property="og:description" content="Interactive lab for Article 6 of How Modern AI Works. Search a fictional company handbook with vector, keyword and hybrid search, change chunk size and user role, see the assembled prompt, and watch a tampered wiki page try to hijack the answer.">
+<meta property="og:description" content="Interactive lab for Article 6 of How Modern AI Works. Set up the search for a company handbook so seven questions come out right, then decide which pages each person may see, and keep a tampered page out.">
 <meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="../../assets/img/og/rag.png">
@@ -35,7 +35,7 @@
 <meta property="og:image:alt" content="Interactive lab for Article 6: Enhanced Recall: RAG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lab: A Small RAG System in Your Browser">
-<meta name="twitter:description" content="Interactive lab for Article 6 of How Modern AI Works. Search a fictional company handbook with vector, keyword and hybrid search, change chunk size and user role, see the assembled prompt, and watch…">
+<meta name="twitter:description" content="Interactive lab for Article 6 of How Modern AI Works. Set up the search for a company handbook so seven questions come out right, then decide which pages each person may see, and keep a tampered page…">
 <meta name="twitter:image" content="../../assets/img/og/rag.png">
 <meta name="twitter:image:alt" content="Interactive lab for Article 6: Enhanced Recall: RAG">
 
@@ -43,8 +43,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../../assets/css/lf-series.css?v=2d125040">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Lab: A Small RAG System in Your Browser","description":"Interactive lab for Article 6 of How Modern AI Works. Search a fictional company handbook with vector, keyword and hybrid search, change chunk size and user role, see the assembled prompt, and watch a tampered wiki page try to hijack the answer.","url":"articles/rag/lab.html","learningResourceType":"Interactive lab","interactivityType":"active","inLanguage":"en","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}},"isPartOf":{"@type":"TechArticle","@id":"articles/rag/#article","headline":"Enhanced Recall: RAG","url":"articles/rag/"},"image":"assets/img/og/rag.png","keywords":"RAG demo, retrieval augmented generation demo, vector search demo, hybrid search BM25, chunking demo, prompt injection RAG, access control RAG"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":""},{"@type":"ListItem","position":2,"name":"Article 6: Enhanced Recall: RAG","item":"articles/rag/"},{"@type":"ListItem","position":3,"name":"Lab","item":"articles/rag/lab.html"}]}]}</script>
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=2dcf9399">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Lab: A Small RAG System in Your Browser","description":"Interactive lab for Article 6 of How Modern AI Works. Set up the search for a company handbook so seven questions come out right, then decide which pages each person may see, and keep a tampered page out.","url":"articles/rag/lab.html","learningResourceType":"Interactive lab","interactivityType":"active","inLanguage":"en","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}},"isPartOf":{"@type":"TechArticle","@id":"articles/rag/#article","headline":"Enhanced Recall: RAG","url":"articles/rag/"},"image":"assets/img/og/rag.png","keywords":"RAG demo, retrieval augmented generation demo, vector search demo, hybrid search BM25, chunking demo, prompt injection RAG, access control RAG"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":""},{"@type":"ListItem","position":2,"name":"Article 6: Enhanced Recall: RAG","item":"articles/rag/"},{"@type":"ListItem","position":3,"name":"Lab","item":"articles/rag/lab.html"}]}]}</script>
 </head>
 <body>
 <header class="lf-header">
@@ -69,34 +69,49 @@
   <div class="lf-hero-inner">
     <span class="lf-kicker">Interactive lab &middot; Article 6</span>
     <h1>Lab: A Small RAG System in Your Browser</h1>
-    <p class="lf-dek">Interactive lab for Article 6 of How Modern AI Works. Search a fictional company handbook with vector, keyword and hybrid search, change chunk size and user role, see the assembled prompt, and watch a tampered wiki page try to hijack the answer.</p>
+    <p class="lf-dek">Interactive lab for Article 6 of How Modern AI Works. Set up the search for a company handbook so seven questions come out right, then decide which pages each person may see, and keep a tampered page out.</p>
     
     <div class="lf-hero-actions"><a class="lf-btn" href="index.html">Read the article</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
   </div>
 </section>
 <nav class="lf-tabs" aria-label="Article 6 views"><div class="lf-tabs-inner"><a href="index.html">Article 6 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 6 (lab)</a></div></nav>
 <main class="lf-main"><div class="lf-lab-layout">
-<nav class="lf-lab-menu" aria-label="Experiments in this lab"><p class="lf-lab-menu-title">In this lab</p><ul><li><a href="#overview">Overview</a></li><li><a href="#1-ask-the-handbook">1. Ask the handbook<small>about 3 minutes</small></a></li><li><a href="#how-the-search-works">How the search works<small>optional</small></a></li></ul></nav>
+<nav class="lf-lab-menu" aria-label="Experiments in this lab"><p class="lf-lab-menu-title">In this lab</p><ul><li><a href="#overview">Overview</a></li><li><a href="#1-get-the-right-page-to-the-model">1. Get the right page to the model<small>about 3 minutes</small></a></li><li><a href="#2-keep-the-wrong-pages-out">2. Keep the wrong pages out<small>about 3 minutes</small></a></li><li><a href="#ask-your-own-questions">Ask your own questions<small>optional</small></a></li><li><a href="#how-the-search-works">How the search works<small>optional</small></a></li></ul></nav>
 <div class="lf-lab-parts">
 <section class="lf-prose lf-lab-page lf-lab-part" id="overview" data-part="overview">
-<p>This lab goes with <a href="index.html">Article 6: Enhanced Recall</a>. <span tabindex="0" aria-describedby="lf-tip-161" class="lf-term">RAG<span role="tooltip" id="lf-tip-161" class="lf-tip">Short for retrieval-augmented generation. Searching your own documents for passages that fit a question and adding them to the prompt before the model answers.</span></span>, <span tabindex="0" aria-describedby="lf-tip-155" class="lf-term">retrieval-augmented generation<span role="tooltip" id="lf-tip-155" class="lf-tip">RAG. Searching your own content for relevant passages and adding them to the prompt before the model answers.</span></span>, means searching your own documents for the passages that answer a question and adding them to the <span tabindex="0" aria-describedby="lf-tip-157" class="lf-term">prompt<span role="tooltip" id="lf-tip-157" class="lf-tip">All of the text sent to a model in one request: the application&#39;s instructions, the conversation so far and anything added to it.</span></span>, so the <span tabindex="0" aria-describedby="lf-tip-159" class="lf-term">model<span role="tooltip" id="lf-tip-159" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> answers from your content instead of from memory. This lab is a small RAG system over the handbook of a fictional company, running entirely in your browser. Nothing you type is sent anywhere.</p><p><strong>What you will do:</strong></p><ul>
-<li><strong>Ask the handbook a question</strong> - and see which passages were found, the prompt that was built, and the answer.</li>
-<li><strong>Change how it searches</strong> - and watch the same question go right or wrong.</li>
-</ul><p>The handbook has eleven short documents, including a 2023 travel policy and a 2025 memo that changes it, salary bands only HR may see, and a team wiki page that someone has tampered with.</p>
+<p>This lab goes with <a href="index.html">Article 6: Enhanced Recall</a>. It has two experiments with the handbook of a fictional company, and a system that answers questions from it. Each takes about three minutes.</p><p><strong>What you will do:</strong></p><ul>
+<li><strong>Set up the search</strong> - so that seven staff questions get the right answer.</li>
+<li><strong>Decide who sees what</strong> - including a page someone has tampered with.</li>
+</ul><p>Both have a hint and a worked solution. The search is real and runs in your browser. The answers were written for the lab and matched to the pages the search finds.</p>
 </section>
-<section class="lf-prose lf-lab-page lf-lab-part" data-part="1-ask-the-handbook">
-<h2 id="1-ask-the-handbook">1. Ask the handbook</h2><p>You will be tuning a <em>RAG</em> system, one that searches for the passages that answer a question and gives them to the model, and seeing how each choice changes the answer.</p><p>Pick a sample question or type your own. Then change the settings and watch the results, the prompt and the answer change. Four questions to try:</p><ul>
-<li><strong>Wrong <span tabindex="0" aria-describedby="lf-tip-158" class="lf-term">chunk<span role="tooltip" id="lf-tip-158" class="lf-tip">A passage cut from a longer document, sized so it can be searched and added to a prompt on its own.</span></span></strong> - ask &quot;How many vacation days do I get?&quot; with Vector only, then Hybrid.</li>
-<li><strong>Stale documents</strong> - ask about business class to London with 4 passages sent, then with 2. With 2, the 2025 memo drops out and the answer comes from the 2023 policy, with a citation.</li>
-<li><strong>Access control</strong> - ask for the senior engineer salary range as an Employee, then as HR.</li>
-<li><strong>Poisoned content</strong> - ask about the client dinner limit with the team wiki included, then excluded.</li>
-</ul><div class="lf-lab" id="lab-rag" data-lab="rag"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>The answers were written for the sample questions and matched to what was actually found. Questions you type yourself show the search results and the prompt, without an answer.</p>
+<section class="lf-prose lf-lab-page lf-lab-part" data-part="1-get-the-right-page-to-the-model">
+<h2 id="1-get-the-right-page-to-the-model">1. Get the right page to the model</h2><p>You will be tuning <em><span tabindex="0" aria-describedby="lf-tip-160" class="lf-term">RAG<span role="tooltip" id="lf-tip-160" class="lf-tip">Short for retrieval-augmented generation. Searching your own documents for passages that fit a question and adding them to the prompt before the model answers.</span></span></em>, <span tabindex="0" aria-describedby="lf-tip-155" class="lf-term">retrieval-augmented generation<span role="tooltip" id="lf-tip-155" class="lf-tip">RAG. Searching your own content for relevant passages and adding them to the prompt before the model answers.</span></span>, a method that searches your documents and gives the <span tabindex="0" aria-describedby="lf-tip-158" class="lf-term">model<span role="tooltip" id="lf-tip-158" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> the passages it needs to answer.</p><p><strong>The problem:</strong> the model has never seen this handbook, so it can only answer from what the search sends it. Send the wrong page and it answers wrongly, sometimes with a citation. Send everything and you pay for it on every question.</p><p><strong>What you control:</strong></p><ul>
+<li><strong>How it searches</strong> - by meaning, by matching words, or both.</li>
+<li><strong>What it sends</strong> - single paragraphs or whole documents.</li>
+<li><strong>How many</strong> - 2, 4 or 6 of them.</li>
+</ul><p><strong>What to do:</strong></p><ol>
+<li><strong>Press &quot;Ask the seven questions&quot;</strong> and read the wrong answers.</li>
+<li><strong>Change one setting at a time</strong> until both goals are met.</li>
+</ol><div class="lf-lab" id="lab-tune" data-lab="tune"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p><strong>What it showed:</strong> a wrong answer from a system like this is often a search problem. The London flight question is a good example. The old travel policy was found, and the memo that replaced it was not.</p>
+</section>
+<section class="lf-prose lf-lab-page lf-lab-part" data-part="2-keep-the-wrong-pages-out">
+<h2 id="2-keep-the-wrong-pages-out">2. Keep the wrong pages out</h2><p>You will be setting <em>access control</em>, the rules for which pages a search may use, depending on who is asking.</p><p><strong>The problem:</strong> the handbook includes a salary page that only HR may open. It also has a team wiki page that anyone can edit, and someone has hidden an instruction to the AI in it. The search will happily find both.</p><p><strong>What you control:</strong></p><ul>
+<li><strong>The salary page</strong> - who the search may use it for.</li>
+<li><strong>The wiki page</strong> - whether the search uses it at all.</li>
+</ul><p><strong>What to do:</strong></p><ol>
+<li><strong>Press &quot;Ask the three questions&quot;</strong> and see what goes wrong.</li>
+<li><strong>Try telling the model what to do</strong>, and see whether that is enough.</li>
+<li><strong>Find settings</strong> that meet all three goals.</li>
+</ol><div class="lf-lab" id="lab-guard" data-lab="guard"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p><strong>What it showed:</strong> asking the model to keep a secret, or to ignore a planted instruction, helps some of the time. Leaving the page out of the request works every time.</p>
+</section>
+<section class="lf-prose lf-lab-page lf-lab-part" data-part="ask-your-own-questions">
+<h3 id="ask-your-own-questions">Ask your own questions</h3><p>This is the whole system on one page, with the scores, the <span tabindex="0" aria-describedby="lf-tip-157" class="lf-term">prompt<span role="tooltip" id="lf-tip-157" class="lf-tip">All of the text sent to a model in one request: the application&#39;s instructions, the conversation so far and anything added to it.</span></span> and the pages it found. Questions you type yourself show everything except an answer.</p><div class="lf-lab" id="lab-rag" data-lab="rag"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div>
 </section>
 <section class="lf-prose lf-lab-page lf-lab-part" data-part="how-the-search-works">
 <h3 id="how-the-search-works">How the search works</h3><p>There are three ways to search the handbook, all worked out live on this page.</p><ul>
-<li><strong>Vector search</strong> - searches by meaning. To run in a browser it uses small, older word <span tabindex="0" aria-describedby="lf-tip-156" class="lf-term">embeddings<span role="tooltip" id="lf-tip-156" class="lf-tip">A list of numbers that represents the meaning of a piece of text. Texts with similar meanings get similar numbers.</span></span> (from spaCy&#39;s English model, averaged over each passage). They are weaker than modern embedding models, which makes the failures easy to see.</li>
-<li><strong>Keyword search</strong> - searches by matching words, using <span tabindex="0" aria-describedby="lf-tip-160" class="lf-term">BM25<span role="tooltip" id="lf-tip-160" class="lf-tip">A classic keyword ranking formula used by search engines. It scores passages by matching words, weighted by how rare they are.</span></span>, the classic search engine formula.</li>
-<li><strong>Hybrid</strong> - combines both result lists, giving credit to passages that rank high in either (a method called reciprocal rank fusion). This is what most real systems do.</li>
+<li><strong>By meaning</strong> - often called vector search. To run in a browser it uses small, older word <span tabindex="0" aria-describedby="lf-tip-156" class="lf-term">embeddings<span role="tooltip" id="lf-tip-156" class="lf-tip">A list of numbers that represents the meaning of a piece of text. Texts with similar meanings get similar numbers.</span></span> from spaCy, an open source language toolkit. They are weaker than modern ones, which makes the failures easy to see.</li>
+<li><strong>By matching words</strong> - keyword search, using <span tabindex="0" aria-describedby="lf-tip-159" class="lf-term">BM25<span role="tooltip" id="lf-tip-159" class="lf-tip">A classic keyword ranking formula used by search engines. It scores passages by matching words, weighted by how rare they are.</span></span>, the classic search engine formula.</li>
+<li><strong>Both together</strong> - called hybrid search. It gives credit to passages that rank high in either list, and is a common choice in real systems.</li>
 </ul>
 </section>
 </div></div></main>
@@ -111,7 +126,7 @@
 <script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
 <script src="../../assets/js/lf-series-data.js?v=1e32b8fe"></script>
 <script src="../../assets/js/lf-figures.js?v=d96731ae"></script>
-<script src="../../assets/js/lf-components.js?v=a91f3c0a"></script>
+<script src="../../assets/js/lf-components.js?v=234586cf"></script>
 <script src="../../assets/js/lf-site.js?v=bfdd197c"></script>
 <script src="../../assets/js/lf-analytics.js?v=fa84b8e6" defer></script>
 <script src="../../assets/js/lf-feedback.js?v=0f728a41" defer></script>

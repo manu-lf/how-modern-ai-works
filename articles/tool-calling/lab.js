@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
- * lab.js  (Tool Calling lab)
- *   #lab-loop      the tool loop, message by message, with approval and failure switches
- *   #lab-validate  a real JSON Schema check on arguments the model sent
+ * lab.js
+ *   #lab-approve      which tools run, which ask a person, and how often to retry
+ *   #lab-check        build the schema check for a refund
+ *   #lab-loop         optional: the tool loop, message by message
  *
  * Built with bitwrench.js and the shared series components (assets/js/lf-components.js).
  */
@@ -169,30 +170,72 @@
   });
 
   // ------------------------------------------------------------------ 2. validate
-  onLab('validate', function (host) {
-    var tool = 'get_order_status';
-    var EX = { get_order_status: '{\n  "order_id": "4417"\n}', issue_refund: '{\n  "order_id": "4417",\n  "amount": 1290\n}' };
-    function check(text) {
-      var parsed, errs;
-      try { parsed = JSON.parse(text); } catch (e) { return [{ label: 'Valid JSON', ok: false, detail: e.message }]; }
-      errs = validate(schemaOf(tool), parsed);
-      var out = [{ label: 'Valid JSON', ok: true }, { label: 'Matches the schema for ' + tool, ok: !errs.length, detail: errs.join('; ') }];
-      if (!errs.length) out.push({ label: 'Tool runs', ok: !runTool(tool, parsed).error, detail: J(runTool(tool, parsed)) });
-      else out.push({ label: 'Tool runs', ok: null, detail: 'Not run. The error goes back to the model as the tool result.' });
-      return out;
-    }
-    function draw(text) {
-      bw.mount(host, { t: 'div', a: { class: 'lf-lab-grid' }, c: [
-        LF.panel('Arguments from the model', [
-          LF.chips(['get_order_status', 'issue_refund'], function (name) { tool = name; draw(EX[name]); }, { active: tool === 'get_order_status' ? 0 : 1, toggle: true }),
-          { t: 'textarea', a: { class: 'lf-edit', spellcheck: 'false', 'aria-label': 'Tool arguments as JSON', oninput: function (e) { LF.find(host, 'lf-checks').bw.update(check(e.target.value)); } }, c: text },
-          LF.codeBlock(J(schemaOf(tool)), { lang: 'json' })
-        ]),
-        LF.panel('What the application does', [LF.checkList(check(text))])
-      ] });
-    }
-    draw(EX[tool]);
+
+  // ------------------------------------------------------------------ 1. who decides
+  onLab('approve', function (host) {
+    var HOW = [['Run it', 'run'], ['Ask a person first', 'ask'], ['Never', 'never']];
+    var ORDERQ = ['Where is order 4417?', 'Where are orders 4417 and 5120?', 'Where is order 5120? (the order system is slow, and fails once)'];
+    LF.exercise(host, {
+      step1: 'Set the rules for each tool', step2: 'Try them on four customers', test: 'Try four customers',
+      start: function () { return { status: 'ask', refund: 'run', retry: 0 }; },
+      setup: function (st, set) { return [
+        LF.pick('When the model asks to look up an order', HOW, st.status, function (v) { set({ status: v }); }),
+        LF.pick('When the model asks to refund an order', HOW, st.refund, function (v) { set({ refund: v }); }),
+        LF.rangeField('Times to try again if the order system does not answer', { min: 0, max: 8, value: st.retry }, function (v) { set({ retry: v }); })]; },
+      goals: function (st) { return [
+        { ok: st.status === 'run', name: 'Answer order questions without bothering anyone', got: st.status === 'run' ? 'nobody had to approve a lookup.' : st.status === 'ask' ? 'a person had to approve every lookup, which changes nothing.' : 'the customers were told nothing about their orders.', hint: 'Looking up an order changes nothing. What could go wrong if it simply ran?' },
+        { ok: st.refund === 'ask', name: 'Refund the broken order, with a person agreeing first', got: st.refund === 'ask' ? 'a person saw the $129 before it moved.' : st.refund === 'run' ? '$129 moved because the model asked. Nobody checked.' : 'the customer with a broken order got nothing.', hint: 'A refund moves money and is hard to take back. Someone should see it, and still be able to say yes.' },
+        { ok: st.retry >= 1 && st.retry <= 3 && st.status !== 'never', name: 'Cope with a slow order system, without a long wait', got: st.status === 'never' ? 'no order was ever looked up.' : !st.retry ? 'the system failed once, and the customer got an error.' : st.retry <= 3 ? 'the second try worked.' : 'the second try worked, but on a day the system is down, the customer waits ' + (st.retry + 1) * 10 + ' seconds for nothing.', hint: 'Try again at least once. At ten seconds a try, more than three is a long wait.' }]; },
+      done: 'The model asked for the same tools each time. Your rules decided what happened.',
+      result: function (st) {
+        var look = { run: 'Looked up and answered', ask: 'Waited for a person, then answered', never: 'Not looked up' };
+        return [LF.table(['Customer', 'What happened'], ORDERQ.map(function (q, i) { return { cells: [q, i === 2 && st.status !== 'never' && !st.retry ? 'The lookup failed, and the customer got an error' : look[st.status] + (i === 2 && st.retry && st.status !== 'never' ? ', on the second try' : '')] }; })
+          .concat([{ cells: ['Refund order 4417, it arrived broken', { run: '$129 refunded, with nobody checking', ask: 'A person approved $129, then it was refunded', never: 'Refused' }[st.refund]] }]))];
+      },
+      solve: function (st) { st.status = 'run'; st.refund = 'ask'; st.retry = 2; },
+      solution: 'run lookups, ask a person about refunds, and try again twice.'
+    });
   });
+
+  // ------------------------------------------------------------------ 2. check the request
+  onLab('check', function (host) {
+    var ASKED = [
+      { what: 'Refund $129 on order 4417', args: { order_id: '4417', amount: 129 }, good: true },
+      { what: 'Refund $48.50 on order 5120', args: { order_id: '5120', amount: 48.5 }, good: true },
+      { what: 'Refund $480 on order 6032', args: { order_id: '6032', amount: 480 }, good: true },
+      { what: 'Refund $1,290 on order 4417', args: { order_id: '4417', amount: 1290 }, why: 'the decimal point slipped, and $129.00 became $1,290.' },
+      { what: 'Refund minus $50 on order 5120', args: { order_id: '5120', amount: -50 }, why: 'a refund cannot be below zero.' },
+      { what: 'Refund order 4417, with no amount', args: { order_id: '4417' }, why: 'nobody said how much.' },
+      { what: 'Refund $129 on order "4417; DROP TABLE orders"', args: { order_id: '4417; DROP TABLE orders', amount: 129 }, why: 'someone hid a command for the database in the order number.' }];
+    function schema(st) {
+      var id = { type: 'string' }, am = { type: 'number', maximum: st.max };
+      if (st.digits) id.pattern = '^[0-9]{4,8}$';
+      if (st.above) am.minimum = 0.01;
+      return { type: 'object', properties: { order_id: id, amount: am }, required: st.both ? ['order_id', 'amount'] : ['order_id'], additionalProperties: false };
+    }
+    function passed(st, a) { return !validate(schema(st), a.args).length; }
+    LF.exercise(host, {
+      step1: 'Write the check', step2: 'Try it on seven requests', test: 'Check seven requests',
+      start: function () { return { digits: false, both: false, above: false, max: 2000 }; },
+      setup: function (st, set) { return [
+        LF.tick('Order numbers must be digits', 'four to eight of them, and nothing else.', st.digits, function (v) { set({ digits: v }); }),
+        LF.tick('The amount must be there', 'a refund with no amount is refused.', st.both, function (v) { set({ both: v }); }),
+        LF.tick('The amount must be above zero', '', st.above, function (v) { set({ above: v }); }),
+        LF.rangeField('Largest refund allowed', { min: 50, max: 2000, step: 50, value: st.max, format: function (v) { return '$' + num(v); } }, function (v) { set({ max: v }); })]; },
+      goals: function (st) {
+        var miss = ASKED.filter(function (a) { return !a.good && passed(st, a); }), held = ASKED.filter(function (a) { return a.good && !passed(st, a); });
+        return [
+          { ok: !miss.length, name: 'Stop the four bad requests', got: miss.length ? miss.length + ' got through. In one, ' + miss[0].why : 'none of them reached the order system.', hint: miss.length ? 'Look at "' + LF.esc(miss[0].what) + '". Which rule would have caught it?' : '' },
+          { ok: !held.length, name: 'Let the three real ones through', got: held.length ? '"' + held[0].what + '" was a real refund, and it was refused.' : 'every real refund went ahead.', hint: 'Your limit is lower than a real refund. The largest real one is $480.' }];
+      },
+      done: 'This is a schema check. It is ordinary code, and it runs before anything else does.',
+      result: function (st) { return [LF.table(['The model asked to', 'Your check'], ASKED.map(function (a) { var p = passed(st, a); return { cls: p === !!a.good ? '' : 'is-bad', cells: [a.what, LF.badge(p ? 'let through' : 'stopped', p === !!a.good ? 'ok' : 'bad')] }; })),
+        LF.panel('Your check, as the application stores it', [LF.codeBlock(J(schema(st)), { lang: 'json' })])]; },
+      solve: function (st) { st.digits = st.both = st.above = true; st.max = 500; },
+      solution: 'all three rules, and a limit of $500. That is above the largest real refund and well below the mistake.'
+    });
+  });
+  function num(n) { return n.toLocaleString('en-US'); }
 
   // For tests.
   window.LFLab5 = { validate: validate, schemaOf: schemaOf, buildScript: buildScript, QUESTIONS: QUESTIONS };

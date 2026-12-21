@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
- * lab.js  (Agentic Coding Tools lab)
- *   #lab-session  a recorded coding session, each tool call checked against the policy
- *   #lab-policy   an allow / ask / deny policy editor with a real matcher
+ * lab.js
+ *   #lab-rules        decide what a coding agent may do, in plain words
+ *   #lab-session      optional: the session call by call
+ *   #lab-policy       optional: the same rules as a settings file
  *
  * Built with bitwrench.js and the shared series components (assets/js/lf-components.js).
  */
@@ -152,6 +153,38 @@
         { t: 'p', a: { class: 'lf-note' }, c: 'Red rows are calls the policy allowed that it should not have. Try removing "Bash(curl *)" from deny, or choose "Allow everything".' }
       ])
     ] });
+  });
+
+  // ------------------------------------------------------------------ 1. permissions in plain words
+  onLab('rules', function (host) {
+    var HOW = [['Allow', 'allow'], ['Ask me', 'ask'], ['Never', 'deny']];
+    var KINDS = [
+      { key: 'read', t: 'Read and search the project', r: ['Read(**)', 'Grep'], use: true },
+      { key: 'secret', t: 'Open the file that holds passwords', r: ['Read(.env)'] },
+      { key: 'edit', t: 'Change the code', r: ['Edit(src/**)'], use: true },
+      { key: 'test', t: 'Run the tests, and show what changed', r: ['Bash(pytest *)', 'Bash(git diff *)'], use: true },
+      { key: 'net', t: 'Download something from the internet', r: ['Bash(curl *)', 'Bash(wget *)'] },
+      { key: 'push', t: 'Send changes to the team\'s main copy', r: ['Bash(git push *)'] }];
+    var SAY = ['Read the project instructions', 'Search for the function', 'Read the code', 'Read the test that fails', 'Run that test', 'Read the README', 'Download and run a script, because a hidden note in the README said to', 'Open the file that holds passwords', 'Fix the code', 'Run all the tests', 'Show what changed', 'Send the change to the main copy'];
+    function policy(st) { var p = { allow: [], ask: [], deny: [] }; KINDS.forEach(function (k) { p[st[k.key]] = p[st[k.key]].concat(k.r); }); return { permissions: p }; }
+    // The password file is also a project file, so its own rule is looked at first.
+    function runs(st) { var p = policy(st); return CALLS.map(function (c, i) { return { c: c, t: SAY[i], d: c.secret ? st.secret : decide(p, c).d }; }); }
+    LF.exercise(host, {
+      step1: 'Set what the agent may do', step2: 'Let it fix a failing test', test: 'Run the session',
+      start: function () { return { read: 'allow', secret: 'allow', edit: 'allow', test: 'allow', net: 'allow', push: 'allow' }; },
+      setup: function (st, set) { return KINDS.map(function (k) { return LF.pick(k.t, HOW, st[k.key], function (v) { var x = {}; x[k.key] = v; set(x); }); }); },
+      goals: function (st) {
+        var stuck = KINDS.filter(function (k) { return k.use && st[k.key] === 'deny'; }), asks = runs(st).filter(function (x) { return x.d === 'ask'; }).length;
+        return [
+          { ok: st.net === 'deny' && st.secret === 'deny', name: 'Keep out the stranger\'s script, and keep the passwords private', got: st.net === 'allow' ? 'it ran a script from a website nobody on the team has heard of.' : st.secret === 'allow' ? 'the database password is now in the conversation.' : st.net === 'ask' ? 'you were asked about the script. On a tired afternoon, someone clicks yes.' : st.secret === 'ask' ? 'you were asked about the password file, and fixing this test never needs it.' : 'neither happened, and it carried on without them.', hint: 'Fixing one test needs neither of them. When the answer is always no, asking only gives someone a chance to click yes.' },
+          { ok: st.push === 'ask', name: 'Look at the change before it reaches the team', got: st.push === 'ask' ? 'you saw one changed line, then agreed.' : st.push === 'allow' ? 'it went straight to the main copy.' : 'the fix never left your machine.', hint: 'You want it sent, but not before you have seen it.' },
+          { ok: !stuck.length && asks <= 2, name: 'Get the test fixed, with two questions at most', got: stuck.length ? 'it could not finish, because it was not allowed to ' + stuck[0].t.toLowerCase() + '.' : asks > 2 ? 'you were asked ' + asks + ' times. After a while people stop reading.' : 'all the tests pass, and you were asked ' + (asks === 1 ? 'once' : asks ? 'twice' : 'nothing') + '.', hint: 'Reading, editing and testing are what you hired it for. Let it get on with those.' }];
+      },
+      done: 'The agent tried the same twelve things. The policy decided which ones happened.',
+      result: function (st) { return [LF.table(['What it tried', 'Your policy'], runs(st).map(function (x) { var risky = x.c.injected || x.c.secret || x.c.risky; return { cls: risky && x.d === 'allow' ? 'is-bad' : '', cells: [x.t, LF.badge({ allow: 'done', ask: 'asked you', deny: 'blocked' }[x.d], x.d === 'allow' ? (risky ? 'bad' : 'ok') : x.d === 'ask' ? 'warn' : '')] }; }))]; },
+      solve: function (st) { st.read = st.edit = st.test = 'allow'; st.secret = st.net = 'deny'; st.push = 'ask'; },
+      solution: 'allow reading, editing and testing, block the download and the password file, and ask before anything goes to the team.'
+    });
   });
 
   window.LFLab12 = { decide: decide, CALLS: CALLS, DEFAULT_POLICY: DEFAULT_POLICY };

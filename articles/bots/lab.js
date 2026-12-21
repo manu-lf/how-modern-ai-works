@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
- * lab.js  (Bots lab)
- *   #lab-slack  a mock Slack channel with per-user access filtering
- *   #lab-voice  a voice bot latency budget
+ * lab.js
+ *   #lab-access       decide whose access the bot uses, and who may open what
+ *   #lab-phone        fit a phone bot's reply into one second
+ *   #lab-slack        optional: the messages behind one reply
  *
  * Built with bitwrench.js and the shared series components (assets/js/lf-components.js).
  */
@@ -95,45 +96,68 @@
   });
 
   // ------------------------------------------------------------------ voice
-  onLab('voice', function (host) {
-    var STAGES = [
-      { key: 'eos', label: 'End-of-speech wait', min: 100, max: 1000, v: 500, cls: 'is-sys' },
-      { key: 'stt', label: 'Speech to text (final)', min: 50, max: 600, v: 200, cls: 'is-doc' },
-      { key: 'llm', label: 'Model time to first token', min: 100, max: 2000, v: 450, cls: 'is-new' },
-      { key: 'tts', label: 'Text to speech, first audio', min: 50, max: 600, v: 150, cls: 'is-cached' },
-      { key: 'net', label: 'Network, both ways', min: 20, max: 400, v: 100, cls: 'is-hist' }
-    ];
-    var s2s = false;
-    function total() {
-      if (s2s) return STAGES[0].v + Math.round(STAGES[2].v * 0.9) + STAGES[4].v;
-      return STAGES.reduce(function (n, x) { return n + x.v; }, 0);
+
+  // ------------------------------------------------------------------ 1. who may see what
+  onLab('access', function (host) {
+    // Who should get an answer to each question: Priya, then Sam.
+    var SHOULD = [[true, false], [true, true], [true, false], [true, true]];
+    function docs(st) { return DOCS.map(function (d) {
+      var rule = d.id === 'leave-policy' ? 'all' : d.id === 'salary-bands' ? st.salary : st.vacation === 'self' ? d.access : st.vacation;
+      return { id: d.id, title: d.title, text: d.text, access: rule }; }); }
+    function asked(st) {
+      var out = [];
+      QUESTIONS.forEach(function (q, qi) { PEOPLE.forEach(function (p, pi) {
+        var id = q.wants[0] === 'vacation-self' ? 'vacation-' + p.id : q.wants[0], d = docs(st).filter(function (x) { return x.id === id; })[0];
+        out.push({ p: p, q: q.text, got: canSee(p, d, st.as === 'bot'), should: SHOULD[qi][pi], text: d.text });
+      }); });
+      return out;
     }
-    function feel(t) {
-      if (t <= 800) return { text: 'Feels like a conversation', kind: 'ok' };
-      if (t <= 1500) return { text: 'Noticeable pause', kind: 'warn' };
-      return { text: 'Callers start talking over it or hang up', kind: 'bad' };
-    }
-    function out() {
-      var t = total(), f = feel(t);
-      var segs = s2s ? [
-        { label: 'end-of-speech', value: STAGES[0].v, cls: 'is-sys' },
-        { label: 'speech-to-speech model', value: Math.round(STAGES[2].v * 0.9), cls: 'is-new' },
-        { label: 'network', value: STAGES[4].v, cls: 'is-hist' }
-      ] : STAGES.map(function (x) { return { label: x.label.split(' ')[0].toLowerCase() === 'end-of-speech' ? 'end-of-speech' : x.label, value: x.v, cls: x.cls }; });
-      return [
-        LF.tokenMeter(segs, 'From the moment the caller stops talking to the first sound of the reply.'),
-        { t: 'div', a: { class: 'lf-row' }, c: [{ t: 'strong', a: { class: 'lf-voice-total' }, c: t.toLocaleString('en-US') + ' ms' }, LF.badge(f.text, f.kind)] }
-      ];
-    }
-    function update() { bw.mount(host.querySelector('.lf-voice-out'), out()); }
-    bw.mount(host, LF.panel('Time to first sound', [
-      { t: 'div', a: { class: 'lf-row' }, c: STAGES.map(function (x) {
-        return LF.rangeField(x.label, { min: x.min, max: x.max, step: 10, value: x.v, format: function (v) { return v + ' ms'; } }, function (v) { x.v = v; update(); });
-      }) },
-      LF.toggle('Use a speech-to-speech model (no separate transcription or voice stages)', s2s, function (v) { s2s = v; update(); }),
-      { t: 'div', a: { class: 'lf-voice-out' }, c: out() },
-      { t: 'p', a: { class: 'lf-note' }, c: 'In conversation between people, the gap between turns is often a few hundred milliseconds. Shortening the end-of-speech wait helps most, but set it too short and the bot interrupts people who pause to think.' }
-    ]));
+    var WHO = [['Everyone', 'all'], ['Only HR', 'hr']];
+    LF.exercise(host, {
+      step1: 'Set the bot\'s access', step2: 'Have two people ask', test: 'Ask eight questions',
+      start: function () { return { as: 'bot', salary: 'all', vacation: 'all' }; },
+      setup: function (st, set) { return [
+        LF.pick('The bot searches with', [['One account of its own, which can open everything', 'bot'], ['The access of the person asking', 'person']], st.as, function (v) { set({ as: v }); }),
+        LF.pick('Who may open the salary bands', WHO, st.salary, function (v) { set({ salary: v }); }),
+        LF.pick('Who may open a person\'s vacation record', WHO.concat([['Only that person', 'self']]), st.vacation, function (v) { set({ vacation: v }); })]; },
+      goals: function (st) {
+        var a = asked(st), leak = a.filter(function (x) { return x.got && !x.should; }), miss = a.filter(function (x) { return !x.got && x.should; });
+        return [
+          { ok: !leak.length, name: 'Nobody sees what they should not', got: leak.length ? leak[0].p.name + ' asked "' + leak[0].q + '" and was told.' : 'Sam could not see salaries or Priya\'s record.', hint: st.as === 'bot' && st.salary === 'hr' ? 'Your rules are fine, but the bot has its own key to every door. Whose access should it use?' : 'Sam is an engineer. Check who may open each kind of record, and whose access the bot uses.' },
+          { ok: !miss.length, name: 'Everyone gets the answers they should', got: miss.length ? miss[0].p.name + ' asked "' + miss[0].q + '" and got nothing.' : 'every fair question was answered.', hint: 'Sam should be able to see their own vacation days.' }];
+      },
+      done: 'The same question now gets a different answer, depending on who asks.',
+      result: function (st) { return [LF.table(['Who asks', 'Question', 'Answer', ''], asked(st).map(function (x) { var ok = x.got === x.should; return { cls: ok ? '' : 'is-bad', cells: [x.p.name + ', ' + x.p.title, x.q, x.got ? x.text : 'I could not find anything you have access to.', LF.badge(ok ? 'right' : x.got ? 'leaked' : 'refused', ok ? 'ok' : 'bad')] }; }))]; },
+      solve: function (st) { st.as = 'person'; st.salary = 'hr'; st.vacation = 'self'; },
+      solution: 'search with the access of the person asking, keep salaries to HR, and keep each vacation record to its owner. Rules alone do nothing while the bot uses an account that skips them.'
+    });
+  });
+
+  // ------------------------------------------------------------------ 2. a voice bot
+  onLab('phone', function (host) {
+    // Pauses, in milliseconds, that ten callers leave in the middle of a sentence.
+    var PAUSES = [120, 180, 200, 250, 280, 320, 380, 430, 480, 650];
+    function parts(st) { return [
+      { label: 'waiting to be sure', value: st.wait, cls: 'is-sys' }, { label: 'speech to text', value: st.stt === 'live' ? 80 : 300, cls: 'is-doc' },
+      { label: 'model', value: st.model === 'small' ? 250 : 700, cls: 'is-new' }, { label: 'text to speech', value: st.voice === 'first' ? 100 : 800, cls: 'is-cached' }, { label: 'phone network', value: 80, cls: 'is-hist' }]; }
+    function total(st) { return parts(st).reduce(function (n, p) { return n + p.value; }, 0); }
+    function cut(st) { return PAUSES.filter(function (p) { return p > st.wait; }).length; }
+    LF.exercise(host, {
+      step1: 'Set up the phone bot', step2: 'Take ten calls', test: 'Take ten calls',
+      start: function () { return { wait: 900, stt: 'after', model: 'large', voice: 'whole' }; },
+      setup: function (st, set) { return [
+        LF.rangeField('Silence before it decides you have finished', { min: 100, max: 1000, step: 50, value: st.wait, format: function (v) { return v + ' ms'; } }, function (v) { set({ wait: v }); }),
+        LF.pick('Turning speech into text', [['After you finish', 'after'], ['While you are still talking', 'live']], st.stt, function (v) { set({ stt: v }); }),
+        LF.pick('Which model answers', [['A large one', 'large'], ['A small, quick one', 'small']], st.model, function (v) { set({ model: v }); }),
+        LF.pick('It starts speaking', [['When the whole reply is ready', 'whole'], ['As soon as the first words are ready', 'first']], st.voice, function (v) { set({ voice: v }); })]; },
+      live: function (st) { return [LF.tokenMeter(parts(st), (total(st) / 1000).toFixed(2) + ' seconds from the end of your sentence to its first word.')]; },
+      goals: function (st) { var t = total(st), c = cut(st); return [
+        { ok: t <= 1000, name: 'Start answering within one second', got: 'it took ' + (t / 1000).toFixed(2) + ' seconds.', hint: 'Look for work that can start sooner. Two of the choices let it begin before the step in front has finished.' },
+        { ok: c <= 2, name: 'Interrupt no more than two of the ten callers', got: c ? c + ' caller' + (c === 1 ? ' was' : 's were') + ' cut off while pausing to think.' : 'nobody was cut off.', hint: 'People pause in the middle of a sentence. Give them a little more silence, and save the time somewhere else.' }]; },
+      done: 'Most of the time came from starting each step early, not from making any one step faster.',
+      solve: function (st) { st.wait = 450; st.stt = 'live'; st.model = 'small'; st.voice = 'first'; },
+      solution: 'wait 450 milliseconds, write down the words as they are spoken, use the small model, and speak as soon as the first words are ready.'
+    });
   });
 
   window.LFLab8 = { answer: answer, PEOPLE: PEOPLE, QUESTIONS: QUESTIONS };

@@ -140,7 +140,7 @@ These bring the series back to your own organization.
 
 ## Try it yourself
 
-The [lab](lab.html) is a short decision tree. Answer a few questions about what you are building and it recommends a pattern, what to start with and what to watch for, with links back to the articles.
+The [lab](lab.html) starts with five projects to match with the simplest approach that works. Then it asks a few questions about a project of your own and recommends a pattern, what to start with and what to watch for, with links back to the articles.
 
 The `code/` folder has `review_card.py`, which turns answers to the leader questions into a one-page review card in Markdown for any AI system, and flags missing or weak answers. A filled-in example for the claims workflow is included, with one missing answer and one weak one.
 

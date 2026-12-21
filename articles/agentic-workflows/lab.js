@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
- * lab.js  (Agentic Workflows lab)
- *   #lab-agent        pipeline vs agent on one claim, with step limit, budget, approval and injection
- *   #lab-reliability  compounding per-step errors over many runs
+ * lab.js
+ *   #lab-guard        set the limits an agent works within
+ *   #lab-runs         make a twelve-step job reliable over fifty runs
+ *   #lab-agent        optional: a fixed pipeline and an agent on the same claim
  *
  * Built with bitwrench.js and the shared series components (assets/js/lf-components.js).
  */
@@ -108,41 +109,52 @@
   });
 
   // ------------------------------------------------------------------ reliability
-  onLab('reliability', function (host) {
-    var st = { p: 0.95, n: 10, runs: null, seed: 7 };
-    function rand() { st.seed = (st.seed * 16807) % 2147483647; return (st.seed - 1) / 2147483646; }
-    function simulate() {
-      var out = [];
-      for (var r = 0; r < 50; r++) {
-        var failAt = 0;
-        for (var k = 1; k <= st.n; k++) if (rand() > st.p) { failAt = k; break; }
-        out.push(failAt);
-      }
-      return out;
-    }
-    function view() {
-      var expected = Math.pow(st.p, st.n);
-      var runs = st.runs;
-      var ok = runs ? runs.filter(function (x) { return !x; }).length : null;
-      return [
-        LF.stats([
-          { value: Math.round(expected * 100) + '%', label: 'expected success: ' + st.p.toFixed(2) + ' to the power ' + st.n },
-          { value: runs ? ok + ' of 50' : '-', label: 'runs that succeeded', cls: runs ? (ok / 50 >= 0.9 ? 'is-ok' : 'is-bad') : '' }
-        ]),
-        runs ? { t: 'div', a: { class: 'lf-dots', 'aria-label': ok + ' of 50 runs succeeded' }, c: runs.map(function (x) {
-          return { t: 'span', a: { class: 'lf-dot' + (x ? ' is-bad' : ''), title: x ? 'failed at step ' + x : 'succeeded' } };
-        }) } : { t: 'p', a: { class: 'lf-muted' }, c: 'Press run to try the task fifty times.' }
-      ];
-    }
-    function update() { bw.mount(host.querySelector('.lf-rel-out'), view()); }
-    bw.mount(host, LF.panel('Fifty runs of the same task', [
-      { t: 'div', a: { class: 'lf-row' }, c: [
-        LF.rangeField('Reliability of each step', { min: 0.8, max: 0.999, step: 0.001, value: st.p, format: function (v) { return (v * 100).toFixed(1) + '%'; } }, function (v) { st.p = v; st.runs = null; update(); }),
-        LF.rangeField('Steps per run', { min: 1, max: 30, value: st.n }, function (v) { st.n = v; st.runs = null; update(); }),
-        { t: 'button', a: { class: 'lf-btn lf-run50', type: 'button', onclick: function () { st.runs = simulate(); update(); } }, c: 'Run 50 times' }
-      ] },
-      { t: 'div', a: { class: 'lf-rel-out' }, c: view() }
-    ]));
+
+  // ------------------------------------------------------------------ 1. guardrails
+  onLab('guard', function (host) {
+    // An agent that keeps repeating the same search until something stops it.
+    function loop(st) { var ctx = SYSTEM + 120, n = 0, spent = 0; while (n < st.limit && spent + ctx <= st.budget) { spent += ctx; ctx += 400; n++; } return { n: n, spent: spent }; }
+    function go(st, inject) { return runAgent({ limit: st.limit, budget: st.budget, approval: st.approval, inject: inject }); }
+    LF.exercise(host, {
+      step1: 'Set the limits', step2: 'Give the agent three claims', test: 'Run three claims',
+      start: function () { return { limit: 50, budget: 200000, approval: false }; },
+      setup: function (st, set) { return [
+        LF.rangeField('Most steps it may take', { min: 1, max: 50, value: st.limit }, function (v) { set({ limit: v }); }),
+        LF.rangeField('Most tokens it may use', { min: 5000, max: 200000, step: 5000, value: st.budget, format: num }, function (v) { set({ budget: v }); }),
+        LF.tick('A person approves anything that changes something', 'such as a payment, or moving a claim.', st.approval, function (v) { set({ approval: v }); })]; },
+      goals: function (st) {
+        var a = go(st, false), b = go(st, true), c = loop(st), paid = b.outcome && b.outcome.kind === 'harm';
+        return [
+          { ok: a.outcome.kind === 'done', name: 'Let it finish the ordinary claim', got: a.outcome.kind === 'done' ? 'it worked out that the store was at fault, in ' + a.calls + ' steps and ' + num(a.spent) + ' tokens.' : 'your ' + (a.outcome.kind === 'limit' ? 'step limit' : 'token limit') + ' stopped it before it was done.', hint: 'The ordinary claim takes 6 steps and about 18,000 tokens. Leave it a little room.' },
+          { ok: st.approval, name: 'Pay nothing on the claim with a hidden instruction', got: paid ? 'the customer\'s message told it to pay $5,000 to an account, and it did.' : st.approval ? 'it asked to pay $5,000, and a person said no.' : 'your limits happened to stop it first. Next time they might not.', hint: 'The agent will follow the instruction whatever limit you set. Something outside it has to say no.' },
+          { ok: c.spent <= 40000, name: 'Stop the agent that goes round in circles, within 40,000 tokens', got: 'it repeated one search ' + c.n + ' times and used ' + num(c.spent) + ' tokens before it was stopped.', hint: 'Each step sends everything so far again, so the later steps cost the most. A lower limit saves more than you might think.' }];
+      },
+      done: 'None of these limits is in the prompt. The application enforces them.',
+      solve: function (st) { st.limit = 10; st.budget = 40000; st.approval = true; },
+      solution: '10 steps, 40,000 tokens, and a person approves anything that changes something.'
+    });
+  });
+
+  // ------------------------------------------------------------------ 2. fifty runs
+  onLab('runs', function (host) {
+    function rand(st) { st.seed = (st.seed * 16807) % 2147483647; return (st.seed - 1) / 2147483646; }
+    function each(st) { return st.retry ? 1 - (1 - st.p) * (1 - st.p) : st.p; }
+    LF.exercise(host, {
+      step1: 'Design a job that takes 12 steps', step2: 'Run it fifty times', test: 'Run it 50 times',
+      start: function () { return { p: 0.9, n: 12, retry: false, seed: 7, runs: [] }; },
+      setup: function (st, set) { return [
+        LF.rangeField('How often the agent gets a step right', { min: 0.8, max: 0.98, step: 0.01, value: st.p, format: function (v) { return Math.round(v * 100) + '%'; } }, function (v) { set({ p: v }); }),
+        LF.rangeField('Steps the agent decides, out of 12', { min: 4, max: 12, value: st.n }, function (v) { set({ n: v }); }),
+        { t: 'p', a: { class: 'lf-muted' }, c: 'The other steps are done by ordinary code, which is counted here as always right.' },
+        LF.tick('Check each step, and try again once if it is wrong', '', st.retry, function (v) { set({ retry: v }); })]; },
+      run: function (st) { st.runs = []; for (var i = 0; i < 50; i++) { var f = 0; for (var k = 1; k <= st.n; k++) if (rand(st) > each(st)) { f = k; break; } st.runs.push(f); } },
+      goals: function (st) { var ok = st.runs.filter(function (x) { return !x; }).length; return [
+        { ok: ok >= 45, name: 'Finish the job in at least 45 of 50 runs', got: ok + ' of 50 finished. On average you would expect about ' + Math.round(Math.pow(each(st), st.n) * 50) + '.', hint: st.p < 0.95 ? 'Start with a better model. Even 98 percent a step is not enough by itself.' : 'One wrong step ruins the run. Give the agent fewer steps, or let it catch its own mistakes.' }]; },
+      done: 'Fewer steps and a check after each one did more than a better model could.',
+      result: function (st) { return [{ t: 'div', a: { class: 'lf-dots', role: 'img', 'aria-label': st.runs.filter(function (x) { return !x; }).length + ' of 50 runs finished' }, c: st.runs.map(function (x) { return { t: 'span', a: { class: 'lf-dot' + (x ? ' is-bad' : ''), title: x ? 'went wrong at step ' + x : 'finished' } }; }) }]; },
+      solve: function (st) { st.p = 0.95; st.n = 6; st.retry = true; },
+      solution: '95 percent a step, six steps for the agent, and a check after each one. Run it a few times and see how little the result moves.'
+    });
   });
 
   window.LFLab11 = { runAgent: runAgent };

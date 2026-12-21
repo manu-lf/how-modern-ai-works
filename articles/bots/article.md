@@ -127,7 +127,7 @@ This is where most bots go wrong, and the lab is built around it. The easy way t
 * **Fixed identity in tools** - tools like "my vacation balance" take the person from the application, never from the model's arguments.
 * **Platform permissions** - the bot's own access to Slack or Teams should be limited to what it needs. A bot that can read every channel can be talked into leaking from any of them.
 
-The lab shows the difference. Priya in HR and Sam in engineering ask the same questions. With a per-user filter, each gets what they may see. Switch the bot to a shared account, and Sam can read Priya's salary bands.
+The lab shows the difference. Priya in HR and Sam in engineering ask the same questions. With a per-user filter, each gets what they may see. Switch the bot to a shared account, and Sam can read the salary bands and Priya's vacation record.
 
 ## Voice bots
 
@@ -198,7 +198,7 @@ These questions apply the article to your own systems.
 
 ## Try it yourself
 
-The [lab](lab.html) has a mock Slack channel where Priya and Sam ask the same questions with different access, and a switch that turns the bot into a shared service account so you can see what leaks. The second part is a voice latency budget with a slider for each stage.
+The [lab](lab.html) has an HR bot that Priya and Sam both ask the same questions. Set whose access it uses and who may open what, until nobody sees what they shouldn't. The second part is a phone bot with one second to answer, and callers who pause to think.
 
 The `code/` folder has `slack_bot.py`, a small web server written in plain Python that checks Slack's signature, maps the user, filters what they may see, and posts a reply. It runs against recorded events with no Slack workspace, and `--live` calls a real model.
 

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
- * lab.js  (MCP lab)
- *   #lab-chain     server/discover, tools/list and one question end to end across four lanes
- *   #lab-rpc       send your own JSON-RPC to the same server
- *   #lab-pressure  context cost of connected tools
+ * lab.js
+ *   #lab-ask          find out what a server offers, then use it
+ *   #lab-connect      choose which servers and tools to connect
+ *   #lab-chain        optional: one question across all four parties
+ *   #lab-rpc          optional: send your own JSON-RPC to the same server
  *
- * The MCP server below is a real JSON-RPC 2.0 handler for a tiny calendar.
  * Built with bitwrench.js and the shared series components (assets/js/lf-components.js).
  */
 (function () {
@@ -176,37 +176,72 @@
   });
 
   // ------------------------------------------------------------------ 3. context pressure
-  onLab('pressure', function (host) {
-    var s = { servers: 4, tools: 12, per: 150, convo: 1500 };
-    var WINDOW = 128000;
-    function view() {
-      var toolTok = s.servers * s.tools * s.per;
-      var total = toolTok + s.convo + 300;
-      return [
-        LF.tokenMeter([
-          { label: 'system prompt', value: 300, cls: 'is-sys' },
-          { label: 'tool descriptions', value: toolTok, cls: 'is-doc' },
-          { label: 'conversation', value: s.convo, cls: 'is-new' }
-        ], num(toolTok) + ' of ' + num(total) + ' input tokens are tool descriptions (' + Math.round(toolTok / total * 100) + '%).'),
-        LF.stats([
-          { value: num(s.servers * s.tools), label: 'tools in every request' },
-          { value: num(toolTok), label: 'tokens of tool descriptions', cls: toolTok > 20000 ? 'is-bad' : '' },
-          { value: (toolTok / WINDOW * 100).toFixed(1) + '%', label: 'of a 128K context window' },
-          { value: '$' + (toolTok * 1000 * 3 / 1e6).toFixed(2), label: 'per 1,000 requests at $3 per million input tokens' }
-        ])
-      ];
+
+  // ------------------------------------------------------------------ 1. ask the calendar
+  onLab('ask', function (host) {
+    function send(st, method, params) {
+      params = params || {}; params._meta = meta();
+      st.sent++;
+      var req = { jsonrpc: '2.0', id: st.sent, method: method, params: params }, res = st.server(req);
+      st.last = { req: req, res: res };
+      if (method === 'tools/list') st.known = true;
+      if (method === 'tools/call' && params.name === 'list_events' && params.arguments.day === 'Friday' && !res.error) st.friday = true;
     }
-    function update() { var v = LF.find(host, 'lf-meter'); if (!v) return; bw.mount(host.querySelector('.lf-pressure-out'), view()); }
-    bw.mount(host, LF.panel('Connected tools', [
-      { t: 'div', a: { class: 'lf-row' }, c: [
-        LF.rangeField('Servers connected', { min: 1, max: 20, value: s.servers }, function (v) { s.servers = v; update(); }),
-        LF.rangeField('Tools per server', { min: 1, max: 40, value: s.tools }, function (v) { s.tools = v; update(); }),
-        LF.rangeField('Tokens per tool description', { min: 40, max: 400, step: 10, value: s.per }, function (v) { s.per = v; update(); }),
-        LF.rangeField('Conversation so far', { min: 200, max: 20000, step: 100, value: s.convo, format: num }, function (v) { s.convo = v; update(); })
-      ] },
-      { t: 'div', a: { class: 'lf-pressure-out' }, c: view() },
-      { t: 'p', a: { class: 'lf-note' }, c: 'Prompt caching (see Conversations and Context) lowers the price of a repeated tool list, but not the context it takes or the chance the model picks the wrong tool.' }
-    ]));
+    LF.exercise(host, {
+      steps: true, step1: 'Choose a message', step2: 'Send it to the calendar', test: 'Send the message',
+      start: function () { return { server: makeServer(), msg: 'server/discover', tool: 'list_events', day: 'Monday', sent: 0, known: false, friday: false, last: null }; },
+      setup: function (st, set) { return [
+        LF.pick('Message', [['Who are you?', 'server/discover'], ['What tools do you have?', 'tools/list'], ['Use a tool', 'tools/call']], st.msg, function (v) { set({ msg: v }, true); }),
+        st.msg !== 'tools/call' ? null : !st.known ? { t: 'p', a: { class: 'lf-muted' }, c: 'You do not know the name of any tool yet, so there is nothing to choose from.' } : { t: 'div', c: [
+          LF.pick('Tool', SERVER_TOOLS.map(function (t) { return [t.name + ': ' + t.description, t.name]; }), st.tool, function (v) { set({ tool: v }); }),
+          LF.pick('Day', ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map(function (d) { return [d, d]; }), st.day, function (v) { set({ day: v }); })] }]; },
+      run: function (st) {
+        if (st.msg !== 'tools/call') send(st, st.msg);
+        else if (st.known) send(st, 'tools/call', { name: st.tool, arguments: { day: st.day } });
+        else st.last = null;
+      },
+      goals: function (st) { return [
+        { ok: st.known, name: 'Find out what the calendar can do', got: st.known ? 'it has two tools, list_events and create_event.' : 'you have not asked it for its tools yet.', hint: 'One of the messages asks for a list of tools.' },
+        { ok: st.friday, name: 'Get Friday\'s meetings', got: st.friday ? 'a design review at 09:30, and a client call at 14:00.' : 'you do not have them yet.', hint: 'Choose Use a tool, then the tool that lists events, then Friday.' }]; },
+      done: 'You learned what the calendar could do by asking it. Nobody wrote code for this one calendar.',
+      result: function (st) {
+        if (!st.last) return [{ t: 'p', c: 'Nothing was sent. Ask what tools it has first.' }];
+        var e = st.last.res.error;
+        return [e ? { t: 'p', c: 'The calendar refused: ' + e.message + '. It says what was wrong, so the sender can fix it.' } : null,
+          { t: 'div', a: { class: 'lf-lab-grid' }, c: [LF.panel('What you sent', [LF.codeBlock(J(st.last.req), { lang: 'json' })]), LF.panel('What came back', [LF.codeBlock(J(st.last.res), { lang: 'json' })])] }];
+      },
+      solve: function (st) { send(st, 'tools/list'); st.msg = 'tools/call'; st.tool = 'list_events'; st.day = 'Friday'; send(st, 'tools/call', { name: 'list_events', arguments: { day: 'Friday' } }); },
+      solution: 'ask what tools it has, then use list_events for Friday.'
+    });
+  });
+
+  // ------------------------------------------------------------------ 2. what to connect
+  onLab('connect', function (host) {
+    // tools: how many the server offers. read: how many of those only read. per: tokens to describe one.
+    var S = [
+      { key: 'cal', name: 'Calendar', tools: 8, read: 3, per: 150 }, { key: 'crm', name: 'Customer records', tools: 30, read: 12, per: 200 },
+      { key: 'files', name: 'Shared files', tools: 12, read: 5, per: 150 }, { key: 'code', name: 'Code repository', tools: 50, read: 20, per: 200 },
+      { key: 'help', name: 'Support tickets', tools: 35, read: 12, per: 180 }, { key: 'pay', name: 'Payments', tools: 15, read: 6, per: 200 }];
+    var NEED = ['cal', 'crm', 'files'];
+    function count(st, f) { return S.reduce(function (n, s) { return n + (st.on[s.key] ? f(s, st.all ? s.tools : s.read) : 0); }, 0); }
+    function tokens(st) { return count(st, function (s, n) { return n * s.per; }); }
+    LF.exercise(host, {
+      step1: 'Choose what to connect', step2: 'Ask it to prepare for a customer meeting', test: 'Prepare for the meeting',
+      start: function () { return { all: true, on: { cal: true, crm: true, files: true, code: true, help: true, pay: true } }; },
+      setup: function (st, set) { return S.map(function (s) { return LF.tick(s.name, s.tools + ' tools, ' + s.read + ' of them only read.', st.on[s.key], function (v) { st.on[s.key] = v; set({}); }); })
+        .concat([LF.pick('Which tools from each', [['All of them', true], ['Only the ones that read', false]], st.all, function (v) { set({ all: v }); })]); },
+      live: function (st) { var t = tokens(st); return [LF.tokenMeter([{ label: 'instructions', value: 300, cls: 'is-sys' }, { label: 'tool descriptions', value: t, cls: 'is-doc' }, { label: 'the question', value: 200, cls: 'is-new' }], num(t) + ' tokens describe ' + num(count(st, function (s, n) { return n; })) + ' tools, in every request.')]; },
+      goals: function (st) {
+        var miss = S.filter(function (s) { return NEED.indexOf(s.key) >= 0 && !st.on[s.key]; }), t = tokens(st);
+        return [
+          { ok: !miss.length, name: 'Find the meeting, the customer and the last proposal', got: miss.length ? 'it could not reach the ' + miss[0].name.toLowerCase() + '.' : 'the calendar, customer records and shared files had it all.', hint: 'The meeting is in the calendar, the customer is in customer records, and the proposal is in shared files.' },
+          { ok: t <= 5000, name: 'Use 5,000 tokens or fewer on tool descriptions', got: num(t) + ' tokens, which is $' + (t * 3 / 1000).toFixed(2) + ' for every thousand requests at $3 a million tokens.', hint: 'Disconnect what this job does not need. If that is not enough, look at the last choice.' },
+          { ok: !st.all, name: 'Leave it no way to change anything', got: st.all ? 'it could still edit or delete what it can reach.' : 'every tool it has only reads.', hint: 'Preparing for a meeting only needs reading.' }];
+      },
+      done: 'A shorter list costs less, and gives the model fewer ways to pick the wrong tool.',
+      solve: function (st) { st.on = { cal: true, crm: true, files: true }; st.all = false; },
+      solution: 'the calendar, customer records and shared files, with only the tools that read.'
+    });
   });
 
   window.LFLab6 = { makeServer: makeServer };

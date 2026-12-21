@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
- * lab.js  (Model Upgrades and AI DevOps lab)
- *   #lab-gate    eval results per candidate, diffs, thresholds and a pass/block decision
- *   #lab-canary  a staged rollout with automatic rollback
+ * lab.js
+ *   #lab-rule         write the rule that decides whether a change ships
+ *   #lab-rollout      plan a release that undoes itself if errors rise
  *
  * Built with bitwrench.js and the shared series components (assets/js/lf-components.js).
  */
@@ -35,90 +35,65 @@
     { id: 'newmodel', label: 'Candidate A: newer model 2026-09, prompt v12', r: [1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1], cost: 0.7, p50: 1.2 },
     { id: 'prompt', label: 'Candidate B: current model, prompt v13 ("be more concise")', r: [1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1], cost: 0.9, p50: 1.6 },
     { id: 'small', label: 'Candidate C: small model, prompt v12', r: [1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0], cost: 0.15, p50: 0.6 },
-    { id: 'alias', label: 'No change on our side: provider updated the alias we use', r: [1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0], cost: 1.0, p50: 1.7 }
+    { id: 'alias', label: 'No change on our side: provider updated the alias we use', r: [1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0], cost: 1.0, p50: 1.7 },
+    { id: 'fixed', label: 'Candidate D: newer model, prompt v14 with an example of the currency format', r: [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1], cost: 0.75, p50: 1.2 }
   ];
   function rate(r) { return r.reduce(function (a, b) { return a + b; }, 0) / r.length; }
 
-  onLab('gate', function (host) {
-    var st = { pick: 1, minRate: 0.85, critical: true, maxCost: 1.2 };
-    function out() {
-      var base = CONFIGS[0], cand = CONFIGS[st.pick];
-      var regress = [], fixed = [];
-      CASES.forEach(function (c, i) { if (base.r[i] && !cand.r[i]) regress.push(c); if (!base.r[i] && cand.r[i]) fixed.push(c); });
-      var critReg = regress.filter(function (c) { return c.critical; });
-      var checks = [
-        { label: 'Pass rate at least ' + Math.round(st.minRate * 100) + '%', ok: rate(cand.r) >= st.minRate, detail: Math.round(rate(cand.r) * 100) + '% (current ' + Math.round(rate(base.r) * 100) + '%)' },
-        { label: 'No regressions on critical cases', ok: st.critical ? !critReg.length : null, detail: st.critical ? (critReg.length ? critReg.map(function (c) { return c.id + ' ' + c.name; }).join(', ') : 'None.') : 'Check switched off.' },
-        { label: 'Cost at most ' + st.maxCost.toFixed(1) + 'x current', ok: cand.cost <= st.maxCost, detail: cand.cost.toFixed(2) + 'x' }
-      ];
-      var pass = checks.every(function (c) { return c.ok !== false; });
-      var rows = CASES.map(function (c, i) {
-        var b = base.r[i], n = cand.r[i];
-        var cls = b && !n ? 'is-bad' : !b && n ? 'is-ok' : '';
-        return { cls: cls, cells: [c.id, [c.name, c.critical ? ' ' : '', c.critical ? LF.badge('critical', 'info') : null], b ? 'pass' : 'fail', n ? 'pass' : 'fail', b && !n ? LF.badge('regressed', 'bad') : !b && n ? LF.badge('fixed', 'ok') : ''] };
-      });
-      return [
-        { t: 'div', a: { class: 'lf-result' + (pass ? '' : ' is-bad') }, c: [{ t: 'h4', c: pass ? 'Gate: pass. Ready for a canary.' : 'Gate: blocked.' },
-          { t: 'p', c: fixed.length + ' fixed, ' + regress.length + ' regressed. ' + (st.pick === 4 ? 'This is what a silent alias update looks like: nobody changed anything, and two cases broke. Pinned model IDs prevent it.' : '') }] },
-        { t: 'div', a: { class: 'lf-lab-grid' }, c: [
-          LF.panel('Eval results', [LF.table(['Case', 'Description', 'Current', 'Candidate', 'Change'], rows)]),
-          LF.panel('Gate checks', [LF.checkList(checks), LF.stats([
-            { value: Math.round(rate(cand.r) * 100) + '%', label: 'candidate pass rate' },
-            { value: cand.cost.toFixed(2) + 'x', label: 'cost vs current' },
-            { value: cand.p50.toFixed(1) + ' s', label: 'median latency' }
-          ])])
-        ] }
-      ];
-    }
-    function update() { bw.mount(host.querySelector('.lf-gate-out'), out()); }
-    bw.mount(host, { t: 'div', c: [
-      LF.panel('Change under test', [
-        LF.chips(CONFIGS.slice(1).map(function (c) { return c.label; }), function (_, i) { st.pick = i + 1; update(); }, { active: 0, toggle: true }),
-        { t: 'div', a: { class: 'lf-row' }, c: [
-          LF.rangeField('Minimum pass rate', { min: 0.5, max: 1, step: 0.01, value: st.minRate, format: function (v) { return Math.round(v * 100) + '%'; } }, function (v) { st.minRate = v; update(); }),
-          LF.rangeField('Maximum cost vs current', { min: 0.5, max: 2, step: 0.1, value: st.maxCost, format: function (v) { return v.toFixed(1) + 'x'; } }, function (v) { st.maxCost = v; update(); }),
-          LF.toggle('Block any regression on a critical case', st.critical, function (v) { st.critical = v; update(); })
-        ] }
-      ]),
-      { t: 'div', a: { class: 'lf-gate-out' }, c: out() }
-    ] });
+  // ------------------------------------------------------------------ canary
+
+  // ------------------------------------------------------------------ 1. the release rule
+  onLab('rule', function (host) {
+    var CH = [['newmodel', 'A newer, cheaper model'], ['prompt', 'The same model, told to be more concise'], ['small', 'A small, very cheap model'], ['alias', 'The provider changed the model behind the name you use'], ['fixed', 'The newer model, with one example added to the prompt']];
+    function look(st) { return CH.map(function (x) {
+      var c = CONFIGS.filter(function (y) { return y.id === x[0]; })[0], b = CONFIGS[0], n = c.r.reduce(function (p, q) { return p + q; }, 0);
+      var broke = CASES.filter(function (k, i) { return k.critical && b.r[i] && !c.r[i]; });
+      return { t: x[1], n: n, cost: c.cost, broke: broke, ship: n >= st.min && c.cost <= st.cost && !(st.crit && broke.length), good: x[0] === 'fixed' };
+    }); }
+    LF.exercise(host, {
+      step1: 'Write the rule for a release', step2: 'Try it on five changes', test: 'Try five changes',
+      start: function () { return { min: 7, crit: false, cost: 1.5 }; },
+      setup: function (st, set) { return [
+        LF.rangeField('Test emails it must get right, out of 12', { min: 6, max: 12, value: st.min }, function (v) { set({ min: v }); }),
+        LF.tick('It must not break a critical email', 'four of the twelve are ones you cannot afford to get wrong.', st.crit, function (v) { set({ crit: v }); }),
+        LF.rangeField('Most it may cost, compared with today', { min: 0.5, max: 1.5, step: 0.05, value: st.cost, format: function (v) { return Math.round(v * 100) + '%'; } }, function (v) { set({ cost: v }); })]; },
+      goals: function (st) {
+        var a = look(st), bad = a.filter(function (x) { return x.ship && !x.good; }), good = a.filter(function (x) { return x.good; })[0];
+        return [
+          { ok: !bad.length, name: 'Stop the four changes that make something worse', got: bad.length ? bad.length + ' would go out. "' + bad[0].t + '" ' + (bad[0].broke.length ? 'now gets this one wrong: ' + bad[0].broke[0].name.toLowerCase() + '.' : 'gets fewer right than today.') : 'none of them reached customers.', hint: bad.length && bad[0].n >= 11 ? 'The newer model has the better score, 11 of 12 against 10 today. What did it break?' : 'Today\'s version gets 10 of 12 right. A change that gets fewer is not an improvement.' },
+          { ok: good.ship, name: 'Let the good one through', got: good.ship ? '11 of 12 right, nothing critical broken, and a quarter cheaper.' : 'it gets 11 of 12 right at 75% of the cost, and your rule stopped it.', hint: 'Even the good one misses one email, and it costs 75% of today\'s price.' }];
+      },
+      done: 'The better score was not enough by itself. One critical email decided it.',
+      result: function (st) { return [LF.table(['Change', 'Right, of 12 (10 today)', 'Critical emails broken', 'Cost', 'Your rule'], look(st).map(function (x) { return { cls: x.ship === x.good ? '' : 'is-bad', cells: [x.t, x.n, x.broke.map(function (k) { return k.name; }).join(', ') || 'none', Math.round(x.cost * 100) + '%', LF.badge(x.ship ? 'goes out' : 'stopped', x.ship === x.good ? 'ok' : 'bad')] }; }))]; },
+      solve: function (st) { st.min = 10; st.crit = true; st.cost = 1; },
+      solution: 'at least 10 of 12, as good as today, with no critical email broken, at no more than today\'s cost.'
+    });
   });
 
-  // ------------------------------------------------------------------ canary
-  onLab('canary', function (host) {
-    var STAGES = [{ pct: 0, name: 'Shadow (0% see it)' }, { pct: 1, name: 'Canary 1%' }, { pct: 10, name: '10%' }, { pct: 50, name: '50%' }, { pct: 100, name: 'Everyone' }];
-    // Observed error rates for the candidate at each stage (recorded). The baseline is 1.2%.
-    var OBSERVED = [1.1, 1.3, 1.4, 2.9, 1.5];
-    var st = { stage: 0, limit: 2.0, rolledBack: false };
-    function out() {
-      var rows = STAGES.map(function (s, i) {
-        var seen = i <= st.stage, over = seen && OBSERVED[i] > st.limit;
-        return { cls: !seen ? '' : over ? 'is-bad' : 'is-ok', cells: [s.name, seen ? OBSERVED[i].toFixed(1) + '%' : '-', seen ? (over ? LF.badge('over limit: roll back', 'bad') : LF.badge('ok', 'ok')) : ''] };
-      });
-      return [
-        LF.table(['Stage', 'Error rate (baseline 1.2%)', 'Decision'], rows),
-        st.rolledBack ? { t: 'div', a: { class: 'lf-result is-bad' }, c: [{ t: 'h4', c: 'Rolled back automatically' }, { t: 'p', c: 'At ' + STAGES[st.stage].name + ' the error rate reached ' + OBSERVED[st.stage].toFixed(1) + '%. Traffic went back to the current version with one config change. The eval set gets a new case for whatever broke.' }] }
-          : st.stage === STAGES.length - 1 ? { t: 'div', a: { class: 'lf-result' }, c: [{ t: 'h4', c: 'Fully rolled out' }, { t: 'p', c: 'Every stage stayed under the limit.' }] } : null
-      ];
-    }
-    function next() {
-      if (st.rolledBack || st.stage >= STAGES.length - 1) return;
-      st.stage++;
-      if (OBSERVED[st.stage] > st.limit) st.rolledBack = true;
-      draw();
-    }
-    function draw() {
-      bw.mount(host, LF.panel('Rollout', [
-        { t: 'div', a: { class: 'lf-row' }, c: [
-          LF.rangeField('Roll back if errors exceed', { min: 1.2, max: 4, step: 0.1, value: st.limit, format: function (v) { return v.toFixed(1) + '%'; } }, function (v) { st.limit = v; }),
-          { t: 'button', a: { class: 'lf-btn lf-next-stage', type: 'button', disabled: st.rolledBack || st.stage >= STAGES.length - 1, onclick: next }, c: 'Next stage' },
-          { t: 'button', a: { class: 'lf-btn lf-btn-light', type: 'button', onclick: function () { st.stage = 0; st.rolledBack = false; draw(); } }, c: 'Start over' }
-        ] },
-        { t: 'div', c: out() },
-        { t: 'p', a: { class: 'lf-note' }, c: 'The 50% stage reached customers the 1% and 10% stages did not, and errors jumped. Set the limit above 2.9% and the bad version reaches everyone.' }
-      ]));
-    }
-    draw();
+  // ------------------------------------------------------------------ 2. the rollout
+  onLab('rollout', function (host) {
+    // Error rate, in percent, seen at each share of customers. The current version runs at 1.2.
+    var V = [{ t: 'A good version', good: true, e: { 1: 1.6, 10: 1.4, 50: 1.5, 100: 1.4 } }, { t: 'A version with a problem', e: { 1: 1.5, 10: 2.4, 50: 2.9, 100: 3.1 } }];
+    var PLAN = { once: [100], two: [50, 100], steps: [1, 10, 50, 100] };
+    function go(st, v) { var out = [], reach = 0; PLAN[st.plan].some(function (p) { var over = v.e[p] > st.limit; reach = p; out.push({ p: p, e: v.e[p], over: over }); return over; }); return { steps: out, back: out[out.length - 1].over, reach: reach }; }
+    LF.exercise(host, {
+      step1: 'Plan the release', step2: 'Release two versions', test: 'Release both versions',
+      start: function () { return { plan: 'once', limit: 4 }; },
+      setup: function (st, set) { return [
+        LF.pick('Who gets it', [['Everyone at once', 'once'], ['Half, then everyone', 'two'], ['1%, 10%, half, then everyone', 'steps']], st.plan, function (v) { set({ plan: v }); }),
+        LF.rangeField('Go back to the old version if errors pass', { min: 1.2, max: 4, step: 0.1, value: st.limit, format: function (v) { return v.toFixed(1) + '%'; } }, function (v) { set({ limit: v }); }),
+        { t: 'p', a: { class: 'lf-muted' }, c: 'The version you have now makes errors on 1.2 percent of requests.' }]; },
+      goals: function (st) {
+        var g = go(st, V[0]), b = go(st, V[1]);
+        return [
+          { ok: !g.back, name: 'The good version reaches everyone', got: g.back ? 'it was pulled back at ' + g.reach + '% of customers, over ordinary ups and downs.' : 'it went all the way.', hint: 'Small groups give jumpy numbers. The good version touched 1.6 percent for a moment.' },
+          { ok: b.back && b.reach <= 10, name: 'No more than one customer in ten gets the version with a problem', got: b.back ? 'it was pulled back after ' + b.reach + '% of customers had it.' : 'it reached everyone, with errors at 3.1 percent.', hint: st.plan !== 'steps' ? 'By the time half your customers have it, the harm is done. Start smaller.' : 'At 10 percent of customers, its errors were 2.4 percent. Set the limit below that.' }];
+      },
+      done: 'Nobody had to notice. The limit was set before the release, and it acted by itself.',
+      result: function (st) { return [LF.table(['Version', 'What happened'], V.map(function (v) { var x = go(st, v); return { cls: x.back === !v.good ? '' : 'is-bad', cells: [v.t, x.steps.map(function (s) { return s.p + '% of customers: ' + s.e.toFixed(1) + '% errors'; }).join('. ') + (x.back ? '. Pulled back.' : '. Everyone has it.')] }; }))]; },
+      solve: function (st) { st.plan = 'steps'; st.limit = 2; },
+      solution: 'start with 1 percent of customers, and go back if errors pass 2 percent.'
+    });
   });
 
   window.LFLab16 = { CONFIGS: CONFIGS, rate: rate };

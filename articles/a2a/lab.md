@@ -1,51 +1,61 @@
 ---
-title: "Lab: Two Agents and a Task"
-description: "Interactive lab for Article {{n}} of How Modern AI Works. A travel agent hands a scheduling task to a calendar agent over A2A. Step through the agent card, SendStreamingMessage, streamed status, an input-required question and the completed artifact, then check an agent card for trust problems."
+title: "Lab: Handing Work to Another Agent"
+description: "Interactive lab for Article {{n}} of How Modern AI Works. Choose what to send when one AI agent hands a job to another, then read five agent cards and decide which ones to trust."
 keywords: [A2A demo, agent card example, A2A task states, input-required, multi-agent protocol example]
 ---
 
-# Lab: Two Agents and a Task
+# Lab: Handing Work to Another Agent
 
-This lab goes with [Article {{n}}: A2A](index.html). A2A, the Agent2Agent protocol, is how one AI agent hands work to another agent that someone else runs, possibly at another company. The two agents do not share memory or tools. They exchange a task, follow its state, and swap messages until it is done.
+This lab goes with [Article {{n}}: A2A](index.html). It has two experiments about one AI agent giving work to another that somebody else runs. Each takes about three minutes.
 
 **What you will do:**
 
-* **Hand off a task between two agents** - from finding the other agent to getting the finished result, including a question it asks you halfway.
-* **Check an agent's card before trusting it** - the way you would check a vendor before sending them work.
+* **Hand over a job** - with everything the other agent needs, and nothing else.
+* **Decide who to trust** - from what five agents say about themselves.
 
-The two agents are simulated on this page. The messages follow the A2A 1.0 specification, using its JSON-RPC format, and the agent card checks are real code. Nothing is sent anywhere.
+Both have a hint and a worked solution. The agents are simulated in your browser, and the checks on the cards are real code.
 
-## 1. Hand off a task
+## 1. Hand over a job
 
-You will be handing a job from one AI agent to another using *A2A*, a protocol that lets agents run by different companies exchange tasks.
+You will be sending work from one agent to another using *A2A*, the Agent2Agent protocol, a shared way for agents run by different teams or companies to exchange jobs.
 
-A person asks their travel agent to set up a one-hour meeting with Dana, Lee and Pat next week. The travel agent cannot see company calendars, but the company's calendar agent can. So the travel agent delegates.
+**The problem:** your travel agent needs an hour with Dana, Lee and Pat, and only the company's calendar agent can see their calendars. The calendar agent knows nothing about you. Tell it too little and it has to stop and ask. Tell it too much and it holds things it should not.
 
-There are three columns: the person, the travel agent and the calendar agent. Press the step button (it starts as "Fetch the agent card" and changes with each step) to move the handoff forward. Click "Show..." on any message to see its JSON. The Task state box shows where the task is right now.
+**What you control:**
+
+* **What goes with the job** - six things you could send.
+
+**What to do:**
+
+1. **Press "Hand over the job"** and see what comes back.
+2. **Change what you send** until both goals are met.
+
+<!-- lab: handover -->
+
+**What it showed:** it is much like briefing a contractor. A2A lets the other agent ask a question partway through, but a good brief means it rarely has to.
+
+## 2. Decide who to trust
+
+You will be reading *agent cards*, the short description each agent publishes about who runs it, what it does and how to sign in.
+
+**The problem:** five agents offer to help with meetings. Each one wrote its own card, so a card can say anything. One of these is only pretending to be your company's.
+
+**What you control:**
+
+* **Your decision on each card** - send it work, or refuse.
+
+**What to do:**
+
+1. **Read the address on each card**, from the right hand end of the name.
+2. **Compare what it asks for** with what its job needs.
+3. **Decide on all five**, then press "Check my decisions".
+
+<!-- lab: trust -->
+
+**What it showed:** the name and description tell you the least. The address, the sign-in and the access it asks for are harder to fake. Checks like these can run by themselves before any work is sent.
+
+### Follow one handoff
+
+This steps through a complete handoff, including a question from the calendar agent halfway. Press the button to move forward, and click "Show" to read any message.
 
 <!-- lab: task -->
-
-What to notice:
-
-* **The agent card comes first** - the travel agent reads what the calendar agent can do, and how to authenticate, before sending anything.
-* **The task has a state** - submitted, working, input required, then completed. Each change arrives as a streamed event.
-* **The remote agent can ask a question** - when it needs morning or afternoon, the stream ends and the task waits. You answer for the travel agent, and the answer goes to the same task.
-* **The result is an artifact** - a structured booking, not just a sentence.
-
-Run it again and press Cancel the task when the question appears. A task can end without a result, and both sides know it.
-
-## 2. Check an agent card
-
-You will be checking an *agent card*, the description an agent publishes about who runs it, what it can do and how to sign in to it.
-
-Every A2A agent publishes a card at a well-known address: who runs it, where to reach it, what it can do and how to authenticate. Before sending work to an agent, read its card. The checks on the right are the questions a careful team would ask.
-
-Pick one of the two cards, or edit the JSON yourself, and watch the checks update.
-
-<!-- lab: card -->
-
-Things to try:
-
-* **Pick the unknown look-alike** - see how many checks fail, even though it claims the same skill.
-* **Delete `securityRequirements` from the company card** - "Requires authentication" fails, which means anyone can call it, and it cannot tell who is asking.
-* **Change the URL to `http://`** - an unencrypted endpoint fails too.

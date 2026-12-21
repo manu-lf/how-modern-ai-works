@@ -103,7 +103,7 @@ Three of the seven steps use a model. The decisions that move money are in steps
 { "type": "renters", "confidence": 0.62, "reason": "Personal property damage, but it may be store liability. Date missing." }
 ```
 
-I note that the confidence is the model's own estimate, written out as text like the rest of its answer. It is useful for routing, but it is not a measured probability, so a 0.9 does not mean nine in ten such answers are right. You find out what your thresholds really mean by testing them on labeled cases, which is what the lab's batch view does and what Article {{n:model-upgrades-ai-devops}} does at scale.
+I note that the confidence is the model's own estimate, written out as text like the rest of its answer. It is useful for routing, but it is not a measured probability, so a 0.9 does not mean nine in ten such answers are right. You find out what your thresholds really mean by testing them on labeled cases, which is what the lab's second experiment does and what Article {{n:model-upgrades-ai-devops}} does at scale.
 
 **The route step in AWS Step Functions.** Step Functions describes workflows in a JSON format called the Amazon States Language. A `Choice` state branches on the output of earlier steps:
 
@@ -196,7 +196,7 @@ These questions apply the article to your own processes.
 
 ## Try it yourself
 
-The [lab](lab.html) runs the claim pipeline on three documents: a clean car accident, a large water damage claim, and a handwritten form with a missing date. Change the confidence threshold and the auto-approve limit, switch off the policy rules, inject a timeout, and watch each claim's route change. The batch view applies the same settings to all three at once.
+The [lab](lab.html) puts you in charge of a claims department. Share out five steps between the model, ordinary code and a person, then set the confidence threshold and the approval limit so that three simple claims are paid and three doubtful ones are not. You can also follow one claim step by step, with a timeout to switch on.
 
 The `code/` folder has `claim_pipeline.py`, the same pipeline with a tiny durable engine. Run it, interrupt it with `--crash-after classify`, and run it again to watch it resume from the journal. `--live` makes the model steps real calls.
 

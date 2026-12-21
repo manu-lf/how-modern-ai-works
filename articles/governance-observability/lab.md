@@ -1,39 +1,64 @@
 ---
-title: "Lab: Reading a Trace"
-description: "Interactive lab for Article {{n}} of How Modern AI Works. Explore a recorded OpenTelemetry trace of an agent run: a waterfall of model calls, tool calls and an MCP hop, span attributes in the generative AI conventions, a failed call to find, and what prompt recording adds."
+title: "Lab: What Happened, and Who Can See It"
+description: "Interactive lab for Article {{n}} of How Modern AI Works. Find out why an AI agent took 25 seconds and fix it, then decide what to record about customer conversations, who can read it and for how long."
 keywords: [OpenTelemetry GenAI demo, LLM trace waterfall, gen_ai span attributes, AI observability example, prompt logging privacy]
 ---
 
-# Lab: Reading a Trace
+# Lab: What Happened, and Who Can See It
 
-This lab goes with [Article {{n}}: Governance and Observability](index.html). When an AI system misbehaves in production, the first question is what actually happened: which model calls, which tools, in what order, how long each took and what failed. A trace answers that. It records one request end to end as a tree of timed steps called spans.
+This lab goes with [Article {{n}}: Governance and Observability](index.html). It has two experiments about keeping a record of what an AI system does. Each takes about three minutes.
 
 **What you will do:**
 
-* **Read one agent run as a waterfall** - and find the step that failed.
-* **Switch on content recording** - and see why personal data has to be redacted before it is stored.
+* **Find out why a request was slow** - and fix the right thing.
+* **Decide what to keep** - so you can answer a complaint without storing more than you should.
 
-The trace is recorded from a run like Article {{n:agentic-workflows}}'s agent. The waterfall, the filters and the redaction are real code on this page. Nothing is sent anywhere.
+Both have a hint and a worked solution. The record is of a run like the claims agent in Article {{n:agentic-workflows}}, and your changes are applied to it live.
 
-## 1. The waterfall
+## 1. Why did it take 25 seconds?
 
-You will be investigating a failure using a *trace*, a timed record of every step an AI system took to answer one request.
+You will be reading a *trace*, a timed record of every step an AI system took to answer one request.
 
-Each bar is a span. Its position shows when it started, and its length shows how long it took. Indented bars ran inside the bar above them: the whole request at the top, then model calls and tool calls, then calls to other servers and agents inside those tools.
+**The problem:** a customer waited 25 seconds for an answer. The team's first idea is to pay for a faster model. Before anyone does that, it is worth looking at where the time went.
 
-To use it:
+**What you control:**
 
-1. **Click any bar** - the panel shows its attributes: the model, token counts, the tool, the policy decision, the server it called.
-2. **Use the filter** - show only model calls, only tool calls and hops to other systems, or only errors.
-3. **Switch on "Record prompt and response content"** - then click a chat span to see what recording adds.
+* **How long to wait** for the text message service before trying again.
+* **The model** - today's, or a faster one.
+
+**What to do:**
+
+1. **Look at the bars.** Each one is a step, and its length is the time it took.
+2. **Try the faster model** and press "Run it again".
+3. **Fix the real problem** until both goals are met.
+
+<!-- lab: speed -->
+
+**What it showed:** ten of the 25 seconds were spent waiting for a service that never answered. The trace made that obvious, and a guess would have cost money and missed it.
+
+## 2. What should you keep?
+
+You will be deciding on *content recording and redaction*, which means keeping what was said and taking the personal details out first.
+
+**The problem:** three weeks from now, a customer will complain about an answer. To look into it, you need to know what was said. But those conversations hold names and phone numbers, and records get copied, searched and sometimes leaked.
+
+**What you control:**
+
+* **What is kept** - nothing, everything, or everything but the personal details.
+* **Who can read it.**
+* **How long it is kept.**
+
+**What to do:**
+
+1. **Look at what gets stored** as you change the first choice.
+2. **Press "Look into the complaint"** and change the settings until all three goals are met.
+
+<!-- lab: keep -->
+
+**What it showed:** you can keep enough to be useful without keeping everything. The 90 days here is only an example. Your own limit depends on your industry and where your customers live.
+
+### Look inside the trace
+
+This is the full record, the way an engineer sees it. Click any bar for its details, and filter to the errors to find the failed step. The field names follow OpenTelemetry, a shared standard for records like this.
 
 <!-- lab: trace -->
-
-Things to try:
-
-* **Filter to Errors** - one tool call timed out after 10 seconds. Look just below it for the retry that succeeded.
-* **Click the model spans in order** - the input token count grows with each one, because each call resends the whole conversation. This is where an agent's cost comes from.
-* **Find the hops** - one tool goes through an MCP server, another hands work to a partner's agent over A2A. Both appear in the same trace.
-* **Record content, then switch off redaction** - the claimant's name, phone number and email appear in the stored trace. With redaction on, they are replaced before export.
-
-Content recording is off by default in the OpenTelemetry conventions, and for good reason. Traces are kept, copied and searched by many people. Attribute names follow the OpenTelemetry generative AI semantic conventions (development status, November 2026). Prompt and response content, when switched on, is recorded as an event linked to the model span, not on the span itself.

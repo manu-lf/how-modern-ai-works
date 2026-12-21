@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
- * lab.js  (Summary and Decision Guide lab)
- *   #lab-tree  a decision tree that recommends a pattern and links back to the articles
+ * lab.js
+ *   #lab-match        match five projects to the simplest approach that works
+ *   #lab-tree         find an approach for a project of your own
  *
  * Built with bitwrench.js and the shared series components (assets/js/lf-components.js).
  */
@@ -84,6 +85,32 @@
       ]));
     }
     draw();
+  });
+
+  // ------------------------------------------------------------------ 1. match five projects
+  onLab('match', function (host) {
+    var P = [['A good prompt', 'prompt'], ['Search your documents (RAG)', 'rag'], ['Read images, then check with code', 'image'], ['A fixed workflow with AI steps', 'flow'], ['An agent with limits', 'agent']];
+    var J = [
+      { t: 'Suggest a reply to a customer\'s email. Everything it needs is in the email.', want: 'prompt', why: 'Everything it needs is in front of it, so a good prompt is enough.' },
+      { t: 'Answer staff questions from 4,000 policy pages that change every month.', want: 'rag', why: 'That is far too much to send each time, and it keeps changing. Search for the few pages that matter.' },
+      { t: 'Get the totals from thousands of scanned invoices.', want: 'image', why: 'The input is a picture, and totals can be checked with arithmetic.' },
+      { t: 'Handle 10,000 insurance claims a day, with a yearly audit.', want: 'flow', why: 'The steps are known, and an auditor will ask why each claim went the way it did.' },
+      { t: 'Look into unusual support cases. No two go the same way, and it only reads.', want: 'agent', why: 'The steps cannot be planned ahead, and since it only reads, a wrong turn does no harm.' }];
+    LF.exercise(host, {
+      step1: 'Choose an approach for each project', step2: 'Check your choices', test: 'Check my choices',
+      start: function () { return { a: ['agent', 'agent', 'agent', 'agent', 'agent'] }; },
+      setup: function (st, set) { return J.map(function (j, i) { return LF.pick((i + 1) + '. ' + j.t, P, st.a[i], function (v) { st.a[i] = v; set({}); }); }); },
+      goals: function (st) {
+        var bad = J.filter(function (j, i) { return st.a[i] !== j.want; }), over = J.filter(function (j, i) { return st.a[i] === 'agent' && j.want !== 'agent'; });
+        return [
+          { ok: !bad.length, name: 'Pick the simplest approach that does each job', got: (J.length - bad.length) + ' of 5 fit.' + (bad.length ? ' Look again at number ' + (J.indexOf(bad[0]) + 1) + '.' : ''), hint: bad.length ? 'Number ' + (J.indexOf(bad[0]) + 1) + '. ' + bad[0].why : '' },
+          { ok: !over.length && st.a[4] === 'agent', name: 'Use an agent only where the steps cannot be planned', got: over.length ? over.length + ' project' + (over.length === 1 ? ' has' : 's have') + ' an agent and could do without one.' : st.a[4] === 'agent' ? 'one project needed one.' : 'the unusual cases do need something that can change course.', hint: 'Could you draw the steps on a whiteboard today? Then it does not need an agent.' }];
+      },
+      done: 'Four of the five needed something simpler than an agent.',
+      result: function (st) { return [LF.table(['Project', 'Your choice', 'Why'], J.map(function (j, i) { var ok = st.a[i] === j.want; return { cls: ok ? '' : 'is-bad', cells: [(i + 1) + '. ' + j.t, P.filter(function (p) { return p[1] === st.a[i]; })[0][0], ok ? j.why : 'There is a better fit.'] }; }))]; },
+      solve: function (st) { st.a = J.map(function (j) { return j.want; }); },
+      solution: 'a prompt, search, reading images, a fixed workflow, and an agent, in that order.'
+    });
   });
 
   // Every path ends in a result. Used by the tests.

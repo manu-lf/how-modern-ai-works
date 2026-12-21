@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
- * lab.js  (Did It Do What I Asked? lab)
- *   #lab-ambiguity  literal vs assumptions vs clarifying question, for five vague requests
- *   #lab-judge      code rubric vs LLM judge vs human labels, with order and length bias
+ * lab.js
+ *   #lab-vague        choose how to handle five vague requests
+ *   #lab-grade        grade six summaries so the result matches what people thought
  *
  * Built with bitwrench.js and the shared series components (assets/js/lf-components.js).
  */
@@ -42,34 +42,6 @@
       clarify: { q: 'Who should attend, and how long?', a: 'Everyone including Kathmandu, 30 minutes.', out: 'Wednesday 8:30 AM Eastern, 7:15 PM in Kathmandu, 30 minutes.', fit: 'hit' },
       intent: 'Thirty minutes this week, including the Kathmandu team.' }
   ];
-  var FIT = { hit: ['matches what they wanted', 'ok'], near: ['close, easy to correct', 'warn'], miss: ['a fair answer to a different question', 'bad'], harm: ['wrong and irreversible', 'bad'] };
-
-  onLab('ambiguity', function (host) {
-    var st = { r: 0, mode: 0, reveal: false };
-    function draw() {
-      var R = REQUESTS[st.r], key = ['literal', 'assume', 'clarify'][st.mode], A = R[key];
-      var chat = [{ who: 'you', text: R.ask }];
-      if (key === 'clarify') { chat.push({ who: 'assistant', text: A.q }); chat.push({ who: 'you', text: A.a }); }
-      chat.push({ who: 'assistant', text: A.out });
-      bw.mount(host, { t: 'div', c: [
-        LF.panel('Request', [LF.chips(REQUESTS.map(function (x) { return x.ask; }), function (_, i) { st.r = i; st.reveal = false; draw(); }, { active: st.r, toggle: true }),
-          { t: 'div', a: { class: 'lf-row' }, c: [{ t: 'span', a: { class: 'lf-label' }, c: 'Strategy' },
-            LF.chips(['Take it literally', 'State assumptions', 'Ask first'], function (_, i) { st.mode = i; draw(); }, { active: st.mode, toggle: true })] }]),
-        { t: 'div', a: { class: 'lf-lab-grid' }, c: [
-          LF.panel('Conversation', [LF.chatLog(chat, { short: true })]),
-          LF.panel('How did it do?', [
-            { t: 'p', c: ['What was missing from the request: ', { t: 'strong', c: R.gap }] },
-            st.reveal ? { t: 'div', c: [
-              { t: 'p', c: ['What they wanted: ', R.intent] },
-              LF.badge(FIT[A.fit][0], FIT[A.fit][1])
-            ] } : { t: 'button', a: { class: 'lf-btn lf-reveal', type: 'button', onclick: function () { st.reveal = true; draw(); } }, c: 'Reveal what they wanted' },
-            { t: 'p', a: { class: 'lf-note' }, c: key === 'clarify' ? 'One question, one extra turn. Worth it when a wrong guess is expensive.' : key === 'assume' ? 'No extra turn. The assumption is visible, so a miss costs one line to fix.' : 'Fast, and silently wrong whenever the request left something out.' }
-          ])
-        ] }
-      ] });
-    }
-    draw();
-  });
 
   // ------------------------------------------------------------------ rubric and judge
   var OUTPUTS = [
@@ -96,44 +68,50 @@
   }
   function rubricPass(o) { return rubric(o).every(function (c) { return c.ok; }); }
 
-  onLab('judge', function (host) {
-    var st = { swapped: false, cut: 7, pick: 0 };
-    function judged(o) { return st.swapped ? o.judgeSwapped : o.judge; }
-    function view() {
-      var rAgree = OUTPUTS.filter(function (o) { return (rubricPass(o) ? 'good' : 'bad') === o.human; }).length;
-      var jAgree = OUTPUTS.filter(function (o) { return (judged(o) >= st.cut ? 'good' : 'bad') === o.human; }).length;
-      var rows = OUTPUTS.map(function (o, i) {
-        var rp = rubricPass(o), jp = judged(o) >= st.cut;
-        return { cls: i === st.pick ? 'is-picked' : '', cells: [
-          { t: 'button', a: { type: 'button', class: 'lf-chip' + (i === st.pick ? ' is-on' : ''), onclick: function () { st.pick = i; update(); } }, c: o.id },
-          o.text.split(/\s+/).length + ' words',
-          LF.badge(rp ? 'pass' : 'fail', rp ? 'ok' : 'bad'),
-          [String(judged(o)) + '/10 ', LF.badge(jp ? 'good' : 'bad', jp ? 'ok' : 'bad')],
-          LF.badge(o.human, o.human === 'good' ? 'ok' : 'bad')
-        ] };
-      });
-      var o = OUTPUTS[st.pick];
-      return [
-        LF.table(['Output', 'Length', 'Code rubric', 'LLM judge', 'Human label'], rows),
-        LF.stats([
-          { value: rAgree + ' of 6', label: 'rubric agrees with humans', cls: rAgree === 6 ? 'is-ok' : '' },
-          { value: jAgree + ' of 6', label: 'judge agrees with humans', cls: jAgree < 5 ? 'is-bad' : '' }
-        ]),
-        { t: 'div', a: { class: 'lf-lab-grid' }, c: [
-          LF.panel('Output ' + o.id, [LF.codeBlock(o.text, { lang: 'text' })]),
-          LF.panel('Rubric checks for ' + o.id, [LF.checkList(rubric(o))])
-        ] }
-      ];
-    }
-    function update() { bw.mount(host.querySelector('.lf-judge-out'), view()); }
-    bw.mount(host, LF.panel('Six candidate summaries', [
-      { t: 'div', a: { class: 'lf-row' }, c: [
-        LF.rangeField('Judge score counted as good', { min: 4, max: 10, value: st.cut, format: function (v) { return v + '+'; } }, function (v) { st.cut = v; update(); }),
-        LF.toggle('Show the judge the outputs in reverse order', st.swapped, function (v) { st.swapped = v; update(); })
-      ] },
-      { t: 'div', a: { class: 'lf-judge-out' }, c: view() },
-      { t: 'p', a: { class: 'lf-note' }, c: 'The judge gave its top score to B, the longest answer, which breaks the three-bullet rule and is full of jargon. That is length bias. Reversing the order moved several scores. That is position bias.' }
-    ]));
+  // ------------------------------------------------------------------ 1. vague requests
+  onLab('vague', function (host) {
+    var HOW = [['Just do it', 'literal'], ['Do it, and say what you assumed', 'assume'], ['Ask a question first', 'clarify']];
+    LF.exercise(host, {
+      step1: 'Choose how the assistant handles each request', step2: 'See what people wanted', test: 'Send the answers',
+      start: function () { return { h: ['literal', 'literal', 'literal', 'literal', 'literal'] }; },
+      setup: function (st, set) { return REQUESTS.map(function (q, i) { return LF.pick('"' + q.ask + '"', HOW, st.h[i], function (v) { st.h[i] = v; set({}); }); }); },
+      goals: function (st) {
+        var bad = REQUESTS.filter(function (q, i) { return q[st.h[i]].fit !== 'hit'; }), n = st.h.filter(function (h) { return h === 'clarify'; }).length;
+        return [
+          { ok: !bad.length, name: 'Give all five people what they wanted', got: bad.length ? bad.length + ' did not get it. For "' + bad[0].ask + '", they wanted: ' + LF.esc(bad[0].intent) : 'five for five.', hint: bad.length ? st.h.indexOf('literal') >= 0 ? 'Each request leaves something out. Doing it word for word hides the guess, so let people see it.' : 'One of these deletes files. A guess that turns out wrong cannot be taken back.' : '' },
+          { ok: n <= 1, name: 'Ask no more than one question', got: n + ' question' + (n === 1 ? '' : 's') + ' asked. Each one makes someone stop and answer.', hint: 'Save the question for the request where a wrong guess does real damage.' }];
+      },
+      done: 'Stating the assumption cost nothing, and the question went where a mistake is permanent.',
+      result: function (st) { return [LF.table(['Request', 'What they got', ''], REQUESTS.map(function (q, i) { var a = q[st.h[i]]; return { cls: a.fit === 'hit' ? '' : 'is-bad', cells: [q.ask, (a.q ? 'Asked: "' + a.q + '" Then: ' : '') + a.out, LF.badge({ hit: 'what they wanted', near: 'close, but risky', miss: 'not what they wanted', harm: 'files lost' }[a.fit], a.fit === 'hit' ? 'ok' : a.fit === 'near' ? 'warn' : 'bad')] }; }))]; },
+      solve: function (st) { st.h = ['assume', 'assume', 'clarify', 'assume', 'assume']; },
+      solution: 'state the assumption for four of them, and ask first about deleting files.'
+    });
+  });
+
+  // ------------------------------------------------------------------ 2. grading
+  onLab('grade', function (host) {
+    var CH = [['short', 'Three bullets or fewer', 0], ['impact', 'Says how customers were affected', 1], ['cause', 'Says what caused it', 2], ['plain', 'No engineering jargon', 3]];
+    function pass(st, o, swapped) { var r = rubric(o); return CH.every(function (c) { return !st[c[0]] || r[c[2]].ok; }) && (!st.judge || (swapped ? o.judgeSwapped : o.judge) >= st.cut); }
+    LF.exercise(host, {
+      step1: 'Choose how to grade them', step2: 'Compare with what people thought', test: 'Grade six summaries',
+      start: function () { return { judge: true, cut: 7, short: false, impact: false, cause: false, plain: false }; },
+      setup: function (st, set) { return [
+        LF.tick('Ask an AI judge for a score out of 10', 'a second model reads each summary.', st.judge, function (v) { set({ judge: v }); }),
+        LF.rangeField('Score that counts as good', { min: 4, max: 10, value: st.cut }, function (v) { set({ cut: v }); })]
+        .concat(CH.map(function (c) { return LF.tick(c[1], 'checked by code.', st[c[0]], function (v) { var x = {}; x[c[0]] = v; set(x); }); })); },
+      goals: function (st) {
+        var bad = OUTPUTS.filter(function (o) { return pass(st, o) !== (o.human === 'good'); }), moved = OUTPUTS.filter(function (o) { return pass(st, o) !== pass(st, o, true); });
+        return [
+          { ok: !bad.length, name: 'Agree with people on all six', got: bad.length ? bad.length + ' came out differently. People said summary ' + bad[0].id + ' was ' + bad[0].human + ', and your grading said ' + (bad[0].human === 'good' ? 'bad' : 'good') + '.' : 'your grading and the people match.', hint: bad.length && bad[0].human === 'good' && st.judge ? 'The judge marks down a good, short summary. Lower the score it needs, or stop using the judge.' : 'The request was for three bullets with the customer impact and the cause. Check for what was asked.' },
+          { ok: !moved.length, name: 'Get the same result when the order changes', got: moved.length ? 'the judge read them in reverse order, and changed its mind about ' + moved.map(function (o) { return o.id; }).join(' and ') + '.' : 'the order made no difference.', hint: 'Code gives the same answer in any order. The judge does not, and its scores sit close to your cut-off.' }];
+      },
+      done: 'Two plain checks, for what was actually asked, matched the people.',
+      result: function (st) { return OUTPUTS.map(function (o) { var p = pass(st, o), ok = p === (o.human === 'good'); return { t: 'div', a: { class: 'lf-answer' }, c: [
+        { t: 'div', a: { class: 'lf-row' }, c: [{ t: 'strong', c: 'Summary ' + o.id }, LF.badge('your grading: ' + (p ? 'good' : 'bad'), ok ? 'ok' : 'bad'), { t: 'span', a: { class: 'lf-muted' }, c: 'People said ' + o.human + '. The judge gave it ' + o.judge + ' of 10.' }] },
+        { t: 'p', a: { style: 'white-space:pre-line' }, c: o.text }] }; }); },
+      solve: function (st) { st.judge = false; st.impact = st.cause = true; st.short = st.plain = false; },
+      solution: 'turn the judge off, and check for the customer impact and the cause.'
+    });
   });
 
   window.LFLab14 = { rubric: rubric, rubricPass: rubricPass, OUTPUTS: OUTPUTS };

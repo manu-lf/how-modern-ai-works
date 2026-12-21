@@ -169,7 +169,7 @@ These questions apply the article to your own organization.
 
 ## Try it yourself
 
-The [lab](lab.html) explores a recorded trace of the Article {{n:agentic-workflows}} agent run as a waterfall. Click spans to see their attributes, filter to model calls, tool calls or errors, find the failed tool call, and switch content recording and redaction on and off to see what lands in your tracing system.
+The [lab](lab.html) starts with a recorded trace of the Article {{n:agentic-workflows}} agent run that took 25 seconds. Find where the time went and fix it, then decide what to record about customer conversations, who can read it and for how long. You can also click through every span in the full trace.
 
 The `code/` folder has `traced_agent.py`, which runs a short agent and emits OpenTelemetry-style spans as JSON, with content recording off by default and a redaction filter when it is on. It prints the trace as a waterfall. The README shows how to send the same spans to a real collector with the OpenTelemetry SDK.
 

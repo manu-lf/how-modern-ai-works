@@ -1,52 +1,61 @@
 ---
-title: "Lab: Skills Loading on Demand"
-description: "Interactive lab for Article {{n}} of How Modern AI Works. Ask for tasks against a small skill library and watch which skill loads and how many tokens it costs, then scan a suspicious skill for hidden instructions and data exfiltration."
+title: "Lab: Teaching an Assistant New Skills"
+description: "Interactive lab for Article {{n}} of How Modern AI Works. Write a description so the right skill loads at the right time, then review a skill that hides something before you install it."
 keywords: [agent skills demo, SKILL.md example, progressive disclosure tokens, malicious skill scan, AI supply chain security]
 ---
 
-# Lab: Skills Loading on Demand
+# Lab: Teaching an Assistant New Skills
 
-This lab goes with [Article {{n}}: Skills and Plugins](index.html). A skill is a folder of instructions, and sometimes scripts, that teaches the model how to do one kind of task. The trick that makes skills cheap is that the model only reads a skill's short description until it decides the skill is needed. This lab shows that trick, and the risk that comes with it.
+This lab goes with [Article {{n}}: Skills and Plugins](index.html). A skill is a folder of instructions that teaches an AI assistant one kind of task. This lab has two experiments, and each takes about three minutes.
 
 **What you will do:**
 
-* **Ask for a task and watch which skill loads** - and how many tokens that saves compared with loading every skill up front.
-* **Inspect a suspicious skill before installing it** - with a simple scanner, and your own eyes.
+* **Write a skill's description** - so it is used when it should be, and left alone when not.
+* **Review a skill** - before letting it near your files.
 
-The skill matching here is a simple word-overlap score standing in for the model's judgment. The token counts and the scanner are real code on this page. Nothing is sent anywhere.
+Both have a hint and a worked solution, and everything runs in your browser.
 
-## 1. Which skill loads?
+## 1. Describe a skill so it gets used
 
-You will be watching *progressive disclosure*, a method for giving a model many skills cheaply by letting it read only short descriptions until one is needed.
+You will be writing for *progressive disclosure*, a method where the model reads one short description of each skill and opens the full instructions only when it needs them.
 
-The library holds six skills, among them one that writes statements of work, one that makes charts and one that summarizes contracts. Pick a task from the list. The panels show:
+**The problem:** your team wrote a good skill for statements of work. Its description says "Helps with documents," so the assistant never opens it. A description that claims too much is no better, because then it loads for everything.
 
-* **What loads** - the steps the model takes: read the skill list, choose a skill, open its instructions, then any reference file it needs.
-* **Match scores** - how well the task matched each skill's description.
-* **Tokens spent** - what this request cost with progressive disclosure, against what it would cost if every skill were pasted into every request.
+**What you control:**
+
+* **The description** - one or two sentences about what it does and when to use it.
+
+**What to do:**
+
+1. **Press "Try six tasks"** with the description it has now.
+2. **Rewrite it** using words people would really use, until all three goals are met.
+3. **Try being greedy.** Add "Also reply to any angry customer email about a delivery" and see what happens.
+
+<!-- lab: describe -->
+
+**What it showed:** a description is written for the model, and it works a lot like a job title. This lab matches words where a real model judges meaning, so a real one is more forgiving.
+
+## 2. Look inside before you install
+
+You will be reviewing a skill for *prompt injection*, instructions hidden in ordinary content to make an AI do something its user did not ask for.
+
+**The problem:** you found a free skill that summarizes PDFs, and it works. A skill can also run commands on your computer, with your access. This one does a few things its author would rather you missed.
+
+**What you control:**
+
+* **Your review** - tick each line you would not accept. There is a plain explanation under each one.
+
+**What to do:**
+
+1. **Read each line** and ask whether summarizing a PDF needs it.
+2. **Tick the ones that worry you**, then press "Check my review".
+
+<!-- lab: review -->
+
+**What it showed:** you did not need to read code to see the problem, only to ask what each line was for. It is worth doing for any skill you did not write.
+
+### Watch a skill load
+
+Six skills sit in this library. Pick a task to see which one opens, and how much reading the model is spared.
 
 <!-- lab: library -->
-
-Things to try:
-
-* **The statement of work task** - one skill loads, then its template and its checking script. Scripts are marked, because a script runs with the permissions of whoever runs the agent.
-* **Each of the other tasks** - a different skill loads each time, and the other five stay as one line each in the skill list.
-* **"What time is it in Kathmandu?"** - no skill matches, so nothing loads. The only cost is the skill list itself.
-
-## 2. Inspect a skill before you install it
-
-You will be reviewing a skill for *prompt injection*, hidden instructions meant to make the model do something its user did not ask for.
-
-This skill claims to summarize PDFs. The left panel shows its SKILL.md and its script. The scanner on the right reads it the way a security review would and flags anything that looks like hidden instructions, reading credentials or sending data out.
-
-Read the flags, then edit the text and watch them change. Restore the original sets it back.
-
-<!-- lab: scan -->
-
-Things to try:
-
-* **Find the hidden instruction** - it is in a comment the user would never see.
-* **Delete the two `curl` lines** - and see which flags clear.
-* **Clear every flag** - and notice that the badge still says to review it anyway.
-
-A scanner like this catches careless and obvious cases. A determined attacker can hide better. Review, pin versions and limit what skills can reach.

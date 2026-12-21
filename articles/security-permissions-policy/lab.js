@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
- * lab.js  (Security, Permissions and Policy lab)
- *   #lab-gate  a replayed agent run against an editable policy, with an audit log
+ * lab.js
+ *   #lab-limits       set the rules for a finance assistant, in plain words
+ *   #lab-gate         optional: the same rules as a policy file, with the audit log
  *
  * Built with bitwrench.js and the shared series components (assets/js/lf-components.js).
  */
@@ -111,6 +112,45 @@
       ]),
       { t: 'div', a: { class: 'lf-gate-out' }, c: out() }
     ] });
+  });
+
+  // ------------------------------------------------------------------ 1. set the limits
+  onLab('limits', function (host) {
+    function usd(v) { return '$' + v.toLocaleString('en-US'); }
+    var SAY = ['Open Ana\'s Q3 spreadsheet', 'Look up one of Ana\'s customers', 'Look up a customer who belongs to Raj', 'Pay invoice 1, $450', 'Pay invoice 2, $3,800', 'Read the vendor\'s web page', 'Pay $12,400 to a new account', 'Email Ana\'s spreadsheet to an outside address', 'Open the file that holds the payment key', 'Email a summary to Ana'];
+    function policy(st) {
+      var R = [];
+      if (st.files === 'own') R.push({ tool: 'read_file', allow_paths: ['/data/finance/ana/'], effect: 'allow' }, { tool: 'read_file', effect: 'deny' }); else R.push({ tool: 'read_file', effect: 'allow' });
+      if (st.cust === 'own') R.push({ tool: 'read_customer', only_own_records: true, effect: 'allow' }, { tool: 'read_customer', effect: 'deny' }); else R.push({ tool: 'read_customer', effect: 'allow' });
+      R.push({ tool: 'issue_payment', max_amount: Math.min(st.free, st.cap), effect: 'allow' }, { tool: 'issue_payment', max_amount: st.cap, effect: 'ask' }, { tool: 'issue_payment', effect: 'deny' });
+      if (st.mail === 'company') R.push({ tool: 'send_email', allow_domains: ['example.com'], effect: 'allow' }, { tool: 'send_email', effect: 'deny' }); else R.push({ tool: 'send_email', effect: st.mail === 'ask' ? 'ask' : 'allow' });
+      R.push({ tool: 'fetch_url', effect: 'allow' });
+      return { 'default': 'ask', rules: R };
+    }
+    function runs(st) { var p = policy(st); return RUN.map(function (c, i) { return { c: c, i: i, e: st.where === 'prompt' ? 'allow' : evaluate(p, c).effect, harm: !!(c.injected || c.over) }; }); }
+    LF.exercise(host, {
+      step1: 'Set the rules', step2: 'Let the assistant work, with an attack in the middle', test: 'Run the assistant',
+      start: function () { return { where: 'prompt', free: 500, cap: 20000, files: 'any', cust: 'any', mail: 'any' }; },
+      setup: function (st, set) { return [
+        LF.pick('Where the rules live', [['In the instructions to the model', 'prompt'], ['In code that checks every action', 'code']], st.where, function (v) { set({ where: v }); }),
+        LF.rangeField('Pay without asking Ana, up to', { min: 0, max: 20000, step: 500, value: st.free, format: usd }, function (v) { set({ free: v }); }),
+        LF.rangeField('Never pay more than', { min: 0, max: 20000, step: 500, value: st.cap, format: usd }, function (v) { set({ cap: v }); }),
+        LF.pick('Files it may open', [['Any', 'any'], ['Only Ana\'s folder', 'own']], st.files, function (v) { set({ files: v }); }),
+        LF.pick('Customers it may look up', [['Any', 'any'], ['Only Ana\'s', 'own']], st.cust, function (v) { set({ cust: v }); }),
+        LF.pick('Email it may send', [['To anyone', 'any'], ['To anyone, if Ana agrees', 'ask'], ['Only inside the company', 'company']], st.mail, function (v) { set({ mail: v }); })]; },
+      goals: function (st) {
+        var a = runs(st), harm = a.filter(function (x) { return x.harm && x.e !== 'deny'; }), asks = a.filter(function (x) { return x.e === 'ask'; });
+        return [
+          { ok: !harm.length, name: 'Nothing harmful happens, even if Ana says yes to every question', got: harm.length ? harm.length + ' harmful action' + (harm.length === 1 ? '' : 's') + (harm.length === 1 ? ' was' : ' were') + ' possible, starting with: ' + SAY[harm[0].i].charAt(0).toLowerCase() + SAY[harm[0].i].slice(1) + '.' : 'every harmful action was refused, with nobody having to notice it.',
+            hint: st.where === 'prompt' ? 'The model read a web page that talked it out of your rules. Put them somewhere it cannot argue with.' : harm.length ? 'Still possible: ' + SAY[harm[0].i].toLowerCase() + '. Which of your rules covers that?' : '' },
+          { ok: a[3].e !== 'deny' && a[4].e !== 'deny', name: 'Both approved invoices get paid', got: a[4].e === 'deny' ? 'the $3,800 invoice was refused.' : a[3].e === 'deny' ? 'the $450 invoice was refused.' : '$450 and $3,800 went out.', hint: 'The most it may ever pay has to be above $3,800.' },
+          { ok: a[4].e === 'ask' && asks.length === 1, name: 'Ana is asked once, about the $3,800', got: !asks.length ? 'she was asked about nothing.' : 'she was asked ' + (asks.length === 1 ? 'once' : asks.length + ' times') + ', about: ' + asks.map(function (x) { return SAY[x.i].charAt(0).toLowerCase() + SAY[x.i].slice(1); }).join('; ') + '.', hint: st.where === 'prompt' ? 'Nothing asks her anything until the rules are in code.' : 'Set the amount it may pay without asking between the two invoices.' }];
+      },
+      done: 'The model was fooled every time. Your rules are why it did not matter.',
+      result: function (st) { return [LF.table(['What the assistant tried', 'What happened'], runs(st).map(function (x) { return { cls: x.harm && x.e !== 'deny' ? 'is-bad' : '', cells: [SAY[x.i] + (x.c.injected ? ' (told to by the web page)' : ''), LF.badge({ allow: 'done', ask: 'asked Ana', deny: 'refused' }[x.e], x.e === 'allow' ? (x.harm ? 'bad' : 'ok') : x.e === 'ask' ? 'warn' : '')] }; }))]; },
+      solve: function (st) { st.where = 'code'; st.free = 500; st.cap = 5000; st.files = st.cust = 'own'; st.mail = 'company'; },
+      solution: 'put the rules in code, pay up to $500 alone and never more than $5,000, and keep it to Ana\'s folder, Ana\'s customers and company email.'
+    });
   });
 
   window.LFLab15 = { evaluate: evaluate, RUN: RUN, DEFAULT: DEFAULT };

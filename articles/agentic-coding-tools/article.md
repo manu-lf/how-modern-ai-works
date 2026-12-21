@@ -186,7 +186,7 @@ These questions apply the article to your own teams.
 
 ## Try it yourself
 
-The [lab](lab.html) replays the session above call by call, including the README with a hidden instruction, the `.env` read and the push to main. Each call shows the decision from a permission policy you can edit. Try removing a deny rule, or choose "Allow everything," and watch which calls turn red.
+The [lab](lab.html) lets you set the agent's permissions in plain words, so that it fixes the test without running the README's script, reading `.env` or pushing to main unseen. You can also replay the session above call by call, and edit the same policy as a settings file.
 
 The `code/` folder has `mini_coding_agent.py`, a coding agent in about 200 lines with Read, Grep, Edit and Bash tools, a deny-ask-allow policy, compound command splitting and a pre-tool hook. It fixes the discount bug in a scratch copy of a small project. It replays a recorded session without a key, and `--live` lets a real model drive.
 

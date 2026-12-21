@@ -1,47 +1,62 @@
 ---
-title: "Lab: A Claim Pipeline"
-description: "Interactive lab for Article {{n}} of How Modern AI Works. Run an insurance claim intake workflow with LLM steps on three documents, see every node's input and output, and change the confidence threshold and auto-approve limit to watch routing change."
+title: "Lab: A Claims Department"
+description: "Interactive lab for Article {{n}} of How Modern AI Works. Decide which steps of an insurance claim go to the AI model, to ordinary code and to a person, then set the rules for which claims skip the queue."
 keywords: [LLM workflow demo, claim processing AI, confidence threshold, human review routing, durable execution retry]
 ---
 
-# Lab: A Claim Pipeline
+# Lab: A Claims Department
 
-This lab goes with [Article {{n}}: Deterministic Workflows](index.html). A deterministic workflow is a fixed path drawn in advance, like a flowchart, where some boxes happen to be model calls. The model reads and extracts. Ordinary code decides where the work goes next. That split is what makes the workflow predictable, testable and easy to explain.
+This lab goes with [Article {{n}}: Deterministic Workflows](index.html). It has two experiments in the claims department of an insurance company. Each takes about three minutes.
 
 **What you will do:**
 
-* **Run one insurance claim through the pipeline** - step by step, seeing what went into and came out of each step.
-* **Change the settings and run all three claims at once** - the way you would test a change before making it in production.
+* **Share out the work** - between an AI model, ordinary code and a person.
+* **Decide which claims skip the queue** - without paying one you shouldn't.
 
-The workflow engine, rules and routing are real code on this page. The model outputs for each document were written for the lab, in the shape a schema-checked model step returns. Nothing is sent anywhere.
+Both have a hint and a worked solution. The rules run for real in your browser. What the model read from each claim was written for the lab.
 
-## 1. Run a claim
+## 1. Who does what?
 
-You will be running an insurance claim through a *deterministic workflow*, a fixed path where the AI reads the documents and ordinary code decides what happens next.
+You will be designing a *deterministic workflow*, a fixed path drawn in advance, where an AI model does some of the steps but never chooses what comes next.
 
-Three claims are waiting: a car accident with a police report, a burst pipe, and a handwritten note about a phone broken in a store with no date on it. Each row in the run is one step, labelled by who does it: the engine, a model step, the rules or a person. Click "Show input and output" on any row to see exactly what passed through.
+**The problem:** claims arrive as forms, photos and handwritten notes. A model can read almost anything, so it is tempting to give it every step. But some of the steps are rules, and one of them is a decision someone has to answer for.
 
-To use it, pick a claim. It runs straight away. Then change the settings at the top and watch the route at the bottom change.
+**What you control:**
 
-* **Confidence threshold** - how sure the extraction step must be before a claim can skip a person.
-* **Auto-approve limit** - the largest amount that can be fast-tracked.
-* **Policy problems force review** - a rule that sends any claim with a policy issue to a person, whatever the confidence.
-* **Extraction times out on the first try** - simulates a failure, so you can see the engine retry one step without starting over.
+* **Who does each of five steps** - the AI model, ordinary code, or a person.
+
+**What to do:**
+
+1. **Press "Run a day of claims"** with the model doing everything.
+2. **Move the steps around** until all three goals are met.
+
+<!-- lab: steps -->
+
+**What it showed:** the model does the reading and writing, code applies the rules, and a person makes the judgment. Many good AI systems in business have this shape.
+
+## 2. Which claims skip the queue?
+
+You will be setting a *confidence threshold*, how sure the model has to be before a claim can go through without a person.
+
+**The problem:** six claims are waiting. Three are simple, and those customers could be paid today. The other three need a person, but one of them looks fine to the model.
+
+**What you control:**
+
+* **How sure the model must be** - by its own estimate.
+* **The largest claim** to pay without a person.
+* **The policy rule** - whether any problem with the policy goes to a person.
+
+**What to do:**
+
+1. **Press "Run six claims"** and see what gets paid.
+2. **Change the settings** until both goals are met.
+
+<!-- lab: route -->
+
+**What it showed:** a model can be very sure and still wrong, because it did not know the policy had lapsed. A set of claims with known answers, like these six, is how you test a setting before you use it.
+
+### Follow one claim, step by step
+
+This shows every step of a claim, with what went in and what came out. Switch on the time-out to see the workflow retry one step without starting again.
 
 <!-- lab: pipeline -->
-
-Things to try:
-
-* **The handwritten claim** - with the default settings it goes to a person, with the reasons listed.
-* **Lower the threshold below 0.62 and switch off "Policy problems force review"** - the same claim is now fast-tracked. That is the confident wrong answer the article warns about.
-* **Switch on the timeout** - the engine retries only the step that failed. The steps before it are not run again.
-
-## 2. All three claims at once
-
-You will be testing your settings on a small *eval set*, a group of cases where the right answer is already known.
-
-This table applies the current settings from section 1 to every claim and compares each route with the correct one. Change a setting above and come back here to see its effect across the batch.
-
-<!-- lab: batch -->
-
-A threshold that looks fine on one claim can be wrong on another. In a real system, this table would be your eval set, run before any setting changes.

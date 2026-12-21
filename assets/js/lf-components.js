@@ -402,6 +402,69 @@
     function firstHint(goals) { var f = goals.filter(function (g) { return !g.ok; })[0]; return f ? f.hint : 'Nothing to fix. All the goals are met.'; }
     function noteBox(kind, t) { return t ? '<p class="lf-note"><strong>' + kind + ':</strong> ' + t + '</p>' : ''; }
 
+    // ------------------------------------------------------------ pick, tick
+    // One choice from a few, and one on or off choice, each with a label.
+    // pick options: [[label, value], ...]
+    function pick(label, options, value, onPick) {
+      return { t: 'div', a: { class: 'lf-row lf-pick' }, c: [{ t: 'span', a: { class: 'lf-label' }, c: label },
+        chips(options.map(function (o) { return o[0]; }), function (_, i) { onPick(options[i][1]); },
+          { active: options.map(function (o) { return o[1]; }).indexOf(value), toggle: true })] };
+    }
+    function tick(label, about, checked, onChange) {
+      return { t: 'label', a: { class: 'lf-check-opt' }, c: [
+        { t: 'input', a: { type: 'checkbox', checked: !!checked, onchange: function (e) { onChange(e.target.checked); } } },
+        { t: 'span', c: [{ t: 'strong', c: label }, about ? ' - ' + about : ''] }] };
+    }
+
+    // ------------------------------------------------------------ exercise
+    // The frame most lab experiments share: set something up, test it against goals,
+    // then a hint or a worked solution. o:
+    //   step1, step2, test   titles of the two steps, and the test button's label
+    //   start()              a fresh state object
+    //   setup(st, set)       the controls. set({key: value}) records a change;
+    //                        set({key: value}, true) also redraws the controls
+    //   live(st)             optional, shown under the controls and always up to date
+    //   run(st)              optional, called when the reader presses the test button
+    //   goals(st), done      see goalList
+    //   result(st)           optional, shown under the goals
+    //   solve(st), solution  puts a worked answer in st, and the sentence that explains it
+    //   steps                true when each press adds to the last one, so a change does not
+    //                        clear the result and a hint does not press the button
+    function exercise(host, o) {
+      var st = o.start(), tested = false, note = '';
+      var $ = function (q) { return host.querySelector(q); };
+      function set(patch, redraw) {
+        for (var k in patch) st[k] = patch[k];
+        if (!o.steps) tested = false;
+        note = '';
+        if (redraw) controls();
+        show();
+      }
+      function controls() { bw.mount($('.lf-ex-setup'), o.setup(st, set)); }
+      function show() {
+        if (o.live) bw.mount($('.lf-ex-live'), o.live(st));
+        $('.lf-ex-note').innerHTML = note;
+        $('.lf-ex-goals').innerHTML = tested ? goalList(o.goals(st), o.done) : '<p>Not tested yet. Press ' + o.test + '.</p>';
+        bw.mount($('.lf-ex-result'), tested && o.result ? o.result(st) : []);
+      }
+      function test() { if (o.run) o.run(st); tested = true; note = ''; if (o.steps) controls(); show(); }
+      bw.mount(host, { t: 'div', a: { class: 'lf-panel lf-build' }, c: [
+        title('Step 1. ' + o.step1),
+        { t: 'div', a: { class: 'lf-ex-setup' }, c: '' },
+        { t: 'div', a: { class: 'lf-ex-live' }, c: '' },
+        title('Step 2. ' + o.step2),
+        { t: 'div', a: { class: 'lf-row lf-controls' }, c: [
+          button(o.test, test, true),
+          button('Give me a hint', function () { if (!tested && o.run && !o.steps) o.run(st); tested = true; note = noteBox('Hint', firstHint(o.goals(st))); show(); }),
+          button('Show a solution', function () { o.solve(st); if (o.run && !o.steps) o.run(st); tested = true; note = noteBox('One solution', o.solution); controls(); show(); }),
+          button('Start over', function () { st = o.start(); tested = false; note = ''; controls(); show(); })] },
+        { t: 'div', a: { class: 'lf-ex-note', 'aria-live': 'polite' }, c: '' },
+        { t: 'div', a: { class: 'lf-ex-goals', 'aria-live': 'polite' }, c: '' },
+        { t: 'div', a: { class: 'lf-ex-result' }, c: '' }
+      ] });
+      controls(); show();
+    }
+
     // Find the component element of a given o.type inside a host.
     function find(host, type) { return host.querySelector('.bw_is_component_' + type); }
     function findAll(host, type) { return Array.prototype.slice.call(host.querySelectorAll('.bw_is_component_' + type)); }
@@ -412,7 +475,8 @@
       chatLog: chatLog, barChart: barChart, tokenMeter: tokenMeter, stepper: stepper,
       legend: legend, checkList: checkList, rangeField: rangeField, find: find, findAll: findAll,
       timeline: timeline, table: table, badge: badge, stats: stats, toggle: toggle, select: select,
-      title: title, button: button, goalList: goalList, firstHint: firstHint, noteBox: noteBox
+      title: title, button: button, goalList: goalList, firstHint: firstHint, noteBox: noteBox,
+      pick: pick, tick: tick, exercise: exercise
     };
   }
 

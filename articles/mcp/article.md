@@ -226,7 +226,7 @@ Every tool from every connected server goes into every request to the model as a
 * **Worse choices** - with many similar tools, such as three different `search` tools, the model picks the wrong one more often.
 * **Fixes** - connect only the servers a task needs, keep descriptions short and specific, prefix tool names with the server name, and use tool search or deferred loading where the host supports it. Article {{n:skills-and-plugins}} shows a related idea for instructions.
 
-The lab has a calculator for this.
+The lab adds this up as you connect and disconnect servers.
 
 ## What can go wrong
 
@@ -250,7 +250,7 @@ These questions apply the article to your own environment.
 
 ## Try it yourself
 
-The [lab](lab.html) runs a small calendar MCP server on the page. Discover it, list its tools, follow one question through the model and the server, send your own JSON-RPC (including an old protocol version and a request with no `_meta`), and see how many tokens your tool list costs.
+The [lab](lab.html) runs a small calendar MCP server on the page. Ask it what it can do and use it to find Friday's meetings, then choose which servers to connect for one job without filling the context window. You can also follow a question through the model and the server, and send your own JSON-RPC, including an old protocol version and a request with no `_meta`.
 
 The `code/` folder has `mcp_server.py` and `mcp_client.py`. They talk to each other over stdio with no API key. `mcp_client.py --live` adds a model, so the model's tool calls go through the client to the server.
 

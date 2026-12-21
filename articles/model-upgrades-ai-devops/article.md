@@ -71,7 +71,7 @@ The eval set from Article {{n:did-it-do-what-i-asked}} becomes a gate in the rel
 * **Cost and latency limits** - the candidate must not cost more than, say, 1.2 times the current version, or be noticeably slower.
 * **Read the differences** - the gate reports which cases changed, both newly passing and newly failing, since a score that stays at 83 percent can hide two fixes and two new failures.
 
-The lab's gate compares the current configuration with four candidates on twelve cases from a support email extractor. One result is worth a close look. The candidate that is a newer, cheaper and faster model passes 11 of 12 cases, up from 10, yet fails a critical one, "amount with currency symbol after." The release rule blocks it, because a better overall score does not make up for a critical failure.
+The lab's gate compares the current configuration with five candidates on twelve cases from a support email extractor. One result is worth a close look. The candidate that is a newer, cheaper and faster model passes 11 of 12 cases, up from 10, yet fails a critical one, "amount with currency symbol after." The release rule blocks it, because a better overall score does not make up for a critical failure.
 
 ## A gate in CI
 
@@ -156,7 +156,7 @@ Most AI features follow the same path, and skipping stages is where surprises co
 
 These are the failures teams run into most often.
 
-* **A quiet model update** - a general model name moves to a new version, outputs shift, and nobody notices for weeks. Pin versions, and run the eval on a schedule even when nothing changed on your side. The lab's last candidate shows this case.
+* **A quiet model update** - a general model name moves to a new version, outputs shift, and nobody notices for weeks. Pin versions, and run the eval on a schedule even when nothing changed on your side. One of the lab's candidates shows this case.
 * **Prompt edits with no tests** - "be more concise" fixes one complaint and breaks the handling of angry customers and multiple order numbers.
 * **Retirement deadlines** - a model is retired, the replacement behaves differently, and the migration is done in a hurry the week before.
 * **Evals that are too easy** - every candidate passes, so add the cases production keeps failing.
@@ -173,7 +173,7 @@ These questions apply the article to your own systems.
 
 ## Try it yourself
 
-The [lab](lab.html) runs a release gate on twelve recorded eval cases for a support email extractor. Pick a candidate (a newer model, a "more concise" prompt, a small model, or an alias update you did not ask for), set the thresholds and see whether it ships and which cases changed. The second part steps a candidate through a canary rollout with automatic rollback.
+The [lab](lab.html) has five changes waiting to ship and twelve recorded test emails. Write the rule that lets the good one through and stops the others. The second part plans a canary release that takes a bad version back by itself.
 
 The `code/` folder has `eval_gate.py`, a gate script that compares a candidate with the current configuration, writes a report and exits with a failure code, ready to drop into CI. It uses recorded results by default, and `--live` runs the cases against real models.
 

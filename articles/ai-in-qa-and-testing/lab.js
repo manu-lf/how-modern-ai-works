@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
- * lab.js  (AI in QA and Testing lab)
- *   #lab-mutate  real mutation testing of a small function against generated tests
+ * lab.js
+ *   #lab-write        write two tests that catch what six AI-written ones miss
+ *   #lab-mutate       optional: every test against every planted bug, with the code
  *
  * Built with bitwrench.js and the shared series components (assets/js/lf-components.js).
  */
@@ -95,6 +96,38 @@
       ] });
     }
     draw();
+  });
+
+  // ------------------------------------------------------------------ 1. write two tests
+  onLab('write', function (host) {
+    var WHAT = ['An order of exactly $50 no longer ships free', 'Large orders to other countries ship free', 'The US fee is $8, not $7', 'Express adds $2 instead of doubling the fee', 'Free shipping costs $5', 'The US and overseas fees are swapped', 'Express on a free order costs $10, not $15'];
+    function mine(st) { return st.t.filter(function (x) { return x.total !== '' && x.fee !== ''; }).map(function (x) { return { x: x, run: function (f) { eq(f(+x.total, x.to, x.express), +x.fee); } }; }); }
+    function look(st) {
+      var m = mine(st), R = runAll(GENERATED.concat(m)), g = GENERATED.length;
+      return { mine: m, wrong: m.filter(function (_, i) { return !R.base[g + i]; }), rows: R.matrix.map(function (row, i) { return { t: WHAT[i], ai: row.slice(0, g).some(Boolean), you: row.slice(g).some(function (k, j) { return k && R.base[g + j]; }) }; }) };
+    }
+    function say(x) { return '$' + (+x.total) + ' to ' + (x.to === 'US' ? 'the US' : 'Germany') + (x.express ? ', express' : ''); }
+    LF.exercise(host, {
+      step1: 'Write two tests of your own', step2: 'Break the code seven ways', test: 'Break the code',
+      start: function () { return { t: [{ total: '', to: 'US', express: false, fee: '' }, { total: '', to: 'US', express: false, fee: '' }] }; },
+      setup: function (st, set) { return [{ t: 'p', a: { class: 'lf-answer' }, c: 'The rule: US orders of $50 or more ship free, or for $15 by express. Below $50, the fee is $7 in the US. Other countries always pay $20. Express doubles those two fees.' }]
+        .concat(st.t.map(function (x, i) { return { t: 'div', a: { class: 'lf-row', style: 'margin:.6rem 0' }, c: [
+          { t: 'span', a: { class: 'lf-label' }, c: 'Test ' + (i + 1) },
+          { t: 'label', a: { class: 'lf-select' }, c: ['Order total $', { t: 'input', a: { type: 'number', min: 0, max: 1000, style: 'width:5rem', value: x.total, oninput: function (e) { x.total = e.target.value; set({}); } } }] },
+          LF.select('sent to', [{ value: 'US', label: 'the US' }, { value: 'DE', label: 'Germany' }], x.to, function (v) { x.to = v; set({}); }),
+          LF.toggle('express', x.express, function (v) { x.express = v; set({}); }),
+          { t: 'label', a: { class: 'lf-select' }, c: ['should cost $', { t: 'input', a: { type: 'number', min: 0, max: 1000, style: 'width:5rem', value: x.fee, oninput: function (e) { x.fee = e.target.value; set({}); } } }] }] }; })); },
+      goals: function (st) {
+        var L = look(st), left = L.rows.filter(function (x) { return !x.ai && !x.you; });
+        return [
+          { ok: L.mine.length > 0 && !L.wrong.length, name: 'Your tests agree with the rule', got: !L.mine.length ? 'you have not filled in a test yet.' : L.wrong.length ? 'by the rule, ' + say(L.wrong[0].x) + ' should not cost $' + (+L.wrong[0].x.fee) + '.' : 'both sides of the test match the rule.', hint: 'Fill in an order total and what it should cost, reading the answer from the rule above.' },
+          { ok: !left.length, name: 'Catch all seven bugs', got: left.length ? left.length + ' would reach customers: ' + left.map(function (x) { return x.t.charAt(0).toLowerCase() + x.t.slice(1); }).join('; ') + '.' : 'every broken version failed at least one test.', hint: left.length ? { 0: 'Test the edge. What should an order of exactly $50 to the US cost?', 6: 'Nobody checked express shipping on an order that would otherwise be free.' }[L.rows.indexOf(left[0])] || 'Read the first bug above, and write an order that it would get wrong.' : '' }];
+      },
+      done: 'The six AI-written tests all passed, and still missed two bugs, both at the edges of the rule.',
+      result: function (st) { return [LF.table(['What was broken', 'Six AI-written tests', 'Your tests'], look(st).rows.map(function (x) { return { cls: x.ai || x.you ? '' : 'is-bad', cells: [x.t, LF.badge(x.ai ? 'caught' : 'missed', x.ai ? 'ok' : 'bad'), x.you ? LF.badge('caught', 'ok') : '-'] }; }))]; },
+      solve: function (st) { st.t = [{ total: '50', to: 'US', express: false, fee: '0' }, { total: '80', to: 'US', express: true, fee: '15' }]; },
+      solution: 'an order of exactly $50 to the US costs $0, and an $80 US order by express costs $15.'
+    });
   });
 
   window.LFLab13 = { runAll: runAll, GENERATED: GENERATED, SUGGESTED: SUGGESTED, MUTANTS: MUTANTS };

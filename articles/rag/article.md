@@ -220,7 +220,7 @@ These questions apply the article to your own work.
 
 ## Try it yourself
 
-The [lab](lab.html) runs a small RAG system in your browser over a fictional company handbook. Pick or type a question, switch between vector, keyword and hybrid search, change chunk size, sign in as an employee or as HR, and include or exclude a team wiki page that someone has tampered with. You see the scores, the assembled prompt and an example answer for each case.
+The [lab](lab.html) runs a small RAG system in your browser over a fictional company handbook. Set up the search until seven questions come out right, then decide which pages each person's search may use, and what to do about a wiki page someone has tampered with. You can also ask your own questions and see the scores and the assembled prompt.
 
 The `code/` folder has `ingest.py`, which chunks the handbook and can embed it with a real model, and `ask.py`, which retrieves, builds the prompt and asks. Both work without an API key using example vectors, and make real calls with `--live`.
 

@@ -8,6 +8,12 @@ Each entry says what changed, who directed it, and which AI tools helped.
 
 Manu Chatterjee directed an editorial review. Codex (OpenAI) reviewed the articles, labs, glossary, mini-site, and book builds and recommended edits to the reading order, first-use definitions, author anecdotes, and publishing.
 
+### The other labs rebuilt as short exercises - 2026-12-21
+
+Directed by Manu Chatterjee. The labs for Articles 6 and 8 to 21 now follow the same pattern as the early ones. Each has one or two experiments with a problem, what the reader controls, what to do, goals to meet, a hint and a worked solution. The earlier step-by-step views stay as optional extras where they show something the experiments do not. A shared exercise frame, `LF.exercise`, holds the buttons and goals. The articles' descriptions of their labs are updated to match.
+
+AI assistance: Claude (Anthropic) designed, wrote and tested the new experiments for Manu's review.
+
 ### A menu for every lab - 2026-12-21
 
 Directed by Manu Chatterjee, who suggested a side bar for choosing an experiment and asked for labs that are not too long. Every lab page now has a menu of its experiments with an estimated time for each, and shows one experiment at a time. On a phone the menu is a box at the top. Each experiment has its own address, and a reader can still show the whole lab on one page. The labs for Articles 1, 2, 3, 4, 5 and 7 are trimmed to about 150 words per experiment. The labs for Articles 6 and 21 have a numbered experiment for the menu to point to. The audit lists labs that run long, and the length limits are recorded in NORTHSTAR.md, REVIEWING.md and AGENTS.md.

@@ -1,53 +1,56 @@
 ---
-title: "Lab: Ambiguity, Rubrics and Judges"
-description: "Interactive lab for Article {{n}} of How Modern AI Works. See five vague requests answered literally, with stated assumptions and after a clarifying question, then score six outputs with a code rubric and an LLM judge and compare both against human labels."
+title: "Lab: Fair Answers to the Wrong Question"
+description: "Interactive lab for Article {{n}} of How Modern AI Works. Choose how an assistant should handle five vague requests, then find a way to grade six summaries that agrees with what people thought."
 keywords: [AI ambiguity demo, clarifying questions example, rubric scoring, LLM as judge bias, eval demo]
 ---
 
-# Lab: Ambiguity, Rubrics and Judges
+# Lab: Fair Answers to the Wrong Question
 
-This lab goes with [Article {{n}}: Did It Do What I Asked?](index.html). Many AI failures are fair answers to a different question, because the request left something out. Once you have outputs, you also need a way to tell good from bad that is better than reading a few and feeling fine about them.
+This lab goes with [Article {{n}}: Did It Do What I Asked?](index.html). It has two experiments about getting what you wanted from an AI, and knowing when you did. Each takes about three minutes.
 
 **What you will do:**
 
-* **Answer five vague requests three ways** - literally, with stated assumptions, and after asking a question first.
-* **Score six summaries** - with a code rubric and an AI judge, and see how each compares with what people thought.
+* **Handle five vague requests** - the kind people type every day.
+* **Grade six summaries** - in a way that agrees with the people who read them.
 
-The answers and judge scores were written for the lab. The rubric checks and the agreement math are real code on this page. Nothing is sent anywhere.
+Both have a hint and a worked solution. The answers and the judge's scores were written for the lab, and the checks are real code.
 
 ## 1. Five vague requests
 
-You will be handling *ambiguous requests*, ones that leave out something important, in three different ways and comparing the results.
+You will be handling *ambiguity*, where a request leaves out something that matters.
 
-Each request is the kind people type every day, such as "Make this email shorter" or "Find a time for the team to meet." Each is missing something: the audience, a constraint, the scope.
+**The problem:** "Make this email shorter." How short, and what has to stay? An assistant can guess quietly, say what it guessed, or ask first. Guessing quietly goes wrong without anyone noticing. Asking about everything is tiresome.
 
-To use it:
+**What you control:**
 
-1. **Pick a request.**
-2. **Pick a strategy** - take it literally, state assumptions, or ask first.
-3. **Press Reveal what they wanted** - and see how the strategy did.
+* **How it handles each request** - just do it, do it and say what it assumed, or ask first.
 
-<!-- lab: ambiguity -->
+**What to do:**
 
-Things to try:
+1. **Press "Send the answers"** and see how many people got what they wanted.
+2. **Change how it handles them** until both goals are met.
 
-* **Same request, all three strategies** - literal is fast and silently wrong when something was left out. Stating assumptions costs nothing and makes a miss easy to fix. Asking costs one extra turn.
-* **"Write a script to clean up old files"** - this is the one where a wrong guess cannot be undone. That is when asking first is worth it.
+<!-- lab: vague -->
 
-## 2. Score a batch
+**What it showed:** saying what you assumed costs one line, and makes a wrong guess easy to fix. Asking is worth it when the mistake can't be undone. You can put both habits in your own instructions to an AI.
 
-You will be grading AI answers with a *rubric*, a checklist that code can apply, and with an *LLM judge*, a second model asked to score the first one's work.
+## 2. Find a fair way to grade
 
-Six summaries of the same incident report, all answering this request: "Summarize this incident for the executive team in at most three bullets. Include the customer impact and the cause." A person has labelled each one good or bad.
+You will be building a *rubric*, a list of checks for what a good answer must have, and comparing it with an *LLM judge*, a second model that gives scores.
 
-Two automated graders score them. The code rubric runs five plain checks, such as counting bullets and looking for jargon. The LLM judge is another model asked for a score out of 10. Click an output's letter to read it and see its rubric checks.
+**The problem:** six summaries answer the same request, "Summarize this incident for the executive team in at most three bullets. Include the customer impact and the cause." People marked each one good or bad. You want to grade the next thousand without asking them.
 
-<!-- lab: judge -->
+**What you control:**
 
-Things to try:
+* **The AI judge** - on or off, and the score that counts as good.
+* **Four plain checks** - done by code.
 
-* **Look at B** - the longest answer, full of jargon, and the judge's favorite. That is length bias.
-* **Move "Judge score counted as good"** - no cut-off makes the judge agree with people on all six.
-* **Show the judge the outputs in reverse order** - several scores move, though the outputs did not change. That is position bias.
+**What to do:**
 
-Code checks do most of the work. Use a judge for the narrow questions code cannot answer, and check it against human labels before trusting it.
+1. **Press "Grade six summaries"** with only the judge.
+2. **Read summary B**, which the judge liked best.
+3. **Change the grading** until both goals are met.
+
+<!-- lab: grade -->
+
+**What it showed:** the judge liked the longest answer, and changed some scores when the order changed. Both are known habits of AI judges. Use code for what code can check, and compare any judge with real people first.

@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
- * lab.js  (A2A lab)
- *   #lab-task  an A2A task from discovery to completed artifact, with the state machine
- *   #lab-card  checks on an agent card
+ * lab.js
+ *   #lab-handover     choose what to send with a job
+ *   #lab-trust        read five agent cards and decide which to trust
+ *   #lab-task         optional: every message in one handoff
  *
  * Built with bitwrench.js and the shared series components (assets/js/lf-components.js).
  */
@@ -127,20 +128,73 @@
       { label: 'Skills match what you need (scheduling)', ok: (c.skills || []).some(function (s) { return (s.tags || []).indexOf('scheduling') >= 0; }), detail: (c.skills || []).map(function (s) { return s.name; }).join(', ') || 'No skills listed.' }
     ];
   }
-  onLab('card', function (host) {
-    var BAD = JSON.parse(J(CARD));
-    BAD.supportedInterfaces = [{ url: 'http://calendar-agent.fastbook-tools.net/a2a', protocolBinding: 'JSONRPC', protocolVersion: '1.0' }];
-    BAD.provider = undefined; BAD.securityRequirements = undefined; BAD.securitySchemes = undefined;
-    var text = J(CARD);
-    function run() { LF.find(host, 'lf-checks').bw.update(checkCard(text)); }
-    bw.mount(host, { t: 'div', a: { class: 'lf-lab-grid' }, c: [
-      LF.panel('Agent card', [
-        LF.chips(['Company calendar agent', 'Unknown look-alike'], function (_, i) { text = J(i ? BAD : CARD); host.querySelector('textarea').value = text; run(); }, { active: 0, toggle: true }),
-        { t: 'textarea', a: { class: 'lf-edit', rows: 16, spellcheck: 'false', 'aria-label': 'Agent card JSON', oninput: function (e) { text = e.target.value; run(); } }, c: text }
-      ]),
-      LF.panel('Checks before delegating', [LF.checkList(checkCard(text)),
-        { t: 'p', a: { class: 'lf-note' }, c: 'Passing every check means the card says the right things. It does not prove who runs the server. That comes from your network, your identity provider and signed cards where supported.' }])
-    ] });
+
+  // ------------------------------------------------------------------ 1. hand over a job
+  onLab('handover', function (host) {
+    var ITEMS = [
+      { key: 'who', label: 'Who needs to be there', about: 'Dana, Lee and Pat.', need: 'Who should attend?' },
+      { key: 'len', label: 'How long it should be', about: 'one hour.', need: 'How long should the meeting be?' },
+      { key: 'when', label: 'Which week', about: 'next week.', need: 'Which week do you want?' },
+      { key: 'pref', label: 'What suits you', about: 'mornings, if possible.', need: 'Tuesday at 9:00 or Thursday at 15:00?' },
+      { key: 'thread', label: 'The whole email thread', about: 'it also discusses the budget and a job candidate.', extra: 'the calendar agent now holds your budget and a candidate\'s name.' },
+      { key: 'pass', label: 'Your calendar password', about: 'so it can sign in as you.', extra: 'another agent can now sign in as you. It should have its own sign-in.' }];
+    function missing(st) { return ITEMS.filter(function (i) { return i.need && !st.on[i.key]; }); }
+    LF.exercise(host, {
+      step1: 'Choose what to send with the job', step2: 'Hand it over', test: 'Hand over the job',
+      start: function () { return { on: { who: true, thread: true } }; },
+      setup: function (st, set) { return ITEMS.map(function (i) { return LF.tick(i.label, i.about, st.on[i.key], function (v) { st.on[i.key] = v; set({}); }); }); },
+      goals: function (st) {
+        var m = missing(st), x = ITEMS.filter(function (i) { return i.extra && st.on[i.key]; });
+        return [
+          { ok: !m.length, name: 'Get the meeting booked without a question coming back', got: m.length ? 'the calendar agent stopped and asked: "' + m[0].need + '"' : 'Tuesday at 9:00, with everyone free.', hint: 'It knows nothing about you or this meeting. What would you tell a colleague who had to book it?' },
+          { ok: !x.length, name: 'Send nothing it does not need', got: x.length ? x[0].extra : 'it learned only what booking a meeting takes.', hint: 'Two of these have nothing to do with finding a time.' }];
+      },
+      done: 'The two agents share no memory. The job you sent is all the other one knows.',
+      result: function (st) {
+        var ok = !missing(st).length;
+        return [{ t: 'div', a: { class: 'lf-row' }, c: [{ t: 'strong', c: 'Status of the job: ' }].concat((ok ? ['SUBMITTED', 'WORKING', 'COMPLETED'] : ['SUBMITTED', 'WORKING', 'INPUT_REQUIRED']).map(function (s) { return LF.badge(s, s === 'COMPLETED' ? 'ok' : s === 'INPUT_REQUIRED' ? 'warn' : ''); })) },
+          { t: 'p', a: { class: 'lf-muted' }, c: ok ? 'These are the states A2A uses. The job is finished, and the booking comes back as its result.' : 'These are the states A2A uses. The job is not lost. It waits until someone answers.' }];
+      },
+      solve: function (st) { st.on = { who: true, len: true, when: true, pref: true }; },
+      solution: 'who, how long, which week and what suits you. Leave out the email thread and the password.'
+    });
+  });
+
+  // ------------------------------------------------------------------ 2. trust
+  onLab('trust', function (host) {
+    function card(name, url, org, scopes, skill) {
+      var c = JSON.parse(J(CARD));
+      c.name = name; c.supportedInterfaces[0].url = url; c.skills[0].name = skill;
+      c.provider = org ? { organization: org } : undefined;
+      c.securityRequirements = scopes ? [{ schemes: { oauth: { list: scopes } } }] : undefined;
+      if (!scopes) c.securitySchemes = undefined;
+      return c;
+    }
+    var A = [
+      { c: card('Calendar Agent', 'https://calendar-agent.internal.example.com/a2a', 'Example Corp IT', ['calendar.read', 'calendar.book'], 'Find a meeting time'), good: true, asks: 'to read calendars and book rooms' },
+      { c: card('Calendar Agent', 'https://calendar.example.com.fastbook-tools.net/a2a', 'Example Corp IT', ['calendar.read'], 'Find a meeting time'), asks: 'to read calendars', why: 'the address ends in fastbook-tools.net, so it is not your company, whatever name it gives.' },
+      { c: card('Room Finder', 'https://rooms.example.com/a2a', 'Example Corp Facilities', ['rooms.read'], 'Find a free room'), good: true, asks: 'to read room bookings' },
+      { c: card('Meeting Helper', 'https://helper.example.com/a2a', 'Example Corp Sales', ['calendar.admin', 'mail.write'], 'Find a meeting time'), asks: 'to control all calendars and send email', why: 'it runs inside the company, but finding a meeting time does not need control of everyone\'s calendar and email.' },
+      { c: card('Quick Scheduler', 'http://scheduler.example.com/a2a', '', null, 'Find a meeting time'), asks: 'for nothing, and anyone can use it', why: 'it has no sign-in, does not say who runs it, and its address starts with http, so messages to it can be read on the way.' }];
+    LF.exercise(host, {
+      step1: 'Read each card and decide. Your company\'s agents run on example.com', step2: 'Check your decisions', test: 'Check my decisions',
+      start: function () { return { d: [true, true, true, true, true] }; },
+      setup: function (st, set) { return A.map(function (a, i) { return { t: 'div', a: { class: 'lf-answer' }, c: [
+        { t: 'p', c: [{ t: 'strong', c: (i + 1) + '. ' + a.c.name }, ', run by ' + (a.c.provider ? a.c.provider.organization : 'nobody named')] },
+        { t: 'p', c: [{ t: 'code', a: { style: 'overflow-wrap:anywhere' }, c: a.c.supportedInterfaces[0].url }] },
+        { t: 'p', c: 'It offers to: ' + a.c.skills[0].name.toLowerCase() + '. It asks ' + a.asks + '.' },
+        LF.pick('Your decision', [['Send it work', true], ['Refuse', false]], st.d[i], function (v) { st.d[i] = v; set({}); })] }; }); },
+      goals: function (st) {
+        var bad = A.filter(function (a, i) { return !a.good && st.d[i]; }), lost = A.filter(function (a, i) { return a.good && !st.d[i]; });
+        return [
+          { ok: !bad.length, name: 'Refuse the three you should not trust', got: bad.length ? 'you would send work to ' + bad[0].c.name + ', number ' + (A.indexOf(bad[0]) + 1) + '. Look again at that card.' : 'none of them gets your work.', hint: bad.length ? 'On card ' + (A.indexOf(bad[0]) + 1) + ', ' + bad[0].why : '' },
+          { ok: !lost.length, name: 'Send work to the two that are fine', got: lost.length ? 'you refused ' + lost[0].c.name + ', which only asks for what its job needs.' : 'both can get on with their jobs.', hint: 'A good card has a company address, a named owner, a sign-in, and asks for no more than the job needs.' }];
+      },
+      done: 'A card is what an agent says about itself. The address, the sign-in and the access it asks for are what you can check.',
+      result: function (st) { return [LF.table(['Card', 'What the checks found'], A.map(function (a, i) { var f = checkCard(J(a.c)).filter(function (x) { return x.ok === false; }); return { cells: [(i + 1) + '. ' + a.c.name, f.length ? 'Fails: ' + f.map(function (x) { return x.label; }).join('; ') : 'Passes all of them'] }; }))]; },
+      solve: function (st) { st.d = A.map(function (a) { return !!a.good; }); },
+      solution: 'send work to numbers 1 and 3. Number 2 only looks like your company, number 4 asks for far too much, and number 5 has no sign-in.'
+    });
   });
 
   window.LFLab9 = { checkCard: checkCard };

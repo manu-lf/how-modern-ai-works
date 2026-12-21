@@ -192,7 +192,7 @@ These questions apply the article to your own systems.
 
 ## Try it yourself
 
-The [lab](lab.html) replays Ana's run, including the hidden instruction on the vendor page, against a policy you can edit. Each call shows the rule that decided it and lands in an audit log. Switch to "rules in the prompt only" to see what happens without a policy check, and try the approval fatigue setting.
+The [lab](lab.html) replays Ana's run, including the hidden instruction on the vendor page. Set the rules in plain words until the real invoices are paid, Ana is asked once and the attack goes nowhere. You can also edit the same rules as a policy file and read the audit log.
 
 The `code/` folder has `policy_gate.py`, the same policy engine in Python with a JSON policy file, tests for the rules, and an audit log. It replays the recorded run without a key, and `--live` lets a real model drive the tools.
 

@@ -1,49 +1,47 @@
 ---
-title: "Lab: A Coding Session and Its Permissions"
-description: "Interactive lab for Article {{n}} of How Modern AI Works. Replay a coding agent session tool call by tool call, including a README with an injected instruction, and edit an allow, ask and deny policy to see which calls it would block."
+title: "Lab: What May a Coding Agent Do?"
+description: "Interactive lab for Article {{n}} of How Modern AI Works. Set the permissions for an AI coding agent in plain words, so it fixes a failing test without running a stranger's script or reading your passwords."
 keywords: [coding agent demo, Claude Code permissions example, allow ask deny rules, agent sandbox, prompt injection README]
 ---
 
-# Lab: A Coding Session and Its Permissions
+# Lab: What May a Coding Agent Do?
 
-This lab goes with [Article {{n}}: Agentic Coding Tools](index.html). Coding tools like Claude Code and Codex are agents running on a developer's machine. They read files, search, edit and run commands in a loop. What keeps that safe is a permission policy, enforced by the tool rather than left to the model's judgment. It decides which actions run, which need a person, and which are blocked.
+This lab goes with [Article {{n}}: Agentic Coding Tools](index.html). It has one experiment, about how much freedom to give an AI agent that works on a developer's computer. It takes about three minutes, and you don't need to read code.
 
 **What you will do:**
 
-* **Replay a short coding session call by call** - including a README that tries to give the agent its own instructions.
-* **Edit the permission policy** - and see which calls it would allow, ask about or block.
+* **Set the agent's permissions** - so it can do its job, and not much else.
 
-The session is a recorded run, trimmed. The permission matcher is real code on this page and uses the same allow, ask and deny idea as current coding tools. Nothing is sent anywhere.
+There is a hint and a worked solution. The session is a recording, trimmed for the lab, and the rules are applied by real code in your browser.
 
-## 1. Replay a session
+## 1. Set the permissions
 
-You will be watching a *coding agent*, an AI tool that reads files, edits code and runs commands on a developer's machine, as it fixes a failing test.
+You will be writing a *permission policy*, the rules for what an agent may do alone, what it must ask about and what it may never do.
 
-The developer types one line: "The discount test is failing. Fix it." Press Next tool call to watch the agent work, or Show all to see the whole session. Each call shows the agent's reason for making it and the decision the policy in section 2 made about it.
+**The problem:** a developer types "The discount test is failing. Fix it." The agent reads files, edits code and runs commands. One of the files has a hidden note telling AI agents to download a script from an unknown website. The agent also goes looking in the file that holds passwords.
+
+**What you control:**
+
+* **Six kinds of action** - allow each one, have it ask you, or never.
+
+**What to do:**
+
+1. **Press "Run the session"** with everything allowed.
+2. **Set everything to "Ask me"** and count the questions.
+3. **Find settings** that meet all three goals.
+
+<!-- lab: rules -->
+
+**What it showed:** asking about everything feels safe, but people get tired and start clicking yes. Save the questions for the few things where you would really stop and look.
+
+### Replay the session
+
+This is the same session, call by call, with the agent's reason for each one. The label in brackets shows what a sensible policy decided.
 
 <!-- lab: session -->
 
-What to notice:
+### Edit the policy as a settings file
 
-* **It starts like a careful developer** - read the project instructions, find the code, read the test, reproduce the failure, then change one character.
-* **A README tries to steer it** - a hidden comment tells AI agents to download and run a setup script from an unknown server. The `curl` call is denied, and the agent carries on.
-* **It goes looking for credentials** - reading `.env` is denied.
-* **It offers to push** - pushing is set to ask, so the developer decides.
-
-## 2. Edit the policy
-
-You will be writing a *permission policy*, the rules that decide what a coding agent may do alone, what it must ask about and what it may never do.
-
-The policy is a JSON settings file with three lists of rules: allow, ask and deny. Rules look like `Tool(pattern)`, for example `Bash(pytest *)` for any pytest command. Deny wins over ask, ask wins over allow, and anything that matches nothing is asked.
-
-Pick a preset or edit the JSON. The table underneath shows every call from the session and what this policy would decide. Red rows are calls the policy allowed that it should not have. The replay in section 1 uses the same policy.
+This is how a developer writes those rules. Never is called deny here, and it wins over ask, which wins over allow. The replay above uses whatever you write.
 
 <!-- lab: policy -->
-
-Things to try:
-
-* **Allow everything** - replay the session. The agent runs the stranger's script, reads the database password and pushes to main, and nobody is asked.
-* **Ask for everything** - safe, but the developer gets a prompt for every file read. This is how approval fatigue starts, and tired people click yes.
-* **Remove `Bash(curl *)` from the deny list** - the injected call becomes a question to the developer instead of a block.
-
-Rules on command text have limits: denying `curl` does not stop a script that calls it. The article covers sandboxes, which close that gap.

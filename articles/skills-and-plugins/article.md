@@ -167,7 +167,7 @@ These questions apply the article to your own teams.
 
 ## Try it yourself
 
-The [lab](lab.html) has a small skill library. Pick a task and watch which description matches, which body loads and how few tokens it takes compared with loading everything. Then run a scanner over a suspicious skill, read what it flags, and edit the text to see the checks change.
+The [lab](lab.html) starts with a skill nobody's assistant ever opens. Rewrite its description until it loads for the right tasks and stays out of the others, then review a free PDF skill line by line and find what it is hiding. You can also watch a skill load and see how few tokens it takes compared with loading everything.
 
 The `code/` folder has `skill_loader.py`, which reads a folder of skills, builds the level-1 list, picks a skill for a task and loads only that body, printing the token cost of each level. It includes a sample skill and a tiny scanner. `--live` lets a real model choose the skill.
 

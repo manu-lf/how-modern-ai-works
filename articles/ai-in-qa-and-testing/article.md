@@ -88,7 +88,7 @@ For the function above, a mutation tool makes seven mutants. The six generated t
 | M6 | `=== "US"` becomes `!== "US"` for the base rate | killed |
 | M7 | express on a free order 15 becomes 10 | **survived** - nothing tests express on a large order |
 
-Adding two targeted tests, "exactly $50 ships free" and "express on an $80 US order costs $15", kills all seven. The lab lets you add them one at a time.
+Adding two targeted tests, "exactly $50 ships free" and "express on an $80 US order costs $15", kills all seven. In the lab, you write them yourself.
 
 This is also a good way to use AI in testing. Let the model write tests, let mutation testing show which ones matter, and then ask the model to write tests that catch the survivors. The whole cycle is mechanical, cheap and easy to check.
 
@@ -146,7 +146,7 @@ These questions apply the article to your own code.
 
 ## Try it yourself
 
-The [lab](lab.html) runs real mutation testing in your browser on the shipping fee function and the six generated tests. Run the mutants, see which survive, add the suggested tests one at a time and watch the score move.
+The [lab](lab.html) runs real mutation testing in your browser on the shipping fee function and the six generated tests. Write two tests of your own that catch the bugs the six miss. You can also see every test against every mutant, with the code.
 
 The `code/` folder has `generate_tests.py`, which asks a model for tests (or uses the recorded ones), and `mutate.py`, a small mutation tester for the same function in Python. Together they show the generate, measure, improve loop. No key is needed without `--live`.
 

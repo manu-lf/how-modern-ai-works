@@ -192,7 +192,7 @@ These questions apply the article to your own business.
 
 ## Try it yourself
 
-The [lab](lab.html) runs a travel agent and a calendar agent side by side. Step through the card, the task, the streamed progress and the question, answer it or cancel, and watch the task state change. The second part is an agent card checker: compare the company card with an unknown look-alike.
+The [lab](lab.html) has a travel agent that needs help from a calendar agent. Choose what to send with the job so it comes back finished, then read five agent cards and decide which to trust. You can also step through a full handoff, with the card, the streamed progress and a question halfway.
 
 ## Next
 

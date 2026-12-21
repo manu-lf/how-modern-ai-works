@@ -25,8 +25,8 @@
 <meta name="dcterms.rightsHolder" content="Leapfrog Technology">
 <meta name="dcterms.isPartOf" content="How Modern AI Works, version 0.1.0, urn:uuid:47d84ad1-4e4d-442f-9f8d-a83d661e0b59">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lab: Reading a Trace">
-<meta property="og:description" content="Interactive lab for Article 20 of How Modern AI Works. Explore a recorded OpenTelemetry trace of an agent run: a waterfall of model calls, tool calls and an MCP hop, span attributes in the generative AI conventions, a failed call to find, and what prompt recording adds.">
+<meta property="og:title" content="Lab: What Happened, and Who Can See It">
+<meta property="og:description" content="Interactive lab for Article 20 of How Modern AI Works. Find out why an AI agent took 25 seconds and fix it, then decide what to record about customer conversations, who can read it and for how long.">
 <meta property="og:site_name" content="How Modern AI Works | Leapfrog Technology">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="../../assets/img/og/governance-observability.png">
@@ -34,8 +34,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Interactive lab for Article 20: Governance and Observability">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lab: Reading a Trace">
-<meta name="twitter:description" content="Interactive lab for Article 20 of How Modern AI Works. Explore a recorded OpenTelemetry trace of an agent run: a waterfall of model calls, tool calls and an MCP hop, span attributes in the generative…">
+<meta name="twitter:title" content="Lab: What Happened, and Who Can See It">
+<meta name="twitter:description" content="Interactive lab for Article 20 of How Modern AI Works. Find out why an AI agent took 25 seconds and fix it, then decide what to record about customer conversations, who can read it and for how long.">
 <meta name="twitter:image" content="../../assets/img/og/governance-observability.png">
 <meta name="twitter:image:alt" content="Interactive lab for Article 20: Governance and Observability">
 
@@ -43,8 +43,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../../assets/css/lf-series.css?v=2d125040">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Lab: Reading a Trace","description":"Interactive lab for Article 20 of How Modern AI Works. Explore a recorded OpenTelemetry trace of an agent run: a waterfall of model calls, tool calls and an MCP hop, span attributes in the generative AI conventions, a failed call to find, and what prompt recording adds.","url":"articles/governance-observability/lab.html","learningResourceType":"Interactive lab","interactivityType":"active","inLanguage":"en","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}},"isPartOf":{"@type":"TechArticle","@id":"articles/governance-observability/#article","headline":"Governance and Observability","url":"articles/governance-observability/"},"image":"assets/img/og/governance-observability.png","keywords":"OpenTelemetry GenAI demo, LLM trace waterfall, gen_ai span attributes, AI observability example, prompt logging privacy"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":""},{"@type":"ListItem","position":2,"name":"Article 20: Governance and Observability","item":"articles/governance-observability/"},{"@type":"ListItem","position":3,"name":"Lab","item":"articles/governance-observability/lab.html"}]}]}</script>
+<link rel="stylesheet" href="../../assets/css/lf-series.css?v=2dcf9399">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Lab: What Happened, and Who Can See It","description":"Interactive lab for Article 20 of How Modern AI Works. Find out why an AI agent took 25 seconds and fix it, then decide what to record about customer conversations, who can read it and for how long.","url":"articles/governance-observability/lab.html","learningResourceType":"Interactive lab","interactivityType":"active","inLanguage":"en","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","@id":"#author","name":"Manu Chatterjee","jobTitle":"VP of AI, Leapfrog Technology","worksFor":{"@id":"#publisher"}},"publisher":{"@type":"Organization","@id":"#publisher","name":"Leapfrog Technology","url":"https://www.lftechnology.com","logo":{"@type":"ImageObject","url":"assets/img/lf-logo.svg"}},"isPartOf":{"@type":"TechArticle","@id":"articles/governance-observability/#article","headline":"Governance and Observability","url":"articles/governance-observability/"},"image":"assets/img/og/governance-observability.png","keywords":"OpenTelemetry GenAI demo, LLM trace waterfall, gen_ai span attributes, AI observability example, prompt logging privacy"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"How Modern AI Works","item":""},{"@type":"ListItem","position":2,"name":"Article 20: Governance and Observability","item":"articles/governance-observability/"},{"@type":"ListItem","position":3,"name":"Lab","item":"articles/governance-observability/lab.html"}]}]}</script>
 </head>
 <body>
 <header class="lf-header">
@@ -68,34 +68,44 @@
   <div class="lf-hero-tokens" aria-hidden="true"></div>
   <div class="lf-hero-inner">
     <span class="lf-kicker">Interactive lab &middot; Article 20</span>
-    <h1>Lab: Reading a Trace</h1>
-    <p class="lf-dek">Interactive lab for Article 20 of How Modern AI Works. Explore a recorded OpenTelemetry trace of an agent run: a waterfall of model calls, tool calls and an MCP hop, span attributes in the generative AI conventions, a failed call to find, and what prompt recording adds.</p>
+    <h1>Lab: What Happened, and Who Can See It</h1>
+    <p class="lf-dek">Interactive lab for Article 20 of How Modern AI Works. Find out why an AI agent took 25 seconds and fix it, then decide what to record about customer conversations, who can read it and for how long.</p>
     
     <div class="lf-hero-actions"><a class="lf-btn" href="index.html">Read the article</a><a class="lf-btn lf-btn-ghost" href="../../index.html">All articles</a></div>
   </div>
 </section>
 <nav class="lf-tabs" aria-label="Article 20 views"><div class="lf-tabs-inner"><a href="index.html">Article 20 (text)</a><a href="lab.html" class="is-on" aria-current="page">Article 20 (lab)</a></div></nav>
 <main class="lf-main"><div class="lf-lab-layout">
-<nav class="lf-lab-menu" aria-label="Experiments in this lab"><p class="lf-lab-menu-title">In this lab</p><ul><li><a href="#overview">Overview</a></li><li><a href="#1-the-waterfall">1. The waterfall<small>about 4 minutes</small></a></li></ul></nav>
+<nav class="lf-lab-menu" aria-label="Experiments in this lab"><p class="lf-lab-menu-title">In this lab</p><ul><li><a href="#overview">Overview</a></li><li><a href="#1-why-did-it-take-25-seconds">1. Why did it take 25 seconds?<small>about 3 minutes</small></a></li><li><a href="#2-what-should-you-keep">2. What should you keep?<small>about 3 minutes</small></a></li><li><a href="#look-inside-the-trace">Look inside the trace<small>optional</small></a></li></ul></nav>
 <div class="lf-lab-parts">
 <section class="lf-prose lf-lab-page lf-lab-part" id="overview" data-part="overview">
-<p>This lab goes with <a href="index.html">Article 20: Governance and Observability</a>. When an AI system misbehaves in production, the first question is what actually happened: which <span tabindex="0" aria-describedby="lf-tip-527" class="lf-term">model<span role="tooltip" id="lf-tip-527" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span> calls, which <span tabindex="0" aria-describedby="lf-tip-528" class="lf-term">tools<span role="tooltip" id="lf-tip-528" class="lf-tip">A piece of your software that an AI model is allowed to ask for help, such as an order lookup or a calendar check. The model asks; your software does the work.</span></span>, in what order, how long each took and what failed. A <span tabindex="0" aria-describedby="lf-tip-525" class="lf-term">trace<span role="tooltip" id="lf-tip-525" class="lf-tip">The record of one request end to end, made of spans for each step along the way.</span></span> answers that. It records one request end to end as a tree of timed steps called <span tabindex="0" aria-describedby="lf-tip-529" class="lf-term">spans<span role="tooltip" id="lf-tip-529" class="lf-tip">One timed step inside a trace, such as a model call or a tool call, with attributes describing it.</span></span>.</p><p><strong>What you will do:</strong></p><ul>
-<li><strong>Read one <span tabindex="0" aria-describedby="lf-tip-526" class="lf-term">agent<span role="tooltip" id="lf-tip-526" class="lf-tip">An AI system given a goal rather than a single instruction. It decides the next step, uses tools to carry it out, and repeats until the job is done or it is stopped.</span></span> run as a waterfall</strong> - and find the step that failed.</li>
-<li><strong>Switch on content recording</strong> - and see why personal data has to be redacted before it is stored.</li>
-</ul><p>The trace is recorded from a run like Article 14&#39;s agent. The waterfall, the filters and the redaction are real code on this page. Nothing is sent anywhere.</p>
+<p>This lab goes with <a href="index.html">Article 20: Governance and Observability</a>. It has two experiments about keeping a record of what an AI system does. Each takes about three minutes.</p><p><strong>What you will do:</strong></p><ul>
+<li><strong>Find out why a request was slow</strong> - and fix the right thing.</li>
+<li><strong>Decide what to keep</strong> - so you can answer a complaint without storing more than you should.</li>
+</ul><p>Both have a hint and a worked solution. The record is of a run like the claims <span tabindex="0" aria-describedby="lf-tip-484" class="lf-term">agent<span role="tooltip" id="lf-tip-484" class="lf-tip">An AI system given a goal rather than a single instruction. It decides the next step, uses tools to carry it out, and repeats until the job is done or it is stopped.</span></span> in Article 14, and your changes are applied to it live.</p>
 </section>
-<section class="lf-prose lf-lab-page lf-lab-part" data-part="1-the-waterfall">
-<h2 id="1-the-waterfall">1. The waterfall</h2><p>You will be investigating a failure using a <em>trace</em>, a timed record of every step an AI system took to answer one request.</p><p>Each bar is a span. Its position shows when it started, and its length shows how long it took. Indented bars ran inside the bar above them: the whole request at the top, then model calls and <span tabindex="0" aria-describedby="lf-tip-522" class="lf-term">tool calls<span role="tooltip" id="lf-tip-522" class="lf-tip">The AI model&#39;s request to use one of your tools, with the details filled in. Your software decides whether to carry it out.</span></span>, then calls to other servers and agents inside those tools.</p><p>To use it:</p><ol>
-<li><strong>Click any bar</strong> - the panel shows its attributes: the model, <span tabindex="0" aria-describedby="lf-tip-524" class="lf-term">token<span role="tooltip" id="lf-tip-524" class="lf-tip">The unit of text a model reads and writes, often a short word or part of a longer one. About three quarters of an English word on average.</span></span> counts, the tool, the policy decision, the server it called.</li>
-<li><strong>Use the filter</strong> - show only model calls, only tool calls and hops to other systems, or only errors.</li>
-<li><strong>Switch on &quot;Record <span tabindex="0" aria-describedby="lf-tip-523" class="lf-term">prompt<span role="tooltip" id="lf-tip-523" class="lf-tip">All of the text sent to a model in one request: the application&#39;s instructions, the conversation so far and anything added to it.</span></span> and response content&quot;</strong> - then click a chat span to see what recording adds.</li>
-</ol><div class="lf-lab" id="lab-trace" data-lab="trace"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p>Things to try:</p><ul>
-<li><strong>Filter to Errors</strong> - one tool call timed out after 10 seconds. Look just below it for the retry that succeeded.</li>
-<li><strong>Click the model spans in order</strong> - the input token count grows with each one, because each call resends the whole conversation. This is where an agent&#39;s cost comes from.</li>
-<li><strong>Find the hops</strong> - one tool goes through an <span tabindex="0" aria-describedby="lf-tip-520" class="lf-term">MCP<span role="tooltip" id="lf-tip-520" class="lf-tip">Model Context Protocol. An open standard for connecting AI applications to tools and data through servers.</span></span> server, another hands work to a partner&#39;s agent over <span tabindex="0" aria-describedby="lf-tip-519" class="lf-term">A2A<span role="tooltip" id="lf-tip-519" class="lf-tip">Agent2Agent. An open protocol for one AI agent to discover another, give it a task and follow its progress.</span></span>. Both appear in the same trace.</li>
-<li><strong>Record content, then switch off redaction</strong> - the claimant&#39;s name, phone number and email appear in the stored trace. With redaction on, they are replaced before export.</li>
-</ul><p>Content recording is off by default in the <span tabindex="0" aria-describedby="lf-tip-521" class="lf-term">OpenTelemetry<span role="tooltip" id="lf-tip-521" class="lf-tip">The open standard for traces, metrics and logs, with conventions for AI model and tool calls.</span></span> conventions, and for good reason. Traces are kept, copied and searched by many people. Attribute names follow the OpenTelemetry generative AI semantic conventions (development status, November 2026). Prompt and response content, when switched on, is recorded as an event linked to the model span, not on the span itself.
-</p>
+<section class="lf-prose lf-lab-page lf-lab-part" data-part="1-why-did-it-take-25-seconds">
+<h2 id="1-why-did-it-take-25-seconds">1. Why did it take 25 seconds?</h2><p>You will be reading a <em><span tabindex="0" aria-describedby="lf-tip-483" class="lf-term">trace<span role="tooltip" id="lf-tip-483" class="lf-tip">The record of one request end to end, made of spans for each step along the way.</span></span></em>, a timed record of every step an AI system took to answer one request.</p><p><strong>The problem:</strong> a customer waited 25 seconds for an answer. The team&#39;s first idea is to pay for a faster <span tabindex="0" aria-describedby="lf-tip-485" class="lf-term">model<span role="tooltip" id="lf-tip-485" class="lf-tip">In AI, a program whose behavior was learned from examples rather than written by hand. A language model has learned to predict the next token of text.</span></span>. Before anyone does that, it is worth looking at where the time went.</p><p><strong>What you control:</strong></p><ul>
+<li><strong>How long to wait</strong> for the text message service before trying again.</li>
+<li><strong>The model</strong> - today&#39;s, or a faster one.</li>
+</ul><p><strong>What to do:</strong></p><ol>
+<li><strong>Look at the bars.</strong> Each one is a step, and its length is the time it took.</li>
+<li><strong>Try the faster model</strong> and press &quot;Run it again&quot;.</li>
+<li><strong>Fix the real problem</strong> until both goals are met.</li>
+</ol><div class="lf-lab" id="lab-speed" data-lab="speed"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p><strong>What it showed:</strong> ten of the 25 seconds were spent waiting for a service that never answered. The trace made that obvious, and a guess would have cost money and missed it.</p>
+</section>
+<section class="lf-prose lf-lab-page lf-lab-part" data-part="2-what-should-you-keep">
+<h2 id="2-what-should-you-keep">2. What should you keep?</h2><p>You will be deciding on <em>content recording and redaction</em>, which means keeping what was said and taking the personal details out first.</p><p><strong>The problem:</strong> three weeks from now, a customer will complain about an answer. To look into it, you need to know what was said. But those conversations hold names and phone numbers, and records get copied, searched and sometimes leaked.</p><p><strong>What you control:</strong></p><ul>
+<li><strong>What is kept</strong> - nothing, everything, or everything but the personal details.</li>
+<li><strong>Who can read it.</strong></li>
+<li><strong>How long it is kept.</strong></li>
+</ul><p><strong>What to do:</strong></p><ol>
+<li><strong>Look at what gets stored</strong> as you change the first choice.</li>
+<li><strong>Press &quot;Look into the complaint&quot;</strong> and change the settings until all three goals are met.</li>
+</ol><div class="lf-lab" id="lab-keep" data-lab="keep"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div><p><strong>What it showed:</strong> you can keep enough to be useful without keeping everything. The 90 days here is only an example. Your own limit depends on your industry and where your customers live.</p>
+</section>
+<section class="lf-prose lf-lab-page lf-lab-part" data-part="look-inside-the-trace">
+<h3 id="look-inside-the-trace">Look inside the trace</h3><p>This is the full record, the way an engineer sees it. Click any bar for its details, and filter to the errors to find the failed step. The field names follow <span tabindex="0" aria-describedby="lf-tip-482" class="lf-term">OpenTelemetry<span role="tooltip" id="lf-tip-482" class="lf-tip">The open standard for traces, metrics and logs, with conventions for AI model and tool calls.</span></span>, a shared standard for records like this.</p><div class="lf-lab" id="lab-trace" data-lab="trace"><p class="lf-lab-loading">This interactive example needs JavaScript. The text around it describes what it shows.</p></div>
 </section>
 </div></div></main>
 <footer class="lf-footer">
@@ -109,7 +119,7 @@
 <script src="../../assets/js/bitwrench.umd.min.js?v=67f298d6"></script>
 <script src="../../assets/js/lf-series-data.js?v=1e32b8fe"></script>
 <script src="../../assets/js/lf-figures.js?v=d96731ae"></script>
-<script src="../../assets/js/lf-components.js?v=a91f3c0a"></script>
+<script src="../../assets/js/lf-components.js?v=234586cf"></script>
 <script src="../../assets/js/lf-site.js?v=bfdd197c"></script>
 <script src="../../assets/js/lf-analytics.js?v=fa84b8e6" defer></script>
 <script src="../../assets/js/lf-feedback.js?v=0f728a41" defer></script>

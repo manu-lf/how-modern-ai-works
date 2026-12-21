@@ -1,67 +1,69 @@
 ---
-title: "Lab: Inside an MCP Connection"
-description: "Interactive lab for Article {{n}} of How Modern AI Works. Connect to a small MCP server running on the page, list its tools, follow one question from the person to the model to the server and back, send your own JSON-RPC, and measure the context cost of connected tools."
+title: "Lab: Plugging In a Calendar"
+description: "Interactive lab for Article {{n}} of How Modern AI Works. Ask a small MCP server what it can do and use it to find a meeting, then choose which servers to connect for a job without wasting tokens or giving away too much."
 keywords: [MCP demo, Model Context Protocol example, tools/list, tools/call, JSON-RPC example, MCP context cost]
 ---
 
-# Lab: Inside an MCP Connection
+# Lab: Plugging In a Calendar
 
-This lab goes with [Article {{n}}: MCP](index.html). MCP, the Model Context Protocol, is a standard way to plug a tool server into an AI application, so one connector works with many applications. This lab lets you watch that plug at work.
+This lab goes with [Article {{n}}: MCP](index.html). It has two experiments about connecting an AI assistant to the systems it needs. Each takes about three minutes.
 
 **What you will do:**
 
-* **Connect to a server, list its tools and ask a question** - and see that the model itself never sees MCP.
-* **Send the server your own messages** - including broken ones, to see how it answers.
-* **Work out what connected tools cost** - in tokens, on every single request.
+* **Get an answer from a calendar** - without being told how it works.
+* **Choose what to connect** - for one job, and no more than that.
 
-A small calendar MCP server runs on this page. Its JSON-RPC handling is real: every message you see was produced by that code. Only the model's replies are written for the lab. Nothing is sent anywhere.
+Both have a hint and a worked solution. A small calendar server runs on this page, and its replies are real.
 
-## 1. Connect, list, call
+## 1. Get Friday's meetings
 
-You will be connecting an AI application to a calendar using *MCP*, a standard way to plug in tools so that each connection is built only once.
+You will be talking to a calendar using *MCP*, the Model Context Protocol, a standard way for AI applications to find out what a system can do and then use it.
 
-There are four columns: the person, the host application (with its MCP client), the model and the MCP server. MCP messages travel between the host and the server. Ordinary tool calls, exactly like Article {{n:tool-calling}}, travel between the host and the model.
+**The problem:** every calendar, database and ticket system works differently. Connecting each one to each AI application used to mean writing new code every time. With MCP, an application can meet a system it has never seen and ask what it offers.
 
-Press the three numbered buttons in order:
+**What you control:**
 
-1. **Connect** - the host asks the server who it is and which protocol versions it speaks.
-2. **List tools** - the server describes the tools it offers.
-3. **Ask about Friday** - a question goes to the model, the model asks for a tool, and the host turns that into an MCP call.
+* **The message you send** - ask who it is, ask what tools it has, or use a tool.
+* **The tool and the day** - once you know what tools there are.
 
-Click "Show..." on any message to see the full JSON.
+**What to do:**
+
+1. **Try "Use a tool" first**, and see why that does not work.
+2. **Find the right message** to learn what it offers.
+3. **Get Friday's meetings.**
+
+<!-- lab: ask -->
+
+**What it showed:** you worked out how to use a calendar by asking it. An AI application does the same, then passes the list of tools to the model.
+
+## 2. Choose what to connect
+
+You will be saving space in the *context window*, the limited amount of text a model can read at once.
+
+**The problem:** each connected tool comes with a description, and the model reads all of them with every request. Connect six systems and thousands of words go by before anyone has asked a question. Each one is also something the assistant could change by mistake.
+
+**What you control:**
+
+* **Which systems are connected** - six to choose from.
+* **Which tools you take from each** - all of them, or only the ones that read.
+
+**What to do:**
+
+1. **Press "Prepare for the meeting"** with everything connected.
+2. **Disconnect what this job does not need**, until all three goals are met.
+
+<!-- lab: connect -->
+
+**What it showed:** more connections do not make a better assistant. The token counts and the price are typical figures made up for this lab, so measure your own.
+
+### See the whole conversation
+
+This shows one calendar question from start to finish. Press the three buttons in order. The model asks for a tool in the usual way, and the application turns that into an MCP message.
 
 <!-- lab: chain -->
 
-What to notice:
+### Send your own messages
 
-* **No handshake** - in this version of MCP every request carries its own protocol version in `_meta`, so there is no session to set up.
-* **The model sees no MCP** - the host renamed the server's tools (`calendar__list_events`) and passed them to the model as ordinary tool definitions.
-* **Two kinds of traffic** - count the messages to the server and the requests to the model in the stats.
-
-## 2. Talk to the server yourself
-
-You will be sending messages straight to an MCP server in *JSON-RPC*, the simple request and reply format that MCP is built on.
-
-The left panel holds a JSON-RPC request, the message format MCP uses. Edit it, or pick one of the examples above it, then press Send to the server. The reply appears on the right.
+This is the same calendar with nothing hidden. Pick an example or edit the message, then send it. The replies to broken messages say what was wrong.
 
 <!-- lab: rpc -->
-
-Things to try:
-
-* **Unknown method** - a clear error code, not a crash.
-* **Missing argument** - the server says which argument is missing.
-* **Old version** - the server says which versions it supports, so the client can retry.
-* **No _meta** - rejected, because every request must say which version it speaks.
-* **Tool error** - the call works at the protocol level, but the tool reports a problem in its result. The model gets to read that and react.
-
-## 3. What connected tools cost
-
-You will be working out how much of the *context window*, the space a model has for everything in a request, is taken up by connected tools.
-
-Every tool from every connected server is described in every request to the model, whether or not it is used. Move the sliders to set how many servers are connected, how many tools each has and how long each description is.
-
-<!-- lab: pressure -->
-
-Watch the share of the context window that is gone before the person has typed a word, and the cost per thousand requests. This is why the article recommends connecting only the servers a task needs.
-
-The token counts are estimates. Measure your own with your provider's token counter.

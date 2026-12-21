@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Leapfrog Technology. Part of How Modern AI Works by Manu Chatterjee.
 /*
- * lab.js  (Governance and Observability lab)
- *   #lab-trace  a recorded trace as a waterfall, span attributes, filters and prompt redaction
+ * lab.js
+ *   #lab-speed        find why a request is slow, and fix it
+ *   #lab-keep         decide what to record, who reads it and for how long
+ *   #lab-trace        optional: every span in the trace
  *
  * Built with bitwrench.js and the shared series components (assets/js/lf-components.js).
  */
@@ -114,6 +116,66 @@
       ] });
     }
     draw();
+  });
+
+  // ------------------------------------------------------------------ 1. a slow request
+  onLab('speed', function (host) {
+    var REPLY = 3.1; // seconds the text message service takes when it works
+    // The recorded run, played again with your settings.
+    function play(st) {
+      var out = [], at = 0.1, first = true, got = true, k = st.fast ? 0.6 : 1;
+      SPANS.forEach(function (s) {
+        if (s.depth !== 2) return;
+        var dur = s.kind === 'model' ? s.dur * k : s.dur, bad = false;
+        if (s.name === 'execute_tool ask_claimant') {
+          if (first) { dur = st.wait; bad = true; first = false; } else if (st.wait < REPLY) { dur = st.wait; bad = true; got = false; }
+        }
+        out.push({ s: s, start: at, dur: dur, bad: bad }); at += dur;
+      });
+      return { rows: out, total: at, got: got };
+    }
+    var NAME = { read_document: 'Read the claim', lookup_policy: 'Look up the policy', ask_claimant: 'Text the customer', search_incidents: 'Ask the store\'s agent about incidents', route_claim: 'Send the claim to the right team' };
+    LF.exercise(host, {
+      step1: 'Find the slow part, then change something', step2: 'Run the request again', test: 'Run it again',
+      start: function () { return { wait: 10, fast: false }; },
+      setup: function (st, set) { return [
+        LF.rangeField('How long to wait for the text message service before trying again', { min: 1, max: 10, step: 0.5, value: st.wait, format: function (v) { return v + ' seconds'; } }, function (v) { set({ wait: v }); }),
+        LF.tick('Use a faster model', 'every model call takes 40 percent less time.', st.fast, function (v) { set({ fast: v }); })]; },
+      live: function (st) {
+        var p = play(st);
+        return [{ t: 'div', a: { class: 'lf-wf' }, c: p.rows.map(function (x) { return { t: 'div', a: { class: 'lf-wf-row is-' + x.s.kind + (x.bad ? ' is-err' : '') }, c: [
+          { t: 'span', a: { class: 'lf-wf-name' }, c: (x.s.kind === 'model' ? 'Model decides what to do' : NAME[x.s.attrs['gen_ai.tool.name']]) + (x.bad ? ' (no answer)' : '') },
+          { t: 'span', a: { class: 'lf-wf-track' }, c: { t: 'span', a: { class: 'lf-wf-bar', style: 'left:' + (x.start / 25 * 100) + '%;width:' + Math.max(0.4, x.dur / 25 * 100) + '%' } } },
+          { t: 'span', a: { class: 'lf-wf-dur' }, c: x.dur.toFixed(1) + ' s' }] }; }) }];
+      },
+      goals: function (st) { var p = play(st); return [
+        { ok: p.total < 20, name: 'Finish in under 20 seconds', got: 'it took ' + p.total.toFixed(1) + ' seconds.', hint: 'Look for the longest bar. What was the application doing all that time?' },
+        { ok: p.got, name: 'Still get the customer\'s answer', got: p.got ? 'the second text got through.' : 'you gave up before the service could answer, twice.', hint: 'When it works, the service answers in 3.1 seconds. Wait a little longer than that.' }]; },
+      done: 'Without the trace, the obvious fix is a faster model. It would not have been enough.',
+      solve: function (st) { st.wait = 4; st.fast = false; },
+      solution: 'wait 4 seconds instead of 10. A working service has time to answer, and a broken one is given up on sooner.'
+    });
+  });
+
+  // ------------------------------------------------------------------ 2. what to keep
+  onLab('keep', function (host) {
+    function shown(st) { var t = PROMPT[0].parts[0].content; return st.what === 'none' ? 'Not stored. Only the time, the model and the number of tokens are kept.' : st.what === 'clean' ? t.replace(PII, '[REMOVED]') : t; }
+    LF.exercise(host, {
+      step1: 'Decide what to keep', step2: 'Three weeks later, a customer complains', test: 'Look into the complaint',
+      start: function () { return { what: 'all', who: 'all', days: 365 }; },
+      setup: function (st, set) { return [
+        LF.pick('What people typed, and what the AI said', [['Do not keep it', 'none'], ['Keep all of it', 'all'], ['Keep it, with personal details removed', 'clean']], st.what, function (v) { set({ what: v }); }),
+        LF.pick('Who can read it', [['Everyone in engineering', 'all'], ['The support team', 'few']], st.who, function (v) { set({ who: v }); }),
+        LF.rangeField('Days to keep it', { min: 1, max: 365, value: st.days }, function (v) { set({ days: v }); })]; },
+      live: function (st) { return [LF.panel('What gets stored', [{ t: 'p', c: shown(st) }])]; },
+      goals: function (st) { return [
+        { ok: st.what !== 'none' && st.days >= 21, name: 'Find out what the AI was told, 21 days later', got: st.what === 'none' ? 'you can see that it ran, but not what was said.' : st.days < 21 ? 'the record was deleted after ' + st.days + ' day' + (st.days === 1 ? '' : 's') + '.' : 'the conversation is there.', hint: 'You need the words, and they have to last at least three weeks.' },
+        { ok: st.what !== 'all', name: 'Store no names, phone numbers or email addresses', got: st.what === 'all' ? 'Maria Lopez\'s name, phone number and email address are in the record.' : 'there is nothing in it that points to Maria Lopez.', hint: 'You need to know what was said, not who said it.' },
+        { ok: st.who === 'few' && st.days <= 90, name: 'Keep it to the people who need it, for 90 days at most', got: st.who === 'all' ? 'everyone in engineering can read customer conversations.' : st.days > 90 ? 'it stays for ' + st.days + ' days.' : 'the support team can read it for ' + st.days + ' days.', hint: 'The fewer people and the fewer days, the less there is to go wrong.' }]; },
+      done: 'You can answer the complaint, and there is much less to worry about if the record leaks.',
+      solve: function (st) { st.what = 'clean'; st.who = 'few'; st.days = 30; },
+      solution: 'keep the conversation with personal details removed, for the support team, for 30 days.'
+    });
   });
 
   window.LFLab17 = { SPANS: SPANS };
