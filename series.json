@@ -446,6 +446,7 @@
   },
   "_order": "Reading order is the order of \"articles\" below. Numbers and Roman part numbers are worked out by tools/series.mjs at build time, so to reorder, move entries here and rebuild.",
   "feedback": {
+    "default": "on",
     "email": "manuchatterjee+feedback@lftechnology.com"
   },
   "analytics": {

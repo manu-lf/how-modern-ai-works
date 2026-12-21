@@ -107,16 +107,24 @@ Every third-party dependency is pinned to an exact version, and checked for prov
 
 ## Before each check-in
 
-Run `npm run precheck`. It runs the private-material check, which fails if something private would be committed, and then an editorial audit, which is advisory and never blocks. The audit asks two questions of every article and writes the details to `tmp/audit-report.md`:
+Run `npm run precheck`. It runs the private-material check, which fails if something private would be committed, and then an editorial audit, which is advisory and never blocks. The audit asks three questions of every article and writes the details to `tmp/audit-report.md`:
 
 * **Outcome** - does the article say who it is for and what a reader can decide or do afterwards (`audience:` and `outcome:` in its front matter, checked against the readers in NORTHSTAR.md), and does it carry the author's own point of view ("From the field" asides)?
 * **Timeless or dated** - are model names, prices, sizes and time-relative words like "currently" either avoided or dated with "as of"?
+* **Terms** - is any dictionary term used before the article that introduces it, or defined again in a later one? This is a pattern match, so expect some false alarms.
 
 ## Review feedback
 
-Opening any page with `?feedback=true` adds a feedback button to the header for that browser (a cookie keeps it on; `?feedback=false` or the switch on `feedback.html` turns it off). The button captures the visible screen and opens a small panel for a comment. Notes stay in the browser, and `feedback.html` lists them and downloads, emails or clears them. Readers never see the button, and nothing is sent anywhere. Set `"feedback": { "email": "..." }` in `series.json` to fill in the email address.
+A feedback button sits in the header of every page. It captures the visible screen and opens a small panel for a comment. Notes stay in the reader's browser until they choose to email or download them, and nothing is sent automatically. `feedback.html` lists the notes and downloads, emails or clears them.
 
-## Analytics## Analytics
+The settings are in `series.json` under `feedback`:
+
+* **`default`** - `"on"` shows the button to every reader, and `"off"` hides it unless someone turns it on.
+* **`email`** - the address filled in when a reader emails their notes.
+
+A reader can switch the button off or on for their own browser on `feedback.html`, or by adding `?feedback=false` or `?feedback=true` to any address. Their choice is kept in a cookie for a year. No cookie is set until they choose.
+
+## Analytics
 
 Every page loads `assets/js/lf-analytics.js`, a small cookieless hook. It records page views, first use of each lab, Concepts and Terms explainers opened, book downloads, outbound links and pages read 75 percent of the way down. Where the events go is set in `series.json` under `analytics`:
 

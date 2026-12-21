@@ -3,9 +3,10 @@
 //
 // lf-feedback.js - a review tool for collecting feedback while reading the site.
 //
-// Off for every reader. Opening any page with ?feedback=true turns it on for
-// this browser (a cookie, lf_feedback, kept for a year); ?feedback=false turns
-// it off. When on, a feedback button sits in the header. Pressing it captures
+// On or off for everyone by default, as set in series.json (feedback.default,
+// carried in the lf-feedback-default meta tag). A reader's own choice wins:
+// ?feedback=false, ?feedback=true or the switch on feedback.html is kept for a
+// year in a cookie, lf_feedback. No cookie is set until someone chooses. When on, a feedback button sits in the header. Pressing it captures
 // the visible part of the page and opens a small panel, which does not block
 // the page, for a comment. Each record holds the time, the site version, the
 // full URL (with its #anchor), the scroll position and viewport, the nearest
@@ -31,10 +32,11 @@
   // ---- on or off
   var params = new URLSearchParams(location.search);
   var flag = params.get('feedback');
-  function setMode(on) { document.cookie = COOKIE + (on ? '=1; max-age=31536000' : '=; max-age=0') + '; path=/; SameSite=Lax'; }
+  function setMode(on) { document.cookie = COOKIE + (on ? '=1' : '=0') + '; max-age=31536000; path=/; SameSite=Lax'; }
   if (flag === 'true' || flag === '1') setMode(true);
   if (flag === 'false' || flag === '0') setMode(false);
-  var enabled = /(?:^|;\s*)lf_feedback=1/.test(document.cookie);
+  var choice = (document.cookie.match(/(?:^|;\s*)lf_feedback=([01])/) || [])[1];
+  var enabled = choice ? choice === '1' : meta('lf-feedback-default') === 'on';
   var onFeedbackPage = !!document.getElementById('lf-fb-page');
   if (!enabled && !onFeedbackPage) return;
 
@@ -235,7 +237,7 @@
           }); return c; })(),
           el('span', { text: 'Show the feedback button on every page' })
         ]),
-        el('span', { class: 'lf-fb-hint', text: enabled ? 'On in this browser. It stays on for a year, or until you turn it off here or open a page with ?feedback=false.' : 'Off in this browser. Turning it on here, or opening any page with ?feedback=true, sets a cookie that keeps it on.' })
+        el('span', { class: 'lf-fb-hint', text: enabled ? 'The feedback button is on. You can turn it off here, and this browser will remember.' : 'The feedback button is off in this browser. You can turn it back on here.' })
       ]);
       root.appendChild(mode);
       var latest = recs.slice(0, 1);

@@ -1,6 +1,6 @@
 # North star
 
-This file is the north star for How Modern AI Works. Read it before rewriting, adding, splitting or combining an article, and check every change against it. It will be refined as the series develops; record each change in the decision log at the end.
+This file is the north star for How Modern AI Works. Read it before rewriting, adding, splitting or combining an article, and check every change against it. Reviewers should start with [REVIEWING.md](REVIEWING.md), a short guide based on this file. It will be refined as the series develops; record each change in the decision log at the end.
 
 Articles can be added, split, combined and regenerated freely. If Python is the new assembly and intent is the new code, regeneration is nothing to be afraid of. What has to hold steady is what follows.
 
@@ -8,18 +8,27 @@ Articles can be added, split, combined and regenerated freely. If Python is the 
 
 These are what every article, and the series as a whole, is checked against.
 
-* **Purpose** - a working knowledge of modern AI, so a reader can understand it, decide well about it and use it safely. Every article should be worth reading even if the reader never becomes a Leapfrog customer.
+* **Purpose** - how modern AI works, with historical perspective and real-world feedback, accessible to business and technical audiences. A reader should come away able to understand it, decide well about it and use it safely. Every article should be worth reading even if the reader never becomes a Leapfrog customer.
 * **Narrative** - one journey, from where AI came from, through how language models work, to tools, agents and bots, then running AI safely in a business, ending at the decision guide.
-* **Reader continuity** - each article builds on what came before, says where it fits and hands off to the next. A reader going in order never meets an idea before it is explained, and terms are defined where they first appear.
+* **Reader continuity** - each article builds on what came before, says where it fits and hands off to the next. A reader going in order never meets an idea before it is explained, and key concepts and acronyms are introduced properly where they first appear. Early articles assume little. Once a term has been introduced and used a few times, later articles do not define it again, and rely on the hover definitions and the terms page for anyone who needs a reminder.
 * **Voice** - the author's own judgment and experience: what works, what is overhyped and what he would do on Monday morning, with the stories behind it in "From the field" asides. Understated, a friendly guide rather than a pitch or a lecture. The series openly acknowledges that it was made with AI, without apology and without performing independence from it. That story is told on the How this series was built page and related pages, not in every article.
 
 ## Readers and what they get
 
-The series is written mainly for business readers: leaders, managers and practitioners who need to make decisions about AI and work alongside it, many of them not engineers. It serves three ways of reading, and each has an outcome the content should deliver.
+The series is for business and technical audiences alike. Many readers will be leaders, managers and practitioners who are not engineers. Three tracks are built into every article, and each has an outcome the content should deliver.
 
-* **Skim** - for a leader or busy reader who wants the general picture. They read the top of each article, down to the essentials line, or the essentials edition of the book. Afterwards they can explain how modern AI works in plain terms, follow a conversation about it with vendors or their team, and know which questions to ask.
-* **Go deep** - for managers and practitioners who will choose, buy or oversee AI systems. They read whole articles, including the worked examples and what the requests look like. Afterwards they can judge whether a proposed system is sound, where it will break and what it will cost, and use the decision guide to choose an approach, including no AI at all.
-* **Hands-on** - for engineers and technical readers. They do all of the above and work through the labs and the code. Afterwards they can build a small version of each idea and recognize it in production systems.
+* **Skim** - the first half of each article is a light version that stands on its own. The reader can leave there and move on to the next article without getting bogged down in technical detail. Afterwards they can explain how modern AI works in plain terms, follow a conversation about it with vendors or their team, and know which questions to ask.
+* **Full** - the reader reads the entire article at full depth, including the worked examples and what the requests look like. Afterwards they can judge whether a proposed system is sound, where it will break and what it will cost, and use the decision guide to choose an approach, including no AI at all.
+* **Full plus labs** - for technical readers and the curious. They read the full article and then do the lab. Afterwards they can build a small version of each idea and recognize it in production systems.
+
+On the home page these tracks are called Skim, Go deep and Hands-on.
+
+There is no registration and nothing to set up: no installs, accounts, API keys or configuration. Readers can skip around and go to any article they choose. The series reads best in order, but an article should also make sense to someone who lands on it directly, with links back to anything it relies on.
+
+Two rules keep the labs honest:
+
+* **Something to discover** - every lab lets the reader find at least one idea for themselves by changing something and seeing what happens.
+* **Simulated means labelled** - a prepared or simulated model response is marked as such, so a reader never mistakes it for a live model.
 
 Each article states its own reader and outcome in its front matter (`audience:` and `outcome:`), and the audit checks for them.
 
@@ -75,6 +84,7 @@ These are deliberate limits. A change that drifts toward one of them needs a goo
 * **A sales pitch** - no product promotion, Leapfrog or otherwise. Leapfrog appears as the publisher and the author's employer, not as the answer.
 * **A course in building models from scratch** - readers learn how models are trained and run well enough to judge them, not to train their own.
 * **A news feed** - the series explains ideas that last. It does not track every release or rank this month's models.
+* **A copy of other courses** - the many good courses and guides elsewhere are a survey of what is out there, not a template. The aim is a high-quality piece, not a unique one, and the series links to the best of them in further reading.
 * **A vendor comparison** - products appear as examples of an idea, described fairly, not as recommendations.
 * **Hype or doom** - claims are stated at the strength the evidence supports, with limits said once and plainly.
 * **A reference manual** - each article explains an idea and gives one worked example. Full payloads and code belong in the labs.
@@ -95,6 +105,9 @@ The audit lists dated-looking lines that have no "as of" date nearby.
 
 These record why the series is shaped the way it is, so settled debates do not come back. The newest entries are at the top.
 
+* **2026-12-20: purpose and tracks in Manu's words** - the purpose is now "how modern AI works, with historical perspective and real-world feedback, accessible to business and technical audiences", replacing "an engineer's guide", which could suggest the reader needs to be an engineer. The tracks are skim, full, and full plus labs, all within one article.
+* **2026-12-20: three tabs are a fallback only** - splitting each article into light, full and lab tabs is not Manu's preference. It is there in case a single article with a break about halfway cannot be made to read well.
+* **2026-12-20: quality over uniqueness** - after a survey of comparable courses (tmp/How-Modern-AI-Works-curriculum-comparison.md), Manu kept the approach: skim, article, and article plus lab, all with no setup. The goal is a high-quality piece, not being super unique, in line with his "Chinese restaurant theory of startups": a big city has many Chinese restaurants, and each can thrive by being good enough for its own customers and neighborhood, without needing to be unique or the best. Happy customers are what let it grow, even to a second location. Larger ideas from the survey, such as one running example across the series, are noted for later, not adopted.
 * **2026-12-20: How this series was built is a companion page** - it may become one of the richest pieces, since it is where the book shows its own method, but it stays outside the numbered articles, alongside About the author.
 * **2026-12-20: made with AI, said openly** - unlike work that strains to show it does not depend on AI, this series embraces AI and says so. The human and AI story, including how rewriting became cheap and why that made a north star necessary to reduce thrash, belongs on the How this series was built page and related pages, not in every article.
 * **2026-12-20: this file** - the north star moved out of the README into its own file, read first by every rewrite, audit and AI contributor.

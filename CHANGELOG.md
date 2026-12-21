@@ -8,6 +8,18 @@ Each entry says what changed, who directed it, and which AI tools helped.
 
 Manu Chatterjee directed an editorial review. Codex (OpenAI) reviewed the articles, labs, glossary, mini-site, and book builds and recommended edits to the reading order, first-use definitions, author anecdotes, and publishing.
 
+### Feedback button on by default - 2026-12-20
+
+Directed by Manu Chatterjee. The feedback button now shows for every reader, set by `feedback.default` in `series.json`. Anyone can turn it off for their own browser on `feedback.html`, and no cookie is set until they do. Notes still stay in the reader's browser until they email or download them.
+
+AI assistance: Claude (Anthropic) made the change for Manu's review.
+
+### Reviewer guide - 2026-12-20
+
+Directed by Manu Chatterjee. A new `REVIEWING.md` tells human and AI reviewers who the articles are for, how the three tracks work, what plain language and an understated voice mean here, why the asides matter, and what to check in each article. NORTHSTAR.md links to it, and now states the purpose and tracks in Manu's words. Both carry the rule that a term is introduced properly once, where the series first uses it, and not defined again later. The editorial audit now lists terms used before they are introduced and terms that may be defined again.
+
+AI assistance: Claude (Anthropic) drafted it for Manu's review.
+
 ### Code scanning, secret scanning and Dependabot - 2026-12-20
 
 Directed by Manu Chatterjee. A CodeQL workflow (`.github/workflows/codeql.yml`, actions pinned by commit SHA) scans the JavaScript, the Python examples and the workflows on each push and pull request and monthly, skipping vendored files. A quiet Dependabot config covers npm and GitHub Actions monthly, with one grouped pull request per ecosystem and exact versions kept exact. On the repository, Dependabot alerts, Dependabot security updates and private vulnerability reporting were turned on; secret scanning and push protection were already on. A short SECURITY.md says how to report a problem.

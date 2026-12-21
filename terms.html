@@ -17,6 +17,7 @@
 <meta name="author" content="Manu Chatterjee">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="lf-version" content="0.1.0">
+<meta name="lf-feedback-default" content="on">
 <meta name="lf-feedback-email" content="manuchatterjee+feedback@lftechnology.com">
 <meta name="theme-color" content="#111111">
 <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
@@ -117,7 +118,7 @@
 <script src="./assets/js/lf-components.js?v=e96555fe"></script>
 <script src="./assets/js/lf-site.js?v=3b92127b"></script>
 <script src="./assets/js/lf-analytics.js?v=fa84b8e6" defer></script>
-<script src="./assets/js/lf-feedback.js?v=60c7024f" defer></script>
+<script src="./assets/js/lf-feedback.js?v=93178c36" defer></script>
 <script>
 (function(){var box=document.getElementById('lf-gl-filter');if(!box)return;var items=[].slice.call(document.querySelectorAll('.lf-gl-entry'));var groups=[].slice.call(document.querySelectorAll('.lf-gl-group'));var count=document.querySelector('.lf-gl-count');
 box.addEventListener('input',function(){var q=box.value.trim().toLowerCase();var shown=0;items.forEach(function(el){var on=!q||el.getAttribute('data-term').indexOf(q)>=0;el.hidden=!on;if(on)shown++;});groups.forEach(function(g){g.hidden=!g.querySelector('.lf-gl-entry:not([hidden])');});count.textContent=shown+(shown===1?' term':' terms');});})();

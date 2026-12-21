@@ -39,9 +39,10 @@ const bwMod = require(path.join(ROOT, 'assets/js/bitwrench.umd.min.js'));
 const bw = bwMod.default || bwMod;
 const series = loadSeries();
 // Version shown in the footer; bump it in package.json.
-// Review feedback (assets/js/lf-feedback.js): off unless a page is opened with ?feedback=true.
-// series.json "feedback": { "email": "..." } fills in the To line of the email button.
+// Review feedback (assets/js/lf-feedback.js). In series.json, "feedback": { "default": "on" or "off" }
+// sets whether readers see the button unless they choose otherwise, and "email" fills in the To line.
 const FEEDBACK_EMAIL = (series.feedback && series.feedback.email) || '';
+const FEEDBACK_DEFAULT = series.feedback && series.feedback.default === 'on' ? 'on' : 'off';
 // Analytics settings for every page (series.json "analytics", read by assets/js/lf-analytics.js).
 const ANALYTICS = (({ _note, ...a }) => a)(series.analytics || { provider: 'none' });
 const SITE_VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
@@ -273,7 +274,8 @@ ${provenance}
 <meta name="lf-analytics" content="${esc(JSON.stringify(ANALYTICS))}">
 ${kw ? `<meta name="keywords" content="${esc(kw)}">\n` : ''}<meta name="author" content="${esc(series.author)}">
 <meta name="robots" content="${noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'}">
-<meta name="lf-version" content="${esc(SITE_VERSION)}">${FEEDBACK_EMAIL ? `\n<meta name="lf-feedback-email" content="${esc(FEEDBACK_EMAIL)}">` : ''}
+<meta name="lf-version" content="${esc(SITE_VERSION)}">
+<meta name="lf-feedback-default" content="${FEEDBACK_DEFAULT}">${FEEDBACK_EMAIL ? `\n<meta name="lf-feedback-email" content="${esc(FEEDBACK_EMAIL)}">` : ''}
 <meta name="theme-color" content="#111111">
 ${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n` : ''}<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
 <meta name="dcterms.rightsHolder" content="${esc(series.publisher)}">
@@ -716,11 +718,11 @@ ${groups}</div></main>`;
 
 // ---------------------------------------------------------------- feedback (review tool)
 // A page for reviewing feedback saved in this browser by assets/js/lf-feedback.js.
-// Not linked from the site, not in the sitemap, and not indexed.
+// Reached from the feedback panel; not in the sitemap, and not indexed.
 {
   const bodyHtml = hero({ kicker: 'Review', title: 'Feedback', dek: 'Notes saved in this browser while reading the series. Nothing here leaves your computer until you download or email it.', byline: false, tokens: false }) +
     `\n<main class="lf-main"><div class="lf-prose lf-fb-page" id="lf-fb-page">
-<p class="lf-note">Feedback mode is off. Open any page with <code>?feedback=true</code> added to its address to turn it on.</p>
+<p class="lf-note">This page needs JavaScript to list your saved notes.</p>
 </div></main>`;
   write('feedback.html', page({ title: `Feedback | ${series.seriesTitle}`, description: 'Review feedback saved in this browser.', canonicalPath: 'feedback.html', depth: 0, bodyHtml, ogType: 'website', noindex: true }));
 }

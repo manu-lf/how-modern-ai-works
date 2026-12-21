@@ -7,7 +7,7 @@
 //   node tools/audit.mjs            all articles
 //   node tools/audit.mjs rag mcp    only these slugs
 //
-// Two checks, from the review cycle:
+// Three checks, from the review cycle:
 //
 // 1. Outcome - who is this for, and why should they care? Each article should
 //    say, in its front matter, who it is for (audience:) and what a reader can
@@ -18,6 +18,12 @@
 //    (model names and versions, prices, context sizes, "latest", "currently",
 //    "this year") should sit in few places and carry an "as of" date. The
 //    report lists dated-looking lines in sections with no "as of" date nearby.
+//
+// 3. Terms - a key concept or acronym is introduced properly where the series first
+//    uses it, and later articles do not define it again. Using the dictionary
+//    (assets/data/glossary.json), the report lists terms used in an article before
+//    the one that introduces them, and later sentences that look like a second
+//    definition. Both are pattern matches, so expect some false alarms.
 //
 // The audit reads its pillars from NORTHSTAR.md, which says who the readers are and
 // what each should get.
@@ -41,11 +47,24 @@ const DATED = [
 ];
 const AS_OF = /\bas of\b|\bat the time of writing\b|\bin (December|November|January|20\d\d) 20\d\d\b/i;
 
+// Terms from the dictionary, each with the number of the article that introduces it.
+const glossary = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'data', 'glossary.json'), 'utf8'));
+const numOf = Object.fromEntries(series.articles.map((x) => [x.slug, x.n]));
+const terms = Object.entries(glossary).filter(([, v]) => v && v.match && numOf[v.article])
+  .map(([name, v]) => ({ name, src: v.match, re: new RegExp(v.match, 'i'), intro: numOf[v.article] }));
+// Prose only: no code, comments, references, link addresses, titles or lines that
+// point ahead to another article ("Article 9 covers MCP").
+function prose(body) {
+  return body.replace(/```[\s\S]*?```/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/\n## References[\s\S]*$/i, '').replace(/\n## Next[\s\S]*$/i, '')
+    .replace(/`[^`]*`/g, '').replace(/\]\([^)]*\)/g, ']')
+    .split('\n').filter((l) => l.trim() && !/^#/.test(l) && !/\{\{(n|part):/.test(l));
+}
+
 const lines = [], summary = [];
 const push = (s = '') => lines.push(s);
 push(`# Editorial audit, ${new Date().toLocaleDateString('en-CA', { timeZone: process.env.LF_TZ || 'America/Los_Angeles' })}`);
 push('');
-push('Advisory only. Nothing here blocks a commit. Two checks: does each article say who it is for and what the reader gets from it, and are dated facts dated?');
+push('Advisory only. Nothing here blocks a commit. Three checks: does each article say who it is for and what the reader gets from it, are dated facts dated, and are terms introduced once, where they are first used?');
 push('');
 const ns = path.join(ROOT, 'NORTHSTAR.md');
 if (fs.existsSync(ns)) {
@@ -89,14 +108,28 @@ for (const a of articles) {
 
   // Model ids in example payloads date the examples; list them once per article.
   const ids = [...new Set([...body.matchAll(/"model":\s*"([^"]+)"/g)].map((m) => m[1]))];
+  const early = [], again = [];
+  const pl = prose(body);
+  for (const t of terms) {
+    if (a.n < t.intro) {
+      const l = pl.find((x) => t.re.test(x));
+      if (l) early.push(`${t.name} (introduced in Article ${t.intro})`);
+    } else if (a.n > t.intro + 1) {
+      const def = new RegExp(`(^|[.:] |\\*\\*)(An? |The )?(${t.src})(\\*\\*)?( is| are| means| stands for|, which (is|are|means)|, short for) (an?|the|when|how|short for|simply)\\b`, 'i');
+      const l = pl.find((x) => def.test(x));
+      if (l) again.push(`${t.name} (introduced in Article ${t.intro}): ${l.trim().match(def)[0].replace(/^[.:] /, '')}...`);
+    }
+  }
   const outcomeOk = !!(audience && outcome);
-  summary.push({ n: a.n, slug: a.slug, outcomeOk, field_, flagged: flagged.length, hasEssentials });
+  summary.push({ n: a.n, slug: a.slug, outcomeOk, field_, flagged: flagged.length, hasEssentials, early: early.length, again: again.length });
   push(`## ${a.n}. ${a.title}`);
   push('');
   push(`* **Who it is for** - ${audience || 'not stated (add `audience:` to the front matter)'}`);
   push(`* **What the reader gets** - ${outcome || 'not stated (add `outcome:` to the front matter: what can a reader decide or do after this?)'}`);
   push(`* **Point of view** - ${field_} "From the field" aside${field_ === 1 ? '' : 's'}${hasShort ? '' : ', and no short version at the top'}${hasEssentials ? ', essentials split in place' : ''}`);
   push(`* **Dated facts without an "as of" date** - ${flagged.length || 'none found'}`);
+  push(`* **Terms used before they are introduced** - ${early.length ? early.join(', ') : 'none found'}`);
+  push(`* **Terms that may be defined again** - ${again.length ? again.join('; ') : 'none found'}`);
   if (ids.length) push(`* **Model ids in example payloads** - ${ids.join(', ')}. Fine as examples, as long as the article or the edition says when they were current.`);
   if (flagged.length) {
     push('');
@@ -114,4 +147,5 @@ const noOutcome = summary.filter((s) => !s.outcomeOk).length;
 const noField = summary.filter((s) => !s.field_).length;
 const dated = summary.reduce((t, s) => t + s.flagged, 0);
 console.log(`audit (advisory): ${summary.length} articles. ${noOutcome} without a stated audience and outcome, ${noField} without a "From the field" aside, ${dated} dated-looking lines without an "as of" date.`);
+console.log(`terms: ${summary.reduce((t, s) => t + s.early, 0)} used before the article that introduces them, ${summary.reduce((t, s) => t + s.again, 0)} possibly defined again later.`);
 console.log(`details: ${path.relative(ROOT, out)}`);
