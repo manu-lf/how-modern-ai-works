@@ -111,7 +111,7 @@ These apply the article to your own work.
 
 ## Try it yourself
 
-The [lab](lab.html) has four parts, one for each family of methods. You can drive a small fuzzy fan controller and see how the rules blend. You can use a hidden Markov model to work out whether a machine is idle, running or faulty from its vibration readings. You can train a naive Bayes spam filter on a few messages and correct it. And you can place points on a chart and compare how nearest neighbors, a decision tree and a margin classifier in the style of a support vector machine each divide them.
+The [lab](lab.html) has four everyday problems where the obvious rule fails, and lets you try the method that solves each one. A fan keeps switching between speeds, and fuzzy logic settles it. A noisy sensor keeps raising false alarms, and a hidden Markov model works out whether the machine is really faulty. A list of blocked words stops a colleague's email, and a naive Bayes filter learns to do better. A fixed limit blocks good card payments, and three methods each find a better boundary.
 
 ## Next
 

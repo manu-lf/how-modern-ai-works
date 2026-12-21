@@ -8,6 +8,12 @@ Each entry says what changed, who directed it, and which AI tools helped.
 
 Manu Chatterjee directed an editorial review. Codex (OpenAI) reviewed the articles, labs, glossary, mini-site, and book builds and recommended edits to the reading order, first-use definitions, author anecdotes, and publishing.
 
+### Article 3 lab, problem first - 2026-12-20
+
+Directed by Manu Chatterjee, from his review of the lab. Each of the four experiments now opens with an everyday problem, says what makes it hard and then shows the technique solving it, with the obvious rule running beside it so the reader can see where it fails. The rule is recorded in NORTHSTAR.md, REVIEWING.md and AGENTS.md for the other labs.
+
+AI assistance: Claude (Anthropic) rewrote the lab for Manu's review.
+
 ### Article 1 title, AGENTS.md and llms.txt - 2026-12-20
 
 Directed by Manu Chatterjee. Article 1 is now titled "Introduction and Backstory of Modern AI", without the second half. Its web address is unchanged. A new `AGENTS.md` tells AI tools how to work on this repository, and the build now writes an `llms.txt` that describes the site and its articles for other language models.

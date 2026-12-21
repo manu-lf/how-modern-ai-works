@@ -25,8 +25,9 @@ On the home page these tracks are called Skim, Go deep and Hands-on.
 
 There is no registration and nothing to set up: no installs, accounts, API keys or configuration. Readers can skip around and go to any article they choose. The series reads best in order, but an article should also make sense to someone who lands on it directly, with links back to anything it relies on.
 
-Two rules keep the labs honest:
+Three rules shape the labs:
 
+* **Problem first** - every experiment opens with a problem the reader can recognize, says what makes it hard, and then shows how the technique solves it. The reader should see the obvious approach fail before the better one works. A lab is a guided path from problem to technique to solution, not a set of controls to play with.
 * **Something to discover** - every lab lets the reader find at least one idea for themselves by changing something and seeing what happens.
 * **Simulated means labelled** - a prepared or simulated model response is marked as such, so a reader never mistakes it for a live model.
 
