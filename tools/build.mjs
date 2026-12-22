@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import quikdown from './quikdown.mjs';
 import { loadSeries, writeBrowserData } from './series.mjs';
+import { TERM_FIGS } from './termfigs.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -644,19 +645,22 @@ for (const a of series.articles.filter((x) => x.folder)) {
       MORE[name] = mdToHtml(chunk.slice(nl + 1).trim(), false);
     }
   }
+  for (const k of Object.keys(TERM_FIGS)) if (!GLOSSARY[k]) console.warn('  diagram for unknown term:', k);
   const entry = ([k, v]) => {
     const others = [...(TERM_USES[k] || [])].filter((n) => n !== v.article).sort((x, y) => x - y);
     const meta = [{ t: 'span', c: ['Introduced in ', artLink(v.article)] }];
     if (others.length) meta.push({ t: 'span', c: ['Also used in ', ...others.flatMap((n, i) => (i ? [', ', shortLink(n)] : [shortLink(n)]))] });
     return { t: 'div', a: { class: 'lf-gl-entry', id: termId(k), 'data-term': `${k} ${v.def}`.toLowerCase() }, c: [
       { t: 'dt', c: k },
-      { t: 'dd', c: [{ t: 'p', c: v.def },
+      { t: 'dd', c: { t: 'p', c: v.def } },
+      ...(TERM_FIGS[k] ? [{ t: 'dd', a: { class: 'lf-gl-fig' }, c: TERM_FIGS[k].svg }] : []),
+      { t: 'dd', c: [
         ...(MORE[k] ? [{ t: 'details', a: { class: 'lf-gl-more' }, c: [{ t: 'summary', c: 'Explain from the start' }, { t: 'div', a: { class: 'lf-gl-more-body' }, c: bw.raw(MORE[k]) }] }] : []),
         { t: 'p', a: { class: 'lf-gl-meta' }, c: meta }] }
     ] };
   };
   const main = { t: 'main', a: { class: 'lf-main' }, c: { t: 'article', a: { class: 'lf-prose lf-glossary' }, c: [
-    { t: 'p', c: `These are the words and ideas the series relies on, each explained in plain language. In the articles, a dotted underline marks a term the first time it appears, and hovering over it (or tapping it) shows the same definition you see here. Each entry also says which article introduces the idea, if you want the fuller story.` },
+    { t: 'p', c: `These are the words and ideas the series relies on, each explained in plain language. In the articles, a dotted underline marks a term the first time it appears, and hovering over it (or tapping it) shows the same definition you see here. Some have a small diagram, where a picture makes the idea easier to see. Each entry also says which article introduces the idea, if you want the fuller story.` },
     { t: 'div', a: { class: 'lf-gl-tools' }, c: [
       { t: 'label', a: { for: 'lf-gl-filter', class: 'lf-gl-label' }, c: 'Find a term' },
       { t: 'input', a: { id: 'lf-gl-filter', type: 'search', placeholder: 'Type to filter, for example token or agent', autocomplete: 'off' } },

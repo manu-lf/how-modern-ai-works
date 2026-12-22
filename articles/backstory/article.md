@@ -2,7 +2,7 @@
 title: "Introduction and Backstory of Modern AI"
 short_title: "Introduction and Backstory of Modern AI"
 slug: backstory
-description: "How we got from human computers and rule-based chatbots to large language models, how ELIZA and a modern model each produce a reply, and what one request to a model looks like as it travels."
+description: "How computing went from hand calculation to programming languages to plain-language intent, how ELIZA and a modern model each produce a reply, and what one request to a model looks like as it travels."
 keywords: [history of AI, ELIZA, expert systems, neural networks, large language models, LLM, tokens, next-token prediction, temperature, context window, hallucination, chat completions API, messages array]
 terms: [probability, information theory, Markov chain, chatbot, expert system, rule engine, fuzzy logic, neural network, transformer, large language model, token, vocabulary, temperature, context window, hallucination, API, HTTPS, JSON, system prompt, messages array]
 author: Manu Chatterjee
@@ -15,15 +15,11 @@ status: draft
 
 *Article {{n}} of How Modern AI Works. By Manu Chatterjee, VP of AI at Leapfrog Technology.*
 
-This is the first in a series of articles, each with an interactive lab, about how modern AI works. Over the series we go from the basics of programming to large language models, and from there to tools, agents and AI running in real businesses.
+Computing has always been about handing work to machines. Language models have moved that line further than anything before them, and they are easy to misread, partly because they sound so much like us. A brief history of how we got here makes it clearer what is actually different about them.
 
-Each article is written for a general business audience, so no technical background is needed. For technical readers, each article also comes with a hands-on lab that shows the key ideas with diagrams, interactive code and charts. You can read the article on its own, try the lab on its own, or do both.
+This is the first in a series about how modern AI works, written for a general business audience, and each article comes with a hands-on lab for anyone who wants to try the ideas. A word with a dotted underline has a short definition when you hover over it or tap it, and [Concepts and Terms](../../terms.html) collects them all.
 
-To keep the vocabulary straight there is a dictionary of terms, [Concepts and Terms](../../terms.html), which you can refer to at any time. In the articles, a word with a dotted underline has a short definition when you hover over it or tap it, and the shaded boxes are optional detail you can open if you are curious.
-
-Before we get to the latest in AI and language models, it helps to walk through a brief history of how we got here. Computing has always been about making it easier to hand work to machines, and language models have moved that line further than anything before them. They are also easy to misread, partly because they sound so much like us. Seeing what came before makes it clearer what is actually different about them.
-
-The first part of this article gives the big picture: the long arc, the two moments that brought language models into the mainstream, and what a model cannot do on its own. The rest goes under the hood, from the early math of probability and information to the first chatbots and the rise of machine learning, how an early chatbot produced its replies and how a modern language model does it differently, and what a single request to a model looks like as it travels from an app to the model and back.
+The first part of this article gives the big picture: how each step in computing handed more work to machines, the two moments that brought language models into the mainstream, and what a model cannot do on its own. The rest goes under the hood, from the early math of probability and information to the first chatbots and the rise of machine learning, how an early chatbot produced its replies and how a modern language model does it differently, and what a single request to a model looks like as it travels from an app to the model and back.
 
 **The short version:**
 
@@ -32,41 +28,87 @@ The first part of this article gives the big picture: the long arc, the two mome
 * **What to plan for** - answers need checking where accuracy matters, every request has a cost, and a model only knows what it was trained on plus what your software sends it.
 * **Where the series goes** - context, tools and agents first, then two tracks, AI for your own work and AI running in production.
 
-## A long arc
+## Handing work to machines
 
-AI did not start in 2022. Each step below reduced the effort it takes to get a machine to do something useful.
+AI is the latest step in a long effort to get machines to do work that is slow, repetitive or needs great precision when people do it. Each step made it easier to tell a machine what we want, and each one spent more computer time to save human time.
 
 <!-- figure: arc -->
 
-* **Human computers (early 1900s)** - "computer" was a job title. Rooms of people did calculations by hand.
-* **Electronic machines (1940s and 50s)** - ENIAC was fast, but every problem had to be wired or coded in great detail.
-* **Programming languages (1950s on)** - Fortran, C and later Python made instructions easier to write, though they still had to be exact.
-* **Rules (1970s and 80s)** - experts' knowledge was written down as if-then rules.
-* **Learning from data (1990s to 2010s)** - software learned patterns from examples, and speech, handwriting and image recognition started to work.
-* **Language models (2017 on)** - software that follows instructions written in ordinary language.
+### Calculation by hand
 
-The last step is the one that is different in kind. Before it, a person had to turn a goal into exact instructions. Now you can describe the goal and the system works out many of the steps itself.
+For centuries the hard part of science, navigation and engineering was arithmetic. Tables of logarithms, sines and star positions were worked out by hand, and "computer" was a job title for the person doing it. The tables were slow to make and full of errors, from the sums themselves and from copying and typesetting them.
+
+In 1822 the English mathematician Charles Babbage proposed the Difference Engine, a machine of gears that would calculate such tables and print them without human error. He then designed a more general machine, the Analytical Engine, which would read its instructions from punched cards. Ada Lovelace, a mathematician who worked with him, published notes on it in 1843 that described how it could be programmed. Neither machine was finished in their lifetimes, but the goal was clear: exact, repeatable answers without a room full of people.
+
+### Machines built for one important job
+
+By the early 1900s, offices had desk calculators that could add and multiply. The first large automatic machines were built for problems important enough to justify enormous cost.
+
+* **Gun fire control (1930s and 40s)** - navy ships carried mechanical computers, built from gears, cams and shafts, that worked out where to aim at a moving target.
+* **Code breaking (1940s)** - at Bletchley Park in Britain, the electromechanical Bombe, designed by Alan Turing and Gordon Welchman, searched for the daily settings of the German Enigma cipher from 1940. Colossus, built by the Post Office engineer Tommy Flowers in 1943 and 1944, was one of the first electronic computers, and it attacked a different German cipher.
+* **Firing tables (1945)** - ENIAC was built for the US Army to calculate artillery tables, work that had taken a hundred or so human computers. It was fast, but each new problem meant days of rewiring cables and switches.
+
+These machines were custom or close to it, and each took large teams and budgets. They were worth it because they gave accurate, repeatable numbers, quickly, on problems that mattered.
+
+### Machine code and assembly
+
+From the late 1940s, computers stored their instructions in memory alongside their data, so changing the job no longer meant changing the wiring. A program was a long list of numbers, each one a basic instruction such as "add these two" or "jump to step 40." Assembly language gave those instructions short names, which helped a little.
+
+This opened the door to general-purpose computing, but programming was hard. Most of the effort went into translating an idea from the problem, say a payroll or an orbit, into thousands of tiny machine steps.
+
+### Programming languages
+
+As computers got faster and had more memory, they could do some of that translation themselves. A compiler turns a language people can read into machine code.
+
+* **FORTRAN (1957)** - built at IBM by a team led by John Backus, for scientific formulas. IBM's own history gives an example of a job that took about a thousand hand-written instructions shrinking to 47 FORTRAN statements.
+* **LISP (1958)** - created by John McCarthy at MIT for AI research. It treats programs as data that can be built and changed, which makes it very different from FORTRAN.
+* **COBOL (1959)** - designed for business records, shaped by Grace Hopper's earlier work on English-like languages.
+* **C (1972) and Smalltalk (1970s)** - C, from Bell Labs, stays close to the machine and still runs much of the world's software. Smalltalk organized programs around objects, an idea most later languages took up.
+
+These did not arrive in neat eras. FORTRAN, LISP and COBOL all came within three years of each other, each shaped to the kind of problem it was for. What they shared was a move away from painstaking work with the machinery and toward stating the problem more naturally, which saved a great deal of time and also cut mistakes, because there was far less hand translation to get wrong.
+
+### Scripting and languages for one domain
+
+From the late 1980s, scripting languages such as Perl (1987), Python (1991), PHP and JavaScript (both 1995) cut the amount of code further. A task that took pages in C might take a few lines.
+
+They did it by making choices for you. Ask a C or assembly programmer what is inside a Python list or dictionary and you will hear about memory, copying and lookups that Python decides on its own. Those choices are rarely the fastest for the machine, but the programmer no longer has to think about them, so the program takes a fraction of the time and thought to write. Computers by then were fast enough that the trade was usually worth it.
+
+Alongside them came languages for one domain, such as MATLAB for engineering math, R for statistics, SQL for databases, HTML and CSS for web pages and PostScript for printing. Each made a narrow kind of idea easier to say.
+
+All of these, from assembly to Python, still have an exact grammar and a defined result. A program either follows the rules or it does not, and the same program does the same thing every time.
+
+### The age of intent
+
+With language models you can describe what you want in plain language and the system fills in the steps. I sometimes say in talks that Python is the new assembly language, the layer underneath that the AI writes for you. Andrej Karpathy, a founding member of OpenAI and former head of AI at Tesla, put the same idea another way in early 2023, when he wrote that the hottest new programming language is English.
+
+It is the same trade as scripting, taken much further. Python made a handful of choices for you, about memory and data. A language model makes most of them, about structure, wording and approach. And there is a catch. Every earlier step kept exact rules, while intent gives up exactness. The same request can be read more than one way, and the answer can be fluent and wrong, so checking the result becomes part of the work. Much of this series is about that checking.
+
+Looked at this way, programming languages have always traded computer time against human time. As machines got faster, the scarce thing was the time it took a person to express the problem. Language models carry that further than anything before them, because they can fill gaps that no earlier language could. The order of magnitude runs both ways. A model takes far more computing power than anything before it, large models on racks of graphics chips, and in my own work it gives back roughly ten times the speed. I could have written this series and its labs without AI, and I am confident it would have taken me ten times as long. Studies of AI adoption show mixed results, and I think much of that is about how well people have learned this new way of working. People such as Karpathy, and Claire Vo, a product leader who founded the AI product tool ChatPRD and hosts the podcast How I AI, show in public what it looks like when someone really knows how to use it.
+
+AI has its own history alongside this one, from the mathematician Claude Shannon's 1948 experiments in predicting English to the chatbots, rules and learning systems that followed. The rest of this article covers those, after a short look at the two moments that made language models mainstream.
 
 ## 2017 and 2022
 
 Two moments brought language models into the mainstream.
 
-In 2017 a team at Google published a paper called "Attention Is All You Need," which introduced the transformer. A transformer is a kind of neural network that is very good at working out how each word in a passage relates to the others, and it made it practical to train very large models on enormous amounts of text. Nearly every major language model today is built on that design, though some newer models mix it with other approaches, and Article {{n:transformers}} explains how it works.
+In 2017 a team of eight researchers at Google published a paper called "Attention Is All You Need," which introduced the transformer. A transformer is a kind of neural network that is very good at working out how each word in a passage relates to the others, and it made it practical to train very large models on enormous amounts of text. Nearly every major language model today is built on that design, though some newer models mix it with other approaches, and Article {{n:transformers}} explains how it works.
 
-In November 2022 OpenAI released ChatGPT. The underlying model was not new, but the interface was. Anyone could type a request and get back a draft, an analysis, a plan or some code, and it reached an estimated hundred million users in about two months.
+In November 2022 OpenAI, an AI research company in San Francisco, released ChatGPT. The underlying model was not new, but the interface was. Anyone could type a request and get back a draft, an analysis, a plan or some code, and it reached an estimated hundred million users in about two months.
 
-The bigger change is in who does the work. I used this table in my talk at the Nepal AI conference earlier this year.
+The bigger change is in who does the work. I used this table in my talk at the Nepal AI conference earlier this year. Read across, the number of jobs that people do goes from three to two to one, and then to none.
 
 <!-- figure: delegation -->
 
-| | Before the internet | Search era | AI era | Next |
+| | Before the internet | Search era | AI era | Next* |
 |---|---|---|---|---|
-| **Sets the goal** | People | People | People | People, increasingly with machines |
-| **Gathers information and plans** | People | People, with search | Machines, with people reviewing | Machines |
-| **Does the work** | People | People | Machines, with oversight | Machines |
+| **Sets the goal** | People | People | People | Machines |
+| **Gathers information and plans** | People | Machines | Machines | Machines |
+| **Does the work** | People | People | Machines | Machines |
 | **Scales with** | Headcount | Headcount, faster | Delegation | Delegation and trust |
 
-Search made knowledge easier to reach. AI starts to take on the work itself, which is why so much of this series is about control, checking and governance.
+\*Yes, I was being a little cheeky with that column. The questions it raises, about control and accountability, the rest of this series takes quite seriously.
+
+Search handed the gathering to machines. AI starts to take on the work itself, which is why so much of this series is about control, checking and governance.
 
 ## What a model cannot do on its own
 
@@ -87,11 +129,13 @@ A model by itself is good for drafting and explaining, and it runs into the same
 
 ## Before ELIZA, chains of letters and words
 
-The idea under today's language models is older than any chatbot. It comes from probability, the math of how likely something is, and from information theory, the study of how messages can be measured and sent, which Claude Shannon set out at Bell Labs in 1948.
+The idea under today's language models is older than any chatbot. It comes from probability, the math of how likely something is, and from information theory, the study of how messages can be measured and sent.
 
-In 1913 the Russian mathematician Andrey Markov went through the first 20,000 letters of Pushkin's novel *Eugene Onegin* by hand. He counted how often a vowel followed a vowel and how often a consonant followed a consonant, and showed that the chance of the next letter depends on the letter just before it. A sequence where each step depends on the steps just before it is now called a Markov chain.
+Information theory was the work of Claude Shannon, an American mathematician and engineer. As a 21-year-old student at MIT in 1937, he showed that electrical switches could carry out logic, an idea under every digital computer since. He then joined Bell Labs, the research arm of the American telephone company AT&T, and in 1948 published "A Mathematical Theory of Communication," the paper that started the field.
 
-Shannon was working out how much a telephone or telegraph line could carry. He measured information in bits, and along the way he noticed that English is quite predictable. After a "q" you can be fairly sure of a "u", and after "the" a noun is likely to follow soon. To show this, he built a series of fake English texts, each one choosing what comes next by looking a little further back. He did it by hand with an ordinary book. To pick the letter after "t", for example, he opened the book at a random page, found the next "t", and wrote down whatever letter followed it.
+Part of his method was older still. In 1913 the Russian mathematician Andrey Markov, a professor at St. Petersburg University, went through the first 20,000 letters of the poet Alexander Pushkin's novel *Eugene Onegin* by hand. He counted how often a vowel followed a vowel and how often a consonant followed a consonant, and showed that the chance of the next letter depends on the letter just before it. A sequence where each step depends on the steps just before it is now called a Markov chain.
+
+In that paper Shannon was working out how much a telephone or telegraph line could carry. He measured information in bits, and along the way he noticed that English is quite predictable. After a "q" you can be fairly sure of a "u", and after "the" a noun is likely to follow soon. To show this, he built a series of fake English texts, each one choosing what comes next by looking a little further back. He did it by hand with an ordinary book. To pick the letter after "t", for example, he opened the book at a random page, found the next "t", and wrote down whatever letter followed it.
 
 Each rung of his ladder looked back a little further than the one before.
 
@@ -110,7 +154,7 @@ A modern language model is the same idea taken much further. It looks back over 
 
 ## ELIZA, step by step
 
-Eighteen years after Shannon, the first well-known chatbot went a different way and used no probability at all. ELIZA was built in 1966 by Joseph Weizenbaum at MIT, as a program you talk to by typing. Its best-known script imitated a therapist who reflects your words back to you.
+Eighteen years after Shannon, the first well-known chatbot went a different way and used no probability at all. ELIZA was built in 1966 by Joseph Weizenbaum, a computer scientist at MIT, as a program you talk to by typing. Its best-known script imitated a therapist who reflects your words back to you.
 
 ```text
 You:    I am worried about the project deadline.
@@ -151,13 +195,13 @@ An expert system was ELIZA's idea applied to serious work. Specialists' knowledg
 >
 > Rule-based systems are the oldest working form of AI, and they never went away. A rule engine checks facts against conditions and fires whatever matches, which is how most loan approvals, insurance pricing and network firewalls still work. Expert systems added a large set of rules written with specialists and a way to chain them, so one conclusion could trigger the next. In the 1980s companies built thousands of them, and many were retired because the rules became too costly to keep current.
 >
-> Fuzzy logic, introduced by Lotfi Zadeh in 1965, loosened the rules. Instead of a temperature being either hot or not, it can be 70 percent hot, and the rules blend their answers in proportion. It turned out to be very good at control problems, and by the late 1980s it was running a subway line in Sendai, Japan, as well as washing machines, rice cookers and camera autofocus. Article {{n:quiet-decades}} comes back to it.
+> Fuzzy logic, introduced in 1965 by Lotfi Zadeh, an engineering professor at the University of California, Berkeley, loosened the rules. Instead of a room being either hot or not, it can be 70 percent hot, and the rules blend their answers in proportion. It turned out to be very good at control problems, and by the late 1980s it was running a subway line in Sendai, Japan, as well as washing machines, rice cookers and camera autofocus. Article {{n:quiet-decades}} comes back to it.
 
 These traits come back later in the series. The step-by-step workflows in Article {{n:deterministic-workflows}} and the policy rules in Article {{n:security-permissions-policy}} are rule systems too, used around language models precisely because rules are consistent.
 
 ### Learning from data
 
-The alternative was to show the machine many examples and let it work out the pattern. A neural network is software loosely modeled on how brain cells connect. It is made of layers of simple math, and it adjusts millions of internal numbers until its outputs match the examples it was shown. The method for those adjustments, called backpropagation, was shown to work for networks with several layers by David Rumelhart, Geoffrey Hinton and Ronald Williams in 1986, and it is still how every modern model is trained. This is what made speech, handwriting and image recognition good enough to ship in phones. Article {{n:neural-networks}} tells that story in more detail, and Article {{n:quiet-decades}} covers the other methods that did much of the work while neural networks were out of favor.
+The alternative was to show the machine many examples and let it work out the pattern. A neural network is software loosely modeled on how brain cells connect. It is made of layers of simple math, and it adjusts millions of internal numbers until its outputs match the examples it was shown. The method for those adjustments, called backpropagation, was shown to work for networks with several layers in 1986 by the psychologist David Rumelhart and the computer scientists Geoffrey Hinton and Ronald Williams, and it is still how every modern model is trained. This is what made speech, handwriting and image recognition good enough to ship in phones. Article {{n:neural-networks}} tells that story in more detail, and Article {{n:quiet-decades}} covers the other methods that did much of the work while neural networks were out of favor.
 
 These models recognized things within categories that were set in advance, such as "this photo is a cat" or "that sound is the word seven." They needed a lot of labeled examples, and ordinary code around them decided what to do with the result.
 
@@ -315,9 +359,12 @@ Article {{n:neural-networks}} picks up the learning side of the story, how neura
 
 These are the papers and books behind this article, in order of publication, followed by the API documentation.
 
+* **Menabrea, L. F. and Lovelace, A. A. (1843)** - "Sketch of the Analytical Engine Invented by Charles Babbage," with notes by the translator. *Scientific Memoirs*, 3, 666-731.
 * **Markov, A. A. (1913)** - "An Example of Statistical Investigation of the Text *Eugene Onegin* Concerning the Connection of Samples in Chains." *Bulletin of the Imperial Academy of Sciences of St. Petersburg*, 7(3). English translation in *Science in Context*, 19(4), 591-600, 2006.
+* **Shannon, C. E. (1938)** - "A Symbolic Analysis of Relay and Switching Circuits." *Transactions of the American Institute of Electrical Engineers*, 57(12), 713-723. From his 1937 MIT master's thesis.
 * **Shannon, C. E. (1948)** - "A Mathematical Theory of Communication." *Bell System Technical Journal*, 27(3), 379-423, and 27(4), 623-656. Section 3 has the approximations to English.
 * **Shannon, C. E. (1951)** - "Prediction and Entropy of Printed English." *Bell System Technical Journal*, 30(1), 50-64.
+* **Backus, J. W. et al. (1957)** - "The FORTRAN Automatic Coding System." *Proceedings of the Western Joint Computer Conference*, 188-198.
 * **Weizenbaum, J. (1966)** - "ELIZA: A Computer Program for the Study of Natural Language Communication Between Man and Machine." *Communications of the ACM*, 9(1), 36-45.
 * **Zadeh, L. A. (1965)** - "Fuzzy Sets." *Information and Control*, 8(3), 338-353.
 * **Shortliffe, E. H. (1976)** - *Computer-Based Medical Consultations: MYCIN.* American Elsevier.

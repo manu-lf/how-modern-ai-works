@@ -8,6 +8,24 @@ Each entry says what changed, who directed it, and which AI tools helped.
 
 Manu Chatterjee directed an editorial review. Codex (OpenAI) reviewed the articles, labs, glossary, mini-site, and book builds and recommended edits to the reading order, first-use definitions, author anecdotes, and publishing.
 
+### Article 1 review fixes - 2026-12-22
+
+Directed by Manu Chatterjee, who approved five fixes from a review of the new version. Article 1 now opens with the story and keeps the how-to-read notes to two sentences. Desk calculators are mentioned before the first large automatic machines, Claude Shannon is introduced at his first mention, the ten-times figure is stated as Manu's own experience, and three phrases that showed the wrong hover definition are reworded.
+
+AI assistance: Claude (Anthropic) reviewed the article and made the edits.
+
+### Article 1 retold as handing work to machines - 2026-12-22
+
+Directed by Manu Chatterjee, from his talk track. Article 1's history section now runs from calculation by hand, through machines built for one job, machine code, programming languages and scripting, to stating intent in plain language. The who-does-what table and its figure now count down the jobs people do, three, two, one, none, with an asterisk on the cheeky last column, as in Manu's talk. Claude Shannon and the other people named in Articles 1 to 3, 16 and 18 are now introduced with a few words on who they were.
+
+AI assistance: Claude (Anthropic) drafted the new section from Manu's notes and checked dates against published sources, for his review.
+
+### Small diagrams on the terms page - 2026-12-21
+
+Suggested and directed by Manu Chatterjee. 56 of the 127 entries in Concepts and Terms now have a small still diagram beside the definition, for the ideas a picture makes easier to see. They are drawn in `tools/termfigs.mjs` and placed by the build.
+
+AI assistance: Claude (Anthropic) chose the terms and drew the diagrams for Manu's review.
+
 ### The other labs rebuilt as short exercises - 2026-12-21
 
 Directed by Manu Chatterjee. The labs for Articles 6 and 8 to 21 now follow the same pattern as the early ones. Each has one or two experiments with a problem, what the reader controls, what to do, goals to meet, a hint and a worked solution. The earlier step-by-step views stay as optional extras where they show something the experiments do not. A shared exercise frame, `LF.exercise`, holds the buttons and goals. The articles' descriptions of their labs are updated to match.

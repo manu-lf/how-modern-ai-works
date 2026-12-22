@@ -45,7 +45,7 @@ OWASP, a nonprofit that publishes widely used security guidance, keeps a Top 10 
 
 ## The dangerous combination
 
-Simon Willison, who named prompt injection in 2022, calls the combination that turns an injection into a real breach the "lethal trifecta." An agent is at serious risk when it has all three of the following.
+Simon Willison, a programmer and writer who named prompt injection in 2022, calls the combination that turns an injection into a real breach the "lethal trifecta." An agent is at serious risk when it has all three of the following.
 
 * **Access to private data** - files, email, customer records, the finance system.
 * **Exposure to untrusted content** - web pages, inbound email, documents from outside, tickets anyone can file.

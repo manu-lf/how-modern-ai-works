@@ -48,13 +48,13 @@ That turned out to be ideal for control problems, where smooth adjustments matte
 
 Article {{n:backstory}} described Markov chains, where the next item depends on the one before it. A hidden Markov model adds a twist. The states you care about, such as which sound a person is making, are hidden, and all you can observe is the noisy signal they produce. The model learns how likely each state is to follow another and what each state tends to sound like, then works out the most likely sequence of hidden states behind what it heard.
 
-From the late 1970s, groups at IBM under Frederick Jelinek and at Carnegie Mellon under James and Janet Baker built speech recognition this way, and the Bakers' company, Dragon Systems, sold dictation software based on it. Lawrence Rabiner's 1989 tutorial became the standard introduction. Hidden Markov models were the core of nearly every speech recognizer for about thirty years, until deep networks replaced them around 2012.
+From the late 1970s, groups at IBM under Frederick Jelinek and at Carnegie Mellon under James and Janet Baker built speech recognition this way, and the Bakers' company, Dragon Systems, sold dictation software based on it. A 1989 tutorial by Lawrence Rabiner of Bell Labs became the standard introduction. Hidden Markov models were the core of nearly every speech recognizer for about thirty years, until deep networks replaced them around 2012.
 
 ## Naive Bayes, for spam
 
 Naive Bayes is a classifier built on probability. It counts how often each word appears in spam and in ordinary email, then for a new message multiplies the word probabilities together to decide which is more likely. It is called naive because it assumes every word is independent of the others, which is plainly false and works surprisingly well anyway.
 
-Researchers proposed it for junk email in 1998, and Paul Graham's 2002 essay "A Plan for Spam" popularized it among programmers. Within a few years statistical filters of this kind were standard in email software. They had a property the rule-based filters before them lacked: they learned from each user's own corrections.
+Researchers proposed it for junk email in 1998, and the programmer and investor Paul Graham's 2002 essay "A Plan for Spam" popularized it among programmers. Within a few years statistical filters of this kind were standard in email software. They had a property the rule-based filters before them lacked: they learned from each user's own corrections.
 
 ## Support vector machines, for classification
 
@@ -64,12 +64,12 @@ Through the late 1990s and 2000s support vector machines were among the most acc
 
 ## Decision trees, random forests and boosting, for tables
 
-A decision tree is a flowchart learned from data. It asks the question that best splits the examples, such as "is the transaction over $500?", then asks another question on each side, and so on, until each branch is mostly one answer. Trees are easy to read, which is a large part of their appeal. Ross Quinlan's ID3 (1986) and the CART method by Leo Breiman and colleagues (1984) made them standard.
+A decision tree is a flowchart learned from data. It asks the question that best splits the examples, such as "is the transaction over $500?", then asks another question on each side, and so on, until each branch is mostly one answer. Trees are easy to read, which is a large part of their appeal. The Australian computer scientist Ross Quinlan's ID3 (1986) and the CART method (1984) by the Berkeley statistician Leo Breiman and colleagues made them standard.
 
 A single tree tends to memorize its training data. Two ideas fixed that.
 
 * **Random forests** - Breiman showed in 2001 that a vote among hundreds of trees, each trained on a random sample of the data and looking at a random subset of the inputs at each split, was usually much more accurate and more stable than any one of them.
-* **Boosting** - Yoav Freund and Robert Schapire's AdaBoost (1997) trained many small models in sequence, each one focusing on the examples the last ones got wrong. Paul Viola and Michael Jones used boosting in 2001 to detect faces in real time, which is how cameras put boxes around faces. Jerome Friedman's gradient boosting (2001), and later fast versions such as XGBoost (2016), became the standard for data in rows and columns.
+* **Boosting** - AdaBoost (1997), by Yoav Freund and Robert Schapire of AT&T Labs, trained many small models in sequence, each one focusing on the examples the last ones got wrong. In 2001 the researchers Paul Viola and Michael Jones used boosting to detect faces in real time, which is how cameras put boxes around faces. Gradient boosting (2001), from the Stanford statistician Jerome Friedman,, and later fast versions such as XGBoost (2016), became the standard for data in rows and columns.
 
 <!-- figure: classicml -->
 

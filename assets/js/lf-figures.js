@@ -55,16 +55,16 @@
   function delay(sec) { return '--d:' + sec + 's'; }
 
   // ------------------------------------------------------------------
-  // Figure: arc. The long arc from human computers to language models.
+  // Figure: arc. Handing work to machines, from calculation by hand to intent.
   // ------------------------------------------------------------------
   function arc() {
     var eras = [
-      { y: 'Early 1900s', n: 'Human computers', s: 'People calculate by hand' },
-      { y: '1940s-50s', n: 'Electronic machines', s: 'Speed, wired per problem' },
-      { y: '1950s-2000s', n: 'Programming languages', s: 'Say exactly what you want' },
-      { y: '1970s-80s', n: 'Rules & expert systems', s: 'Knowledge as if-then rules' },
-      { y: '1990s-2010s', n: 'Learning from data', s: 'Perception becomes workable' },
-      { y: '2017-today', n: 'Language models', s: 'Plain-language instructions' }
+      { y: 'Until the 1940s', n: 'Calculation by hand', s: 'People work out tables' },
+      { y: '1930s-40s', n: 'Machines for one job', s: 'Aiming, code breaking' },
+      { y: 'Late 1940s on', n: 'Machine code', s: 'Every step spelled out' },
+      { y: 'Late 1950s on', n: 'Programming languages', s: 'Closer to the problem' },
+      { y: 'Late 1980s on', n: 'Scripting', s: 'Fewer lines, still exact' },
+      { y: 'Today', n: 'Intent', s: 'Say what you want' }
     ];
     // Labels alternate above and below the line so long names never collide.
     var W = 960, H = 300, x0 = 115, step = (W - 230) / (eras.length - 1), cy = 150;
@@ -79,10 +79,10 @@
         { t: 'circle', a: { cx: x, cy: cy, r: last ? 16 : 11, fill: last ? C.green : C.white, stroke: last ? C.green : C.obsidian, 'stroke-width': 3, class: last ? 'lf-pulse' : '' } }
       ]);
     });
-    return svg(W, H, 'Timeline of computing and AI from human computers in the early 1900s to language models today', [
+    return svg(W, H, 'Timeline from calculation by hand, through machines built for one job, machine code, programming languages and scripting, to stating intent in plain language today', [
       { t: 'line', a: { x1: x0, y1: cy, x2: W - x0, y2: cy, stroke: C.ivory, 'stroke-width': 6, 'stroke-linecap': 'round' } },
       { t: 'line', a: { x1: x0, y1: cy, x2: W - x0, y2: cy, stroke: C.green, 'stroke-width': 6, 'stroke-linecap': 'round', class: 'lf-draw', pathLength: 100 } },
-      text(W / 2, 288, 'Each step reduced the effort needed to hand work to a machine', { class: 'lf-t-caption lf-pop', style: delay(2.6), fill: C.green })
+      text(W / 2, 288, 'Each step spent more computer time to save human time', { class: 'lf-t-caption lf-pop', style: delay(2.6), fill: C.green })
     ].concat(nodes));
   }
 
@@ -358,12 +358,12 @@
   // Figure: delegation. Who sets goals, plans, and does the work.
   // ------------------------------------------------------------------
   function delegation() {
-    var cols = ['Before the internet', 'Search era', 'AI era', 'Next'];
+    var cols = ['Before the internet', 'Search era', 'AI era', 'Next*'];
     var rows = ['Sets the goal', 'Gathers info & plans', 'Does the work'];
-    // P = people, M = machines, PM = people with machines
+    // P = people, M = machines. People do 3, 2, 1, then 0 of the jobs.
     var cells = [
-      ['P', 'P', 'P', 'PM'],
-      ['P', 'P', 'M', 'M'],
+      ['P', 'P', 'P', 'M'],
+      ['P', 'M', 'M', 'M'],
       ['P', 'P', 'M', 'M']
     ];
     var W = 960, H = 300, lx = 190, cw = 185, ch = 60, top = 60;
@@ -375,17 +375,17 @@
       out.push(text(lx - 14, top + i * (ch + 12) + ch / 2 + 6, r, { 'text-anchor': 'end', class: 'lf-t-label', fill: C.obsidian }));
       cells[i].forEach(function (v, j) {
         var x = lx + j * cw + 8, y = top + i * (ch + 12);
-        var fill = v === 'P' ? C.merino : (v === 'M' ? C.green : C.green30);
+        var fill = v === 'P' ? C.merino : C.green;
         var tf = v === 'M' ? C.white : C.abyss;
-        var label = v === 'P' ? 'People' : (v === 'M' ? 'Machines' : 'People + machines');
+        var label = v === 'P' ? 'People' : 'Machines';
         out.push(g({ class: 'lf-pop', style: delay(0.4 + j * 0.6 + i * 0.12) }, [
           rect(x, y, cw - 16, ch, fill, { stroke: v === 'P' ? C.ivory : C.green, 'stroke-width': 2 }),
           text(x + (cw - 16) / 2, y + ch / 2 + 6, label, { class: 'lf-t-label', fill: tf })
         ]));
       });
     });
-    out.push(text(W / 2, 288, 'Search scaled knowledge. AI scales work.', { class: 'lf-t-caption lf-pop', style: delay(3.2), fill: C.green }));
-    return svg(W, H, 'Table showing that before the internet and in the search era people set goals, planned and did the work, while in the AI era machines plan and do the work with people setting goals', out);
+    out.push(text(W / 2, 288, 'People do three jobs, then two, then one, then none', { class: 'lf-t-caption lf-pop', style: delay(3.2), fill: C.green }));
+    return svg(W, H, 'Table of who does each job. Before the internet people do all three. In the search era machines gather information. In the AI era machines also do the work. In the last column, marked with an asterisk as a cheeky guess, machines set the goal too', out);
   }
 
   // ------------------------------------------------------------------
@@ -1143,7 +1143,7 @@
       parts: parts, imagecost: imagecost,
       toolloop: toolloop, mcpchain: mcpchain, disclosure: disclosure, botflow: botflow, voicebudget: voicebudget, a2astates: a2astates, claimflow: claimflow, agentloop: agentloop, codingloop: codingloop, mutation: mutation, askassume: askassume, pep: pep, releasepipe: releasepipe, tracetree: tracetree, trustmap: trustmap, apicall: apicall, tokenbits: tokenbits /*@@REG@@*/ },
     captions: {
-      arc: 'The long arc. Each step reduced the effort it takes to hand work to a machine.',
+      arc: 'Handing work to machines. Each step made it easier to say what we want, and spent more computer time to save human time.',
       neuron: 'One artificial neuron. Each input is multiplied by a weight, the results are added, and the neuron switches on if the total passes a threshold. The weights here are illustrative.',
       layers: 'A network with two hidden layers. Every neuron feeds every neuron in the next layer, and training sends the error back through all of them.',
       nntimeline: 'Neural networks from 1958 to 2012, with the two AI winters shaded.',
@@ -1153,7 +1153,7 @@
       wordorder: 'One sentence, three languages. Green lines show the words that swap places in Spanish, and the shaded Spanish words must agree in gender.',
       attention: 'Where the word "it" looks. The weights are illustrative, in the shape real attention shows, and they move when one word at the end changes.',
       shannon: "Shannon's ladder, rebuilt from this article's own letters and words. Each rung looks a little further back before choosing what comes next.",
-      delegation: 'Who does what. Search made people faster. AI lets people delegate the planning and the work.',
+      delegation: 'Who does what. Search handed the gathering to machines, and AI takes on the work. *The last column is a little cheeky.',
       predict: 'One step of next-token prediction. The model scores candidates, one is picked and appended, and the loop runs again.',
       wire: 'The application sits between you and the model. Everything the model sees travels in the messages array.',
       ladder: 'The series as a staircase. Each article adds one capability. A good solution often uses only one or two of them, and a higher step is not a better one.',

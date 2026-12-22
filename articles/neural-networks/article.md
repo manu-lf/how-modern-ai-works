@@ -58,7 +58,7 @@ Neural networks have well-known failure patterns, and all of them still apply to
 
 ## Why one layer was not enough
 
-A single neuron draws one straight line through its inputs, yes on one side and no on the other. Many real patterns are not like that. In 1969 Marvin Minsky and Seymour Papert published *Perceptrons*, a careful book showing what a single layer could and could not do. Its best-known example is exclusive or: say yes if exactly one of two switches is on. No single straight line separates those cases.
+A single neuron draws one straight line through its inputs, yes on one side and no on the other. Many real patterns are not like that. In 1969 Marvin Minsky and Seymour Papert, two leading AI researchers at MIT, published *Perceptrons*, a careful book showing what a single layer could and could not do. Its best-known example is exclusive or: say yes if exactly one of two switches is on. No single straight line separates those cases.
 
 The fix was already known in principle. Put a layer of neurons between the inputs and the output, a hidden layer, and the network can combine several straight lines into any shape. The problem was that nobody had a good way to train the hidden layer, because there was no obvious way to say how much each hidden weight was to blame for a wrong answer. Funding for neural network research fell sharply through the 1970s, part of what is now called the first AI winter.
 
@@ -84,7 +84,7 @@ The result was more interesting than a better fitting method. Rumelhart, Hinton 
 
 ## Twenty slow years
 
-Backpropagation worked, and it had real successes. In 1989 Yann LeCun and colleagues at Bell Labs trained a network to read handwritten zip codes, and by the late 1990s versions of it were reading an estimated 10 to 20 percent of the checks written in the United States. In 1997 Sepp Hochreiter and Jürgen Schmidhuber introduced the LSTM, a network with a kind of memory, which later powered speech recognition and the first neural translation systems.
+Backpropagation worked, and it had real successes. In 1989 Yann LeCun and colleagues at Bell Labs trained a network to read handwritten zip codes, and by the late 1990s versions of it were reading an estimated 10 to 20 percent of the checks written in the United States. In 1997 Sepp Hochreiter and Jürgen Schmidhuber, researchers in Germany and Switzerland, introduced the LSTM, a network with a kind of memory, which later powered speech recognition and the first neural translation systems.
 
 Deep networks, with many layers, were still hard to make work. Three things held them back.
 
@@ -98,11 +98,11 @@ For much of this period other methods worked better on most practical problems, 
 
 Two missing pieces arrived at about the same time.
 
-The first was data. In 2009 Fei-Fei Li and colleagues released ImageNet, a collection of millions of photos labeled by people into thousands of categories, and started an annual contest to recognize them.
+The first was data. In 2009 the computer scientist Fei-Fei Li and her colleagues at Princeton released ImageNet, a collection of millions of photos labeled by people into thousands of categories, and started an annual contest to recognize them.
 
 The second was hardware. Graphics processing units, or GPUs, were built to draw video games, which means doing millions of small multiplications at once. That is also exactly what a neural network does. In 2009 Rajat Raina, Anand Madhavan and Andrew Ng at Stanford showed that GPUs could train large networks many times faster than ordinary processors.
 
-In 2012 Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton entered the ImageNet contest with a deep network, later called AlexNet, trained on two consumer graphics cards. It got the top-five error rate down to about 15 percent. The next best entry, built on hand-designed features, was at about 26 percent. The same year, deep networks made a similar jump in speech recognition.
+In 2012 Alex Krizhevsky and Ilya Sutskever, two students of Geoffrey Hinton's at the University of Toronto, entered the ImageNet contest with a deep network, later called AlexNet, trained on two consumer graphics cards. It got the top-five error rate down to about 15 percent. The next best entry, built on hand-designed features, was at about 26 percent. The same year, deep networks made a similar jump in speech recognition.
 
 <!-- figure: nntimeline -->
 

@@ -66,7 +66,7 @@ All six pass, and every line of the function was run. Two of the six check nothi
 
 ## Mutation testing
 
-Mutation testing asks what coverage cannot, which is whether a test would fail if the code were wrong. The idea dates from the 1970s, from work by Richard Lipton and colleagues, and it has become practical because computers are now fast enough to run a full set of tests hundreds of times.
+Mutation testing asks what coverage cannot, which is whether a test would fail if the code were wrong. The idea dates from the 1970s, from work by the computer scientist Richard Lipton and colleagues, and it has become practical because computers are now fast enough to run a full set of tests hundreds of times.
 
 <!-- figure: mutation -->
 
